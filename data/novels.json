@@ -1562,6 +1562,66 @@
           "title": "الجميع يعرف اسمك السيئ",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-130.json"
+        },
+        {
+          "number": 131,
+          "title": "التحرر من الحلم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-131.json"
+        },
+        {
+          "number": 132,
+          "title": "حافة أرض الأحلام",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-132.json"
+        },
+        {
+          "number": 133,
+          "title": "الظل الغريب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-133.json"
+        },
+        {
+          "number": 134,
+          "title": "مأدبة في النار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-134.json"
+        },
+        {
+          "number": 135,
+          "title": "نهاية أرض الأحلام",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-135.json"
+        },
+        {
+          "number": 136,
+          "title": "صباح عادي في متجر التحف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-136.json"
+        },
+        {
+          "number": 137,
+          "title": "سليلان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-137.json"
+        },
+        {
+          "number": 138,
+          "title": "النجم الساطع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-138.json"
+        },
+        {
+          "number": 139,
+          "title": "حارس الحدود",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-139.json"
+        },
+        {
+          "number": 140,
+          "title": "ضيفتان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-140.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
@@ -2119,6 +2179,142 @@
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg"
+    },
+    {
+      "slug": "crazy-lich",
+      "title": "سجلّات الليتش المجنون",
+      "originalTitle": "The Experimental Log of the Crazy Lich",
+      "coverTitle": "سجلّات الليتش المجنون",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "emerald",
+      "cover": "/covers/crazy-lich.jpg",
+      "excerpt": "ليتش مجنون بيحكي مذكراته ويسجّل تجاربه، في عالم محاكم ومجالس وقوانين.",
+      "description": "ليتش مجنون بيحكي مذكراته ويسجّل تجاربه، في عالم محاكم ومجالس وقوانين.",
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "أنا شخص طيّب حقًّا",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-001.json"
+        },
+        {
+          "number": 2,
+          "title": "نظام الليتش الشرير",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-002.json"
+        },
+        {
+          "number": 3,
+          "title": "غاتشابون",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-003.json"
+        },
+        {
+          "number": 4,
+          "title": "الذي لا يعرف الكلل",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-004.json"
+        },
+        {
+          "number": 5,
+          "title": "كبير القضاة",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-005.json"
+        },
+        {
+          "number": 6,
+          "title": "العمل",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-006.json"
+        },
+        {
+          "number": 7,
+          "title": "تنزّه مع كلبي",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-007.json"
+        },
+        {
+          "number": 8,
+          "title": "ملعب الأموات",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-008.json"
+        },
+        {
+          "number": 9,
+          "title": "ملك الشياطين",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-009.json"
+        },
+        {
+          "number": 10,
+          "title": "همسة الشياطين",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-010.json"
+        },
+        {
+          "number": 11,
+          "title": "أخيرًا، الخطّ الرئيسي يُستدعى",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-011.json"
+        },
+        {
+          "number": 12,
+          "title": "أربع قاعات ومحكمة واحدة",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-012.json"
+        },
+        {
+          "number": 13,
+          "title": "اجتماع المجلس",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-013.json"
+        },
+        {
+          "number": 14,
+          "title": "نصل قتل التنانين",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-014.json"
+        },
+        {
+          "number": 15,
+          "title": "لعبة مع المتسللين",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-015.json"
+        },
+        {
+          "number": 16,
+          "title": "مكيدة",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-016.json"
+        },
+        {
+          "number": 17,
+          "title": "الحقيقة واللقاء",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-017.json"
+        },
+        {
+          "number": 18,
+          "title": "التنينة الحمراء الصغيرة",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-018.json"
+        },
+        {
+          "number": 19,
+          "title": "تغيّر",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-019.json"
+        },
+        {
+          "number": 20,
+          "title": "الرجل الذي لا يُقهَر",
+          "date": "2026-12-15",
+          "file": "crazy-lich/ch-020.json"
+        }
+      ]
     }
   ]
 }
