@@ -732,7 +732,7 @@
         },
         {
           "number": 3,
-          "title": "قبطان الغائبة",
+          "title": "تائه عند الحدود",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-003.json"
         },
@@ -777,6 +777,36 @@
           "title": "لم تعد أنيقة كما كانت",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-010.json"
+        },
+        {
+          "number": 11,
+          "title": "أليس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-011.json"
+        },
+        {
+          "number": 12,
+          "title": "القبطان الشبح والدمية الملعونة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-012.json"
+        },
+        {
+          "number": 13,
+          "title": "الرقود الطويل في السرير مضرّ بفقرات الرقبة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-013.json"
+        },
+        {
+          "number": 14,
+          "title": "فرد طاقم غير مؤذٍ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-014.json"
+        },
+        {
+          "number": 15,
+          "title": "الاتصال باللهب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-015.json"
         }
       ]
     }
