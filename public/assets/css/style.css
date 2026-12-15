@@ -432,6 +432,17 @@ body > main { flex: 1 0 auto; }
   --cover-strong: #eceff9;
 }
 
+/* لون عاشر: فحمي رمادي */
+.cover--soot {
+  --cover-1: #3b3f42;
+  --cover-2: #26292c;
+  --cover-3: #16181a;
+  --cover-4: #0c0e0f;
+  --cover-line: 190, 196, 200;
+  --cover-ink: 214, 220, 224;
+  --cover-body: #d8dee1;
+  --cover-strong: #eef3f5;
+}
 .cover--steel {
   --cover-1: #3a4a5a;
   --cover-2: #22303c;
@@ -475,7 +486,13 @@ body > main { flex: 1 0 auto; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(9, 7, 5, 0.86) 0%, rgba(9, 7, 5, 0.5) 34%, rgba(9, 7, 5, 0.1) 62%, rgba(9, 7, 5, 0.3) 100%);
+  background: linear-gradient(to top, rgba(9, 7, 5, 0.9) 0%, rgba(9, 7, 5, 0.62) 30%, rgba(9, 7, 5, 0.3) 58%, rgba(9, 7, 5, 0.12) 76%, rgba(9, 7, 5, 0.34) 100%);
+}
+/* النص فوق صورة غلاف: ظل خفيف يضمن القراية على أي صورة */
+.cover--image .cover__title,
+.cover--image .cover__kicker,
+.cover--image .cover__tagline {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 22px rgba(0, 0, 0, 0.55);
 }
 .cover--image .cover__spine,
 .cover--image .cover__frame,

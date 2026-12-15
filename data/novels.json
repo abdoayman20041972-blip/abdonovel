@@ -1936,8 +1936,39 @@
           "title": "خاتم الولادة الجديدة (5)",
           "date": "2026-12-15",
           "file": "sovereign-of-judgment/ch-005.json"
+        },
+        {
+          "number": 6,
+          "title": "اللعبة الإضافية (1)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-006.json"
+        },
+        {
+          "number": 7,
+          "title": "اللعبة الإضافية (2)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-007.json"
+        },
+        {
+          "number": 8,
+          "title": "اللعبة الإضافية (3)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-008.json"
+        },
+        {
+          "number": 9,
+          "title": "اللعبة الإضافية (4)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-009.json"
+        },
+        {
+          "number": 10,
+          "title": "لعبة العرش (1)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-010.json"
         }
-      ]
+      ],
+      "cover": "/covers/sovereign-of-judgment.jpg"
     }
   ]
 }
