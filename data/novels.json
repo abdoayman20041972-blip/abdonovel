@@ -3122,6 +3122,36 @@
           "title": "الفريق",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-220.json"
+        },
+        {
+          "number": 221,
+          "title": "لقاء",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-221.json"
+        },
+        {
+          "number": 222,
+          "title": "مضطربة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-222.json"
+        },
+        {
+          "number": 223,
+          "title": "تعميق الفهم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-223.json"
+        },
+        {
+          "number": 224,
+          "title": "القبطان لم يرحل قط",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-224.json"
+        },
+        {
+          "number": 225,
+          "title": "الشروق المتأخر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-225.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
