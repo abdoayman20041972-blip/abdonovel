@@ -3362,6 +3362,36 @@
           "title": "سفينة الكنيسة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-260.json"
+        },
+        {
+          "number": 261,
+          "title": "الشعار الغامض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-261.json"
+        },
+        {
+          "number": 262,
+          "title": "هدية القبطان دنكان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-262.json"
+        },
+        {
+          "number": 263,
+          "title": "طرق الباب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-263.json"
+        },
+        {
+          "number": 264,
+          "title": "تحذير القبطان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-264.json"
+        },
+        {
+          "number": 265,
+          "title": "ساحرة البحر وأثر الحدود",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-265.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
