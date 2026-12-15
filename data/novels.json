@@ -1159,6 +1159,30 @@
           "title": "الفصل الخامس والعشرون: الميزة في صفنا",
           "date": "2026-12-15",
           "file": "worlds-end-keyword/ch-025.json"
+        },
+        {
+          "number": 27,
+          "title": "الفصل السابع والعشرون: الخيانة",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-027.json"
+        },
+        {
+          "number": 28,
+          "title": "الفصل الثامن والعشرون: من خسر أمام من؟",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-028.json"
+        },
+        {
+          "number": 29,
+          "title": "الفصل التاسع والعشرون: عالم دو قه الجديد",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-029.json"
+        },
+        {
+          "number": 30,
+          "title": "الفصل الثلاثون: أمسك بالزعيم لتحمي العدل",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-030.json"
         }
       ]
     },
@@ -1241,6 +1265,18 @@
           "title": "موهبة من السماء (4) (Chapter 10: Heaven-Sent Talent (4))",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-010.json"
+        },
+        {
+          "number": 11,
+          "title": "موهبة من السماء (5) (Chapter 11: Heaven-Sent Talent (5))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-011.json"
+        },
+        {
+          "number": 12,
+          "title": "أول يوم في الدورة الثالثة",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-012.json"
         }
       ]
     }
