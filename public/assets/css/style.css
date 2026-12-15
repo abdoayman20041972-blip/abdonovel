@@ -1561,17 +1561,18 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   gap: 0.35rem;
   min-height: 44px;
-  padding: 0 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  padding: 0 0.15rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   font-family: var(--font-ui);
   font-size: 0.83rem;
   color: var(--ink-2);
   cursor: pointer;
 }
-.sort:hover { border-color: var(--accent); }
-.sort__label { color: var(--ink-3); }
+.sort:hover { color: var(--ink); }
+.sort__label { display: none; }
 .sort__select {
   appearance: none;
   -webkit-appearance: none;
@@ -1585,7 +1586,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .sort svg {
   position: absolute;
-  inset-inline-end: 0.55rem;
+  inset-inline-end: 0;
   pointer-events: none;
   color: var(--ink-3);
 }

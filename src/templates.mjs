@@ -336,9 +336,8 @@ function tagFilters(novels) {
 
 function sortControl() {
   return `<label class="sort">
-      <span class="sort__label">ترتيب</span>
-      <select class="sort__select" id="sort">
-        <option value="updated">الأحدث تحديثًا</option>
+      <select class="sort__select" id="sort" aria-label="ترتيب الروايات">
+        <option value="updated">الأحدث</option>
         <option value="alpha">أبجدي</option>
         <option value="longest">الأطول</option>
       </select>
