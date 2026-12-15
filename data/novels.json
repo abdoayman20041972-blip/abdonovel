@@ -3962,6 +3962,36 @@
           "title": "الرسو",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-360.json"
+        },
+        {
+          "number": 361,
+          "title": "الغائبة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-361.json"
+        },
+        {
+          "number": 362,
+          "title": "الجزيرة الغارقة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-362.json"
+        },
+        {
+          "number": 363,
+          "title": "مارثا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-363.json"
+        },
+        {
+          "number": 364,
+          "title": "المغادرة سرًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-364.json"
+        },
+        {
+          "number": 365,
+          "title": "الطفل الذي شارك الأسرار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-365.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
