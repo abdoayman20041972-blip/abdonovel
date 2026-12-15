@@ -112,7 +112,8 @@ export function chapterTitle(chapter) {
 export function novelCount(count) {
   if (count === 1) return 'رواية واحدة';
   if (count === 2) return 'روايتين';
-  return `${count} روايات`;
+  if (count <= 10) return `${count} روايات`;
+  return `${count} رواية`;
 }
 
 // «فصل واحد» / «فصلين» / «3 فصول»
