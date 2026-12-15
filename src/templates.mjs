@@ -118,7 +118,9 @@ function chapterRow(chapter) {
 
 function metaLine({ novel }) {
   const parts = [
-    `${chapterCount(novel.chapters.length)} من ${novel.plannedChapters}`,
+    novel.plannedChapters
+      ? `${chapterCount(novel.chapters.length)} من ${novel.plannedChapters}`
+      : chapterCount(novel.chapters.length),
     `آخر تحديث ${formatDate(novel.updated)}`,
   ];
   if (novel.status) parts.push(novel.status);
@@ -233,7 +235,9 @@ export function chaptersPage({ site, novel, stamp }) {
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map(chapterRow).join('\n    ')}
   </ol>
-  <p class="page-note">${esc(chapterCount(novel.chapters.length))} من ${novel.plannedChapters}. الباقي بينزل هنا أول ما يخلص.</p>
+  <p class="page-note">${novel.plannedChapters
+    ? `${esc(chapterCount(novel.chapters.length))} من ${novel.plannedChapters}. الباقي بينزل هنا أول ما يخلص.`
+    : `${esc(chapterCount(novel.chapters.length))}. الباقي بينزل هنا أول ما يخلص.`}</p>
 </main>
 ${siteFoot({ site })}`;
 
@@ -339,7 +343,9 @@ export function readerPage({ site, novel, chapter, stamp }) {
       ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
       <p class="chapter-head__meta">${chapter.minutes} دقايق قراءة</p>
     </header>
-    ${chapter.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+    ${chapter.paragraphs.map((item) => (item.break
+      ? '<div class="scene-break" aria-hidden="true"></div>'
+      : `<p>${esc(item.text)}</p>`)).join('\n    ')}
   </article>
   <nav class="chapter-nav" aria-label="تنقل بين الفصول">
     ${navLink(prev, 'prev')}

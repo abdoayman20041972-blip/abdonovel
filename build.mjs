@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { countWords, readingMinutes } from './src/format.mjs';
+import { countWords, readingMinutes, esc } from './src/format.mjs';
 import { libraryPage, novelPage, chaptersPage, readerPage, notFoundPage } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -37,11 +37,18 @@ async function loadChapters(entry) {
     if (!Array.isArray(chapter.paragraphs) || chapter.paragraphs.length === 0) {
       throw new Error(`${relative}: مفيش فقرات في الملف`);
     }
-    const words = chapter.paragraphs.reduce((sum, p) => sum + countWords(p), 0);
+    // كل عنصر يا إما نص (فقرة) يا إما { "break": true } (فاصل مشهد)
+    const items = chapter.paragraphs.map((item) => {
+      if (typeof item === 'string') return { text: item };
+      if (item && item.break === true) return { break: true };
+      throw new Error(`${relative}: عنصر في paragraphs مش نص ومش { "break": true }`);
+    });
+    const texts = items.filter((item) => item.text !== undefined).map((item) => item.text);
+    const words = texts.reduce((sum, text) => sum + countWords(text), 0);
     chapters.push({
       number,
       title: chapter.title || ref.title || '',
-      paragraphs: chapter.paragraphs,
+      paragraphs: items,
       words,
       minutes: readingMinutes(words),
       href: `/novel/${entry.slug}/${number}/`,
@@ -100,7 +107,7 @@ async function computeStamp() {
 
 // نص الرواية بيتساب زي ما المؤلف كتبه؛ الفحص هنا على نصوص الواجهة بس
 function assertClean(name, text, prose = []) {
-  const uiOnly = prose.reduce((acc, paragraph) => acc.split(paragraph).join(''), text);
+  const uiOnly = prose.reduce((acc, paragraph) => acc.split(esc(paragraph)).join(''), text);
   const easternDigits = uiOnly.match(/[\u0660-\u0669\u06F0-\u06F9]/g);
   if (easternDigits) {
     throw new Error(`${name}: فيه أرقام هندية في الواجهة (${easternDigits.slice(0, 5).join('')}) — المطلوب 0-9 بس`);
@@ -142,7 +149,7 @@ async function main() {
       written.push(await writePage(
         `novel/${novel.slug}/${chapter.number}/index.html`,
         readerPage({ ...model, novel, chapter, stamp }),
-        chapter.paragraphs,
+        chapter.paragraphs.filter((item) => item.text !== undefined).map((item) => item.text),
       ));
     }
   }
