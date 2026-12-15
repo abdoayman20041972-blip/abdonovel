@@ -1535,6 +1535,48 @@
           "title": "سيد القمة (3)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-020.json"
+        },
+        {
+          "number": 21,
+          "title": "سيد القمة (4)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-021.json"
+        },
+        {
+          "number": 22,
+          "title": "التنقية (1)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-022.json"
+        },
+        {
+          "number": 23,
+          "title": "التنقية (2)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-023.json"
+        },
+        {
+          "number": 24,
+          "title": "التنقية (3)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-024.json"
+        },
+        {
+          "number": 25,
+          "title": "أول يوم من الدورة الخامسة",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-025.json"
+        },
+        {
+          "number": 26,
+          "title": "حياة (1)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-026.json"
+        },
+        {
+          "number": 27,
+          "title": "حياة (2)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-027.json"
         }
       ]
     }
