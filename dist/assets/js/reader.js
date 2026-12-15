@@ -6,13 +6,15 @@
   var RESUME_KEY = 'abdonovel.resume';
   var THEME_KEY = 'abdonovel.theme';
 
-  var DEFAULTS = { size: 20, lh: 1.95, width: 'normal', font: 'naskh', justify: 'off' };
+  var DEFAULTS = { size: 20, lh: 1.95, gap: 1, bright: 100, accent: 'default', width: 'normal', font: 'naskh', align: 'start', progress: 'pct', auto: 'off' };
 
   var root = document.documentElement;
   var body = document.body;
   var prose = document.getElementById('prose');
   var bar = document.getElementById('bar');
   var pct = document.getElementById('pct');
+  var toTop = document.getElementById('to-top');
+  var autoTimer = null;
   var panel = document.getElementById('panel');
   var panelOpen = document.getElementById('panel-open');
   var panelClose = document.getElementById('panel-close');
@@ -20,6 +22,10 @@
   var sizeOut = document.getElementById('size-out');
   var lhInput = document.getElementById('lh');
   var lhOut = document.getElementById('lh-out');
+  var gapInput = document.getElementById('gap');
+  var gapOut = document.getElementById('gap-out');
+  var brightInput = document.getElementById('bright');
+  var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
   var sheet = document.getElementById('sheet');
@@ -33,6 +39,13 @@
   var novelTitle = body.dataset.novel || '';
   var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]');
   var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]');
+
+  var ACCENTS = {
+    default: 'var(--accent)',
+    gold: '#b8892b',
+    green: '#3f7d52',
+    blue: '#2f6f9f'
+  };
 
   var settings = readSettings();
   applySettings(settings);
@@ -49,21 +62,42 @@
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (error) { /* التخزين مقفول */ }
   }
 
+  // تعبئة مسار السلايدر لحد القيمة، عشان «ممتلئ» يبان مش مجرد مقبض
+  function paintFill(input) {
+    if (!input) return;
+    var min = Number(input.min) || 0;
+    var max = Number(input.max) || 100;
+    var value = Number(input.value);
+    var pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
+  }
+
   function applySettings(next) {
     root.style.setProperty('--reading-size', next.size + 'px');
     root.style.setProperty('--reading-lh', String(next.lh));
+    root.style.setProperty('--reading-gap', String(next.gap) + 'em');
+    root.style.setProperty('--reading-brightness', String(next.bright));
+    root.style.setProperty('--reader-accent', ACCENTS[next.accent] || 'var(--accent)');
     prose.dataset.width = next.width;
     prose.dataset.font = next.font;
-    prose.dataset.justify = next.justify;
+    prose.dataset.align = next.align;
 
     if (sizeInput) sizeInput.value = String(next.size);
     if (sizeOut) sizeOut.textContent = String(next.size);
     if (lhInput) lhInput.value = String(next.lh);
     if (lhOut) lhOut.textContent = Number(next.lh).toFixed(2);
+    if (gapInput) gapInput.value = String(next.gap);
+    if (gapOut) gapOut.textContent = Number(next.gap).toFixed(1);
+    if (brightInput) brightInput.value = String(next.bright);
+    if (brightOut) brightOut.textContent = String(next.bright);
+    paintFill(lhInput); paintFill(gapInput); paintFill(brightInput);
 
     pressOnly('width-chips', 'data-width', next.width);
     pressOnly('font-chips', 'data-font', next.font);
-    pressOnly('justify-chips', 'data-justify', next.justify);
+    pressOnly('align-chips', 'data-align', next.align);
+    pressOnly('progress-chips', 'data-progress', next.progress);
+    pressOnly('auto-chips', 'data-auto', next.auto);
+    pressOnly('accent-chips', 'data-accent', next.accent);
     pressOnly('theme-chips', 'data-theme', root.dataset.theme || 'light');
   }
 
@@ -83,12 +117,16 @@
 
   function bindRange(input, key, transform) {
     if (!input) return;
+    paintFill(input);
     input.addEventListener('input', function () {
+      paintFill(input);
       update({ [key]: transform(Number(input.value)) });
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(30, Math.max(17, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
+  bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
+  bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
   bindRange(lhInput, 'lh', function (value) { return Math.round(value * 100) / 100; });
 
   function bindChips(containerId, attribute, key) {
@@ -103,7 +141,10 @@
 
   bindChips('width-chips', 'data-width', 'width');
   bindChips('font-chips', 'data-font', 'font');
-  bindChips('justify-chips', 'data-justify', 'justify');
+  bindChips('align-chips', 'data-align', 'align');
+  bindChips('progress-chips', 'data-progress', 'progress');
+  bindChips('auto-chips', 'data-auto', 'auto');
+  bindChips('accent-chips', 'data-accent', 'accent');
 
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
@@ -118,16 +159,60 @@
   }
 
   document.getElementById('size-up').addEventListener('click', function () {
-    update({ size: Math.min(30, settings.size + 1) });
+    update({ size: Math.min(40, settings.size + 1) });
   });
   document.getElementById('size-down').addEventListener('click', function () {
-    update({ size: Math.max(17, settings.size - 1) });
+    update({ size: Math.max(14, settings.size - 1) });
   });
 
   if (resetButton) {
     resetButton.addEventListener('click', function () {
-      update({ size: DEFAULTS.size, lh: DEFAULTS.lh, width: DEFAULTS.width, font: DEFAULTS.font, justify: DEFAULTS.justify });
+      update({ size: DEFAULTS.size, lh: DEFAULTS.lh, gap: DEFAULTS.gap, bright: DEFAULTS.bright, accent: DEFAULTS.accent, width: DEFAULTS.width, font: DEFAULTS.font, align: DEFAULTS.align, progress: DEFAULTS.progress, auto: DEFAULTS.auto });
     });
+  }
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- درج الفصول: انتقال لرقم فصل + ترتيب ---------- */
+
+  var jumpForm = document.getElementById('sheet-jump-form');
+  var jump = document.getElementById('sheet-jump');
+  var sortButton = sheet ? sheet.querySelector('[data-chapter-sort]') : null;
+
+  if (jumpForm && jump && sheetList) {
+    jumpForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var n = parseInt(jump.value, 10);
+      if (!n) return;
+      var row = sheetList.querySelector('.sheet__row[href$="/' + n + '/"]');
+      if (row) {
+        window.location.href = row.getAttribute('href');
+      } else {
+        jump.value = '';
+        jump.placeholder = 'هذا الفصل غير موجود';
+      }
+    });
+  }
+
+  if (sortButton && sheetList) {
+    sortButton.addEventListener('click', function () {
+      var asc = sortButton.getAttribute('data-order') !== 'desc';
+      var rows = Array.prototype.slice.call(sheetList.querySelectorAll('.sheet__row'));
+      rows.reverse().forEach(function (row) { sheetList.appendChild(row); });
+      setSortLabel(sortButton, !asc);
+    });
+  }
+
+  // زر الترتيب: النص والـaria-label الاتنين من نفس حالة data-order
+  function setSortLabel(button, asc) {
+    button.setAttribute('data-order', asc ? 'asc' : 'desc');
+    button.setAttribute('aria-label', 'ترتيب الفصول: ' + (asc ? 'الأقدم أولًا' : 'الأحدث أولًا'));
+    var label = button.querySelector('.sort-btn__label');
+    if (label) label.textContent = asc ? 'الأقدم أولًا' : 'الأحدث أولًا';
   }
 
   /* ---------- لوحة الإعدادات ---------- */
@@ -169,7 +254,7 @@
     if (current && sheetList) {
       sheetList.scrollTop = Math.max(0, current.offsetTop - sheetList.clientHeight / 2);
     }
-    if (sheetClose) sheetClose.focus();
+    sheetPanel.focus();
   }
 
   function closeSheet() {
@@ -204,7 +289,12 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    if (pct) pct.textContent = lastPercent + '%';
+    if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
+    if (toTop) toTop.hidden = window.scrollY < 600;
+    // الفصل التالي تلقائي: لما توصل آخر الفصل ونست شوية
+    if (settings.auto === 'next' && nextLink && lastPercent >= 96 && !autoTimer) {
+      autoTimer = window.setTimeout(function () { window.location.href = nextLink.getAttribute('href'); }, 4000);
+    }
   }
 
   function scheduleSave() {
