@@ -45,11 +45,11 @@ function themeButton() {
 </button>`;
 }
 
-function siteHead({ base, active }) {
+function siteHead({ base, active, site }) {
   const link = (href, label, key) =>
     `<a href="${base}${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site-head">
-  <a class="brand" href="${base}index.html">سلمى</a>
+  <a class="brand" href="${base}index.html">${esc(site)}</a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('chapters.html', 'الفصول', 'chapters')}
     ${themeButton()}
@@ -90,16 +90,16 @@ function metaLine({ novel, chapters }) {
   return `<p class="meta">${parts.map((part) => `<span>${esc(part)}</span>`).join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
 }
 
-function siteFoot({ base }) {
+function siteFoot({ base, novel }) {
   return `<footer class="site-foot">
-  <p>موقع خاص للرواية. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
+  <p><span class="brand-latin">${esc(novel.site)}</span> — موقع خاص لرواية ${esc(novel.title)}. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
   <p class="site-foot__links"><a href="${base}chapters.html">كل الفصول</a></p>
 </footer>`;
 }
 
 export function homePage({ novel, chapters, base, stamp }) {
   const first = chapters[0];
-  const main = `${siteHead({ base, active: 'home' })}
+  const main = `${siteHead({ base, active: 'home', site: novel.site })}
 <main class="wrap">
   <section class="hero">
     <div class="hero__cover">${coverMarkup({ novel })}</div>
@@ -134,16 +134,16 @@ export function homePage({ novel, chapters, base, stamp }) {
     </ol>
   </section>
 </main>
-${siteFoot({ base })}`;
+${siteFoot({ base, novel })}`;
   return shell({
-    title: `${novel.title} — ${novel.tagline}`,
+    title: `${novel.title} — ${novel.tagline} · ${novel.site}`,
     description: novel.description,
     base, bodyClass: 'page-home', main, scripts: ['site.js'], stamp,
   });
 }
 
 export function chaptersPage({ novel, chapters, base, stamp }) {
-  const main = `${siteHead({ base, active: 'chapters' })}
+  const main = `${siteHead({ base, active: 'chapters', site: novel.site })}
 <main class="wrap wrap--narrow">
   <header class="page-head">
     <h1>الفصول</h1>
@@ -154,9 +154,9 @@ export function chaptersPage({ novel, chapters, base, stamp }) {
   </ol>
   <p class="page-note">${chapters.length} من ${novel.plannedChapters} فصل. الباقي بينزل هنا أول ما يخلص.</p>
 </main>
-${siteFoot({ base })}`;
+${siteFoot({ base, novel })}`;
   return shell({
-    title: `الفصول — ${novel.title}`,
+    title: `الفصول — ${novel.title} · ${novel.site}`,
     description: `كل فصول رواية ${novel.title}.`,
     base, bodyClass: 'page-chapters', main, scripts: ['site.js'], stamp,
   });
@@ -268,7 +268,7 @@ export function readerPage({ novel, chapter, chapters, base, stamp }) {
 ${readerPanel()}`;
 
   return shell({
-    title: `${label} — ${novel.title}`,
+    title: `${label} — ${novel.title} · ${novel.site}`,
     description: `${label} من رواية ${novel.title}.`,
     base,
     bodyClass: 'page-reader',

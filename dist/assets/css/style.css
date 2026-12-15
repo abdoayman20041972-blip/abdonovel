@@ -49,6 +49,15 @@
   unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
 }
 
+@font-face {
+  font-family: "Brand";
+  src: url("../fonts/latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
 /* 2) الألوان */
 :root {
   color-scheme: light;
@@ -232,11 +241,16 @@ svg { display: block; }
   backdrop-filter: blur(12px);
 }
 .brand {
-  font-family: var(--font-ui);
+  font-family: "Brand", "Kufi", ui-sans-serif, system-ui, sans-serif;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
+}
+.brand-latin {
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 .site-nav { display: flex; align-items: center; gap: 0.2rem; }
 .site-nav a {

@@ -8,7 +8,7 @@
 ```
 salma-site/
 ├── content/
-│   ├── novel.json              بيانات الرواية (العنوان، الوصف، ترتيب الفصول)
+│   ├── novel.json              اسم الموقع + بيانات الرواية + ترتيب الفصول
 │   └── chapters/ch01.json      نص كل فصل في ملف لوحده
 ├── src/
 │   ├── templates.mjs           قوالب HTML (كل نص الواجهة هنا)
@@ -49,6 +49,10 @@ node preview.mjs    # يفتح http://localhost:4173
 }
 ```
 
+`content/novel.json` فيه حقلين مختلفين:
+- `"site"`: اسم الموقع اللي بيظهر في الهيدر والفوتر وعنوان الصفحة («Abdo Novel»).
+- `"title"`: اسم الرواية اللي بيظهر على الغلاف وفي صفحة القارئ («سلمى»).
+
 `title` سايبه فاضي لو الفصل من غير عنوان — الواجهة هتكتب «الفصل الثاني» لوحدها.
 
 2. ضيف مسار الملف في `content/novel.json` جوه `"chapters"`:
@@ -67,7 +71,7 @@ node preview.mjs    # يفتح http://localhost:4173
 
 1. اعمل حساب على <https://dash.cloudflare.com/sign-up> (إيميل + كلمة سر، مجاني).
 2. من القايمة الجانبية: **Workers & Pages** ← **Create** ← تبويب **Pages** ← **Upload assets**.
-3. اسم المشروع: `salma` (الرابط هيطلع `salma.pages.dev` أو قريب منه لو الاسم محجوز).
+3. اسم المشروع: `abdonovel` (الرابط بيبقى `abdonovel.pages.dev`). لو الاسم محجوز، جرّب `abdo-novel` أو `abdonovels`.
 4. اسحب مجلد `dist` كله (أو اعمله zip) وارفعه، وبعدين **Deploy site**.
 5. بعد أول نشر: **Settings** ← **Variables and secrets** ← **Add**:
    - `SITE_USER` = اسم المستخدم اللي هيبقى للقراء (نص عادي، مثال `salma`)
@@ -77,10 +81,10 @@ node preview.mjs    # يفتح http://localhost:4173
    - لو طلب: تمام، جرّب الباسورد الغلط مرة — لازم يرفض.
    - لو فتح على طول من غير ما يسأل: **امسح النشر فورًا** (Deployments ← ⋯ ← Delete deployment) وارفع بـ `npx wrangler pages deploy dist` بدل السحب والإفلات، لأن كده معناه إن `_worker.js` ما اشتغلش.
 
-عشان تحدّث الموقع بعدين: `node build.mjs` وبعدها **Create new deployment** وارفع `dist` تاني.
+عشان تحدّث الموقع بعدين: `node build.mjs` وبعدها `npx wrangler pages deploy dist --project-name abdonovel` (أو **Create new deployment** وارفع `dist` من الداشبورد).
 آخر 100 نشر بيتحفظوا، فتقدر ترجع لأي نسخة قديمة من نفس الشاشة.
 
-بديل لو مش عايز تسحب وتفلت: `npx wrangler pages deploy dist` من نفس المجلد.
+بديل لو مش عايز تسحب وتفلت: `npx wrangler pages deploy dist --project-name abdonovel` من نفس المجلد.
 
 ## القفل
 
@@ -107,8 +111,8 @@ node preview.mjs    # يفتح http://localhost:4173
 
 | الرقم | السقف | الحالي |
 |-------|-------|--------|
-| الموقع كله | 300 كيلوبايت | 208 كيلوبايت (منها 134 خطوط) |
-| صفحة الفصل (HTML + CSS + JS) | 120 كيلوبايت | 66 كيلوبايت + 134 خطوط |
+| الموقع كله | 300 كيلوبايت | 215 كيلوبايت (منها 140 خطوط) |
+| صفحة الفصل (HTML + CSS + JS) | 120 كيلوبايت | 62 كيلوبايت + 140 خطوط |
 | طلبات الشبكة لأول شاشة | 4 | 4 (HTML + CSS + 2 خطوط) |
 | طلبات لنطاق تاني | 0 | 0 |
 
