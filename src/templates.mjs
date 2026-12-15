@@ -727,18 +727,27 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       : `<span class="${cls} is-disabled" aria-disabled="true"><small>${word}</small><strong>${empty}</strong></span>`;
   };
 
+  // صف التنقل: سهم السابق يمين، زر كل الفصول في النص، سهم التالي شمال
+  const barNav = (target, dir) => {
+    const isPrev = dir === 'prev';
+    const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
+    const text = isPrev ? 'الفصل السابق' : 'الفصل التالي';
+    const icon = isPrev ? ICONS.back : ICONS.next;
+    return target
+      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}</a>`
+      : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
+  };
+
   const main = `<header class="reader-bar">
-  <div class="reader-bar__side">
-    <a class="icon-btn" href="${novel.href}" aria-label="رجوع لصفحة الرواية">${ICONS.back}</a>
-    <button class="icon-btn" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}</button>
+  <div class="reader-bar__head">
+    <a class="reader-bar__novel" href="${novel.href}">${esc(novel.title)}</a>
+    <span class="reader-bar__chapter">${esc(chapterTitle(chapter) || label)}</span>
+    <span class="reader-bar__meta">${chapter.words} كلمة · ${chapter.minutes} دقائق قراءة</span>
   </div>
-  <div class="reader-bar__mid">
-    <span class="reader-bar__title">${esc(novel.title)}</span>
-    <span class="reader-bar__dot" aria-hidden="true">·</span>
-    <span class="reader-bar__pct" id="pct" dir="ltr" aria-hidden="true">0%</span>
-  </div>
-  <div class="reader-bar__side reader-bar__side--end">
-    <button class="icon-btn" type="button" id="panel-open" aria-label="إعدادات القراءة" aria-controls="panel" aria-expanded="false">${ICONS.gear}</button>
+  <div class="reader-bar__nav">
+    ${barNav(prev, 'prev')}
+    <button class="rbar__btn rbar__btn--list" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>كل الفصول</span></button>
+    ${barNav(next, 'next')}
   </div>
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>

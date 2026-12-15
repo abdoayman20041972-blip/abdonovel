@@ -2229,3 +2229,61 @@ button, input, select, textarea, a { font: inherit; }
 .cover--image .cover__kicker,
 .cover--image .cover__tagline,
 .cover--image .cover__mark { display: none !important; }
+
+
+/* ===== شريط القارئ الجديد (معتمد) =====
+   اسم الرواية / عنوان الفصل / عدد الكلمات / صف التنقل (سهم يمين | كل الفصول | سهم شمال).
+   الشريط القديم (ترس + اسم + أيقونة قايمة + سهم رجوع) اتشال. */
+.reader-bar {
+  display: block;
+  height: auto;
+  padding: 8px 14px 6px;
+}
+.reader-bar__head { display: grid; gap: 2px; }
+.reader-bar__novel {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.reader-bar__chapter {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader-bar__meta {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.reader-bar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 6px;
+}
+.rbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+}
+.rbar__btn--list { padding: 0 14px; background: var(--paper-2); color: var(--ink); }
+.rbar__btn.is-disabled { opacity: 0.3; }
+.reader-bar__progress { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: transparent; }
+.reader-bar__progress span { display: block; height: 100%; width: 0; background: var(--accent); }

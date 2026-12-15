@@ -222,7 +222,7 @@
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('panel-open');
-    panelOpen.setAttribute('aria-expanded', 'true');
+    if (panelOpen) panelOpen.setAttribute('aria-expanded', 'true');
     panel.focus();
   }
 
@@ -230,16 +230,30 @@
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     body.classList.remove('panel-open');
-    panelOpen.setAttribute('aria-expanded', 'false');
-    panelOpen.focus();
+    if (panelOpen) {
+      panelOpen.setAttribute('aria-expanded', 'false');
+      panelOpen.focus();
+    }
   }
 
-  panelOpen.addEventListener('click', openPanel);
+  if (panelOpen) panelOpen.addEventListener('click', openPanel);
   panelClose.addEventListener('click', closePanel);
+
+  // ضغطة عادية في نص الشاشة (مش على لينك ولا زر) تفتح/تقفل لوحة إعدادات القراءة
+  var readerMain = document.querySelector('.reader-main');
+  if (readerMain) {
+    readerMain.addEventListener('click', function (event) {
+      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top')) return;
+      if (body.classList.contains('panel-open')) closePanel();
+      else openPanel();
+    });
+  }
 
   document.addEventListener('click', function (event) {
     if (!body.classList.contains('panel-open')) return;
-    if (panel.contains(event.target) || panelOpen.contains(event.target)) return;
+    if (panel.contains(event.target)) return;
+    if (panelOpen && panelOpen.contains(event.target)) return;
+    if (readerMain && readerMain.contains(event.target)) return;
     closePanel();
   });
 
