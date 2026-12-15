@@ -929,6 +929,12 @@
           "file": "deep-sea-embers/ch-025.json"
         },
         {
+          "number": 29,
+          "title": "T29",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-029.json"
+        },
+        {
           "number": 31,
           "title": "بقية",
           "date": "2026-12-15",
@@ -1063,6 +1069,36 @@
           "title": "الشيطان السماوي بائس جدًا",
           "date": "2026-12-15",
           "file": "worlds-end-keyword/ch-010.json"
+        },
+        {
+          "number": 11,
+          "title": "عائلة فنغ ستزدهر",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-011.json"
+        },
+        {
+          "number": 12,
+          "title": "دو قه يتدرب على الفنون القتالية",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-012.json"
+        },
+        {
+          "number": 13,
+          "title": "الفصل الثالث عشر: الشره القذر",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-013.json"
+        },
+        {
+          "number": 14,
+          "title": "الفصل الرابع عشر: ببجي، معركة البقاء",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-014.json"
+        },
+        {
+          "number": 15,
+          "title": "الفصل الخامس عشر: إجراءات وقائية",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-015.json"
         },
         {
           "number": 16,
