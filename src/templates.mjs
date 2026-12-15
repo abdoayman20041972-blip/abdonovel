@@ -67,7 +67,8 @@ function siteFoot({ site }) {
 }
 
 function coverMarkup({ novel, thumb = false }) {
-  return `<div class="cover${thumb ? ' cover--thumb' : ''}" role="img" aria-label="غلاف رواية ${esc(novel.title)}">
+  const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
+  return `<div class="cover${theme}${thumb ? ' cover--thumb' : ''}" role="img" aria-label="غلاف رواية ${esc(novel.title)}">
       <span class="cover__spine" aria-hidden="true"></span>
       <span class="cover__frame" aria-hidden="true"></span>
       <div class="cover__inner">
@@ -178,6 +179,7 @@ export function novelPage({ site, novel, stamp }) {
       <h1 class="hero__title">${esc(novel.title)}</h1>
       ${novel.author ? `<p class="hero__author">${esc(novel.author)}</p>` : ''}
       <p class="hero__lede">${esc(novel.description)}</p>
+      ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} — <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${metaLine({ novel })}
       <div class="actions">
         ${first ? `<a class="btn btn--primary" href="${first.href}">ابدأ القراءة</a>` : ''}

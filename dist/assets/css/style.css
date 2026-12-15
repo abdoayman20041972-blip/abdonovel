@@ -293,6 +293,15 @@ svg { display: block; }
 .hero__body { flex: 0 1 30rem; min-width: 0; }
 
 .cover {
+  /* ألوان الغلاف: الافتراضي بني دافي، وكل رواية بتغيّره بـ coverTheme */
+  --cover-1: #4b392c;
+  --cover-2: #2c211a;
+  --cover-3: #18120f;
+  --cover-4: #0f0b09;
+  --cover-line: 226, 199, 160;
+  --cover-ink: 231, 214, 184;
+  --cover-body: #ecdcc0;
+  --cover-strong: #f1e3ca;
   position: relative;
   aspect-ratio: 2 / 3;
   border-radius: 6px;
@@ -300,11 +309,22 @@ svg { display: block; }
   display: grid;
   place-items: center;
   background:
-    radial-gradient(120% 68% at 50% 2%, #4b392c 0%, #2c211a 42%, #18120f 76%, #0f0b09 100%);
+    radial-gradient(120% 68% at 50% 2%, var(--cover-1) 0%, var(--cover-2) 42%, var(--cover-3) 76%, var(--cover-4) 100%);
   box-shadow:
     0 28px 54px -30px rgba(0, 0, 0, 0.85),
     0 4px 12px rgba(0, 0, 0, 0.28),
-    inset 0 0 0 1px rgba(226, 199, 160, 0.07);
+    inset 0 0 0 1px rgba(var(--cover-line), 0.07);
+}
+/* لون تاني: صلب أزرق رمادي */
+.cover--steel {
+  --cover-1: #3a4a5a;
+  --cover-2: #22303c;
+  --cover-3: #131d25;
+  --cover-4: #0b1116;
+  --cover-line: 172, 195, 212;
+  --cover-ink: 205, 222, 234;
+  --cover-body: #d3e0e9;
+  --cover-strong: #eaf3f9;
 }
 /* إحساس الورق: خطوط رأسية خفيفة جدًا */
 .cover::before {
@@ -328,21 +348,21 @@ svg { display: block; }
   inset-block: 0;
   inset-inline-end: 0;
   width: 9%;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 58%, rgba(226, 199, 160, 0.1));
-  box-shadow: -1px 0 0 rgba(226, 199, 160, 0.14);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 58%, rgba(var(--cover-line), 0.1));
+  box-shadow: -1px 0 0 rgba(var(--cover-line), 0.14);
 }
 /* إطار مزدوج */
 .cover__frame {
   position: absolute;
   inset: 5%;
-  border: 1px solid rgba(226, 199, 160, 0.3);
+  border: 1px solid rgba(var(--cover-line), 0.3);
   border-radius: 2px;
 }
 .cover__frame::after {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(226, 199, 160, 0.13);
+  border: 1px solid rgba(var(--cover-line), 0.13);
 }
 .cover__inner {
   position: relative;
@@ -352,7 +372,7 @@ svg { display: block; }
   gap: 0.75rem;
   padding: 1.2rem 1.1rem;
   text-align: center;
-  color: #ecdcc0;
+  color: var(--cover-body);
 }
 .cover__kicker {
   display: inline-flex;
@@ -360,21 +380,21 @@ svg { display: block; }
   gap: 0.55rem;
   font-family: var(--font-ui);
   font-size: 0.7rem;
-  color: rgba(231, 214, 184, 0.6);
+  color: rgba(var(--cover-ink), 0.6);
 }
 .cover__kicker::before,
 .cover__kicker::after {
   content: "";
   width: 20px;
   height: 1px;
-  background: rgba(231, 214, 184, 0.34);
+  background: rgba(var(--cover-ink), 0.34);
 }
 .cover__title {
   font-family: var(--font-ui);
   font-weight: 700;
   font-size: clamp(2.1rem, 7.4vw, 3.2rem);
   line-height: 1.06;
-  color: #f1e3ca;
+  color: var(--cover-strong);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.5);
 }
 .cover__orn {
@@ -388,18 +408,18 @@ svg { display: block; }
   width: 28px;
   height: 1px;
 }
-.cover__orn::before { background: linear-gradient(90deg, transparent, rgba(231, 214, 184, 0.55)); }
-.cover__orn::after { background: linear-gradient(270deg, transparent, rgba(231, 214, 184, 0.55)); }
+.cover__orn::before { background: linear-gradient(90deg, transparent, rgba(var(--cover-ink), 0.55)); }
+.cover__orn::after { background: linear-gradient(270deg, transparent, rgba(var(--cover-ink), 0.55)); }
 .cover__orn i {
   width: 6px;
   height: 6px;
   transform: rotate(45deg);
-  background: rgba(231, 214, 184, 0.72);
+  background: rgba(var(--cover-ink), 0.72);
 }
 .cover__tagline {
   font-family: var(--font-body);
   font-size: 0.84rem;
-  color: rgba(231, 214, 184, 0.72);
+  color: rgba(var(--cover-ink), 0.72);
 }
 /* اسم الدار في آخر الغلاف، زي مطبوعات الكتب */
 .cover__mark {
@@ -412,7 +432,7 @@ svg { display: block; }
   font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: rgba(231, 214, 184, 0.42);
+  color: rgba(var(--cover-ink), 0.42);
   text-transform: uppercase;
 }
 
@@ -432,6 +452,16 @@ svg { display: block; }
   margin: 0 0 1.1rem;
   font-size: 1.08rem;
   color: var(--ink-2);
+}
+.hero__source {
+  margin: -0.35rem 0 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ink-3);
+}
+.hero__source a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .meta {
@@ -504,9 +534,11 @@ svg { display: block; }
 .chapter-row__num {
   display: grid;
   place-items: center;
-  width: 36px;
+  min-width: 36px;
   height: 36px;
+  padding-inline: 0.45rem;
   border-radius: 11px;
+  font-variant-numeric: tabular-nums;
   background: var(--accent-wash);
   color: var(--accent);
   font-family: var(--font-ui);

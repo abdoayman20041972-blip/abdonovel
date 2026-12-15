@@ -75,6 +75,43 @@
         }
       ],
       "plannedChapters": 10
+    },
+    {
+      "slug": "martial-unity",
+      "title": "الوحدة القتالية",
+      "author": "Lord_Streak",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "steel",
+      "excerpt": "روي وماورائي وصفقة واحدة: الماورائي الأول مقابل طريق للخروج.",
+      "description": "روي يخرج من كون فرعي على كوكب الهاوية، فيعقد اتفاقًا مع ماورائي طامع في العودة إلى الكون الرئيسي: أن يواجها معًا الماورائي الأول مقابل طريق للخروج. وبين صفقة محسوبة ونسخة من نفسه تُستخدم طعمًا، يكتشف روي أن الخطر قد لا يكون في العدو الذي ينتظره، بل في من يقف إلى جانبه.",
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/the-martial-unity"
+      },
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 4775,
+          "title": "الجدول الزمني المستقر",
+          "date": "2026-12-15",
+          "file": "martial-unity/ch-4775.json"
+        },
+        {
+          "number": 4776,
+          "title": "نبوءة مكسورة",
+          "date": "2026-12-15",
+          "file": "martial-unity/ch-4776.json"
+        },
+        {
+          "number": 4777,
+          "title": "فكرة أفضل",
+          "date": "2026-12-15",
+          "file": "martial-unity/ch-4777.json"
+        }
+      ]
     }
   ]
 }

@@ -73,6 +73,12 @@ async function loadSite() {
   for (const entry of data.novels) {
     assertSlug(entry.slug);
     if (!entry.title) throw new Error(`data/novels.json: رواية من غير عنوان (${entry.slug})`);
+    if (entry.coverTheme && !/^[a-z]{2,12}$/.test(entry.coverTheme)) {
+      throw new Error(`data/novels.json: coverTheme «${entry.coverTheme}» لازم حروف لاتينية صغيرة بس`);
+    }
+    if (entry.source && !/^https:\/\/[^\s"'<>]+$/.test(String(entry.source.url || ''))) {
+      throw new Error(`data/novels.json: رابط الأصل في «${entry.title}» لازم يبدأ بـ https://`);
+    }
     const chapters = await loadChapters(entry);
     novels.push({
       ...entry,
@@ -105,24 +111,26 @@ async function computeStamp() {
   return hash.digest('hex').slice(0, 8);
 }
 
-// نص الرواية بيتساب زي ما المؤلف كتبه؛ الفحص هنا على نصوص الواجهة بس
-function assertClean(name, text, prose = []) {
+// نص الرواية بيتساب زي ما المؤلف كتبه؛ الفحص هنا على نصوص الواجهة بس.
+// الروابط الخارجية ممنوعة إلا اللي متعرّفة في البيانات (رابط الأصل).
+function assertClean(name, text, prose = [], allowedUrls = []) {
   const uiOnly = prose.reduce((acc, paragraph) => acc.split(esc(paragraph)).join(''), text);
   const easternDigits = uiOnly.match(/[\u0660-\u0669\u06F0-\u06F9]/g);
   if (easternDigits) {
     throw new Error(`${name}: فيه أرقام هندية في الواجهة (${easternDigits.slice(0, 5).join('')}) — المطلوب 0-9 بس`);
   }
-  if (/https?:\/\//.test(text.replace(/https?:\/\/www\.w3\.org[^"' ]*/g, ''))) {
+  const withoutAllowed = allowedUrls.reduce((acc, url) => acc.split(url).join(''), text);
+  if (/https?:\/\//.test(withoutAllowed.replace(/https?:\/\/www\.w3\.org[^"' ]*/g, ''))) {
     throw new Error(`${name}: فيه رابط خارجي (http/https) — الموقع ممنوع يطلب حاجة من بره`);
   }
-  const relative = text.match(/(?:href|src)="(?![\/#])[^"]*"/);
+  const relative = withoutAllowed.match(/(?:href|src)="(?![\/#])[^"]+"/);
   if (relative) {
     throw new Error(`${name}: فيه رابط مش من جذر الموقع (${relative[0]}) — كل المسارات لازم تبدأ بـ /`);
   }
 }
 
-async function writePage(relative, html, prose = []) {
-  assertClean(relative, html, prose);
+async function writePage(relative, html, prose = [], allowedUrls = []) {
+  assertClean(relative, html, prose, allowedUrls);
   const target = path.join(dist, relative);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, html, 'utf8');
@@ -133,17 +141,18 @@ async function main() {
   const { site, tagline, novels } = await loadSite();
   const model = { site, tagline, novels };
   const stamp = await computeStamp();
+  const allowedUrls = novels.filter((novel) => novel.source).map((novel) => novel.source.url);
 
   await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(dist, { recursive: true });
   await fs.cp(publicDir, dist, { recursive: true });
 
   const written = [];
-  written.push(await writePage('index.html', libraryPage({ ...model, stamp })));
+  written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
   written.push(await writePage('404.html', notFoundPage({ site, stamp })));
 
   for (const novel of novels) {
-    written.push(await writePage(`novel/${novel.slug}/index.html`, novelPage({ ...model, novel, stamp })));
+    written.push(await writePage(`novel/${novel.slug}/index.html`, novelPage({ ...model, novel, stamp }), [], allowedUrls));
     written.push(await writePage(`novel/${novel.slug}/chapters/index.html`, chaptersPage({ ...model, novel, stamp })));
     for (const chapter of novel.chapters) {
       written.push(await writePage(
