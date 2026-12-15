@@ -1077,6 +1077,36 @@
           "title": "الرؤى العامة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-050.json"
+        },
+        {
+          "number": 51,
+          "title": "الرؤيا 001",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-051.json"
+        },
+        {
+          "number": 52,
+          "title": "القبطان ليس في البيت",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-052.json"
+        },
+        {
+          "number": 53,
+          "title": "الورثة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-053.json"
+        },
+        {
+          "number": 54,
+          "title": "الكنيسة تحت الأرض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-054.json"
+        },
+        {
+          "number": 55,
+          "title": "حساء على العشاء",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-055.json"
         }
       ]
     },
@@ -1439,6 +1469,12 @@
           "title": "سيد القمة (2)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-019.json"
+        },
+        {
+          "number": 20,
+          "title": "سيد القمة (3)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-020.json"
         }
       ]
     }
