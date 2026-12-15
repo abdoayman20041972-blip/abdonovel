@@ -1047,6 +1047,36 @@
           "title": "التاريخ",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-045.json"
+        },
+        {
+          "number": 46,
+          "title": "الشواذّ والرؤى",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-046.json"
+        },
+        {
+          "number": 47,
+          "title": "أمام التمثال",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-047.json"
+        },
+        {
+          "number": 48,
+          "title": "الوعي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-048.json"
+        },
+        {
+          "number": 49,
+          "title": "مشكلتان معًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-049.json"
+        },
+        {
+          "number": 50,
+          "title": "الرؤى العامة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-050.json"
         }
       ]
     },
@@ -1397,6 +1427,18 @@
           "title": "الأحمر والأزرق (1)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-017.json"
+        },
+        {
+          "number": 18,
+          "title": "سيد القمة (1)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-018.json"
+        },
+        {
+          "number": 19,
+          "title": "سيد القمة (2)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-019.json"
         }
       ]
     }
