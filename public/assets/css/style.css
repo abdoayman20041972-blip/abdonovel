@@ -2153,6 +2153,12 @@ body.sheet-open { overflow: hidden; }
   font-size: 0.9rem;
 }
 .chapter-jump__input[aria-invalid="true"] { border-color: var(--accent); }
+.chapter-jump__hint {
+  margin: -0.3rem 0 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
 
 /* (جولة 4) خط الموقع لكل عناصر النموذج + مفيش بقعة focus على التنقّل */
 button, input, select, textarea, a { font: inherit; }

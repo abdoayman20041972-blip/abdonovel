@@ -383,19 +383,41 @@
   var jump = document.querySelector('[data-chapter-jump]');
   if (jump) {
     var jumpInput = jump.querySelector('input');
+    var jumpMsg = document.querySelector('[data-chapter-jump-msg]');
+    var published = {};
+    [].slice.call(document.querySelectorAll('.chapter-list--full a[href]')).forEach(function (link) {
+      var found = String(link.getAttribute('href')).match(/([0-9]+)\/?$/);
+      if (found) published[Number(found[1])] = true;
+    });
+    var jumpSay = function (text) {
+      if (!jumpMsg) return;
+      jumpMsg.textContent = text || '';
+      if (text) jumpMsg.removeAttribute('hidden');
+      else jumpMsg.setAttribute('hidden', '');
+    };
     jump.addEventListener('submit', function (event) {
       event.preventDefault();
       var max = Number(jump.getAttribute('data-max')) || 0;
       var n = Math.round(Number(jumpInput && jumpInput.value));
       if (!n || n < 1 || n > max) {
         if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
+        jumpSay('اكتب رقم فصل من 1 إلى ' + max + '.');
+        return;
+      }
+      if (!published[n]) {
+        if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
+        jumpSay('الفصل ده لسه مش منشور.');
         return;
       }
       if (jumpInput) jumpInput.removeAttribute('aria-invalid');
+      jumpSay('');
       location.href = jump.getAttribute('data-base') + n + '/';
     });
     if (jumpInput) {
-      jumpInput.addEventListener('input', function () { jumpInput.removeAttribute('aria-invalid'); });
+      jumpInput.addEventListener('input', function () {
+        jumpInput.removeAttribute('aria-invalid');
+        jumpSay('');
+      });
     }
   }
 

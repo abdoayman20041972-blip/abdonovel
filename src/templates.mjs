@@ -381,6 +381,7 @@ function latestChapters(novels) {
 
 export function updatesPage({ site, novels, today, stamp }) {
   const rows = latestChapters(novels);
+  const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const groups = [];
   for (const row of rows) {
     const last = groups[groups.length - 1];
@@ -408,7 +409,7 @@ export function updatesPage({ site, novels, today, stamp }) {
   <section class="library-head">
     <h1>آخر التحديثات</h1>
     <p class="library-lede">آخر الفصول المنشورة، الأحدث أولًا.</p>
-    <p class="library-count">${esc(chapterCount(rows.length))}</p>
+    <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لم تُنشر فصول بعد.</p></div>'}
 </main>
@@ -523,6 +524,7 @@ function sortButton({ compact = false } = {}) {
 }
 
 export function chaptersPage({ site, novels, novel, stamp }) {
+  const maxNumber = novel.chapters.reduce((top, chapter) => Math.max(top, chapter.number), 0);
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap wrap--narrow">
   <a class="back-link" href="${novel.href}">${ICONS.prev}<span>${esc(novel.title)}</span></a>
@@ -531,13 +533,14 @@ export function chaptersPage({ site, novels, novel, stamp }) {
     ${metaLine({ novel })}
   </header>
   <div class="chapter-tools">
-    <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-max="${novel.chapters.length}" novalidate>
+    <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-max="${maxNumber}" novalidate>
       <label class="chapter-jump__label" for="jump-input">انتقال إلى فصل</label>
-      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.length}" placeholder="رقم الفصل">
+      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${maxNumber}" placeholder="رقم الفصل">
       <button class="btn btn--ghost btn--sm" type="submit">اذهب</button>
     </form>
     ${sortButton()}
   </div>
+  <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map(chapterRow).join('\n    ')}
   </ol>
