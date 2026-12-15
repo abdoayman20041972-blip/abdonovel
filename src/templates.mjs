@@ -151,11 +151,17 @@ function badgeInitial(title) {
 
 // الغلاف بيقبل صورة فنية (novel.cover) بنسبة 2:3، والحرف المونوجرام بيبقى fallback
 // لو مفيش صورة. العنوان العربي بيفضل نص HTML فوق الصورة، مش جزء منها.
+function coverSrc(cover, small) {
+  if (!cover) return '';
+  return small ? cover.replace(/^\/covers\//, '/covers/thumbs/') : cover;
+}
+
 function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
   const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
+  const small = card || mini;
   const image = novel.cover
-    ? `<img class="cover__img" src="${esc(novel.cover)}" alt="" loading="lazy" decoding="async">`
+    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" loading="lazy" decoding="async">`
     : '';
   const imageClass = novel.cover ? ' cover--image' : '';
   if (card) {
@@ -168,7 +174,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
   }
   if (mini) {
     if (novel.cover) {
-      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(novel.cover)}" alt="" loading="lazy" decoding="async"></span>`;
+      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(coverSrc(novel.cover, true))}" alt="" width="212" height="318" loading="lazy" decoding="async"></span>`;
     }
     const initial = badgeInitial(novel.coverTitle || novel.title);
     return `<span class="mini-badge${theme}" aria-hidden="true"><b>${esc(initial)}</b></span>`;

@@ -840,7 +840,7 @@ body > main { flex: 1 0 auto; }
 .reader-bar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 70;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -1061,6 +1061,10 @@ body > main { flex: 1 0 auto; }
   visibility: hidden;
 }
 .panel.is-open { transform: translateX(0); visibility: visible; }
+/* على الديسكتوب اللوحة جانبية: منزّلها تحت شريط القارئ عشان سهم الرجوع يفضل ظاهر */
+@media (min-width: 720px) {
+  .panel { padding-block-start: var(--bar-h); }
+}
 .panel:focus,
 .panel:focus-visible { outline: none; }
 .sheet__panel:focus,
@@ -1360,7 +1364,6 @@ input[type="range"]::-moz-range-thumb {
 .novel-card__cover .cover__title { display: none; }
 .novel-card__cover {
   display: block;
-  container-type: inline-size;
   border-radius: 6px;
 }
 .novel-card__cover .cover { aspect-ratio: 2 / 3; }
