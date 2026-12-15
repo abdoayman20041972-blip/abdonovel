@@ -181,3 +181,6 @@ Settings ← Variables and secrets ← عدّل `SITE_PASS` ← **Retry deployme
 ## اللي لسه ناقص
 
 شوف `DEBT.md`.
+## مصطلحات الروايات المترجمة
+
+كل رواية مترجمة ليها ملف مصطلحات في `data/novels/<slug>/glossary.json` بيتقرا قبل أي فصل جديد، عشان المصطلح ما يتغيّرش من فصل لفصل. مثلاً في `martial-unity`: Beyonder = بيوندر، Beyondness = بيوندية، Verse = الفيرس (قرار صاحب الحساب).
