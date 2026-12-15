@@ -4322,6 +4322,36 @@
           "title": "مبنى البلدية",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-397.json"
+        },
+        {
+          "number": 411,
+          "title": "المطاردة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-411.json"
+        },
+        {
+          "number": 412,
+          "title": "تبادل أكاديمي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-412.json"
+        },
+        {
+          "number": 413,
+          "title": "السجل التالي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-413.json"
+        },
+        {
+          "number": 414,
+          "title": "صلة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-414.json"
+        },
+        {
+          "number": 415,
+          "title": "النزول إلى البئر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-415.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
