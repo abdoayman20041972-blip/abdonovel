@@ -4610,6 +4610,36 @@
           "title": "آخر حرس الملكة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-425.json"
+        },
+        {
+          "number": 406,
+          "title": "طلقات في المقبرة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-406.json"
+        },
+        {
+          "number": 407,
+          "title": "البداية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-407.json"
+        },
+        {
+          "number": 408,
+          "title": "زئير في ضباب البحر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-408.json"
+        },
+        {
+          "number": 409,
+          "title": "التوأمان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-409.json"
+        },
+        {
+          "number": 410,
+          "title": "الضباب يربك",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-410.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
