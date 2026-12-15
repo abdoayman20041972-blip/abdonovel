@@ -131,14 +131,17 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ? `<ol class="novel-list">
     ${novels.map((novel) => novelCard({ novel })).join('\n    ')}
   </ol>`
-    : '<p class="page-note">لسه مفيش روايات هنا.</p>';
+    : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
+  const count = novels.length
+    ? `<p class="library-count">${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}</p>`
+    : '';
 
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
     <p class="library-lede">${esc(tagline)}.</p>
-    <p class="library-count">${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}</p>
+    ${count}
   </section>
 
   ${resumeCard({ scope: '' })}
