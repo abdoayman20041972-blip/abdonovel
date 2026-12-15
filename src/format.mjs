@@ -56,6 +56,13 @@ export function readingMinutes(words) {
   return Math.max(1, Math.round(words / 180));
 }
 
+// عدد الكلمات: تحت 10 آلاف بنعرض الرقم الحقيقي، وفوق كده بنقرّب بالألف
+export function wordCount(count) {
+  const n = Number(count) || 0;
+  if (n < 10000) return `${n} كلمة`;
+  return `${Math.round(n / 1000)} ألف كلمة`;
+}
+
 export function chapterLabel(number) {
   const ordinal = ORDINALS[number - 1];
   return ordinal ? `الفصل ${ordinal}` : `الفصل ${number}`;

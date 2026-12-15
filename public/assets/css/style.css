@@ -535,6 +535,9 @@ body > main { flex: 1 0 auto; }
   font-size: 0.9em;
   line-height: 1.85;
 }
+.btn--icon { gap: 0.45rem; padding-inline: 1rem; flex-direction: row-reverse; }
+.btn--icon svg { flex: 0 0 auto; }
+.novel-grid--similar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hero__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
 .hero__tag {
   display: inline-flex;

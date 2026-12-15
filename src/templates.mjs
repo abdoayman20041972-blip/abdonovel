@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount } from './format.mjs';
 
 const ICONS = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
@@ -11,6 +11,7 @@ const ICONS = {
   prev: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
   next: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>',
+  share: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 6.5 12 3l4 3.5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
@@ -205,7 +206,7 @@ function metaLine({ novel }) {
       ? `${chapterCount(novel.chapters.length)} من ${novel.plannedChapters}`
       : chapterCount(novel.chapters.length),
     `آخر تحديث ${formatDate(novel.updated)}`,
-    `حوالي ${novel.words >= 1000 ? Math.round(novel.words / 1000) + ' ألف' : novel.words} كلمة`,
+    wordCount(novel.words),
   ];
   if (novel.status) parts.push(novel.status);
   return `<p class="meta">${parts.map((part) => `<span>${esc(part)}</span>`).join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
@@ -338,6 +339,27 @@ ${bottomNav({ active: 'updates' })}`;
   });
 }
 
+// روايات شبهها: أي رواية بتشاركها تاج، الأكثر تشابهًا الأول
+function similarBlock({ novel, novels }) {
+  const mine = novel.tags || [];
+  if (!mine.length) return '';
+  const ranked = (novels || [])
+    .filter((other) => other.slug !== novel.slug)
+    .map((other) => ({ other, shared: (other.tags || []).filter((tag) => mine.includes(tag)).length }))
+    .filter((item) => item.shared > 0)
+    .sort((a, b) => b.shared - a.shared || String(b.other.updated || '').localeCompare(String(a.other.updated || '')))
+    .slice(0, 3);
+  if (!ranked.length) return '';
+  return `<section class="block" aria-labelledby="similar-title">
+    <div class="block__head">
+      <h2 id="similar-title">روايات شبهها</h2>
+    </div>
+    <ul class="novel-grid novel-grid--similar">
+      ${ranked.map((item) => novelCard({ novel: item.other })).join('\n      ')}
+    </ul>
+  </section>`;
+}
+
 export function novelPage({ site, novels, novel, stamp }) {
   const first = novel.chapters[0];
   const shown = novel.chapters.slice(0, 5);
@@ -360,6 +382,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       <div class="actions">
         ${first ? `<a class="btn btn--primary" href="${first.href}">ابدأ القراءة</a>` : ''}
         <a class="btn" href="${novel.chaptersHref}">الفصول</a>
+        <button class="btn btn--icon" type="button" data-share aria-label="شير الرواية">${ICONS.share}<span data-share-label>شير</span></button>
       </div>
     </div>
   </section>
@@ -376,6 +399,8 @@ export function novelPage({ site, novels, novel, stamp }) {
     </ol>
     ${more ? `<p class="page-note"><a href="${novel.chaptersHref}">كل الفصول</a></p>` : ''}
   </section>
+
+  ${similarBlock({ novel, novels })}
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
