@@ -5522,6 +5522,36 @@
           "title": "هجوم تحت الشمس",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-525.json"
+        },
+        {
+          "number": 526,
+          "title": "أرعب من ورثة الشمس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-526.json"
+        },
+        {
+          "number": 527,
+          "title": "التلوث والتبدد",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-527.json"
+        },
+        {
+          "number": 528,
+          "title": "لقاء المألوف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-528.json"
+        },
+        {
+          "number": 529,
+          "title": "استيقظت",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-529.json"
+        },
+        {
+          "number": 530,
+          "title": "الزائر غير المتوقع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-530.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
