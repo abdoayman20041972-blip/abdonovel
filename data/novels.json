@@ -3062,6 +3062,36 @@
           "title": "مطر من نار",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-210.json"
+        },
+        {
+          "number": 211,
+          "title": "بركة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-211.json"
+        },
+        {
+          "number": 212,
+          "title": "النهاية المختلفة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-212.json"
+        },
+        {
+          "number": 213,
+          "title": "سفينة العهد",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-213.json"
+        },
+        {
+          "number": 214,
+          "title": "بعد رحيل الغائبة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-214.json"
+        },
+        {
+          "number": 215,
+          "title": "الشمس المهذبة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-215.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
