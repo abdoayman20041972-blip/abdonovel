@@ -5252,6 +5252,36 @@
           "title": "الرجل الذي يبحر",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-500.json"
+        },
+        {
+          "number": 501,
+          "title": "الفوضى قبل الرحيل",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-501.json"
+        },
+        {
+          "number": 502,
+          "title": "الذهاب جنوبًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-502.json"
+        },
+        {
+          "number": 503,
+          "title": "يوم العودة إلى الديار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-503.json"
+        },
+        {
+          "number": 504,
+          "title": "اتجاهات غير مستقرة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-504.json"
+        },
+        {
+          "number": 505,
+          "title": "أصداء الهلاك",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-505.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
