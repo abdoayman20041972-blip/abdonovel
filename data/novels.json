@@ -3482,6 +3482,36 @@
           "title": "قبل العضو الجديد",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-280.json"
+        },
+        {
+          "number": 281,
+          "title": "عن حرمة القراءة في البحر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-281.json"
+        },
+        {
+          "number": 282,
+          "title": "صائد المعرفة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-282.json"
+        },
+        {
+          "number": 283,
+          "title": "وثائق رسمية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-283.json"
+        },
+        {
+          "number": 284,
+          "title": "يوم الصعود",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-284.json"
+        },
+        {
+          "number": 285,
+          "title": "ترحيب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-285.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
