@@ -387,6 +387,17 @@ body > main { flex: 1 0 auto; }
   --cover-body: #c8e0dc;
   --cover-strong: #e4f3f0;
 }
+/* لون تامن: ذهبي نحاسي */
+.cover--amber {
+  --cover-1: #5a4520;
+  --cover-2: #38290f;
+  --cover-3: #20180a;
+  --cover-4: #120d05;
+  --cover-line: 226, 200, 150;
+  --cover-ink: 240, 224, 190;
+  --cover-body: #ece0c6;
+  --cover-strong: #f7efd9;
+}
 /* إحساس الورق: خطوط رأسية خفيفة جدًا */
 .cover::before {
   content: "";

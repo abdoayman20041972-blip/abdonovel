@@ -807,6 +807,82 @@
           "title": "الاتصال باللهب",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-015.json"
+        },
+        {
+          "number": 16,
+          "title": "عبور عالم الأرواح",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-016.json"
+        },
+        {
+          "number": 17,
+          "title": "الكهف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-017.json"
+        },
+        {
+          "number": 18,
+          "title": "شبكة المجاري تحت الأرض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-018.json"
+        },
+        {
+          "number": 19,
+          "title": "قاعة التجمع تحت الأرض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-019.json"
+        },
+        {
+          "number": 20,
+          "title": "القربان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-020.json"
+        }
+      ]
+    },
+    {
+      "slug": "worlds-end-keyword",
+      "title": "نهاية العالم: كلمتي المفتاحية أكثر بواحدة",
+      "originalTitle": "World's End: My Keyword is One More Than Others",
+      "coverTitle": "نهاية العالم",
+      "author": "Cotton Jacket Guard",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "amber",
+      "excerpt": "كل محارب بيتكلف بكلمة مفتاحية، وقوته بتزيد لما يتصرف على مقاسها، ولو شخصيته انهارت بيضعف. والبطل عنده كلمة زيادة عن الكل.",
+      "description": "كل محارب بيتكلف بكلمة مفتاحية، وقوته بتزيد لما يتصرف على مقاسها، ولو شخصيته انهارت بيضعف. والبطل عنده كلمة زيادة عن الكل.",
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "الصيانة والخيانة",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-001.json"
+        },
+        {
+          "number": 2,
+          "title": "التضحية بالنفس",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-002.json"
+        },
+        {
+          "number": 3,
+          "title": "القلب الدهيّ",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-003.json"
+        },
+        {
+          "number": 4,
+          "title": "عيون في مؤخرة الرأس",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-004.json"
+        },
+        {
+          "number": 5,
+          "title": "الشيطان السماوي يقلب العالم",
+          "date": "2026-12-15",
+          "file": "worlds-end-keyword/ch-005.json"
         }
       ]
     }
