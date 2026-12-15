@@ -4082,6 +4082,36 @@
           "title": "محاصر",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-378.json"
+        },
+        {
+          "number": 381,
+          "title": "صوت المدافع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-381.json"
+        },
+        {
+          "number": 382,
+          "title": "لهب يظهر فجأة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-382.json"
+        },
+        {
+          "number": 383,
+          "title": "الحالة الشاذة 077",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-383.json"
+        },
+        {
+          "number": 384,
+          "title": "التحول",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-384.json"
+        },
+        {
+          "number": 385,
+          "title": "نهاية المعركة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-385.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
