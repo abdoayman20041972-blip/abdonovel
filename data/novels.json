@@ -1472,6 +1472,36 @@
           "title": "مصدر الستارة غير المرئية",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-115.json"
+        },
+        {
+          "number": 116,
+          "title": "كل شيء طبيعي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-116.json"
+        },
+        {
+          "number": 117,
+          "title": "المتحف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-117.json"
+        },
+        {
+          "number": 118,
+          "title": "مجال النار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-118.json"
+        },
+        {
+          "number": 119,
+          "title": "صديقتان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-119.json"
+        },
+        {
+          "number": 120,
+          "title": "الإنقاذ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-120.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
