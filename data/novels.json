@@ -5342,6 +5342,36 @@
           "title": "الجواب",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-510.json"
+        },
+        {
+          "number": 511,
+          "title": "ثقافة الطعام عند الجان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-511.json"
+        },
+        {
+          "number": 512,
+          "title": "الانقراض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-512.json"
+        },
+        {
+          "number": 513,
+          "title": "في الظلام",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-513.json"
+        },
+        {
+          "number": 514,
+          "title": "أضاءت",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-514.json"
+        },
+        {
+          "number": 515,
+          "title": "بعد إشعال الشمس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-515.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
