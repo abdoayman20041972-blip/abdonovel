@@ -971,11 +971,16 @@ input[type="range"]::-moz-range-thumb {
 .cover--thumb .cover__spine { width: 10%; }
 .cover--thumb .cover__frame { inset: 6%; }
 .cover--thumb .cover__frame::after { inset: 3px; }
-.cover--thumb .cover__inner { gap: 0.32rem; padding: 0.5rem; }
+.cover--thumb .cover__inner { gap: 0.32rem; padding: 0.4rem 0.3rem; }
 .cover--thumb .cover__kicker,
 .cover--thumb .cover__tagline,
 .cover--thumb .cover__mark { display: none; }
-.cover--thumb .cover__title { font-size: 1.02rem; line-height: 1.24; }
+.cover--thumb .cover__title {
+  font-size: 0.92rem;
+  line-height: 1.28;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .cover--thumb .cover__orn::before,
 .cover--thumb .cover__orn::after { width: 12px; }
 .cover--thumb .cover__orn i { width: 4px; height: 4px; }
@@ -995,7 +1000,8 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 560px) {
   .novel-card { grid-template-columns: auto minmax(0, 1fr); }
-  .novel-card__cover { width: 74px; }
+  .novel-card__cover { width: 80px; }
+  .cover--thumb .cover__title { font-size: 0.86rem; }
   .novel-card__title { font-size: 1.08rem; }
   .novel-card__author { font-size: 0.82rem; }
   .novel-card__excerpt { font-size: 0.92rem; }
