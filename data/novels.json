@@ -3932,6 +3932,36 @@
           "title": "اضطراب في أعماق المجرى المهجور",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-355.json"
+        },
+        {
+          "number": 356,
+          "title": "سجل",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-356.json"
+        },
+        {
+          "number": 357,
+          "title": "تزوير",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-357.json"
+        },
+        {
+          "number": 358,
+          "title": "النهاية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-358.json"
+        },
+        {
+          "number": 359,
+          "title": "رصد النجوم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-359.json"
+        },
+        {
+          "number": 360,
+          "title": "الرسو",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-360.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
