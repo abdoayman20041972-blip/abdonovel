@@ -3902,6 +3902,36 @@
           "title": "أسطول الضباب يحاصر المدينة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-350.json"
+        },
+        {
+          "number": 351,
+          "title": "الإغلاق",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-351.json"
+        },
+        {
+          "number": 352,
+          "title": "المخبر والمجاري المائية تحت الأرض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-352.json"
+        },
+        {
+          "number": 353,
+          "title": "المجرى الثاني",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-353.json"
+        },
+        {
+          "number": 354,
+          "title": "المتسللون",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-354.json"
+        },
+        {
+          "number": 355,
+          "title": "اضطراب في أعماق المجرى المهجور",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-355.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
