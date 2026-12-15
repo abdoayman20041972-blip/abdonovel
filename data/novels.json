@@ -17,6 +17,60 @@
           "title": "الخميس",
           "date": "2026-12-15",
           "file": "altartib/ch-01.json"
+        },
+        {
+          "number": 2,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-02.json"
+        },
+        {
+          "number": 3,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-03.json"
+        },
+        {
+          "number": 4,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-04.json"
+        },
+        {
+          "number": 5,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-05.json"
+        },
+        {
+          "number": 6,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-06.json"
+        },
+        {
+          "number": 7,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-07.json"
+        },
+        {
+          "number": 8,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-08.json"
+        },
+        {
+          "number": 9,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-09.json"
+        },
+        {
+          "number": 10,
+          "title": "",
+          "date": "2026-12-15",
+          "file": "altartib/ch-10.json"
         }
       ],
       "plannedChapters": 10
