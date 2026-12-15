@@ -266,6 +266,8 @@ svg { display: block; }
 }
 .site-nav a:hover { background: var(--paper-2); color: var(--ink); }
 .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav .nav-logout { color: var(--ink-3); }
+.site-nav .nav-logout:hover { color: var(--ink); }
 
 .site-foot {
   border-top: 1px solid var(--line);

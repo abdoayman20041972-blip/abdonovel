@@ -52,6 +52,7 @@ function siteHead({ base, active, site }) {
   <a class="brand" href="${base}index.html">${esc(site)}</a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('chapters.html', 'الفصول', 'chapters')}
+    <a href="/logout" class="nav-logout">خروج</a>
     ${themeButton()}
   </nav>
 </header>`;
@@ -211,6 +212,7 @@ function readerPanel() {
       </div>
     </div>
     <button class="btn btn--ghost" type="button" id="reset">إرجاع الإعدادات</button>
+    <a class="btn btn--ghost" href="/logout">خروج من الموقع</a>
   </div>
 </aside>`;
 }
