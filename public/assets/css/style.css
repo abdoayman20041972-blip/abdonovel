@@ -873,6 +873,7 @@ input[type="range"]::-moz-range-thumb {
   font-size: 1.2rem;
   line-height: 1.3;
 }
+.novel-card__author { color: var(--ink-3); font-size: 0.86rem; }
 .novel-card__excerpt { color: var(--ink-2); font-size: 0.98rem; }
 .novel-card__meta {
   display: flex;
@@ -920,6 +921,7 @@ input[type="range"]::-moz-range-thumb {
   .novel-card { grid-template-columns: auto minmax(0, 1fr); }
   .novel-card__cover { width: 74px; }
   .novel-card__title { font-size: 1.08rem; }
+  .novel-card__author { font-size: 0.82rem; }
   .novel-card__excerpt { font-size: 0.92rem; }
   .novel-card__arrow { display: none; }
 }

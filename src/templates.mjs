@@ -88,6 +88,7 @@ function novelCard({ novel }) {
         <div class="novel-card__cover">${coverMarkup({ novel, thumb: true })}</div>
         <div class="novel-card__body">
           <span class="novel-card__title">${esc(novel.title)}</span>
+          ${novel.author ? `<span class="novel-card__author">${esc(novel.author)}</span>` : ''}
           <span class="novel-card__excerpt">${esc(novel.excerpt)}</span>
           <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span aria-hidden="true">·</span>')}</span>
         </div>
@@ -175,6 +176,7 @@ export function novelPage({ site, novel, stamp }) {
     <div class="hero__cover">${coverMarkup({ novel })}</div>
     <div class="hero__body">
       <h1 class="hero__title">${esc(novel.title)}</h1>
+      ${novel.author ? `<p class="hero__author">${esc(novel.author)}</p>` : ''}
       <p class="hero__lede">${esc(novel.description)}</p>
       ${metaLine({ novel })}
       <div class="actions">
