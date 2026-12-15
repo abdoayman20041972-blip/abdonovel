@@ -4730,6 +4730,36 @@
           "title": "ضباب البحر وفروست",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-440.json"
+        },
+        {
+          "number": 441,
+          "title": "احتمال آخر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-441.json"
+        },
+        {
+          "number": 442,
+          "title": "الوثيقة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-442.json"
+        },
+        {
+          "number": 443,
+          "title": "الأصل",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-443.json"
+        },
+        {
+          "number": 444,
+          "title": "صيد، ومداعبة كلب، وإطعام حمام",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-444.json"
+        },
+        {
+          "number": 445,
+          "title": "لحظة عابرة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-445.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
