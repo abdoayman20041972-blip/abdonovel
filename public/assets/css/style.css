@@ -660,6 +660,14 @@ body > main { flex: 1 0 auto; }
   color: var(--ink-2);
 }
 .hero__lede p { margin: 0 0 0.75rem; }
+.hero__lede .prose__list {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 1.35rem;
+  text-align: start;
+  color: var(--ink-2);
+}
+.hero__lede .prose__list li { margin: 0 0 0.45rem; }
+.hero__lede .prose__list li:last-child { margin-bottom: 0; }
 .hero__lede.is-clamped { max-height: 10.2em; overflow: hidden; }
 .hero__lede.is-clamped::after {
   content: "";

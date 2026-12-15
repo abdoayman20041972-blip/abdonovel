@@ -198,31 +198,54 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
 // بتتقري زي ما هي في الرواية: فقرة فقرة، ورسايل النظام بشكل مختلف.
 const SYS_LINE = /^\s*(\[[^\]]*\]\s*)+$/;
 
-function proseMarkup(text, { collapse = false } = {}) {
+function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
   const blocks = String(text || '')
     .split(/\n{2,}/)
     .map((block) => block.replace(/\s+$/, ''))
     .filter((block) => block.trim());
   const items = blocks.map((block) => {
     const lines = block.split('\n');
+    // سطر قايمة بيبدأ بـ«>» (زي نص الوصف الأصلي): بنشيل العلامة ونعرضه كسطر قايمة
+    if (lines.every((line) => /^\s*>/.test(line))) {
+      return {
+        isSys: false,
+        isList: true,
+        html: lines.map((line) => `<li>${esc(line.replace(/^\s*>\s?/, ''))}</li>`).join(''),
+      };
+    }
     const isSys = lines.every((line) => SYS_LINE.test(line));
     const body = lines.map((line) => esc(line)).join('<br>');
-    return { isSys, html: `<p class="${isSys ? 'prose__sys' : 'prose__text'}">${body}</p>` };
+    return { isSys, isList: false, html: `<p class="${isSys ? 'prose__sys' : 'prose__text'}">${body}</p>` };
   });
 
   // رسايل النظام في أول النبذة بتتطوى في بلوك واحد
   let out = [];
   let sysRun = [];
+  let listRun = [];
   const flushSys = () => {
     if (!sysRun.length) return;
     out.push(`<details class="prose__sysbox"><summary>عرض رسائل النظام (${sysRun.length})</summary>${sysRun.join('')}</details>`);
     sysRun = [];
   };
+  const flushList = () => {
+    if (!listRun.length) return;
+    out.push(`<ul class="prose__list">${listRun.join('')}</ul>`);
+    listRun = [];
+  };
   for (const item of items) {
-    if (item.isSys) sysRun.push(item.html);
-    else { flushSys(); out.push(item.html); }
+    if (item.isSys) {
+      flushList();
+      if (sysbox) sysRun.push(item.html);
+      else out.push(item.html);
+      continue;
+    }
+    if (item.isList) { flushSys(); listRun.push(item.html); continue; }
+    flushSys();
+    flushList();
+    out.push(item.html);
   }
   flushSys();
+  flushList();
 
   const isText = (b) => b.startsWith('<p class="prose__text"');
   const texts = out.filter(isText);
@@ -452,7 +475,6 @@ function similarBlock({ novel, novels }) {
 
 export function novelPage({ site, novels, novel, stamp }) {
   const first = novel.chapters[0];
-  const longDesc = String(novel.description || '').trim().length > 300;
   const shown = novel.chapters.slice(0, 5);
   const more = novel.chapters.length > shown.length;
 
@@ -471,8 +493,7 @@ export function novelPage({ site, novels, novel, stamp }) {
         <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>أكمل</a>
         <button class="btn btn--share" type="button" data-share aria-label="مشاركة الرواية">${ICONS.share}<span data-share-label>مشاركة</span></button>
       </div>
-      <div class="hero__lede${longDesc ? ' is-clamped' : ''}" data-clamp>${proseMarkup(novel.description, { collapse: true })}</div>
-      ${longDesc ? '<button class="prose__toggle" type="button" data-more aria-expanded="false">المزيد</button>' : ''}
+      <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} — <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${metaLine({ novel, withCount: false })}
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
