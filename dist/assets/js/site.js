@@ -149,6 +149,31 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  /* ---------- شير الرواية ---------- */
+
+  var shareButton = document.querySelector('[data-share]');
+  if (shareButton) {
+    shareButton.addEventListener('click', function () {
+      var label = shareButton.querySelector('[data-share-label]');
+      var data = { title: document.title, url: location.href };
+      function done(text) {
+        if (!label) return;
+        var old = label.textContent;
+        label.textContent = text;
+        setTimeout(function () { label.textContent = old; }, 1800);
+      }
+      if (navigator.share) {
+        navigator.share(data).catch(function () { /* المستخدم قفل الشير */ });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data.url).then(function () { done('اتنسخ اللينك'); }, function () { done('مش قادر أنسخ'); });
+      } else {
+        done('مش قادر أنسخ');
+      }
+    });
+  }
+
   document.querySelectorAll('[data-search-open]').forEach(function (button) {
     button.addEventListener('click', openSearch);
   });
