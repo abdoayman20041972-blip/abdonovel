@@ -2836,12 +2836,6 @@
           "file": "deep-sea-embers/ch-172.json"
         },
         {
-          "number": 175,
-          "title": "سحب داكنة تغمر المدينة",
-          "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-175.json"
-        },
-        {
           "number": 173,
           "title": "النار تنتشر",
           "date": "2026-12-15",
@@ -2852,6 +2846,12 @@
           "title": "قبل العاصفة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-174.json"
+        },
+        {
+          "number": 175,
+          "title": "سحب داكنة تغمر المدينة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-175.json"
         },
         {
           "number": 176,
@@ -4066,6 +4066,12 @@
           "file": "deep-sea-embers/ch-377.json"
         },
         {
+          "number": 378,
+          "title": "محاصر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-378.json"
+        },
+        {
           "number": 379,
           "title": "مواجهة المتعصب",
           "date": "2026-12-15",
@@ -4076,12 +4082,6 @@
           "title": "الجزيرة في الضباب",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-380.json"
-        },
-        {
-          "number": 378,
-          "title": "محاصر",
-          "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-378.json"
         },
         {
           "number": 381,
@@ -4114,6 +4114,12 @@
           "file": "deep-sea-embers/ch-385.json"
         },
         {
+          "number": 386,
+          "title": "العودة إلى الواقع؟",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-386.json"
+        },
+        {
           "number": 387,
           "title": "الهالة الظاهرة فجأة",
           "date": "2026-12-15",
@@ -4138,10 +4144,28 @@
           "file": "deep-sea-embers/ch-390.json"
         },
         {
-          "number": 386,
-          "title": "العودة إلى الواقع؟",
+          "number": 392,
+          "title": "داخل المرآة؟",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-386.json"
+          "file": "deep-sea-embers/ch-392.json"
+        },
+        {
+          "number": 393,
+          "title": "داخل المرآة وخارجها",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-393.json"
+        },
+        {
+          "number": 394,
+          "title": "لقاء في الضباب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-394.json"
+        },
+        {
+          "number": 395,
+          "title": "السراب المقترب تدريجيًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-395.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
