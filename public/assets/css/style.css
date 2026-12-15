@@ -2287,3 +2287,53 @@ button, input, select, textarea, a { font: inherit; }
 .rbar__btn.is-disabled { opacity: 0.3; }
 .reader-bar__progress { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: transparent; }
 .reader-bar__progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+
+/* ===== شريط القارئ الجديد (معتمد) =====
+   سطر واحد: [سهم السابق] [زر «الفصل N»] [سهم التالي]، وسطر ميتا صغير فوقه.
+   الأسماء هنا مستقلة (rbar__) عشان مفيش تعارض مع .reader-bar__chapter القديم اللي مخفي على الموبايل. */
+.reader-bar.rbar {
+  display: block;
+  height: auto;
+  padding: 6px 12px 8px;
+}
+.rbar__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.rbar__name { color: var(--ink-3); font-size: 11px; text-decoration: none; }
+.rbar__name:hover { color: var(--ink-2); }
+.rbar__dot { opacity: 0.5; }
+.rbar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.rbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+.rbar__btn--list { flex: 1; max-width: 200px; margin-inline: auto; }
+.rbar__btn.is-disabled { opacity: 0.35; }
+.rbar__btn svg { width: 20px; height: 20px; }

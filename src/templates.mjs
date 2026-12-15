@@ -738,15 +738,17 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
   };
 
-  const main = `<header class="reader-bar">
-  <div class="reader-bar__head">
-    <a class="reader-bar__novel" href="${novel.href}">${esc(novel.title)}</a>
-    <span class="reader-bar__chapter">${esc(chapterTitle(chapter) || label)}</span>
-    <span class="reader-bar__meta">${chapter.words} كلمة · ${chapter.minutes} دقائق قراءة</span>
+  const main = `<header class="reader-bar rbar">
+  <div class="rbar__meta">
+    <a class="rbar__name" href="${novel.href}">${esc(novel.title)}</a>
+    <span class="rbar__dot" aria-hidden="true">·</span>
+    <span>${chapter.words} كلمة</span>
+    <span class="rbar__dot" aria-hidden="true">·</span>
+    <span>${chapter.minutes} دقائق</span>
   </div>
-  <div class="reader-bar__nav">
+  <div class="rbar__nav">
     ${barNav(prev, 'prev')}
-    <button class="rbar__btn rbar__btn--list" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>كل الفصول</span></button>
+    <button class="rbar__btn rbar__btn--list" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
     ${barNav(next, 'next')}
   </div>
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
