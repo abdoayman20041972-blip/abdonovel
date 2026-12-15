@@ -1,7 +1,13 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi } from './format.mjs';
+
+// لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
+function statusPanel(lines) {
+  const rows = lines.map((line) => `<span class="statpanel__line">${isolateBidi(line)}</span>`);
+  return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
+}
 
 const ICONS = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
@@ -577,9 +583,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
       <p class="chapter-head__meta">${chapter.minutes} دقايق قراءة</p>
     </header>
-    ${chapter.paragraphs.map((item) => (item.break
-      ? '<div class="scene-break" aria-hidden="true"></div>'
-      : `<p>${esc(item.text)}</p>`)).join('\n    ')}
+    ${chapter.paragraphs.map((item) => {
+      if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
+      if (item.panel) return statusPanel(item.panel);
+      return `<p>${esc(item.text)}</p>`;
+    }).join('\n    ')}
   </article>
   <nav class="chapter-nav" aria-label="تنقل بين الفصول">
     ${navLink(prev, 'prev')}

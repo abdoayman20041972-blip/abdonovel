@@ -736,6 +736,30 @@ body > main { flex: 1 0 auto; }
 .prose[data-width="narrow"] { max-width: 32rem; }
 .prose[data-width="wide"] { max-width: 46rem; }
 
+/* لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة بدل فقرات متفرقة */
+.statpanel {
+  max-width: 26rem;
+  margin: 1.7em auto;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: calc(var(--reading-size) - 3px);
+  line-height: 1.6;
+  text-align: start;
+  unicode-bidi: isolate;
+}
+.statpanel__line { display: block; }
+.statpanel__line + .statpanel__line { margin-top: 0.15rem; }
+
+/* فاصل مشهد: خط قصير في وسط النص */
+.scene-break {
+  width: 4rem;
+  margin: 2rem auto;
+  border-top: 1px solid var(--line);
+}
+
 .chapter-head { margin-bottom: 2.2rem; text-align: center; }
 .chapter-head__kicker {
   margin: 0 0 0.35rem;

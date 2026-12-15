@@ -16,6 +16,17 @@ export function esc(value) {
   })[c]);
 }
 
+// في نص عربي (RTL) الرقم اللي فيه إشارة بيتقلب: «[+158]» بتظهر «[158+]».
+// بنلف كل رقم فيه إشارة في <bdi dir="ltr"> عشان يفضل زي ما هو.
+export function isolateBidi(text) {
+  return esc(text).replace(
+    /\[\s*([+-])\s*([\d.,]+)\s*\]|(?<![\w>])([+-])(\d[\d.,]*)/g,
+    (match, bracketSign, bracketDigits, bareSign, bareDigits) => (bracketSign
+      ? `<bdi dir="ltr">[${bracketSign}${bracketDigits}]</bdi>`
+      : `<bdi dir="ltr">${bareSign}${bareDigits}</bdi>`),
+  );
+}
+
 // "2026-12-15" ← التاريخ بيتكتب بالشهر العربي: «15 ديسمبر 2026»
 export function formatDate(iso) {
   const [year, month, day] = String(iso).split('-').map(Number);

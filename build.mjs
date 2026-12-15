@@ -41,9 +41,14 @@ async function loadChapters(entry) {
     const items = chapter.paragraphs.map((item) => {
       if (typeof item === 'string') return { text: item };
       if (item && item.break === true) return { break: true };
-      throw new Error(`${relative}: عنصر في paragraphs مش نص ومش { "break": true }`);
+      if (item && Array.isArray(item.panel)) {
+        const lines = item.panel.map((line) => String(line ?? '').trim()).filter(Boolean);
+        if (lines.length < 2) throw new Error(`${relative}: { "panel" } لازم فيها سطرين على الأقل`);
+        return { panel: lines };
+      }
+      throw new Error(`${relative}: عنصر في paragraphs مش نص ومش { "break": true } ومش { "panel": [...] }`);
     });
-    const texts = items.filter((item) => item.text !== undefined).map((item) => item.text);
+    const texts = items.flatMap((item) => (item.text !== undefined ? [item.text] : (item.panel || [])));
     const words = texts.reduce((sum, text) => sum + countWords(text), 0);
     chapters.push({
       number,
@@ -173,7 +178,7 @@ async function main() {
       written.push(await writePage(
         `novel/${novel.slug}/${chapter.number}/index.html`,
         readerPage({ ...model, novel, chapter, stamp }),
-        chapter.paragraphs.filter((item) => item.text !== undefined).map((item) => item.text),
+        chapter.paragraphs.flatMap((item) => (item.text !== undefined ? [item.text] : (item.panel || []))),
       ));
     }
   }
