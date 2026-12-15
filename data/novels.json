@@ -3872,6 +3872,36 @@
           "title": "الهبوط",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-345.json"
+        },
+        {
+          "number": 346,
+          "title": "الحصار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-346.json"
+        },
+        {
+          "number": 347,
+          "title": "الكاتدرائية الصامتة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-347.json"
+        },
+        {
+          "number": 348,
+          "title": "سر المطران إيفان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-348.json"
+        },
+        {
+          "number": 349,
+          "title": "ثلج وضباب وأسرار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-349.json"
+        },
+        {
+          "number": 350,
+          "title": "أسطول الضباب يحاصر المدينة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-350.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
