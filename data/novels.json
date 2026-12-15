@@ -2056,6 +2056,66 @@
           "title": "لعبة العرش (1)",
           "date": "2026-12-15",
           "file": "sovereign-of-judgment/ch-010.json"
+        },
+        {
+          "number": 11,
+          "title": "لعبة العرش (2)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-011.json"
+        },
+        {
+          "number": 12,
+          "title": "لعبة العرش (3)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-012.json"
+        },
+        {
+          "number": 13,
+          "title": "المساء والعشاء",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-013.json"
+        },
+        {
+          "number": 14,
+          "title": "لقاء (1)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-014.json"
+        },
+        {
+          "number": 15,
+          "title": "لقاء (2)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-015.json"
+        },
+        {
+          "number": 16,
+          "title": "لقاء (3)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-016.json"
+        },
+        {
+          "number": 17,
+          "title": "لقاء (4)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-017.json"
+        },
+        {
+          "number": 18,
+          "title": "الجامحون (1)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-018.json"
+        },
+        {
+          "number": 19,
+          "title": "الجامحون (2)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-019.json"
+        },
+        {
+          "number": 20,
+          "title": "الجامحون (3)",
+          "date": "2026-12-15",
+          "file": "sovereign-of-judgment/ch-020.json"
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg"
