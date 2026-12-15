@@ -3302,6 +3302,36 @@
           "title": "تحت الماء",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-250.json"
+        },
+        {
+          "number": 251,
+          "title": "البحر العميق",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-251.json"
+        },
+        {
+          "number": 252,
+          "title": "الصمت تحت الماء",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-252.json"
+        },
+        {
+          "number": 253,
+          "title": "تمرد عضة الصقيع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-253.json"
+        },
+        {
+          "number": 254,
+          "title": "ربما لم ينتهِ الأمر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-254.json"
+        },
+        {
+          "number": 255,
+          "title": "وداعًا إلى حين",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-255.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
