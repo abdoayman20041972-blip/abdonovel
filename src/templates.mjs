@@ -73,7 +73,7 @@ function coverMarkup({ novel, thumb = false }) {
       <span class="cover__frame" aria-hidden="true"></span>
       <div class="cover__inner">
         <span class="cover__kicker">${esc(novel.kicker)}</span>
-        <span class="cover__title">${esc(novel.title)}</span>
+        <span class="cover__title">${esc(novel.coverTitle || novel.title)}</span>
         <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>

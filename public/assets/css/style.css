@@ -315,6 +315,50 @@ svg { display: block; }
     0 4px 12px rgba(0, 0, 0, 0.28),
     inset 0 0 0 1px rgba(var(--cover-line), 0.07);
 }
+/* لون تالت: أخضر زمردي */
+.cover--emerald {
+  --cover-1: #2f4a44;
+  --cover-2: #1c2f2b;
+  --cover-3: #0f1a18;
+  --cover-4: #080f0e;
+  --cover-line: 176, 210, 196;
+  --cover-ink: 198, 226, 214;
+  --cover-body: #cfe3da;
+  --cover-strong: #e6f4ec;
+}
+/* لون سادس: أزرق صقيعي */
+.cover--frost {
+  --cover-1: #2a5364;
+  --cover-2: #173440;
+  --cover-3: #0c1e27;
+  --cover-4: #07131a;
+  --cover-line: 178, 224, 242;
+  --cover-ink: 205, 236, 248;
+  --cover-body: #cfe8f2;
+  --cover-strong: #eaf7fd;
+}
+/* لون خامس: نبيتي غامق */
+.cover--garnet {
+  --cover-1: #55262c;
+  --cover-2: #35181d;
+  --cover-3: #1f0f12;
+  --cover-4: #120a0c;
+  --cover-line: 224, 176, 172;
+  --cover-ink: 240, 208, 202;
+  --cover-body: #ecd2cc;
+  --cover-strong: #f8e8e3;
+}
+/* لون رابع: بنفسجي غامق */
+.cover--plum {
+  --cover-1: #4a3358;
+  --cover-2: #2e2038;
+  --cover-3: #1b1322;
+  --cover-4: #100b14;
+  --cover-line: 205, 176, 226;
+  --cover-ink: 226, 210, 238;
+  --cover-body: #ded0e9;
+  --cover-strong: #efe6f7;
+}
 /* لون تاني: صلب أزرق رمادي */
 .cover--steel {
   --cover-1: #3a4a5a;

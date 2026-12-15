@@ -112,6 +112,109 @@
           "file": "martial-unity/ch-4777.json"
         }
       ]
+    },
+    {
+      "slug": "sss-awakening",
+      "title": "استيقاظ SSS: أول ساحر أسطوري",
+      "coverTitle": "استيقاظ SSS",
+      "author": "FailedWriter101",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "emerald",
+      "excerpt": "النظام اختار فئته وصعوبته، وأليكس يخفي ذلك عن الجميع.",
+      "description": "أليكس يخفي عن الجميع أن النظام هو من اختار فئته وصعوبته، لا هو، ويحاول أن يثبت جدارته قبل التقييم الثاني. وبعد أن يُقذف عبر البوابة الدائمة ويستعيد وعيه في خيمة، يجد أن المتاهة انهارت وأن الخطوة التالية هي الدخول إلى أرض الأصل للاستيلاء على البوابة.",
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/sss-awakening-i-am-the-first-legendary-mage"
+      },
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 430,
+          "title": "حركة إرث النازلين",
+          "date": "2026-12-15",
+          "file": "sss-awakening/ch-430.json"
+        }
+      ]
+    },
+    {
+      "slug": "nameless-extra",
+      "title": "الإكسترا المجهول: أنا أُدقّق هذا العالم",
+      "coverTitle": "الإكسترا المجهول",
+      "author": "Shynao",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "plum",
+      "excerpt": "روفيان ينهي معركة الكهف، ورفاقه يسألونه عن مانا الظلام.",
+      "description": "روفيان ينهي معركة الكهف ومعه [الساعي إلى النهاية]، ثم يواجه سؤال رفاقه بعد أن رأوا مانا الظلام تلتف حول سيفه. واعترافه بها يهزّ كاليرا ويفتح سؤالًا أخطر في نهاية الفصل: بأمر مَن جاء هؤلاء؟",
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/the-nameless-extra-i-proofread-this-world"
+      },
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 457,
+          "title": "بأمر مَن",
+          "date": "2026-12-15",
+          "file": "nameless-extra/ch-457.json"
+        }
+      ]
+    },
+    {
+      "slug": "cleaver-of-sin",
+      "title": "ساطور الخطيئة",
+      "author": "LORDTEE",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "garnet",
+      "excerpt": "أزارون يمحو الواقع لينقذ آل وارجريف، والثمن مهارة لا تُستخدم مرتين.",
+      "description": "انفجار لا يمكن تفاديه يحاصر آل وارجريف، فيتحوّل أزارون إلى «واحد مع السديم» ويمحو الواقع نفسه في نطاق عشرة ملايين كيلومتر لينقذهم. وبعد أن يصمدوا، يظهر أن ما استُخدم لإنقاذهم مهارة لا تُستخدم مرتين، وأن ما جرى ربما كان تدخّلًا من قوة أعلى منهم بكثير.",
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/cleaver-of-sin"
+      },
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 1333,
+          "title": "استخدام لمرة واحدة",
+          "date": "2026-12-15",
+          "file": "cleaver-of-sin/ch-1333.json"
+        }
+      ]
+    },
+    {
+      "slug": "extras-path",
+      "title": "طريق الغريب: ملك الصقيع الأبدي",
+      "coverTitle": "طريق الغريب",
+      "author": "_LOL_Man",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "frost",
+      "excerpt": "يوم الرحلة الميدانية إلى غابة أوكهافن، ونوح يتدرّب على تكوين الجليد.",
+      "description": "نوح ينهي أسبوعًا من التدريب على حمل السلاح وتكوين الجليد، فيأتي يوم الرحلة الميدانية: أربعة صفوف ونحو أربعمائة طالب أمام نقطة انطلاق الأكاديمية، ثم حافلات تنطلق نحو غابة أوكهافن. وفي الطريق، لحظة هادئة بينه وبين ليريا تخفّف من توتّر الرحلة.",
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/extras-path-the-eternal-frost-monarch"
+      },
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 137,
+          "title": "أوكهافن (1)",
+          "date": "2026-12-15",
+          "file": "extras-path/ch-137.json"
+        }
+      ]
     }
   ]
 }
