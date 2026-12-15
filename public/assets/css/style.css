@@ -2340,9 +2340,10 @@ button, input, select, textarea, a { font: inherit; }
 
 /* ===== الاسم الكامل للرواية على الغلاف وفي القوايم ===== */
 .cover__title--long {
-  font-size: clamp(0.85rem, 8cqw, 1.9rem);
+  font-size: clamp(0.8rem, 7.6cqw, 1.75rem);
   -webkit-line-clamp: 4;
   line-height: 1.2;
+  min-height: 3.6em;
 }
 .update-row__novel {
   white-space: normal;
