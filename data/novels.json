@@ -5582,6 +5582,36 @@
           "title": "الزائر غير المتوقع",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-530.json"
+        },
+        {
+          "number": 531,
+          "title": "العالم المستيقظ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-531.json"
+        },
+        {
+          "number": 532,
+          "title": "المطاردة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-532.json"
+        },
+        {
+          "number": 533,
+          "title": "صيد ليلي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-533.json"
+        },
+        {
+          "number": 534,
+          "title": "لحظة صلاة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-534.json"
+        },
+        {
+          "number": 535,
+          "title": "حماية أمن المدينة بحماس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-535.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
