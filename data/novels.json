@@ -3632,6 +3632,36 @@
           "title": "صفعة 6000 درجة وصوت النبض",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-305.json"
+        },
+        {
+          "number": 306,
+          "title": "داخل البقايا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-306.json"
+        },
+        {
+          "number": 307,
+          "title": "قطعة اللحم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-307.json"
+        },
+        {
+          "number": 308,
+          "title": "رد فعل دوغ العنيف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-308.json"
+        },
+        {
+          "number": 309,
+          "title": "دوغ سيئ الحظ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-309.json"
+        },
+        {
+          "number": 310,
+          "title": "جزيرة القراصنة تحت الليل",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-310.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
