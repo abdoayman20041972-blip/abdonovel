@@ -171,6 +171,7 @@
     });
   }
 
+  var lastScrollY = window.scrollY;
   if (toTop) {
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -290,7 +291,12 @@
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
     if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
-    if (toTop) toTop.hidden = window.scrollY < 600;
+    if (toTop) {
+      var y = window.scrollY;
+      var goingUp = y < lastScrollY - 4;
+      toTop.hidden = y < 400 || goingUp;
+      lastScrollY = y;
+    }
     // الفصل التالي تلقائي: لما توصل آخر الفصل ونست شوية
     if (settings.auto === 'next' && nextLink && lastPercent >= 96 && !autoTimer) {
       autoTimer = window.setTimeout(function () { window.location.href = nextLink.getAttribute('href'); }, 4000);

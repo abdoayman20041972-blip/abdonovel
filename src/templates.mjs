@@ -5,7 +5,11 @@ import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chap
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
-  const rows = lines.map((line) => `<span class="statpanel__line">${isolateBrackets(isolateBidi(line))}</span>`);
+  const rows = lines.map((line) => {
+    const m = /^([^:：]{1,28})[:：]\s*(.+)$/.exec(line);
+    if (!m) return `<span class="statpanel__v statpanel__v--full">${isolateBrackets(isolateBidi(line))}</span>`;
+    return `<span class="statpanel__k">${isolateBrackets(isolateBidi(m[1]))}</span><span class="statpanel__v">${isolateBrackets(isolateBidi(m[2]))}</span>`;
+  });
   return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
 }
 
@@ -709,7 +713,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
-  <button class="to-top" type="button" id="to-top" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}<span>لفوق</span></button>
+  <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose">
     <header class="chapter-head">
       <p class="chapter-head__kicker">${esc(label)}</p>
