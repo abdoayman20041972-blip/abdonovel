@@ -2209,3 +2209,6 @@ button, input, select, textarea, a { font: inherit; }
   font-size: 0.78rem;
   cursor: pointer;
 }
+
+/* عنوان الغلاف جوه كارت المكتبة مخفي (العنوان تحت الغلاف) */
+.novel-card__cover .cover__title { display: none !important; }
