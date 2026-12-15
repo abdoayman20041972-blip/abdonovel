@@ -376,6 +376,17 @@ body > main { flex: 1 0 auto; }
   --cover-body: #d3e0e9;
   --cover-strong: #eaf3f9;
 }
+/* لون سابع: أزرق أعماق مخضرّ */
+.cover--abyss {
+  --cover-1: #1f4a4e;
+  --cover-2: #123035;
+  --cover-3: #0a1c21;
+  --cover-4: #050f12;
+  --cover-line: 152, 206, 200;
+  --cover-ink: 186, 226, 220;
+  --cover-body: #c8e0dc;
+  --cover-strong: #e4f3f0;
+}
 /* إحساس الورق: خطوط رأسية خفيفة جدًا */
 .cover::before {
   content: "";
