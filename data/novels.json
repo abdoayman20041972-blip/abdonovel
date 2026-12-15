@@ -4580,6 +4580,36 @@
           "title": "العودة إلى العتمة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-420.json"
+        },
+        {
+          "number": 421,
+          "title": "الإبحار في الهاوية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-421.json"
+        },
+        {
+          "number": 422,
+          "title": "ما يُرى في العتمة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-422.json"
+        },
+        {
+          "number": 423,
+          "title": "التقدم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-423.json"
+        },
+        {
+          "number": 424,
+          "title": "أرض الطقس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-424.json"
+        },
+        {
+          "number": 425,
+          "title": "آخر حرس الملكة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-425.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
