@@ -18,6 +18,12 @@ export function esc(value) {
 
 // في نص عربي (RTL) الرقم اللي فيه إشارة بيتقلب: «[+158]» بتظهر «[158+]».
 // بنلف كل رقم فيه إشارة في <bdi dir="ltr"> عشان يفضل زي ما هو.
+// الأقواس المربعة محايدة في Unicode Bidi فبتنعكس جنب الأرقام: «[+158]» تظهر «]158+[».
+// بنلف كل مقطع بين قوسين مربعين في <bdi> عشان يتعزل ويفضل في مكانه.
+export function isolateBrackets(text) {
+  return esc(text).replace(/\[([^\[\]<>]{1,120})\]/g, (match, inner) => `<bdi>[${inner}]</bdi>`);
+}
+
 export function isolateBidi(text) {
   return esc(text).replace(
     /\[\s*([+-])\s*([\d.,]+)\s*\]|(?<![\w>])([+-])(\d[\d.,]*)/g,

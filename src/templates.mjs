@@ -1,11 +1,11 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets } from './format.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
-  const rows = lines.map((line) => `<span class="statpanel__line">${isolateBidi(line)}</span>`);
+  const rows = lines.map((line) => `<span class="statpanel__line">${isolateBrackets(isolateBidi(line))}</span>`);
   return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
 }
 
@@ -719,7 +719,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
-      return `<p>${esc(item.text)}</p>`;
+      return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
   <nav class="chapter-nav" aria-label="تنقل بين الفصول">
