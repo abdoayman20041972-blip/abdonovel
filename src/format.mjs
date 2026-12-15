@@ -104,8 +104,20 @@ export function chapterLabel(number) {
   return ordinal ? `الفصل ${ordinal}` : `الفصل ${number}`;
 }
 
+// الرقم المعروض = ترتيب الفصل داخل الرواية (1..n)؛ الرقم المخزَّن بيفضل في المسار
+export function chapterDisplay(chapter) {
+  if (chapter && Number.isInteger(chapter.display)) return chapter.display;
+  return chapter && Number.isInteger(chapter.number) ? chapter.number : 0;
+}
+
+// المقدمة (رقم مخزَّن 0) بتفضل «المقدمة»، والباقي بالرقم المعروض
+export function chapterLabelOf(chapter) {
+  if (chapter && chapter.number === 0) return 'المقدمة';
+  return chapterLabel(chapterDisplay(chapter));
+}
+
 export function chapterTitle(chapter) {
-  return chapter.title ? String(chapter.title).trim() : chapterLabel(chapter.number);
+  return chapter.title ? String(chapter.title).trim() : chapterLabelOf(chapter);
 }
 
 // «رواية واحدة» / «روايتين» / «3 روايات»

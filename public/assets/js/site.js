@@ -384,10 +384,11 @@
   if (jump) {
     var jumpInput = jump.querySelector('input');
     var jumpMsg = document.querySelector('[data-chapter-jump-msg]');
-    var published = {};
+    // خريطة الرقم المعروض (1..n) → مسار الفصل المخزَّن
+    var hrefs = {};
     [].slice.call(document.querySelectorAll('.chapter-list--full a[href]')).forEach(function (link) {
-      var found = String(link.getAttribute('href')).match(/([0-9]+)\/?$/);
-      if (found) published[Number(found[1])] = true;
+      var shown = Number(link.getAttribute('data-num'));
+      if (shown) hrefs[shown] = link.getAttribute('href');
     });
     var jumpSay = function (text) {
       if (!jumpMsg) return;
@@ -404,14 +405,14 @@
         jumpSay('اكتب رقم فصل من 1 إلى ' + max + '.');
         return;
       }
-      if (!published[n]) {
+      if (!hrefs[n]) {
         if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
         jumpSay('الفصل ده لسه مش منشور.');
         return;
       }
       if (jumpInput) jumpInput.removeAttribute('aria-invalid');
       jumpSay('');
-      location.href = jump.getAttribute('data-base') + n + '/';
+      location.href = hrefs[n];
     });
     if (jumpInput) {
       jumpInput.addEventListener('input', function () {

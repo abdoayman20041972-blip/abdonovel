@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets, renderInline } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterLabelOf, chapterDisplay, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets, renderInline } from './format.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
@@ -274,8 +274,8 @@ function resumeCard({ scope }) {
 
 function chapterRow(chapter) {
   return `<li>
-      <a class="chapter-row" href="${chapter.href}">
-        <span class="chapter-row__num">${chapter.number}</span>
+      <a class="chapter-row" href="${chapter.href}" data-num="${chapterDisplay(chapter)}">
+        <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
           <span class="chapter-row__sub">${chapter.minutes} دقائق قراءة</span>
@@ -403,7 +403,7 @@ export function updatesPage({ site, novels, today, stamp }) {
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
             <span class="update-row__novel">${esc(novel.title)}</span>
-            <span class="update-row__chapter">${esc(chapterLabel(chapter.number))} — ${esc(chapterTitle(chapter))}</span>
+            <span class="update-row__chapter">${esc(chapterLabelOf(chapter))} — ${esc(chapterTitle(chapter))}</span>
           </span>
         </a>
       </li>`).join('\n      ')}
@@ -530,7 +530,8 @@ function sortButton({ compact = false } = {}) {
 }
 
 export function chaptersPage({ site, novels, novel, stamp }) {
-  const maxNumber = novel.chapters.reduce((top, chapter) => Math.max(top, chapter.number), 0);
+  // أقصى رقم معروض = عدد الفصول (الترقيم المعروض متصل 1..n)
+  const maxNumber = novel.chapters.length;
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap wrap--narrow">
   <a class="back-link" href="${novel.href}">${ICONS.prev}<span>${esc(novel.title)}</span></a>
@@ -679,8 +680,8 @@ function chapterSheet({ novel, chapter }) {
       ${sortButton({ compact: true })}
     </div>
     <div class="sheet__list" id="sheet-list">
-      ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
-        <span class="sheet__num">${item.number}</span>
+      ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}" data-num="${chapterDisplay(item)}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
+        <span class="sheet__num">${chapterDisplay(item)}</span>
         <span class="sheet__title">${esc(chapterTitle(item))}</span>
         <span class="sheet__min">${item.minutes} دقائق</span>
       </a>`).join('\n      ')}
@@ -694,7 +695,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const index = novel.chapters.findIndex((c) => c.number === chapter.number);
   const prev = index > 0 ? novel.chapters[index - 1] : null;
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
-  const label = chapterLabel(chapter.number);
+  const label = chapterLabelOf(chapter);
 
   // آخر الفصل: زرين نصيين بعرض الشاشة — «السابق» يمين و«التالي» يسار
   const navBtn = (target, dir) => {

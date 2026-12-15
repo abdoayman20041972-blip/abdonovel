@@ -189,7 +189,7 @@
       event.preventDefault();
       var n = parseInt(jump.value, 10);
       if (!n) return;
-      var row = sheetList.querySelector('.sheet__row[href$="/' + n + '/"]');
+      var row = sheetList.querySelector('.sheet__row[data-num="' + n + '"]');
       if (row) {
         window.location.href = row.getAttribute('href');
       } else {
