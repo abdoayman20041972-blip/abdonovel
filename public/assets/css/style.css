@@ -398,6 +398,17 @@ body > main { flex: 1 0 auto; }
   --cover-body: #ece0c6;
   --cover-strong: #f7efd9;
 }
+/* لون تاسع: نيلي داكن */
+.cover--ink {
+  --cover-1: #33395c;
+  --cover-2: #20243d;
+  --cover-3: #131524;
+  --cover-4: #0a0c14;
+  --cover-line: 186, 192, 222;
+  --cover-ink: 214, 220, 240;
+  --cover-body: #d6daea;
+  --cover-strong: #eceff9;
+}
 /* إحساس الورق: خطوط رأسية خفيفة جدًا */
 .cover::before {
   content: "";

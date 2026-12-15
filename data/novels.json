@@ -1005,6 +1005,88 @@
           "file": "worlds-end-keyword/ch-010.json"
         }
       ]
+    },
+    {
+      "slug": "regressor-tale",
+      "title": "حكاية المتراجع",
+      "originalTitle": "A Regressor's Tale of Cultivation",
+      "coverTitle": "حكاية المتراجع",
+      "author": "Tremendous",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "ink",
+      "excerpt": "بطل من غير أي موهبة عاش خمسين سنة عادية ومات، ورجع بالزمن لنقطة البداية، وكل مرة يموت يرجع وهو فاكر كل حاجة.",
+      "description": "بطل من غير أي موهبة عاش خمسين سنة عادية ومات، ورجع بالزمن لنقطة البداية، وكل مرة يموت يرجع وهو فاكر كل حاجة.",
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 0,
+          "title": "المقدمة",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-000.json"
+        },
+        {
+          "number": 1,
+          "title": "أول يوم للمتراجع",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-001.json"
+        },
+        {
+          "number": 2,
+          "title": "مصير متبدد (1) (Chapter 2: Scattering Destiny (1))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-002.json"
+        },
+        {
+          "number": 3,
+          "title": "مصير متبدد (2) (Chapter 3: Scattering Destiny (2))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-003.json"
+        },
+        {
+          "number": 4,
+          "title": "المدير كيم عبقري في فنون القتال (1) (Chapter 4: Director Kim is a Martial Genius (1))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-004.json"
+        },
+        {
+          "number": 5,
+          "title": "المدير كيم عبقري في فنون القتال (2) (Chapter 5: Director Kim is a Martial Genius (2))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-005.json"
+        },
+        {
+          "number": 6,
+          "title": "أول يوم في الدورة الثانية",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-006.json"
+        },
+        {
+          "number": 7,
+          "title": "موهبة من السماء (1) (Chapter 7: Heaven-Sent Talent (1))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-007.json"
+        },
+        {
+          "number": 8,
+          "title": "موهبة من السماء (2) (Chapter 8: Heaven-Sent Talent (2))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-008.json"
+        },
+        {
+          "number": 9,
+          "title": "موهبة من السماء (3) (Chapter 9: Heaven-Sent Talent (3))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-009.json"
+        },
+        {
+          "number": 10,
+          "title": "موهبة من السماء (4) (Chapter 10: Heaven-Sent Talent (4))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-010.json"
+        }
+      ]
     }
   ]
 }

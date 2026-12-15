@@ -75,6 +75,7 @@ export function wordCount(count) {
 }
 
 export function chapterLabel(number) {
+  if (number === 0) return 'المقدمة';
   const ordinal = ORDINALS[number - 1];
   return ordinal ? `الفصل ${ordinal}` : `الفصل ${number}`;
 }
