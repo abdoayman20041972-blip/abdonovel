@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "موقع رواية سلمى — ستاتيك، عربي، مقفول بكلمة سر",
+  "description": "مكتبة روايات Abdo Novel — ستاتيك، عربي، مقفول بكلمة سر",
   "scripts": {
     "build": "node build.mjs",
     "preview": "node preview.mjs"

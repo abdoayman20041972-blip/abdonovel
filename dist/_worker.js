@@ -135,7 +135,7 @@ async function loginPage(env, { error = '', next = '/' } = {}) {
 <main class="card">
   <a class="brand" href="/login">Abdo Novel</a>
   <h1>الموقع مقفول</h1>
-  <p class="sub">اكتب كلمة السر عشان تفتح رواية سلمى.</p>
+  <p class="sub">اكتب كلمة السر عشان تفتح المكتبة.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
   <form method="post" action="/login">
     <input type="hidden" name="next" value="${next.replace(/"/g, '&quot;')}">
