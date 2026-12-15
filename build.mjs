@@ -90,6 +90,15 @@ async function loadSite() {
     if (entry.coverTheme && !/^[a-z]{2,12}$/.test(entry.coverTheme)) {
       throw new Error(`data/novels.json: coverTheme «${entry.coverTheme}» لازم حروف لاتينية صغيرة بس`);
     }
+    if (entry.cover) {
+      const cover = String(entry.cover);
+      if (!/^\/[^\s"'<>]+$/.test(cover) || !/\.(webp|avif|jpg|jpeg|png)$/i.test(cover)) {
+        throw new Error(`data/novels.json: cover «${cover}» لازم مسار محلي يبدأ بـ / وينتهي بـ webp أو avif أو jpg أو png`);
+      }
+      const onDisk = path.join(publicDir, cover.replace(/^\//, ''));
+      const exists = await fs.stat(onDisk).then(() => true).catch(() => false);
+      if (!exists) throw new Error(`data/novels.json: صورة الغلاف «${cover}» مش موجودة في public`);
+    }
     if (entry.source && !/^https:\/\/[^\s"'<>]+$/.test(String(entry.source.url || ''))) {
       throw new Error(`data/novels.json: رابط الأصل في «${entry.title}» لازم يبدأ بـ https://`);
     }

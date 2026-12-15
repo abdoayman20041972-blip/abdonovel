@@ -49,11 +49,11 @@ export function dayGap(laterIso, earlierIso) {
   return Math.round((later - earlier) / 86400000);
 }
 
-// عنوان يوم في قايمة التحديثات: «النهاردة» / «امبارح» / «14 ديسمبر»
+// عنوان يوم في قايمة التحديثات: «اليوم» / «أمس» / «14 ديسمبر»
 export function dayLabel(iso, todayIso) {
   const gap = dayGap(todayIso, iso);
-  if (gap === 0) return 'النهاردة';
-  if (gap === 1) return 'امبارح';
+  if (gap === 0) return 'اليوم';
+  if (gap === 1) return 'أمس';
   return formatDate(iso);
 }
 
