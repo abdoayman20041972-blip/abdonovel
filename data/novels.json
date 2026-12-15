@@ -1277,6 +1277,24 @@
           "title": "أول يوم في الدورة الثالثة",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-012.json"
+        },
+        {
+          "number": 13,
+          "title": "موهبة نبذتها السماء (1) (Chapter 13: Talent Abandoned by the Heavens (1))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-013.json"
+        },
+        {
+          "number": 14,
+          "title": "موهبة نبذتها السماء (2) (Chapter 14: Talent Abandoned by the Heavens (2))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-014.json"
+        },
+        {
+          "number": 15,
+          "title": "موهبة نبذتها السماء (3) (Chapter 15: Talent Abandoned by the Heavens (3))",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-015.json"
         }
       ]
     }
