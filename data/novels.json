@@ -4052,6 +4052,30 @@
           "title": "انعكاس",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-375.json"
+        },
+        {
+          "number": 376,
+          "title": "كامن",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-376.json"
+        },
+        {
+          "number": 377,
+          "title": "معركة حارسة البوابة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-377.json"
+        },
+        {
+          "number": 379,
+          "title": "مواجهة المتعصب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-379.json"
+        },
+        {
+          "number": 380,
+          "title": "الجزيرة في الضباب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-380.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
