@@ -169,7 +169,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
       ${image}
       <span class="cover__frame" aria-hidden="true"></span>
       ${novel.cover ? '' : `<span class="cover__mono" aria-hidden="true">${esc(monoLetter(novel.coverTitle || novel.title))}</span>`}
-      <span class="cover__title">${esc(novel.coverTitle || novel.title)}</span>
+      <span class="cover__title${novel.title.length > 16 ? ' cover__title--long' : ''}">${esc(novel.title)}</span>
     </div>`;
   }
   if (mini) {
@@ -185,7 +185,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
       <span class="cover__frame" aria-hidden="true"></span>
       <div class="cover__inner">
         <span class="cover__kicker">${esc(novel.kicker)}</span>
-        <span class="cover__title">${esc(novel.coverTitle || novel.title)}</span>
+        <span class="cover__title${novel.title.length > 16 ? ' cover__title--long' : ''}">${esc(novel.title)}</span>
         <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>
@@ -278,7 +278,7 @@ function novelCard({ novel }) {
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true })}</span>
-        <span class="novel-card__title">${esc(novel.title)}</span>
+        <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
         <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
         <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
       </a>
@@ -424,7 +424,7 @@ export function updatesPage({ site, novels, today, stamp }) {
         <a class="update-row" href="${chapter.href}">
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
-            <span class="update-row__novel">${esc(novel.title)}</span>
+            <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
             <span class="update-row__chapter">${esc(chapterLabelOf(chapter))} — ${esc(chapterTitle(chapter))}</span>
           </span>
         </a>
@@ -740,7 +740,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 
   const main = `<header class="reader-bar rbar">
   <div class="rbar__meta">
-    <a class="rbar__name" href="${novel.href}">${esc(novel.title)}</a>
+    <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
     <span>${chapter.words} كلمة</span>
     <span class="rbar__dot" aria-hidden="true">·</span>

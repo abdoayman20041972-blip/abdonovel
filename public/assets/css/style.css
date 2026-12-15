@@ -2337,3 +2337,21 @@ button, input, select, textarea, a { font: inherit; }
 .rbar__btn--list { flex: 1; max-width: 200px; margin-inline: auto; }
 .rbar__btn.is-disabled { opacity: 0.35; }
 .rbar__btn svg { width: 20px; height: 20px; }
+
+/* ===== الاسم الكامل للرواية على الغلاف وفي القوايم ===== */
+.cover__title--long { font-size: clamp(0.95rem, 9.5cqw, 2.2rem); }
+.update-row__novel {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rbar__name {
+  max-width: 46vw;
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
