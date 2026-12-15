@@ -2212,3 +2212,8 @@ button, input, select, textarea, a { font: inherit; }
 
 /* عنوان الغلاف جوه كارت المكتبة مخفي (العنوان تحت الغلاف) */
 .novel-card__cover .cover__title { display: none !important; }
+
+/* صفحة الرواية: الغلاف بيعرض العنوان بس */
+.cover--image .cover__kicker,
+.cover--image .cover__tagline,
+.cover--image .cover__mark { display: none !important; }
