@@ -5282,6 +5282,36 @@
           "title": "أصداء الهلاك",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-505.json"
+        },
+        {
+          "number": 506,
+          "title": "أستاذ موريس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-506.json"
+        },
+        {
+          "number": 507,
+          "title": "باباوات الآلهة الأربعة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-507.json"
+        },
+        {
+          "number": 508,
+          "title": "سر سفينة الكنيسة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-508.json"
+        },
+        {
+          "number": 509,
+          "title": "أفكار بانستر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-509.json"
+        },
+        {
+          "number": 510,
+          "title": "الجواب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-510.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
