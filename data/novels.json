@@ -2887,19 +2887,19 @@
           "number": 4,
           "title": "سفينة عالم الأرواح",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-004.json"
+          "file": "deep-sea-embers/ch-4.json"
         },
         {
           "number": 5,
           "title": "متشابكان",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-005.json"
+          "file": "deep-sea-embers/ch-5.json"
         },
         {
           "number": 6,
           "title": "شحنة مفقودة",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-006.json"
+          "file": "deep-sea-embers/ch-6.json"
         },
         {
           "number": 7,
@@ -3037,7 +3037,7 @@
           "number": 29,
           "title": "من يحمون المدينة",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-029.json"
+          "file": "deep-sea-embers/ch-29.json"
         },
         {
           "number": 30,
@@ -3085,7 +3085,7 @@
           "number": 37,
           "title": "دورة الحياة والموت",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-037.json"
+          "file": "deep-sea-embers/ch-37.json"
         },
         {
           "number": 38,
@@ -3241,19 +3241,19 @@
           "number": 63,
           "title": "العودة إلى الميناء",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-063.json"
+          "file": "deep-sea-embers/ch-63.json"
         },
         {
           "number": 64,
-          "title": "لقاء البلوطة البيضاء بدنكان",
+          "title": "لقاء البلوط الأبيض بدنكان",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-064.json"
+          "file": "deep-sea-embers/ch-64.json"
         },
         {
           "number": 65,
           "title": "مقصلة أليس",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-065.json"
+          "file": "deep-sea-embers/ch-65.json"
         },
         {
           "number": 66,
@@ -3265,13 +3265,13 @@
           "number": 67,
           "title": "اتصال جديد",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-067.json"
+          "file": "deep-sea-embers/ch-67.json"
         },
         {
           "number": 68,
           "title": "حمامة توصيل موثوقة",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-068.json"
+          "file": "deep-sea-embers/ch-68.json"
         },
         {
           "number": 69,
@@ -3433,7 +3433,7 @@
           "number": 95,
           "title": "تسلل",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-095.json"
+          "file": "deep-sea-embers/ch-95.json"
         },
         {
           "number": 96,
@@ -3445,7 +3445,7 @@
           "number": 97,
           "title": "من يصنع القائمة؟",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-097.json"
+          "file": "deep-sea-embers/ch-97.json"
         },
         {
           "number": 98,
@@ -4637,7 +4637,7 @@
         },
         {
           "number": 296,
-          "title": "البلوطة البيضاء تبحر مرة أخرى",
+          "title": "البلوط الأبيض يبحر مرة أخرى",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-296.json"
         },
