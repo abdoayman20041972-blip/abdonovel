@@ -3662,6 +3662,36 @@
           "title": "جزيرة القراصنة تحت الليل",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-310.json"
+        },
+        {
+          "number": 311,
+          "title": "تبادل المعلومات",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-311.json"
+        },
+        {
+          "number": 312,
+          "title": "دعوة من الأب العجوز",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-312.json"
+        },
+        {
+          "number": 313,
+          "title": "سُدّد الدين",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-313.json"
+        },
+        {
+          "number": 314,
+          "title": "جزيرة الخنجر",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-314.json"
+        },
+        {
+          "number": 315,
+          "title": "صدمة كبيرة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-315.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
