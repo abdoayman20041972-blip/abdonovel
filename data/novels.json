@@ -929,10 +929,34 @@
           "file": "deep-sea-embers/ch-025.json"
         },
         {
+          "number": 26,
+          "title": "ليلة بلا نجوم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-026.json"
+        },
+        {
+          "number": 27,
+          "title": "نقص في رصيد البديهيات الحياتية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-027.json"
+        },
+        {
+          "number": 28,
+          "title": "زهرة صغيرة في بيت مهترئ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-028.json"
+        },
+        {
           "number": 29,
           "title": "T29",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-029.json"
+        },
+        {
+          "number": 30,
+          "title": "مشهد عبثي بحق",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-030.json"
         },
         {
           "number": 31,
@@ -1361,6 +1385,18 @@
           "title": "موهبة نبذتها السماء (3) (Chapter 15: Talent Abandoned by the Heavens (3))",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-015.json"
+        },
+        {
+          "number": 16,
+          "title": "موهبة نبذتها السماء (4)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-016.json"
+        },
+        {
+          "number": 17,
+          "title": "الأحمر والأزرق (1)",
+          "date": "2026-12-15",
+          "file": "regressor-tale/ch-017.json"
         }
       ]
     }
