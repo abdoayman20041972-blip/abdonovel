@@ -20,17 +20,35 @@ export function esc(value) {
 // بنلف كل رقم فيه إشارة في <bdi dir="ltr"> عشان يفضل زي ما هو.
 // الأقواس المربعة محايدة في Unicode Bidi فبتنعكس جنب الأرقام: «[+158]» تظهر «]158+[».
 // بنلف كل مقطع بين قوسين مربعين في <bdi> عشان يتعزل ويفضل في مكانه.
+const BRACKET_RE = /\[([^\[\]<>]{1,120})\]/g;
+const SIGN_RE = /\[\s*([+-])\s*([\d.,]+)\s*\]|(?<![\w>])([+-])(\d[\d.,]*)/g;
+const SIGNED_BRACKET_RE = /^\s*[+-]\s*[\d.,]+\s*$/;
+
+// العزل على نص مهرَّب بالفعل (من غير تهريب تاني)
+function bracketPass(text, skipSigned) {
+  return text.replace(BRACKET_RE, (match, inner) => ((skipSigned && SIGNED_BRACKET_RE.test(inner))
+    ? match
+    : `<bdi>[${inner}]</bdi>`));
+}
+
+function signPass(text) {
+  return text.replace(SIGN_RE, (match, bracketSign, bracketDigits, bareSign, bareDigits) => (bracketSign
+    ? `<bdi dir="ltr">[${bracketSign}${bracketDigits}]</bdi>`
+    : `<bdi dir="ltr">${bareSign}${bareDigits}</bdi>`));
+}
+
 export function isolateBrackets(text) {
-  return esc(text).replace(/\[([^\[\]<>]{1,120})\]/g, (match, inner) => `<bdi>[${inner}]</bdi>`);
+  return bracketPass(esc(text), false);
 }
 
 export function isolateBidi(text) {
-  return esc(text).replace(
-    /\[\s*([+-])\s*([\d.,]+)\s*\]|(?<![\w>])([+-])(\d[\d.,]*)/g,
-    (match, bracketSign, bracketDigits, bareSign, bareDigits) => (bracketSign
-      ? `<bdi dir="ltr">[${bracketSign}${bracketDigits}]</bdi>`
-      : `<bdi dir="ltr">${bareSign}${bareDigits}</bdi>`),
-  );
+  return signPass(esc(text));
+}
+
+// سطر لوحة الحالة: تهريب مرة واحدة، وبعدها العزلين على نفس النص المهرَّب.
+// (قبل كده كان كل واحد بيهرّب لوحده فالوسم كان بيطلع للقارئ كنص: &lt;bdi dir="ltr"&gt;)
+export function renderInline(text) {
+  return bracketPass(signPass(esc(text)), true);
 }
 
 // "2026-12-15" ← التاريخ بيتكتب بالشهر العربي: «15 ديسمبر 2026»

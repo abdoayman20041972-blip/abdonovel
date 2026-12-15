@@ -1,14 +1,14 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets, renderInline } from './format.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
   const rows = lines.map((line) => {
     const m = /^([^:：]{1,28})[:：]\s*(.+)$/.exec(line);
-    if (!m) return `<span class="statpanel__v statpanel__v--full">${isolateBrackets(isolateBidi(line))}</span>`;
-    return `<span class="statpanel__k">${isolateBrackets(isolateBidi(m[1]))}</span><span class="statpanel__v">${isolateBrackets(isolateBidi(m[2]))}</span>`;
+    if (!m) return `<span class="statpanel__v statpanel__v--full">${renderInline(line)}</span>`;
+    return `<span class="statpanel__k">${renderInline(m[1])}</span><span class="statpanel__v">${renderInline(m[2])}</span>`;
   });
   return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
 }
