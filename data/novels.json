@@ -3332,6 +3332,36 @@
           "title": "وداعًا إلى حين",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-255.json"
+        },
+        {
+          "number": 256,
+          "title": "رنين سريع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-256.json"
+        },
+        {
+          "number": 257,
+          "title": "تهذيب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-257.json"
+        },
+        {
+          "number": 258,
+          "title": "بلا رقم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-258.json"
+        },
+        {
+          "number": 259,
+          "title": "بعد تقلب العملة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-259.json"
+        },
+        {
+          "number": 260,
+          "title": "سفينة الكنيسة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-260.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
