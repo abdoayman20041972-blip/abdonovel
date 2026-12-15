@@ -3782,6 +3782,36 @@
           "title": "إرث",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-330.json"
+        },
+        {
+          "number": 331,
+          "title": "التسلل إلى المدينة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-331.json"
+        },
+        {
+          "number": 332,
+          "title": "الثنائي المتعقب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-332.json"
+        },
+        {
+          "number": 333,
+          "title": "البدء بالتحرك",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-333.json"
+        },
+        {
+          "number": 334,
+          "title": "قصر أليس",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-334.json"
+        },
+        {
+          "number": 335,
+          "title": "لم يعد حقيقيًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-335.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
