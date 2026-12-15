@@ -2345,6 +2345,82 @@
           "file": "crazy-lich/ch-020.json"
         }
       ]
+    },
+    {
+      "slug": "kidnapped-dragons",
+      "title": "تنانين مخطوفة",
+      "originalTitle": "Kidnapped Dragons",
+      "coverTitle": "تنانين مخطوفة",
+      "kicker": "رواية",
+      "tagline": "ترجمة عربية",
+      "coverTheme": "plum",
+      "cover": "/covers/kidnapped-dragons.jpg",
+      "excerpt": "تنانين تعيش بين البشر في عالم حديث، وعائد يحاول يمنع نهايتهم.",
+      "description": "تنانين تعيش بين البشر في عالم حديث، وعائد يحاول يمنع نهايتهم.",
+      "status": "مستمرة",
+      "updated": "2026-12-15",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "سبب القيامة",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-001.json"
+        },
+        {
+          "number": 2,
+          "title": "بوم / الربيع (1)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-002.json"
+        },
+        {
+          "number": 3,
+          "title": "بوم / الربيع (2)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-003.json"
+        },
+        {
+          "number": 4,
+          "title": "بوم / الربيع (3)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-004.json"
+        },
+        {
+          "number": 5,
+          "title": "يوروم / الصيف (1)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-005.json"
+        },
+        {
+          "number": 6,
+          "title": "يوروم / الصيف (2)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-006.json"
+        },
+        {
+          "number": 7,
+          "title": "كايول / الخريف (1)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-007.json"
+        },
+        {
+          "number": 8,
+          "title": "كايول / الخريف (2)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-008.json"
+        },
+        {
+          "number": 9,
+          "title": "في حياة يومية ما (1)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-009.json"
+        },
+        {
+          "number": 10,
+          "title": "في حياة يومية ما (2)",
+          "date": "2026-12-15",
+          "file": "kidnapped-dragons/ch-010.json"
+        }
+      ]
     }
   ]
 }
