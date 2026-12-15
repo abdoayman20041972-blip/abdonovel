@@ -4640,6 +4640,36 @@
           "title": "الضباب يربك",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-410.json"
+        },
+        {
+          "number": 426,
+          "title": "الهجوم المضاد الأخير",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-426.json"
+        },
+        {
+          "number": 427,
+          "title": "التضحية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-427.json"
+        },
+        {
+          "number": 428,
+          "title": "إشعال الإله",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-428.json"
+        },
+        {
+          "number": 429,
+          "title": "طقس في الفوضى",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-429.json"
+        },
+        {
+          "number": 430,
+          "title": "الضباب ينقشع",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-430.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
