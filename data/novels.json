@@ -4790,6 +4790,36 @@
           "title": "خام المعدن",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-450.json"
+        },
+        {
+          "number": 451,
+          "title": "أسرار في التاريخ وتاريخ في الأسرار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-451.json"
+        },
+        {
+          "number": 452,
+          "title": "كل شيء مباح",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-452.json"
+        },
+        {
+          "number": 453,
+          "title": "إشارة إلى الألوهية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-453.json"
+        },
+        {
+          "number": 454,
+          "title": "تيار المعلومات",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-454.json"
+        },
+        {
+          "number": 455,
+          "title": "تأمل واختبار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-455.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
