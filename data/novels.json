@@ -993,6 +993,36 @@
           "title": "الوصول إلى اليابسة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-040.json"
+        },
+        {
+          "number": 41,
+          "title": "داخل متجر التحف",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-041.json"
+        },
+        {
+          "number": 42,
+          "title": "معرفة الكتب",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-042.json"
+        },
+        {
+          "number": 43,
+          "title": "صباح الخير سيد دنكان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-043.json"
+        },
+        {
+          "number": 44,
+          "title": "فطور العامة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-044.json"
+        },
+        {
+          "number": 45,
+          "title": "التاريخ",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-045.json"
         }
       ]
     },
