@@ -4670,6 +4670,36 @@
           "title": "الضباب ينقشع",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-430.json"
+        },
+        {
+          "number": 431,
+          "title": "رماد يشتعل",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-431.json"
+        },
+        {
+          "number": 432,
+          "title": "نداء النار",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-432.json"
+        },
+        {
+          "number": 433,
+          "title": "الإحراق",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-433.json"
+        },
+        {
+          "number": 434,
+          "title": "النظر إلى البعيد",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-434.json"
+        },
+        {
+          "number": 435,
+          "title": "بدأ الثلج يتساقط",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-435.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
