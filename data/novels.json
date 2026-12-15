@@ -3602,6 +3602,36 @@
           "title": "الأيام على الغائبة",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-300.json"
+        },
+        {
+          "number": 301,
+          "title": "تطأ سفينة الأشباح",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-301.json"
+        },
+        {
+          "number": 302,
+          "title": "ارتباك",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-302.json"
+        },
+        {
+          "number": 303,
+          "title": "قبطان الأوبسيديان",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-303.json"
+        },
+        {
+          "number": 304,
+          "title": "وحل العنبر السفلي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-304.json"
+        },
+        {
+          "number": 305,
+          "title": "صفعة 6000 درجة وصوت النبض",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-305.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
