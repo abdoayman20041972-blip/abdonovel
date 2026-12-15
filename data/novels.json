@@ -3722,6 +3722,36 @@
           "title": "احتياطي 22",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-320.json"
+        },
+        {
+          "number": 321,
+          "title": "يوم ثلجي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-321.json"
+        },
+        {
+          "number": 322,
+          "title": "عودة إلى المكان القديم بفتح صندوق الغموض مجددًا",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-322.json"
+        },
+        {
+          "number": 323,
+          "title": "على حافة الموت",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-323.json"
+        },
+        {
+          "number": 324,
+          "title": "معلومات حاسمة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-324.json"
+        },
+        {
+          "number": 325,
+          "title": "تسليم",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-325.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
