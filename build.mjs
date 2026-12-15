@@ -1,29 +1,37 @@
-// بناء الموقع: بيقرا content/ ويكتب dist/ — من غير أي مكتبات خارجية.
+// بناء الموقع: بيقرا data/novels.json + ملفات الفصول، ويكتب dist/ — من غير أي مكتبات.
+// إضافة رواية = إضافة عنصر في data/novels.json + مجلد فصولها في data/novels/<slug>/
 // التشغيل: node build.mjs
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { homePage, chaptersPage, readerPage } from './src/templates.mjs';
+import { countWords, readingMinutes } from './src/format.mjs';
+import { libraryPage, novelPage, chaptersPage, readerPage, notFoundPage } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const publicDir = path.join(root, 'public');
+const dataDir = path.join(root, 'data');
 
 async function readJson(file) {
   return JSON.parse(await fs.readFile(file, 'utf8'));
 }
 
-async function loadContent() {
-  const novel = await readJson(path.join(root, 'content', 'novel.json'));
-  const chapters = [];
+// الـ slug بيبقى في الرابط، فبيسمح بحروف لاتينية صغيرة وأرقام وشرطة بس
+function assertSlug(slug) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(slug || ''))) {
+    throw new Error(`data/novels.json: الـ slug «${slug}» لازم حروف لاتينية صغيرة وأرقام وشرطة (-) بس`);
+  }
+}
 
-  for (const relative of novel.chapters) {
-    const file = path.join(root, 'content', relative);
-    const chapter = await readJson(file);
-    if (!Number.isInteger(chapter.number) || chapter.number < 1) {
+async function loadChapters(entry) {
+  const chapters = [];
+  for (const ref of entry.chapters || []) {
+    const relative = path.join('novels', ref.file);
+    const chapter = await readJson(path.join(dataDir, relative));
+    const number = Number.isInteger(ref.number) ? ref.number : chapter.number;
+    if (!Number.isInteger(number) || number < 1) {
       throw new Error(`${relative}: رقم الفصل لازم يكون رقم صحيح أكبر من صفر`);
     }
     if (!Array.isArray(chapter.paragraphs) || chapter.paragraphs.length === 0) {
@@ -31,21 +39,48 @@ async function loadContent() {
     }
     const words = chapter.paragraphs.reduce((sum, p) => sum + countWords(p), 0);
     chapters.push({
-      number: chapter.number,
-      title: chapter.title || '',
+      number,
+      title: chapter.title || ref.title || '',
       paragraphs: chapter.paragraphs,
       words,
       minutes: readingMinutes(words),
-      href: `read/ch-${chapter.number}.html`,
+      href: `/novel/${entry.slug}/${number}/`,
     });
   }
 
   chapters.sort((a, b) => a.number - b.number);
-  const numbers = new Set(chapters.map((c) => c.number));
+  const numbers = new Set(chapters.map((chapter) => chapter.number));
   if (numbers.size !== chapters.length) {
-    throw new Error('فيه رقم فصل متكرر — كل فصل لازم رقم لوحده');
+    throw new Error(`data/novels.json: «${entry.title}» فيه رقم فصل متكرر`);
   }
-  return { novel, chapters };
+  return chapters;
+}
+
+async function loadSite() {
+  const data = await readJson(path.join(dataDir, 'novels.json'));
+  if (!data.site || !Array.isArray(data.novels)) {
+    throw new Error('data/novels.json: لازم site و novels');
+  }
+
+  const novels = [];
+  for (const entry of data.novels) {
+    assertSlug(entry.slug);
+    if (!entry.title) throw new Error(`data/novels.json: رواية من غير عنوان (${entry.slug})`);
+    const chapters = await loadChapters(entry);
+    novels.push({
+      ...entry,
+      chapters,
+      href: `/novel/${entry.slug}/`,
+      chaptersHref: `/novel/${entry.slug}/chapters/`,
+      words: chapters.reduce((sum, chapter) => sum + chapter.words, 0),
+    });
+  }
+
+  const slugs = new Set(novels.map((novel) => novel.slug));
+  if (slugs.size !== novels.length) {
+    throw new Error('data/novels.json: فيه slug متكرر — كل رواية لازم رابط لوحده');
+  }
+  return { site: data.site, tagline: data.tagline || '', novels };
 }
 
 // بصمة قصيرة على الملفات الثابتة، بتتحط في الروابط عشان الكاش ما يقدمش نسخة قديمة
@@ -65,13 +100,17 @@ async function computeStamp() {
 
 // نص الرواية بيتساب زي ما المؤلف كتبه؛ الفحص هنا على نصوص الواجهة بس
 function assertClean(name, text, prose = []) {
-  const uiOnly = prose.reduce((acc, paragraph) => acc.split(esc(paragraph)).join(''), text);
+  const uiOnly = prose.reduce((acc, paragraph) => acc.split(paragraph).join(''), text);
   const easternDigits = uiOnly.match(/[\u0660-\u0669\u06F0-\u06F9]/g);
   if (easternDigits) {
     throw new Error(`${name}: فيه أرقام هندية في الواجهة (${easternDigits.slice(0, 5).join('')}) — المطلوب 0-9 بس`);
   }
   if (/https?:\/\//.test(text.replace(/https?:\/\/www\.w3\.org[^"' ]*/g, ''))) {
     throw new Error(`${name}: فيه رابط خارجي (http/https) — الموقع ممنوع يطلب حاجة من بره`);
+  }
+  const relative = text.match(/(?:href|src)="(?![\/#])[^"]*"/);
+  if (relative) {
+    throw new Error(`${name}: فيه رابط مش من جذر الموقع (${relative[0]}) — كل المسارات لازم تبدأ بـ /`);
   }
 }
 
@@ -83,34 +122,36 @@ async function writePage(relative, html, prose = []) {
   return { relative, bytes: Buffer.byteLength(html) };
 }
 
-async function copyPublic() {
-  await fs.cp(publicDir, dist, { recursive: true });
-}
-
 async function main() {
-  const { novel, chapters } = await loadContent();
+  const { site, tagline, novels } = await loadSite();
+  const model = { site, tagline, novels };
   const stamp = await computeStamp();
 
   await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(dist, { recursive: true });
-  await copyPublic();
+  await fs.cp(publicDir, dist, { recursive: true });
 
   const written = [];
-  written.push(await writePage('index.html', homePage({ novel, chapters, base: '', stamp })));
-  written.push(await writePage('chapters.html', chaptersPage({ novel, chapters, base: '', stamp })));
+  written.push(await writePage('index.html', libraryPage({ ...model, stamp })));
+  written.push(await writePage('404.html', notFoundPage({ site, stamp })));
 
-  for (const chapter of chapters) {
-    written.push(await writePage(
-      chapter.href,
-      readerPage({ novel, chapter, chapters, base: '../', stamp }),
-      chapter.paragraphs,
-    ));
+  for (const novel of novels) {
+    written.push(await writePage(`novel/${novel.slug}/index.html`, novelPage({ ...model, novel, stamp })));
+    written.push(await writePage(`novel/${novel.slug}/chapters/index.html`, chaptersPage({ ...model, novel, stamp })));
+    for (const chapter of novel.chapters) {
+      written.push(await writePage(
+        `novel/${novel.slug}/${chapter.number}/index.html`,
+        readerPage({ ...model, novel, chapter, stamp }),
+        chapter.paragraphs,
+      ));
+    }
   }
 
-  const totalWords = chapters.reduce((sum, c) => sum + c.words, 0);
-  console.log(`تم البناء: ${chapters.length} فصل، ${totalWords} كلمة`);
+  const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
+  const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
+  console.log(`تم البناء: ${novels.length} رواية، ${chapterTotal} فصل، ${wordTotal} كلمة`);
   for (const file of written) {
-    console.log(`  ${file.relative.padEnd(22)} ${String(file.bytes).padStart(7)} بايت`);
+    console.log(`  ${file.relative.padEnd(38)} ${String(file.bytes).padStart(7)} بايت`);
   }
   console.log(`  البصمة: ${stamp}`);
 }

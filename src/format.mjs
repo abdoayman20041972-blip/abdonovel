@@ -41,3 +41,18 @@ export function chapterLabel(number) {
 export function chapterTitle(chapter) {
   return chapter.title ? String(chapter.title).trim() : chapterLabel(chapter.number);
 }
+
+// «رواية واحدة» / «روايتين» / «3 روايات»
+export function novelCount(count) {
+  if (count === 1) return 'رواية واحدة';
+  if (count === 2) return 'روايتين';
+  return `${count} روايات`;
+}
+
+// «فصل واحد» / «فصلين» / «3 فصول»
+export function chapterCount(count) {
+  if (count === 1) return 'فصل واحد';
+  if (count === 2) return 'فصلين';
+  if (count <= 10) return `${count} فصول`;
+  return `${count} فصل`;
+}

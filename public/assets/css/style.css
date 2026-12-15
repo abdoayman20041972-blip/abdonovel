@@ -1,8 +1,9 @@
 /* ============================================================
-   سلمى — ستايل الموقع
+   Abdo Novel — ستايل الموقع
    1) الخطوط   2) الألوان   3) الأساس   4) عناصر مشتركة
    5) الهيدر والفوتر   6) الرئيسية   7) قايمة الفصول
    8) صفحة القارئ   9) لوحة الإعدادات   10) الموبايل
+   11) المكتبة (قايمة الروايات)
    ============================================================ */
 
 /* 1) الخطوط — مستضافة مع الموقع، مفيش طلب لأي سيرفر تاني */
@@ -756,4 +757,97 @@ input[type="range"]::-moz-range-thumb {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* 11) المكتبة — قايمة الروايات وكارت الرواية */
+.library-head {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: clamp(0.5rem, 2vw, 1.25rem) 1.6rem;
+}
+.library-head h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.2; }
+.library-lede { margin: 0; color: var(--ink-2); font-size: 1.02rem; }
+.library-count {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.novel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 46rem;
+}
+.novel-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 1.4rem);
+  padding: clamp(0.85rem, 2vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.novel-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.novel-card__cover { width: 92px; }
+.novel-card__body { display: grid; gap: 0.3rem; min-width: 0; }
+.novel-card__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.novel-card__excerpt { color: var(--ink-2); font-size: 0.98rem; }
+.novel-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+.novel-card__arrow { color: var(--ink-3); }
+.novel-card:hover .novel-card__arrow { color: var(--accent); }
+
+/* غلاف مصغّر لكارت الرواية: العنوان بس، من غير سطور صغيرة */
+.cover--thumb { box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.2); }
+.cover--thumb::after { inset: 5px; }
+.cover--thumb .cover__frame { gap: 0.35rem; padding: 0.5rem; }
+.cover--thumb .cover__kicker,
+.cover--thumb .cover__tagline { display: none; }
+.cover--thumb .cover__title { font-size: 1.02rem; line-height: 1.3; }
+.cover--thumb .cover__rule { width: 18px; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .novel-card { grid-template-columns: auto minmax(0, 1fr); }
+  .novel-card__cover { width: 74px; }
+  .novel-card__title { font-size: 1.08rem; }
+  .novel-card__excerpt { font-size: 0.92rem; }
+  .novel-card__arrow { display: none; }
 }

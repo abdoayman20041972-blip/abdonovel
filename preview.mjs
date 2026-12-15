@@ -30,6 +30,17 @@ function authorized(request) {
   return decoded === `${user}:${pass}`;
 }
 
+// أول ملف موجود من القايمة (Pages بيعمل نفس الحاجة: /x ← x/index.html)
+async function pick(candidates) {
+  for (const candidate of candidates) {
+    try {
+      const info = await fs.stat(candidate);
+      if (info.isFile()) return candidate;
+    } catch (error) { /* جرّب اللي بعده */ }
+  }
+  throw new Error('مش موجود');
+}
+
 const server = http.createServer(async (request, response) => {
   if (!authorized(request)) {
     response.writeHead(401, {
@@ -41,14 +52,17 @@ const server = http.createServer(async (request, response) => {
   }
 
   const url = new URL(request.url, `http://localhost:${port}`);
-  let file = path.join(root, decodeURIComponent(url.pathname));
-  if (url.pathname.endsWith('/')) file = path.join(file, 'index.html');
-  if (!file.startsWith(root)) {
+  const base = path.join(root, decodeURIComponent(url.pathname));
+  const candidates = url.pathname.endsWith('/')
+    ? [path.join(base, 'index.html')]
+    : [base, `${base}.html`, path.join(base, 'index.html')];
+  if (!base.startsWith(root)) {
     response.writeHead(403).end('ممنوع');
     return;
   }
 
   try {
+    const file = await pick(candidates);
     const data = await fs.readFile(file);
     response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     response.end(data);

@@ -2,9 +2,9 @@
 (function () {
   'use strict';
 
-  var SETTINGS_KEY = 'salma.reader.settings';
-  var POS_KEY = 'salma.reader.pos';
-  var THEME_KEY = 'salma.theme';
+  var SETTINGS_KEY = 'abdonovel.settings';
+  var RESUME_KEY = 'abdonovel.resume';
+  var THEME_KEY = 'abdonovel.theme';
 
   var DEFAULTS = { size: 20, lh: 1.95, width: 'normal', font: 'naskh', justify: 'off' };
 
@@ -24,6 +24,8 @@
   var restoreButton = document.getElementById('restore');
 
   var chapter = Number(body.dataset.chapter || 0);
+  var slug = body.dataset.slug || '';
+  var novelTitle = body.dataset.novel || '';
   var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]');
   var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]');
 
@@ -176,14 +178,16 @@
 
   function savePosition() {
     var payload = {
+      slug: slug,
+      title: novelTitle,
       chapter: chapter,
-      href: location.pathname.replace(/^\/+/, ''),
+      href: location.pathname,
       label: body.dataset.label || '',
       percent: lastPercent,
       y: Math.round(window.scrollY),
       updated: Date.now(),
     };
-    try { localStorage.setItem(POS_KEY, JSON.stringify(payload)); } catch (error) { /* التخزين مقفول */ }
+    try { localStorage.setItem(RESUME_KEY, JSON.stringify(payload)); } catch (error) { /* التخزين مقفول */ }
   }
 
   window.addEventListener('scroll', function () {
@@ -203,12 +207,12 @@
   /* ---------- «كمّل من حيث وقفت» ---------- */
 
   function readPosition() {
-    try { return JSON.parse(localStorage.getItem(POS_KEY) || 'null'); } catch (error) { return null; }
+    try { return JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (error) { return null; }
   }
 
   if (restoreButton) {
     var saved = readPosition();
-    var sameChapter = saved && saved.chapter === chapter;
+    var sameChapter = saved && saved.slug === slug && saved.chapter === chapter;
     var worthRestoring = sameChapter && saved.y > 200 && saved.percent >= 3 && saved.percent <= 97;
 
     if (worthRestoring) {
