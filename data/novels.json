@@ -927,6 +927,36 @@
           "title": "التواصل مستحيل",
           "date": "2026-12-15",
           "file": "deep-sea-embers/ch-025.json"
+        },
+        {
+          "number": 31,
+          "title": "بقية",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-031.json"
+        },
+        {
+          "number": 32,
+          "title": "فطور على الغائبة",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-032.json"
+        },
+        {
+          "number": 33,
+          "title": "سمك",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-033.json"
+        },
+        {
+          "number": 34,
+          "title": "حصاد",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-034.json"
+        },
+        {
+          "number": 35,
+          "title": "هادئ وطبيعي",
+          "date": "2026-12-15",
+          "file": "deep-sea-embers/ch-035.json"
         }
       ]
     },

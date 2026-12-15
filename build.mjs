@@ -31,8 +31,9 @@ async function loadChapters(entry) {
     const relative = path.join('novels', ref.file);
     const chapter = await readJson(path.join(dataDir, relative));
     const number = Number.isInteger(ref.number) ? ref.number : chapter.number;
-    if (!Number.isInteger(number) || number < 1) {
-      throw new Error(`${relative}: رقم الفصل لازم يكون رقم صحيح أكبر من صفر`);
+    // رقم 0 مسموح: بيمثل مقدمة الرواية
+    if (!Number.isInteger(number) || number < 0) {
+      throw new Error(`${relative}: رقم الفصل لازم يكون رقم صحيح مش سالب`);
     }
     if (!Array.isArray(chapter.paragraphs) || chapter.paragraphs.length === 0) {
       throw new Error(`${relative}: مفيش فقرات في الملف`);
