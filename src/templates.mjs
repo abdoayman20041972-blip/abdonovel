@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, chapterLabel, chapterTitle, novelCount, chapterCount } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabel, chapterTitle, novelCount, chapterCount } from './format.mjs';
 
 const ICONS = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
@@ -12,9 +12,38 @@ const ICONS = {
   next: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+  home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
+  updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
+  caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
 };
 
-function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp }) {
+// فهرس البحث: بيتحط في كل صفحة كـ JSON (مفيش أي طلب شبكة، والـ CSP مقفول على self)
+function searchIndex(novels) {
+  const rows = novels.map((novel) => ({
+    t: novel.title,
+    o: novel.originalTitle || '',
+    a: novel.author || '',
+    h: novel.href,
+    g: (novel.tags || []).join(' '),
+    c: novel.chapters.length,
+    k: novel.coverTheme ? `cover--${novel.coverTheme}` : '',
+  }));
+  return `<script type="application/json" id="search-index">${JSON.stringify(rows).replace(/</g, '\\u003c')}</script>`;
+}
+
+function searchOverlay() {
+  return `<div class="search" id="search" hidden>
+  <div class="search__bar">
+    <button class="icon-btn" type="button" data-search-close aria-label="اقفل البحث">${ICONS.close}</button>
+    <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="search__body" id="search-results"></div>
+  <p class="search__empty" id="search-empty" hidden>مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>
+</div>`;
+}
+
+function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [] }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -33,6 +62,8 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 </head>
 <body class="${bodyClass}"${bodyAttrs ? ' ' + bodyAttrs : ''}>
 ${main}
+${searchOverlay()}
+${searchIndex(novels)}
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>
@@ -53,22 +84,44 @@ function siteHead({ site, active }) {
   <a class="brand" href="/">${esc(site)}</a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('/', 'الروايات', 'library')}
-    <a href="/logout" class="nav-logout">خروج</a>
-    ${themeButton()}
+    ${link('/updates/', 'التحديثات', 'updates')}
   </nav>
+  <div class="site-head__end">
+    <button class="head-search" type="button" data-search-open aria-label="بحث">
+      ${ICONS.search}<span>بحث</span>
+    </button>
+    ${themeButton()}
+    <a href="/logout" class="nav-logout">خروج</a>
+  </div>
 </header>`;
+}
+
+// شريط سفلي للموبايل بس: التنقّل في متناول الإيد، والبحث على بعد ضغطة
+function bottomNav({ active }) {
+  const item = (href, label, icon, key, isButton = false) => {
+    const current = key === active ? ' aria-current="page"' : '';
+    return isButton
+      ? `<button type="button" class="bottom-nav__item" data-search-open>${icon}<span>${label}</span></button>`
+      : `<a class="bottom-nav__item" href="${href}"${current}>${icon}<span>${label}</span></a>`;
+  };
+  return `<nav class="bottom-nav" aria-label="تنقل سريع">
+  ${item('/', 'الروايات', ICONS.home, 'library')}
+  ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
+  ${item('', 'بحث', ICONS.search, 'search', true)}
+</nav>`;
 }
 
 function siteFoot({ site }) {
   return `<footer class="site-foot">
   <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
-  <p class="site-foot__links"><a href="/">كل الروايات</a></p>
+  <p class="site-foot__links"><a href="/">كل الروايات</a> <span aria-hidden="true">·</span> <a href="/updates/">آخر التحديثات</a></p>
 </footer>`;
 }
 
-function coverMarkup({ novel, thumb = false }) {
+function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
-  return `<div class="cover${theme}${thumb ? ' cover--thumb' : ''}" role="img" aria-label="غلاف رواية ${esc(novel.title)}">
+  const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
+  return `<div class="cover${theme}${variant}${mini ? ' cover--mini' : ''}" role="img" aria-label="غلاف رواية ${esc(novel.title)}">
       <span class="cover__spine" aria-hidden="true"></span>
       <span class="cover__frame" aria-hidden="true"></span>
       <div class="cover__inner">
@@ -81,19 +134,44 @@ function coverMarkup({ novel, thumb = false }) {
     </div>`;
 }
 
+// كارت المكتبة: غلاف + عنوان + سطر واحد. الوصف مش هنا عشان الشبكة تفضل مضغوطة
+// النبذة فيها فواصل سطور ورسايل نظام بين أقواس مربعة (زي [خطأ!]) —
+// بتتقري زي ما هي في الرواية: فقرة فقرة، ورسايل النظام بشكل مختلف.
+const SYS_LINE = /^\s*(\[[^\]]*\]\s*)+$/;
+
+function proseMarkup(text) {
+  const blocks = String(text || '')
+    .split(/\n{2,}/)
+    .map((block) => block.replace(/\s+$/, ''))
+    .filter((block) => block.trim());
+  return blocks.map((block) => {
+    const lines = block.split('\n');
+    const isSys = lines.every((line) => SYS_LINE.test(line));
+    const body = lines.map((line) => esc(line)).join('<br>');
+    return `<p class="${isSys ? 'prose__sys' : 'prose__text'}">${body}</p>`;
+  }).join('\n        ');
+}
+
+// على الكارت: سطرين بس، ومن غير رسايل النظام اللي في أول النبذة
+function cardExcerpt(novel) {
+  return String(novel.excerpt || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !SYS_LINE.test(line))
+    .join(' ')
+    .trim();
+}
+
 function novelCard({ novel }) {
   const meta = [chapterCount(novel.chapters.length)];
   if (novel.status) meta.push(novel.status);
-  return `<li>
+  const tags = (novel.tags || []).join(' ');
+  return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
-        <div class="novel-card__cover">${coverMarkup({ novel, thumb: true })}</div>
-        <div class="novel-card__body">
-          <span class="novel-card__title">${esc(novel.title)}</span>
-          ${novel.author ? `<span class="novel-card__author">${esc(novel.author)}</span>` : ''}
-          <span class="novel-card__excerpt">${esc(novel.excerpt)}</span>
-          <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span aria-hidden="true">·</span>')}</span>
-        </div>
-        <span class="novel-card__arrow" aria-hidden="true">${ICONS.arrow}</span>
+        <span class="novel-card__cover">${coverMarkup({ novel, card: true })}</span>
+        <span class="novel-card__title">${esc(novel.title)}</span>
+        <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
+        <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
       </a>
     </li>`;
 }
@@ -127,20 +205,47 @@ function metaLine({ novel }) {
       ? `${chapterCount(novel.chapters.length)} من ${novel.plannedChapters}`
       : chapterCount(novel.chapters.length),
     `آخر تحديث ${formatDate(novel.updated)}`,
+    `حوالي ${novel.words >= 1000 ? Math.round(novel.words / 1000) + ' ألف' : novel.words} كلمة`,
   ];
   if (novel.status) parts.push(novel.status);
   return `<p class="meta">${parts.map((part) => `<span>${esc(part)}</span>`).join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
 }
 
+// فلاتر الأنواع: بتتبني من تاجات الروايات نفسها، فمفيش قايمة يدوية بتقدم
+function tagFilters(novels) {
+  const counts = new Map();
+  for (const novel of novels) {
+    for (const tag of novel.tags || []) counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+  if (counts.size === 0) return '';
+  const tags = [...counts.keys()];
+  return `<div class="chip-row" id="tag-filters" role="group" aria-label="فلترة بالنوع">
+      <button class="chip" type="button" data-tag="" aria-pressed="true">الكل</button>
+      ${tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('\n      ')}
+    </div>`;
+}
+
+function sortControl() {
+  return `<label class="sort">
+      <span class="sort__label">ترتيب</span>
+      <select class="sort__select" id="sort">
+        <option value="updated">الأحدث تحديثًا</option>
+        <option value="alpha">أبجدي</option>
+        <option value="longest">الأطول</option>
+      </select>
+      ${ICONS.caret}
+    </label>`;
+}
+
 export function libraryPage({ site, tagline, novels, stamp }) {
   const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
-    ? `<ol class="novel-list">
+    ? `<ol class="novel-grid" id="novel-grid">
     ${novels.map((novel) => novelCard({ novel })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
   const count = novels.length
-    ? `<p class="library-count">${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}</p>`
+    ? `${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}`
     : '';
 
   const main = `${siteHead({ site, active: 'library' })}
@@ -148,23 +253,92 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   <section class="library-head">
     <h1>الروايات</h1>
     <p class="library-lede">${esc(tagline)}.</p>
-    ${count}
+    ${count ? `<p class="library-count">${count}</p>` : ''}
   </section>
 
   ${resumeCard({ scope: '' })}
 
+  ${novels.length ? `<div class="toolbar">
+    ${tagFilters(novels)}
+    <div class="toolbar__row">
+      ${sortControl()}
+      <span class="toolbar__count" id="list-count">${esc(novelCount(novels.length))}</span>
+    </div>
+  </div>` : ''}
+
   ${list}
+  <p class="empty" id="list-empty" hidden>مفيش روايات بالنوع ده لسه.</p>
 </main>
-${siteFoot({ site })}`;
+${siteFoot({ site })}
+${bottomNav({ active: 'library' })}`;
 
   return shell({
     title: `${site} — ${tagline}`,
     description: `${site}: ${tagline}.`,
-    bodyClass: 'page-library', main, scripts: ['site.js'], stamp,
+    bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
   });
 }
 
-export function novelPage({ site, novel, stamp }) {
+// كل الفصول في قايمة واحدة مرتّبة بالأحدث، مجموعة باليوم
+function latestChapters(novels) {
+  const rows = [];
+  for (const novel of novels) {
+    for (const chapter of novel.chapters) {
+      rows.push({ novel, chapter, date: chapter.date || novel.updated || '' });
+    }
+  }
+  rows.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.novel.slug !== b.novel.slug) return a.novel.slug < b.novel.slug ? -1 : 1;
+    return b.chapter.number - a.chapter.number;
+  });
+  return rows;
+}
+
+export function updatesPage({ site, novels, today, stamp }) {
+  const rows = latestChapters(novels);
+  const groups = [];
+  for (const row of rows) {
+    const last = groups[groups.length - 1];
+    if (last && last.date === row.date) last.rows.push(row);
+    else groups.push({ date: row.date, rows: [row] });
+  }
+
+  const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
+    <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
+    <ol class="update-list">
+      ${group.rows.map(({ novel, chapter, date }) => `<li>
+        <a class="update-row" href="${chapter.href}">
+          <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
+          <span class="update-row__body">
+            <span class="update-row__novel">${esc(novel.title)}</span>
+            <span class="update-row__chapter">${esc(chapterLabel(chapter.number))} — ${esc(chapterTitle(chapter))}</span>
+          </span>
+        </a>
+      </li>`).join('\n      ')}
+    </ol>
+  </section>`).join('\n  ');
+
+  const main = `${siteHead({ site, active: 'updates' })}
+<main class="wrap wrap--updates">
+  <section class="library-head">
+    <h1>آخر التحديثات</h1>
+    <p class="library-lede">آخر الفصول اللي نزلت، الأحدث الأول.</p>
+    <p class="library-count">${esc(chapterCount(rows.length))}</p>
+  </section>
+  ${rows.length ? body : '<div class="empty"><p>مفيش فصول نزلت لسه.</p></div>'}
+</main>
+${siteFoot({ site })}
+${bottomNav({ active: 'updates' })}`;
+
+  return shell({
+    title: `آخر التحديثات — ${site}`,
+    description: 'آخر الفصول اللي نزلت على الموقع.',
+    bodyClass: 'page-updates', main, scripts: ['site.js'], stamp, novels,
+  });
+}
+
+export function novelPage({ site, novels, novel, stamp }) {
   const first = novel.chapters[0];
   const shown = novel.chapters.slice(0, 5);
   const more = novel.chapters.length > shown.length;
@@ -176,11 +350,13 @@ export function novelPage({ site, novel, stamp }) {
   <section class="hero">
     <div class="hero__cover">${coverMarkup({ novel })}</div>
     <div class="hero__body">
-      <h1 class="hero__title">${esc(novel.title)}</h1>
+      <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
+      ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
       ${novel.author ? `<p class="hero__author">${esc(novel.author)}</p>` : ''}
-      <p class="hero__lede">${esc(novel.description)}</p>
+      <div class="hero__lede">${proseMarkup(novel.description)}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} — <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${metaLine({ novel })}
+      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="actions">
         ${first ? `<a class="btn btn--primary" href="${first.href}">ابدأ القراءة</a>` : ''}
         <a class="btn" href="${novel.chaptersHref}">الفصول</a>
@@ -201,16 +377,17 @@ export function novelPage({ site, novel, stamp }) {
     ${more ? `<p class="page-note"><a href="${novel.chaptersHref}">كل الفصول</a></p>` : ''}
   </section>
 </main>
-${siteFoot({ site })}`;
+${siteFoot({ site })}
+${bottomNav({ active: 'library' })}`;
 
   return shell({
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
-    bodyClass: 'page-novel', main, scripts: ['site.js'], stamp,
+    bodyClass: 'page-novel', main, scripts: ['site.js'], stamp, novels,
   });
 }
 
-export function notFoundPage({ site, stamp }) {
+export function notFoundPage({ site, novels = [], stamp }) {
   const main = `${siteHead({ site, active: '' })}
 <main class="wrap wrap--narrow">
   <header class="page-head">
@@ -226,11 +403,11 @@ ${siteFoot({ site })}`;
   return shell({
     title: `مش موجودة — ${site}`,
     description: 'الصفحة مش موجودة.',
-    bodyClass: 'page-404', main, stamp,
+    bodyClass: 'page-404', main, stamp, novels,
   });
 }
 
-export function chaptersPage({ site, novel, stamp }) {
+export function chaptersPage({ site, novels, novel, stamp }) {
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap wrap--narrow">
   <a class="back-link" href="${novel.href}">${ICONS.prev}<span>${esc(novel.title)}</span></a>
@@ -245,12 +422,13 @@ export function chaptersPage({ site, novel, stamp }) {
     ? `${esc(chapterCount(novel.chapters.length))} من ${novel.plannedChapters}. الباقي بينزل هنا أول ما يخلص.`
     : `${esc(chapterCount(novel.chapters.length))}. الباقي بينزل هنا أول ما يخلص.`}</p>
 </main>
-${siteFoot({ site })}`;
+${siteFoot({ site })}
+${bottomNav({ active: 'library' })}`;
 
   return shell({
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
-    bodyClass: 'page-chapters', main, scripts: ['site.js'], stamp,
+    bodyClass: 'page-chapters', main, scripts: ['site.js'], stamp, novels,
   });
 }
 
@@ -293,6 +471,7 @@ function readerPanel() {
       <div class="chips" id="theme-chips">
         <button type="button" data-theme="light">نهاري</button>
         <button type="button" data-theme="dark">ليلي</button>
+        <button type="button" data-theme="sepia">سيبيا</button>
       </div>
     </div>
     <div class="field">
@@ -308,7 +487,30 @@ function readerPanel() {
 </aside>`;
 }
 
-export function readerPage({ site, novel, chapter, stamp }) {
+// فهرس الفصول: شيت من تحت بيوصلك لأي فصل من غير ما تسيب القارئ
+function chapterSheet({ novel, chapter }) {
+  return `<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-sheet-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <span class="sheet__grip" aria-hidden="true"></span>
+    <div class="sheet__head">
+      <h2 id="sheet-title">كل الفصول</h2>
+      <span class="sheet__count">${esc(chapterCount(novel.chapters.length))}</span>
+      <button class="icon-btn" type="button" id="sheet-close" aria-label="اقفل فهرس الفصول">${ICONS.close}</button>
+    </div>
+    <div class="sheet__list" id="sheet-list">
+      ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
+        <span class="sheet__num">${item.number}</span>
+        <span class="sheet__title">${esc(chapterTitle(item))}</span>
+        <span class="sheet__min">${item.minutes} د</span>
+      </a>`).join('\n      ')}
+    </div>
+    <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
+  </div>
+</div>`;
+}
+
+export function readerPage({ site, novels, novel, chapter, stamp }) {
   const index = novel.chapters.findIndex((c) => c.number === chapter.number);
   const prev = index > 0 ? novel.chapters[index - 1] : null;
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
@@ -329,10 +531,11 @@ export function readerPage({ site, novel, chapter, stamp }) {
 
   const main = `<header class="reader-bar">
   <div class="reader-bar__side">
-    <a class="icon-btn" href="${novel.chaptersHref}" aria-label="كل الفصول">${ICONS.list}</a>
+    <button class="icon-btn" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}</button>
   </div>
   <div class="reader-bar__mid">
     <span class="reader-bar__title">${esc(novel.title)}</span>
+    <span class="reader-bar__chapter">${esc(label)}</span>
     <span class="reader-bar__pct" id="pct" aria-hidden="true">0%</span>
   </div>
   <div class="reader-bar__side reader-bar__side--end">
@@ -360,6 +563,7 @@ export function readerPage({ site, novel, chapter, stamp }) {
   </nav>
 </main>
 <button class="restore" type="button" id="restore" hidden>كمّل من حيث وقفت</button>
+${chapterSheet({ novel, chapter })}
 ${readerPanel()}`;
 
   return shell({
@@ -370,5 +574,6 @@ ${readerPanel()}`;
     main,
     scripts: ['reader.js'],
     stamp,
+    novels,
   });
 }

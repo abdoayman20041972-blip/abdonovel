@@ -23,6 +23,29 @@ export function formatDate(iso) {
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
 
+// «15 ديسمبر» — من غير السنة، للقوايم اللي جنبها تاريخ واضح
+export function monthDay(iso) {
+  const [, month, day] = String(iso).split('-').map(Number);
+  if (!month || !day) return '';
+  return `${day} ${MONTHS[month - 1]}`;
+}
+
+// فرق الأيام بين تاريخين مكتوبين YYYY-MM-DD
+export function dayGap(laterIso, earlierIso) {
+  const later = Date.parse(`${laterIso}T00:00:00Z`);
+  const earlier = Date.parse(`${earlierIso}T00:00:00Z`);
+  if (Number.isNaN(later) || Number.isNaN(earlier)) return null;
+  return Math.round((later - earlier) / 86400000);
+}
+
+// عنوان يوم في قايمة التحديثات: «النهاردة» / «امبارح» / «14 ديسمبر»
+export function dayLabel(iso, todayIso) {
+  const gap = dayGap(todayIso, iso);
+  if (gap === 0) return 'النهاردة';
+  if (gap === 1) return 'امبارح';
+  return formatDate(iso);
+}
+
 export function countWords(text) {
   const trimmed = String(text || '').trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;

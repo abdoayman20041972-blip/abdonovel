@@ -22,6 +22,11 @@
   var lhOut = document.getElementById('lh-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
+  var sheet = document.getElementById('sheet');
+  var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
+  var sheetOpen = document.getElementById('sheet-open');
+  var sheetClose = document.getElementById('sheet-close');
+  var sheetList = document.getElementById('sheet-list');
 
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
@@ -59,7 +64,7 @@
     pressOnly('width-chips', 'data-width', next.width);
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('justify-chips', 'data-justify', next.justify);
-    pressOnly('theme-chips', 'data-theme', root.dataset.theme === 'dark' ? 'dark' : 'light');
+    pressOnly('theme-chips', 'data-theme', root.dataset.theme || 'light');
   }
 
   function pressOnly(containerId, attribute, value) {
@@ -152,6 +157,40 @@
     closePanel();
   });
 
+  /* ---------- فهرس الفصول ---------- */
+
+  function openSheet() {
+    if (!sheet || !sheetPanel) return;
+    sheet.hidden = false;
+    sheetPanel.setAttribute('aria-hidden', 'false');
+    body.classList.add('sheet-open');
+    if (sheetOpen) sheetOpen.setAttribute('aria-expanded', 'true');
+    var current = sheet.querySelector('.sheet__row[aria-current="page"]');
+    if (current && sheetList) {
+      sheetList.scrollTop = Math.max(0, current.offsetTop - sheetList.clientHeight / 2);
+    }
+    if (sheetClose) sheetClose.focus();
+  }
+
+  function closeSheet() {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    sheetPanel.setAttribute('aria-hidden', 'true');
+    body.classList.remove('sheet-open');
+    if (sheetOpen) {
+      sheetOpen.setAttribute('aria-expanded', 'false');
+      sheetOpen.focus();
+    }
+  }
+
+  if (sheetOpen) sheetOpen.addEventListener('click', openSheet);
+  if (sheetClose) sheetClose.addEventListener('click', closeSheet);
+  if (sheet) {
+    sheet.querySelectorAll('[data-sheet-close]').forEach(function (node) {
+      node.addEventListener('click', closeSheet);
+    });
+  }
+
   /* ---------- شريط التقدّم وحفظ الموضع ---------- */
 
   var lastPercent = 0;
@@ -230,6 +269,10 @@
   /* ---------- الكيبورد ---------- */
 
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && sheet && !sheet.hidden) {
+      closeSheet();
+      return;
+    }
     if (event.key === 'Escape' && body.classList.contains('panel-open')) {
       closePanel();
       return;

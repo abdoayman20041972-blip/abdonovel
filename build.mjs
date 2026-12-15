@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, novelPage, chaptersPage, readerPage, notFoundPage } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -69,6 +69,14 @@ async function loadSite() {
     throw new Error('data/novels.json: لازم site و novels');
   }
 
+  // الأنواع (chips) في ملف لوحده عشان داتا المحتوى تفضل زي ما هي
+  let tagMap = {};
+  try {
+    tagMap = await readJson(path.join(dataDir, 'tags.json'));
+  } catch (error) {
+    tagMap = {};
+  }
+
   const novels = [];
   for (const entry of data.novels) {
     assertSlug(entry.slug);
@@ -82,6 +90,7 @@ async function loadSite() {
     const chapters = await loadChapters(entry);
     novels.push({
       ...entry,
+      tags: Array.isArray(tagMap[entry.slug]) ? tagMap[entry.slug] : [],
       chapters,
       href: `/novel/${entry.slug}/`,
       chaptersHref: `/novel/${entry.slug}/chapters/`,
@@ -148,11 +157,17 @@ async function main() {
   await fs.cp(publicDir, dist, { recursive: true });
 
   const written = [];
+  const today = new Date().toISOString().slice(0, 10);
+
   written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
-  written.push(await writePage('404.html', notFoundPage({ site, stamp })));
+  written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
+  written.push(await writePage('404.html', notFoundPage({ ...model, stamp })));
 
   for (const novel of novels) {
-    written.push(await writePage(`novel/${novel.slug}/index.html`, novelPage({ ...model, novel, stamp }), [], allowedUrls));
+    const prose = String(novel.description || '').split('\n')
+      .concat(String(novel.excerpt || '').split('\n'))
+      .filter((line) => line.trim());
+    written.push(await writePage(`novel/${novel.slug}/index.html`, novelPage({ ...model, novel, stamp }), prose, allowedUrls));
     written.push(await writePage(`novel/${novel.slug}/chapters/index.html`, chaptersPage({ ...model, novel, stamp })));
     for (const chapter of novel.chapters) {
       written.push(await writePage(
