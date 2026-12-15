@@ -295,61 +295,125 @@ svg { display: block; }
 .cover {
   position: relative;
   aspect-ratio: 2 / 3;
-  border-radius: 5px;
+  border-radius: 6px;
   overflow: hidden;
-  background: radial-gradient(120% 72% at 50% 6%, #3b3029 0%, #241d19 46%, #16110e 100%);
-  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.22);
   display: grid;
   place-items: center;
+  background:
+    radial-gradient(120% 68% at 50% 2%, #4b392c 0%, #2c211a 42%, #18120f 76%, #0f0b09 100%);
+  box-shadow:
+    0 28px 54px -30px rgba(0, 0, 0, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(226, 199, 160, 0.07);
 }
+/* إحساس الورق: خطوط رأسية خفيفة جدًا */
 .cover::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(226, 199, 160, 0.16) 1px, transparent 1px);
-  background-size: 13px 13px;
-  opacity: 0.55;
-  -webkit-mask-image: radial-gradient(78% 62% at 50% 38%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(78% 62% at 50% 38%, #000 0%, transparent 78%);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px);
+  pointer-events: none;
 }
+/* فينييت بيغمّق الأطراف */
 .cover::after {
   content: "";
   position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(226, 199, 160, 0.26);
-  border-radius: 2px;
+  inset: 0;
+  background: radial-gradient(88% 66% at 50% 40%, transparent 38%, rgba(0, 0, 0, 0.46) 100%);
   pointer-events: none;
 }
+/* كعب الكتاب على اليمين (RTL) */
+.cover__spine {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 9%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 58%, rgba(226, 199, 160, 0.1));
+  box-shadow: -1px 0 0 rgba(226, 199, 160, 0.14);
+}
+/* إطار مزدوج */
 .cover__frame {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(226, 199, 160, 0.3);
+  border-radius: 2px;
+}
+.cover__frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(226, 199, 160, 0.13);
+}
+.cover__inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   justify-items: center;
-  gap: 0.55rem;
-  padding: 1rem;
-  color: #e7d6b8;
+  gap: 0.75rem;
+  padding: 1.2rem 1.1rem;
   text-align: center;
+  color: #ecdcc0;
 }
 .cover__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: rgba(231, 214, 184, 0.6);
+}
+.cover__kicker::before,
+.cover__kicker::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: rgba(231, 214, 184, 0.34);
 }
 .cover__title {
   font-family: var(--font-ui);
   font-weight: 700;
-  font-size: clamp(2.1rem, 8vw, 3rem);
-  line-height: 1;
+  font-size: clamp(2.1rem, 7.4vw, 3.2rem);
+  line-height: 1.06;
+  color: #f1e3ca;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.5);
 }
-.cover__rule {
-  width: 34px;
+.cover__orn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cover__orn::before,
+.cover__orn::after {
+  content: "";
+  width: 28px;
   height: 1px;
-  background: rgba(231, 214, 184, 0.45);
+}
+.cover__orn::before { background: linear-gradient(90deg, transparent, rgba(231, 214, 184, 0.55)); }
+.cover__orn::after { background: linear-gradient(270deg, transparent, rgba(231, 214, 184, 0.55)); }
+.cover__orn i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: rgba(231, 214, 184, 0.72);
 }
 .cover__tagline {
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: rgba(231, 214, 184, 0.7);
+  font-size: 0.84rem;
+  color: rgba(231, 214, 184, 0.72);
+}
+/* اسم الدار في آخر الغلاف، زي مطبوعات الكتب */
+.cover__mark {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 8.5%;
+  text-align: center;
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(231, 214, 184, 0.42);
+  text-transform: uppercase;
 }
 
 .kicker {
@@ -822,34 +886,22 @@ input[type="range"]::-moz-range-thumb {
 .novel-card__arrow { color: var(--ink-3); }
 .novel-card:hover .novel-card__arrow { color: var(--accent); }
 
-/* غلاف مصغّر لكارت الرواية: العنوان بس، من غير سطور صغيرة */
-.cover--thumb { box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.2); }
-.cover--thumb::after { inset: 5px; }
-.cover--thumb .cover__frame { gap: 0.35rem; padding: 0.5rem; }
+/* غلاف مصغّر لكارت الرواية: العنوان والزخرفة بس */
+.cover--thumb {
+  border-radius: 4px;
+  box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+.cover--thumb .cover__spine { width: 10%; }
+.cover--thumb .cover__frame { inset: 6%; }
+.cover--thumb .cover__frame::after { inset: 3px; }
+.cover--thumb .cover__inner { gap: 0.32rem; padding: 0.5rem; }
 .cover--thumb .cover__kicker,
-.cover--thumb .cover__tagline { display: none; }
-.cover--thumb .cover__title { font-size: 1.02rem; line-height: 1.3; }
-.cover--thumb .cover__rule { width: 18px; }
-
-/* فاصل مشهد جوه الفصل: خط قصير في النص، مش نص من المؤلف */
-.scene-break {
-  width: 72px;
-  height: 1px;
-  margin: 2em auto;
-  background: var(--line);
-}
-
-.empty {
-  max-width: 46rem;
-  padding: 2.2rem 1.2rem;
-  border: 1px dashed var(--line);
-  border-radius: 16px;
-  text-align: center;
-  color: var(--ink-3);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-}
-.empty p { margin: 0; }
+.cover--thumb .cover__tagline,
+.cover--thumb .cover__mark { display: none; }
+.cover--thumb .cover__title { font-size: 1.02rem; line-height: 1.24; }
+.cover--thumb .cover__orn::before,
+.cover--thumb .cover__orn::after { width: 12px; }
+.cover--thumb .cover__orn i { width: 4px; height: 4px; }
 
 .back-link {
   display: inline-flex;

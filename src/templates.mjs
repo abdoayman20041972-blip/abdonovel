@@ -68,12 +68,15 @@ function siteFoot({ site }) {
 
 function coverMarkup({ novel, thumb = false }) {
   return `<div class="cover${thumb ? ' cover--thumb' : ''}" role="img" aria-label="غلاف رواية ${esc(novel.title)}">
-      <div class="cover__frame">
+      <span class="cover__spine" aria-hidden="true"></span>
+      <span class="cover__frame" aria-hidden="true"></span>
+      <div class="cover__inner">
         <span class="cover__kicker">${esc(novel.kicker)}</span>
         <span class="cover__title">${esc(novel.title)}</span>
-        <span class="cover__rule" aria-hidden="true"></span>
+        <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>
+      <span class="cover__mark" aria-hidden="true">Abdo Novel</span>
     </div>`;
 }
 
