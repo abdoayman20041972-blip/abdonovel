@@ -174,7 +174,6 @@ export function novelPage({ site, novel, stamp }) {
   <section class="hero">
     <div class="hero__cover">${coverMarkup({ novel })}</div>
     <div class="hero__body">
-      <p class="kicker">${esc(novel.tagline)}</p>
       <h1 class="hero__title">${esc(novel.title)}</h1>
       <p class="hero__lede">${esc(novel.description)}</p>
       ${metaLine({ novel })}
