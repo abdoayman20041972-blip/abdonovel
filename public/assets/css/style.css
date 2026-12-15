@@ -2339,7 +2339,11 @@ button, input, select, textarea, a { font: inherit; }
 .rbar__btn svg { width: 20px; height: 20px; }
 
 /* ===== الاسم الكامل للرواية على الغلاف وفي القوايم ===== */
-.cover__title--long { font-size: clamp(0.95rem, 9.5cqw, 2.2rem); }
+.cover__title--long {
+  font-size: clamp(0.85rem, 8cqw, 1.9rem);
+  -webkit-line-clamp: 4;
+  line-height: 1.2;
+}
 .update-row__novel {
   white-space: normal;
   display: -webkit-box;
