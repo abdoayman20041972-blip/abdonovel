@@ -477,8 +477,8 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 
   ${list}
   <div class="empty" id="list-empty" hidden>
-    <p class="empty__title">لا توجد روايات في هذا النوع بعد</p>
-    <p class="empty__hint">هذا النوع فارغ حتى الآن. جرّب نوعًا آخر، أو تصفّح المكتبة كلها.</p>
+    <p class="empty__title">مفيش روايات في النوع ده لسه</p>
+    <p class="empty__hint">النوع ده فاضي لسه. جرّب نوع تاني، أو اتفرج على المكتبة كلها.</p>
     <button class="btn btn--sm" type="button" id="list-empty-reset">تصفّح كل الروايات</button>
   </div>
 </main>
@@ -541,7 +541,7 @@ export function updatesPage({ site, novels, today, stamp }) {
     <p class="library-lede">آخر الفصول المنشورة، الأحدث أولًا.</p>
     <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
-  ${rows.length ? body : '<div class="empty"><p>لم تُنشر فصول بعد.</p></div>'}
+  ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'updates' })}`;
@@ -633,7 +633,7 @@ export function notFoundPage({ site, novels = [], stamp }) {
 <main class="wrap wrap--narrow">
   <header class="page-head">
     <h1>هذه الصفحة غير موجودة</h1>
-    <p class="page-note">قد يكون الرابط قديمًا، أو فيه خطأ مطبعي.</p>
+    <p class="page-note">يمكن الرابط قديم، أو فيه غلطة في الكتابة.</p>
   </header>
   <div class="actions">
     <a class="btn btn--primary" href="/">كل الروايات</a>
@@ -644,7 +644,7 @@ ${bottomNav({ active: '' })}`;
 
   return shell({
     title: `غير موجودة — ${site}`,
-    description: 'هذه الصفحة غير موجودة.',
+    description: 'الصفحة دي مش موجودة.',
     bodyClass: 'page-404', main, stamp, novels,
     siteName: site,
   });
@@ -709,8 +709,8 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   </ol>
   ${similarBlock({ novel, novels })}
   <p class="page-note">${novel.plannedChapters
-    ? `من ${novel.plannedChapters}. الباقي يُنشر هنا عند اكتماله.`
-    : 'الباقي يُنشر هنا عند اكتماله.'}</p>
+    ? `من ${novel.plannedChapters}. الباقي هينزل هنا أول ما يخلص.`
+    : 'الباقي هينزل هنا أول ما يخلص.'}</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;

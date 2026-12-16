@@ -272,7 +272,7 @@
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(data.url).then(function () { done('تم نسخ الرابط'); }, function () { done('تعذّر النسخ'); });
+        navigator.clipboard.writeText(data.url).then(function () { done('الرابط اتنسخ'); }, function () { done('تعذّر النسخ'); });
       } else {
         done('تعذّر النسخ');
       }

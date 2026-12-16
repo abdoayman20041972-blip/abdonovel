@@ -319,7 +319,7 @@
         window.location.href = row.getAttribute('href');
       } else {
         jump.value = '';
-        jump.placeholder = 'هذا الفصل غير موجود';
+        jump.placeholder = 'الفصل ده مش موجود';
       }
     });
   }
