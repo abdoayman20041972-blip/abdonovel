@@ -305,7 +305,6 @@ function chapterRow(chapter) {
         <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
-          <span class="chapter-row__sub">${chapter.minutes} دقائق قراءة</span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
@@ -803,7 +802,6 @@ function chapterSheet({ novel, chapter }) {
       ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}" data-num="${chapterDisplay(item)}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
         <span class="sheet__num">${chapterDisplay(item)}</span>
         <span class="sheet__title">${esc(chapterTitle(item))}</span>
-        <span class="sheet__min">${item.minutes} دقائق</span>
       </a>`).join('\n      ')}
     </div>
     <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
@@ -817,17 +815,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
 
-  // آخر الفصل: زرين نصيين بعرض الشاشة — «السابق» يمين و«التالي» يسار
-  const navBtn = (target, dir) => {
-    const word = dir === 'prev' ? 'السابق' : 'التالي';
-    const empty = dir === 'prev' ? 'هذا أول فصل' : 'لم يُنشر بعد';
-    const cls = `chapter-nav__btn chapter-nav__btn--${dir}`;
-    return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}"><small>${word}</small><strong>${esc(chapterTitle(target))}</strong></a>`
-      : `<span class="${cls} is-disabled" aria-disabled="true"><small>${word}</small><strong>${empty}</strong></span>`;
-  };
-
-  // صف التنقل: سهم السابق يمين، زر كل الفصول في النص، سهم التالي شمال
+  // سهم التنقل: أزرار الأطراف في الشريطين (فوق وتحت)
   const barNav = (target, dir) => {
     const isPrev = dir === 'prev';
     const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
@@ -838,19 +826,20 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
   };
 
+  // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
+  const navRow = `<div class="rbar__nav">
+    ${barNav(next, 'next')}
+    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
+    ${barNav(prev, 'prev')}
+  </div>`;
+
   const main = `<header class="reader-bar rbar">
   <div class="rbar__meta">
     <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
     <span>${chapter.words} كلمة</span>
-    <span class="rbar__dot" aria-hidden="true">·</span>
-    <span>${chapter.minutes} دقائق</span>
   </div>
-  <div class="rbar__nav">
-    ${barNav(prev, 'prev')}
-    <button class="rbar__btn rbar__btn--list" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
-    ${barNav(next, 'next')}
-  </div>
+  ${navRow}
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
@@ -859,7 +848,6 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     <header class="chapter-head">
       <p class="chapter-head__kicker">${esc(label)}</p>
       ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
-      <p class="chapter-head__meta">${chapter.minutes} دقائق قراءة</p>
     </header>
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
@@ -867,13 +855,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
-  <nav class="chapter-nav" aria-label="تنقل بين الفصول">
-    ${navBtn(prev, 'prev')}
-    ${navBtn(next, 'next')}
-  </nav>
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
-  <a class="chapter-nav__all" href="${novel.chaptersHref}">كل الفصول</a>
 </main>
+<nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
+  ${navRow}
+</nav>
 <button class="restore" type="button" id="restore" hidden>أكمل من حيث توقفت</button>
 ${chapterSheet({ novel, chapter })}
 ${readerPanel({ prev, next })}`;

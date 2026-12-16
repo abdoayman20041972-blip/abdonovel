@@ -41,7 +41,7 @@
   var offlineNote = document.getElementById('offline-note');
   var sheet = document.getElementById('sheet');
   var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
-  var sheetOpen = document.getElementById('sheet-open');
+  var sheetOpens = document.querySelectorAll('[data-sheet-open]');
   var sheetClose = document.getElementById('sheet-close');
   var sheetList = document.getElementById('sheet-list');
   var picoChapters = document.getElementById('pico-chapters');
@@ -50,8 +50,8 @@
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
   var novelTitle = body.dataset.novel || '';
-  var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]') || document.querySelector('.chapter-nav [rel="next"]');
-  var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]') || document.querySelector('.chapter-nav [rel="prev"]');
+  var nextLink = document.querySelector('.rbar__nav [rel="next"]');
+  var prevLink = document.querySelector('.rbar__nav [rel="prev"]');
 
   var settings = readSettings();
   applySettings(settings);
@@ -304,7 +304,7 @@
     sheet.hidden = false;
     sheetPanel.setAttribute('aria-hidden', 'false');
     body.classList.add('sheet-open');
-    if (sheetOpen) sheetOpen.setAttribute('aria-expanded', 'true');
+    sheetOpens.forEach(function (node) { node.setAttribute('aria-expanded', 'true'); });
     var current = sheet.querySelector('.sheet__row[aria-current="page"]');
     if (current && sheetList) {
       sheetList.scrollTop = Math.max(0, current.offsetTop - sheetList.clientHeight / 2);
@@ -317,13 +317,10 @@
     sheet.hidden = true;
     sheetPanel.setAttribute('aria-hidden', 'true');
     body.classList.remove('sheet-open');
-    if (sheetOpen) {
-      sheetOpen.setAttribute('aria-expanded', 'false');
-      sheetOpen.focus();
-    }
+    sheetOpens.forEach(function (node) { node.setAttribute('aria-expanded', 'false'); });
   }
 
-  if (sheetOpen) sheetOpen.addEventListener('click', openSheet);
+  sheetOpens.forEach(function (node) { node.addEventListener('click', openSheet); });
   if (picoChapters) picoChapters.addEventListener('click', openSheet);
   if (sheetClose) sheetClose.addEventListener('click', closeSheet);
   if (sheet) {
@@ -797,10 +794,10 @@
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-    // في العربي «التالي» على الشمال: السهم الشمال يكمّل، واليمين يرجع
-    if (event.key === 'ArrowLeft' && nextLink) {
+    // «التالي» بقى على اليمين: السهم اليمين يكمّل، والشمال يرجع
+    if (event.key === 'ArrowRight' && nextLink) {
       location.href = nextLink.href;
-    } else if (event.key === 'ArrowRight' && prevLink) {
+    } else if (event.key === 'ArrowLeft' && prevLink) {
       location.href = prevLink.href;
     }
   });

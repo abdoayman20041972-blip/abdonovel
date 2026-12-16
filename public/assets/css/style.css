@@ -2832,3 +2832,36 @@ button, input, select, textarea, a { font: inherit; }
   pointer-events: none;
 }
 .toast.is-on { opacity: 1; transform: none; }
+
+/* ============================================================
+   14) شريطا التنقل في القارئ: واحد ثابت فوق وواحد ثابت تحت، بنفس الشكل
+   [التالي] [زر الفصل N] [السابق] — التالي على اليمين، والسابق على الشمال
+   ============================================================ */
+.rbar__nav { justify-content: center; gap: 6px; padding-inline: 6px; }
+.rbar__btn { flex: 0 0 auto; }
+.rbar__btn--list { flex: 0 1 auto; min-width: 0; max-width: 52%; }
+.rbar__btn--list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rbar--bottom {
+  position: fixed;
+  inset-inline: 0;
+  top: auto;
+  bottom: 0;
+  z-index: 55;
+  padding: 6px 14px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--paper);
+  box-shadow: 0 -10px 24px -22px rgba(0, 0, 0, 0.5);
+}
+.rbar--bottom .rbar__nav { margin-top: 0; }
+/* مساحة تحت النص بقيمة الشريط السفلي عشان ما يغطيش آخر سطر */
+.prose { padding-bottom: 118px; }
+.reader-main { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+.to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.restore { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+.offline-note { margin-bottom: 0.9rem; }
