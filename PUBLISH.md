@@ -81,7 +81,17 @@ curl -s -H "Authorization: Bearer $TOK" \
 ```
 لازم تشوف `<sha> completed/success`. Actions بتاخد عادة 60–120 ثانية.
 
-تحقق لايف (الموقع محمي بباسورد؛ الباسورد في الفولت: `/home/sandbox/.vault/salma-site-salma-7dt-pages-dev-4f0cec/password`):
+**الفحص اللي بيمسك «اللايف متأخر عن الريبو»** (حصل فعلًا: اللايف سبق الريبو بكوميتين ومحدش لاحظ). كل صفحة بتحمل `data-commit` (بصمة الكوميت وقت البناء) و`data-stamp` (بصمة الأصول):
+
+```bash
+node tools/publish/verify-live.mjs
+# ✓ اللايف مطابق للريبو (كوميت + بصمة أصول)
+# ✗ اللايف مش على نفس الكوميت (فرق 6ab2e1d27 ≠ 2dc508dfa)
+```
+
+بياخد كلمة السر من الـvault بنفسه (`/home/sandbox/.vault/salma-site-salma-7dt-pages-dev-4f0cec/password`)، بيدخل، بيقرا الصفحة الرئيسية وصفحة فصل، وبيرجع كود خروج غير صفر لو فيه فرق. لو الصفحة مفيهاش `data-commit` خالص، النسخة المنشورة أقدم من الفحص نفسه.
+
+تحقق لايف يدوي (نفس الكلمة):
 
 ```bash
 cd /tmp && PW=$(cat /home/sandbox/.vault/salma-site-salma-7dt-pages-dev-4f0cec/password)

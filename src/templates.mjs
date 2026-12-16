@@ -79,6 +79,13 @@ function searchOverlay() {
 </div>`;
 }
 
+// بصمة الكوميت اللي اتبنى منها الموقع، بتتحط في كل صفحة كـdata-commit.
+// build.mjs بيظبطها مرة واحدة قبل البناء؛ لو اتبنت نسخة من غير git بتفضل فاضية والسمة مش بتظهر.
+let BUILD_COMMIT = '';
+export function setBuildCommit(value) {
+  BUILD_COMMIT = String(value || '').trim();
+}
+
 function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', imageW = 1200, imageH = 630, ogType = 'website' }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
@@ -115,7 +122,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
-<body class="${bodyClass}" data-stamp="${stamp}"${bodyAttrs ? ' ' + bodyAttrs : ''}>
+<body class="${bodyClass}" data-stamp="${stamp}"${BUILD_COMMIT ? ` data-commit="${esc(BUILD_COMMIT)}"` : ''}${bodyAttrs ? ' ' + bodyAttrs : ''}>
 ${main}
 ${searchOverlay()}
 ${searchIndex(novels)}

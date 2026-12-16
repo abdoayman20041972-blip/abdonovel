@@ -5,9 +5,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, SITE_ORIGIN } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -173,10 +174,26 @@ async function writePage(relative, html, prose = [], allowedUrls = []) {
   return { relative, bytes: Buffer.byteLength(html) };
 }
 
+
+// بصمة الكوميت اللي اتبنى منها الموقع — بتتحط في كل صفحة عشان «اللايف متأخر عن الريبو ولا لأ»
+// يبقى سؤال بيتقرأ من الرد نفسه، مش تخمين. لو الشغل عليه تعديلات مش مدفوعة بنعلّمها -dirty.
+async function computeCommit() {
+  try {
+    const sha = execFileSync('git', ['rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim();
+    const dirty = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim();
+    return dirty ? `${sha}-dirty` : sha;
+  } catch (error) {
+    return 'unknown';
+  }
+}
+
 async function main() {
   const { site, tagline, novels } = await loadSite();
   const model = { site, tagline, novels };
+  const commit = await computeCommit();
+  setBuildCommit(commit);
   const stamp = await computeStamp();
+  model.commit = commit;
   const allowedUrls = novels.filter((novel) => novel.source).map((novel) => novel.source.url);
 
   await fs.rm(dist, { recursive: true, force: true });
@@ -235,6 +252,7 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
     console.log(`  ${file.relative.padEnd(38)} ${String(file.bytes).padStart(7)} بايت`);
   }
   console.log(`  البصمة: ${stamp}`);
+  console.log(`  الكوميت: ${commit}`);
 }
 
 main().catch((error) => {
