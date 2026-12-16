@@ -169,11 +169,11 @@ function bottomNav({ active }) {
       : `<a class="bottom-nav__item" href="${href}"${current}>${icon}<span>${label}</span></a>`;
   };
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
-  ${item('', 'بحث', ICONS.search, 'search', true)}
-  ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
-  ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
-  ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
   ${item('/', 'الروايات', ICONS.home, 'library')}
+  ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
+  ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
+  ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
+  ${item('', 'بحث', ICONS.search, 'search', true)}
 </nav>`;
 }
 
@@ -391,28 +391,24 @@ function chapterRow(chapter, slug = '') {
 // التنزيل للقراءة أوفلاين — الأرقام المخزّنة هي اللي في مسار الفصل، فالتنزيل بيمشي عليها
 function downloadBlock({ novel }) {
   const nums = novel.chapters.map((chapter) => chapter.number).join(',');
+  const first = novel.chapters.length ? novel.chapters[0].number : 1;
+  const last = novel.chapters.length ? novel.chapters[novel.chapters.length - 1].number : 1;
   return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}">
-    <div class="dl__head">
-      <div class="dl__text">
-        <span class="dl__title">القراءة أوفلاين</span>
-        <p class="dl__meta" data-dl-meta role="status" aria-live="polite">بنجهّز حالة التنزيل…</p>
+    <button class="btn btn--ghost btn--sm dl__toggle" type="button" data-dl-toggle aria-expanded="false">التنزيل</button>
+    <div class="dl__panel" data-dl-panel hidden>
+      <div class="dl__row">
+        <span class="dl__lab">تنزيل الفصول من</span>
+        <input class="dl__num" type="number" inputmode="numeric" pattern="[0-9]*" min="${first}" max="${last}" value="${first}" data-dl-from aria-label="من الفصل">
+        <span class="dl__lab">إلى</span>
+        <input class="dl__num" type="number" inputmode="numeric" pattern="[0-9]*" min="${first}" max="${last}" value="${last}" data-dl-to aria-label="إلى الفصل">
+        <button class="btn btn--primary btn--sm" type="button" data-dl-start>تنزيل</button>
       </div>
-      <div class="dl__actions">
-        <button class="btn btn--primary btn--sm" type="button" data-dl-start>تنزيل الفصول</button>
-        <button class="btn btn--ghost btn--sm" type="button" data-dl-clear hidden>مسح</button>
+      <div class="dl__row">
+        <button class="btn btn--ghost btn--sm" type="button" data-dl-update>تحديث</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-dl-clear>مسح</button>
       </div>
+      <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
     </div>
-    <div class="dl__range">
-      <span class="dl__range-label">عدد الفصول</span>
-      <div class="dl__chips" id="dl-count-chips">
-        <button class="pchip" type="button" data-dl-count="all" aria-pressed="true">الكل</button>
-      </div>
-      <label class="dl__custom"><span>رقم مخصص</span>
-        <input type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="${novel.chapters.length}" placeholder="${novel.chapters.length}" data-dl-custom aria-label="عدد فصول مخصص للتنزيل">
-      </label>
-    </div>
-    <p class="dl__stale" data-dl-stale role="status" aria-live="polite" hidden></p>
-    <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
   </section>`;
 }
 
@@ -778,6 +774,7 @@ function colorDots({ id, attr, label, pressed, black = false }) {
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
 function readerPanel({ novel, chapter, label }) {
+  const sizeMarks = Array.from({ length: 9 }, (_, i) => 14 + i * 2).map((n) => `<span>${n}</span>`).join('');
   const slider = (id, out, min, max, step, value, text, label) => `<div class="prow">
         <span class="prow__t">${label}</span>
         <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
@@ -821,7 +818,15 @@ function readerPanel({ novel, chapter, label }) {
   <div class="panel__body">
     <section class="psec">
       <h3 class="psec__t">حجم الخط</h3>
-      ${slider('size', 'size-out', '14', '30', '1', '18', '18', 'حجم الخط')}
+      <div class="psize">
+        <button class="psize__step" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
+        <div class="psize__mid">
+          <input class="psize__range" type="range" id="size" min="14" max="30" step="1" value="18" aria-label="حجم الخط">
+          <div class="psize__marks" aria-hidden="true">${sizeMarks}</div>
+        </div>
+        <button class="psize__step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
+        <output class="pvis" id="size-out" for="size">18</output>
+      </div>
       <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
         <button class="pchip" type="button" data-font="kufi">كوفي</button>
@@ -833,7 +838,6 @@ function readerPanel({ novel, chapter, label }) {
       <h3 class="psec__t">ارتفاع السطر</h3>
       ${slider('lh', 'lh-out', '1.6', '2.4', '0.05', '1.95', '1.95', 'ارتفاع السطر')}
       ${slider('gap', 'gap-out', '0.2', '2.4', '0.1', '1', '1.0', 'تباعد الفقرات')}
-      ${slider('indent', 'indent-out', '0', '2', '0.1', '0', '0', 'إزاحة الفقرة')}
       ${slider('bright', 'bright-out', '55', '100', '1', '100', '100', 'سطوع النص')}
     </section>
 
