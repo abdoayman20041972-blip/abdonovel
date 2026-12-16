@@ -716,13 +716,17 @@ function lightenForDark(hex, ratio) {
   return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
-function colorDots({ id, attr, label, pressed }) {
+function colorDots({ id, attr, label, pressed, black = false }) {
   const auto = `<button class="pdot pdot--auto" type="button" ${attr}="" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}">اف</button>`;
   const dots = PHOENIX_COLORS.map(([hex, name], index) => {
     const dark = lightenForDark(hex, 0.55);
     const weak = ['#9d9129', '#c47813'].includes(hex) ? ' pdot--weak-light' : '';
     return `<button class="pdot pdot--c${index}${weak}" type="button" ${attr}="${hex}" data-dark="${dark}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`;
   });
+  // أسود صريح: خيار زيادة لألوان النص في الأوضاع الفاتحة بس (في الغامق تباينه وحش)
+  if (black) {
+    dots.unshift(`<button class="pdot pdot--black pdot--weak-dark" type="button" ${attr}="#000000" data-dark="${lightenForDark('#000000', 0.55)}" title="أسود" aria-label="أسود" aria-pressed="${pressed === '#000000' ? 'true' : 'false'}"></button>`);
+  }
   dots.unshift(auto);
   return `<div class="pbox pbox--colors">
     <div class="pbox__t">${label}</div>
@@ -779,7 +783,7 @@ function readerPanel() {
     <details class="pbox pbox--more pbox--colors-more">
       <summary class="pbox__t">ألوان الأزرار والنص</summary>
       ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
-      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto', black: true })}
     </details>
     <div class="pbox">
       <div class="pbox__t">النص</div>
@@ -929,42 +933,45 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
 
-  // سهم التنقل: أزرار الأطراف في الشريطين (فوق وتحت)
-  const barNav = (target, dir) => {
+  // زر تنقل: نفس الشكل والمقاس للاتنين، والتالي على اليمين والسابق على الشمال
+  const navBtn = (target, dir) => {
     const isPrev = dir === 'prev';
-    const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
-    const text = isPrev ? 'الفصل السابق' : 'الفصل التالي';
-    // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
-    const icon = isPrev ? ICONS.next : ICONS.prev;
+    const text = isPrev ? 'السابق' : 'التالي';
+    const aria = isPrev ? 'الفصل السابق' : 'الفصل التالي';
     return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></a>`
-      : `<span class="${cls}" aria-disabled="true">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></span>`;
+      ? `<a class="rhead__btn" href="${target.href}" rel="${dir}" aria-label="${aria}">${text}</a>`
+      : `<span class="rhead__btn is-off" aria-disabled="true">${text}</span>`;
   };
 
-  // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
-  const navRow = `<div class="rbar__nav">
-    ${barNav(next, 'next')}
-    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span><span class="rbar__pill-pct" id="pill-pct" dir="ltr">0%</span></button>
-    <button class="rbar__btn rbar__btn--gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
-    ${barNav(prev, 'prev')}
-  </div>`;
-
-  const main = `<header class="reader-bar rbar" id="reader-bar">
-  <div class="rbar__meta">
-    <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
-    <span class="rbar__dot" aria-hidden="true">·</span>
-    <span>${chapter.words} كلمة</span>
+  // هيدر القارئ: لوجو، اسم الرواية، اسم الفصل، عدد الكلمات، وصف تنقل واحد
+  // (الشريط في مسار الصفحة — ظاهر في أول الفصل وبيختفي بالسكرول، مفيش sticky)
+  const readerHead = `<header class="rhead" id="reader-bar">
+  <div class="rhead__brandrow">
+    <a class="rhead__brand" href="/">
+      <span class="rhead__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19 12l-7 9.4L5 12z"/><path d="M8.4 19.8h7.2" stroke-linecap="round" opacity=".65"/></svg></span>
+      <span class="rhead__brandname">Abdo Novel</span>
+    </a>
+    <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
+    <div class="rhead__menu" id="rhead-menu" hidden>
+      <a class="rhead__mitem" href="/">${ICONS.home}<span>الروايات</span></a>
+      <a class="rhead__mitem" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
+      <a class="rhead__mitem" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
+      <button class="rhead__mitem" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false">${ICONS.gear}<span>إعدادات القراءة</span></button>
+    </div>
   </div>
-  ${navRow}
-  <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
+  <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
+  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(label)}</span>${esc(chapter.title)}` : esc(label)}</h1>
+  <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
+  <div class="rhead__nav">
+    ${navBtn(next, 'next')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(prev, 'prev')}
+  </div>
+  <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose">
-    <header class="chapter-head">
-      <p class="chapter-head__kicker">${esc(label)}</p>
-      ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
-    </header>
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
@@ -974,9 +981,6 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
 </main>
-<nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
-  ${navRow}
-</nav>
 <div class="restore-wrap" id="restore-wrap" hidden>
   <span class="restore-msg" id="restore-msg">رجعت لمكانك</span>
   <button class="restore" type="button" id="restore">ابدأ من أول الفصل</button>
@@ -990,7 +994,7 @@ ${readerPanel()}`;
     description: `${label} من رواية ${novel.title}.`,
     bodyClass: 'page-reader',
     bodyAttrs: `data-slug="${esc(novel.slug)}" data-novel="${esc(novel.title)}" data-chapter="${chapter.number}" data-minutes="${chapter.minutes}" data-label="${esc(label)}"`,
-    main,
+    main: readerHead,
     scripts: ['downloads.js', 'reader.js', 'comments.js'],
     stamp,
     novels,

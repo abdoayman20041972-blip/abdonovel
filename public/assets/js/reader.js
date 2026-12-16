@@ -55,8 +55,8 @@
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
   var novelTitle = body.dataset.novel || '';
-  var nextLink = document.querySelector('.rbar__nav [rel="next"]');
-  var prevLink = document.querySelector('.rbar__nav [rel="prev"]');
+  var nextLink = document.querySelector('.rhead__nav [rel="next"]');
+  var prevLink = document.querySelector('.rhead__nav [rel="prev"]');
 
   var settings = readSettings();
   applySettings(settings);
@@ -249,15 +249,6 @@
   }
 
   var lastScrollY = window.scrollY;
-  // زر «للأعلى» يختفي لما شريط التنقل اللي آخر الفصل يبان، عشان ما يركبش عليه
-  var bottomNavInView = false;
-  var bottomNav = document.querySelector('.rbar--bottom');
-  if (bottomNav && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bottomNavInView = entries[0].isIntersecting;
-      if (bottomNavInView && toTop) toTop.hidden = true;
-    }, { threshold: 0.2 }).observe(bottomNav);
-  }
   if (toTop) {
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -318,8 +309,43 @@
     body.classList.remove('panel-open');
   }
 
+  // قايمة الموقع في هيدر القارئ: بتفتح من زرار صغير، وجواها «إعدادات القراءة»
+  var menuBtn = document.getElementById('rhead-menu-btn');
+  var menu = document.getElementById('rhead-menu');
+
+  function closeMenu() {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var opening = menu.hidden;
+      menu.hidden = !opening;
+      menuBtn.setAttribute('aria-expanded', String(opening));
+    });
+    document.addEventListener('click', function (event) {
+      if (menu.hidden) return;
+      if (event.target.closest('#rhead-menu, #rhead-menu-btn')) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menu.hidden) return;
+      closeMenu();
+      menuBtn.focus();
+    });
+  }
+
   var barSettings = document.getElementById('bar-settings');
-  if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+  if (barSettings) {
+    barSettings.addEventListener('click', function (event) {
+      event.stopPropagation();
+      closeMenu();
+      openPanel();
+    });
+  }
 
   // مؤشر «فيه محتوى تحت» في اللوحة: بيظهر بس لو فيه سكرول
   var panelBody = panel ? panel.querySelector('.panel__body') : null;
@@ -407,13 +433,11 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
-    if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
     if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
-      toTop.hidden = y < 400 || goingUp || bottomNavInView;
+      toTop.hidden = y < 400 || goingUp;
       lastScrollY = y;
     }
     // الفصل التالي تلقائي: لما توصل آخر الفصل ونست شوية
@@ -433,7 +457,8 @@
   function savePosition() {
     // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
     var pIndex = null;
-    var barH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+    // الشريط بقى في مسار الصفحة، فالمهم آخره على الشاشة مش طوله (بيسيب الشاشة بالسكرول)
+    var barH = readerBar ? Math.max(0, readerBar.getBoundingClientRect().bottom) : 0;
     var paras = prose.querySelectorAll('p');
     for (var pi = 0; pi < paras.length; pi++) {
       if (paras[pi].getBoundingClientRect().top >= barH - 4) { pIndex = pi; break; }
@@ -484,7 +509,7 @@
       if (typeof saved.pIndex === 'number') {
         var targetPara = prose.querySelectorAll('p')[saved.pIndex];
         if (targetPara) {
-          var barNow = readerBar ? readerBar.getBoundingClientRect().height : 0;
+          var barNow = readerBar ? Math.max(0, readerBar.getBoundingClientRect().bottom) : 0;
           targetY = Math.max(0, targetPara.getBoundingClientRect().top + window.scrollY - barNow - 8);
         }
       }
@@ -528,7 +553,7 @@
 
   function navTargets() {
     var list = [];
-    document.querySelectorAll('.rbar__nav [rel]').forEach(function (node) {
+    document.querySelectorAll('.rhead__nav [rel]').forEach(function (node) {
       var dir = node.getAttribute('rel');
       if (dir !== 'prev' && dir !== 'next') return;
       list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
@@ -627,7 +652,7 @@
   }
 
   function markOfflineChip() {
-    var meta = document.querySelector('.rbar__meta');
+    var meta = document.querySelector('.rhead__meta');
     if (!meta) return;
     var chip = document.getElementById('offline-chip');
     if (!offlineActive()) {
@@ -637,7 +662,7 @@
     if (!chip) {
       chip = document.createElement('span');
       chip.id = 'offline-chip';
-      chip.className = 'rbar__off';
+      chip.className = 'rhead__off';
       chip.textContent = 'أوفلاين';
       meta.appendChild(chip);
     }

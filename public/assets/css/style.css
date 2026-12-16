@@ -2917,14 +2917,6 @@ button, input, select, textarea, a { font: inherit; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rbar--bottom {
-  position: static;
-  margin: 0.4rem 14px 2rem;
-  padding: 10px 0 0;
-  border-top: 1px solid var(--line);
-  background: transparent;
-}
-.rbar--bottom .rbar__nav { margin-top: 0; }
 /* الشريطان بقوا جزء من الصفحة، فمفيش مساحة إضافية مطلوبة */
 .prose { padding-bottom: 72px; }
 .offline-note { margin-bottom: 0.6rem; }
@@ -3550,3 +3542,210 @@ body.resume-pill-open .to-top { display: none; }
 /* عرض صندوق التعليقات يتبع عرض القراءة اللي القارئ اختاره (ضيق/متوسط/واسع) */
 .reader-main:has(.prose[data-width="narrow"]) .comments { max-width: 32rem; }
 .reader-main:has(.prose[data-width="wide"]) .comments { max-width: 46rem; }
+
+
+/* ============================================================
+   16) هيدر القارئ (دورة 7): لوجو + اسم الرواية + اسم الفصل + صف تنقل واحد
+   الشريط في مسار الصفحة (مش sticky): ظاهر وملزوق في أول الفصل، وبيختفي بالسكرول.
+   الأسماء هنا مستقلة (rhead__) عن شريط القارئ القديم اللي بقى من غير استخدام.
+   ============================================================ */
+.rhead {
+  /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
+  --brand-fixed: #a8623c;
+  padding: 8px 14px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.rhead__brandrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.rhead__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 10px;
+  color: var(--brand-fixed);
+  text-decoration: none;
+}
+.rhead__mark { display: inline-flex; }
+.rhead__mark svg { display: block; }
+.rhead__brandname {
+  font-family: "Brand", var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+/* على الديسكتوب الهيدر بيمشي على عرض عمود القراءة، فزرار القايمة يبقى على حرفه */
+@media (min-width: 720px) {
+  .rhead__brandrow,
+  .rhead__novel,
+  .rhead__title,
+  .rhead__meta {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+  }
+}
+/* زرار القايمة: في الهيدر على حرف الصفحة، مش في صف التنقل */
+.rhead__menubtn {
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rhead__menubtn:hover { background: var(--paper-2); color: var(--ink); }
+.rhead__menu {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% - 2px);
+  z-index: 70;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.rhead__menu[hidden] { display: none; }
+.rhead__mitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rhead__mitem svg { width: 20px; height: 20px; color: var(--ink-3); flex: 0 0 auto; }
+.rhead__mitem:hover { background: var(--paper-2); }
+.rhead__novel {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--accent);
+  text-align: center;
+  text-decoration: none;
+}
+.rhead__title {
+  margin: 2px 0 0;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  text-align: center;
+}
+.rhead__label {
+  margin-inline-end: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 400;
+}
+.rhead__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.rhead__pct:empty { display: none; }
+.rhead__pct::before { content: "·"; margin-inline-end: 6px; opacity: 0.6; }
+.rhead__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  max-width: var(--reading-width);
+  margin: 10px auto;
+}
+.rhead__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.rhead__btn--all { font-weight: 700; }
+.rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.rhead__btn.is-off {
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  cursor: default;
+}
+.rhead__btn.is-hop { border-color: var(--reader-accent, var(--accent)); }
+[data-theme="dark"] .rhead__btn { color: #1a1210; }
+[data-theme="dark"] .rhead__btn.is-off { color: var(--ink-3); }
+.rhead__progress {
+  height: 3px;
+  margin: 0 -14px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.rhead__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--reader-accent, var(--accent));
+}
+/* علامة «أوفلاين» جنب عدد الكلمات */
+.rhead__off {
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhead__btn, .rhead__menubtn { transition: none; }
+}
+/* أسود صريح في ألوان النص: بيظهر في الأوضاع الفاتحة بس (تباينه في الغامق وحش) */
+.pdot--black { --dot: #000000; }
+[data-theme="dark"] .pdot--weak-dark { display: none; }
