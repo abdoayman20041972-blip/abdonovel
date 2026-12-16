@@ -83,11 +83,20 @@ if (built) {
   add('جرد العلامات', failed.length === 0, failed.length ? failed.map(([n, v, m]) => `${n}: ${v}/${m}`).join(' · ') : `${signals.length} علامة`);
 }
 
-// 6) dist مبني من نفس الشجرة (مفيش -dirty)
+// 6) بصمة dist: لازم تكون الكوميت الحالي أو اللي قبله.
+// التأخر كوميت واحد طبيعي: البناء بيحط بصمة HEAD وقت البناء، والـcommit بعديه هو اللي
+// بيحفظ الـdist. النشر بيبني من جديد على HEAD، فاللي على اللايف بياخد الكوميت الصح.
 {
   const html = read('dist/index.html');
   const commit = (html.match(/data-commit="([^"]*)"/) || [])[1] || '';
-  add('الـdist مطابق للشجرة', Boolean(commit) && !commit.endsWith('-dirty'), commit || 'مفيش بصمة');
+  let head = '';
+  let parent = '';
+  try {
+    head = sh('git', ['rev-parse', '--short=9', 'HEAD']).trim();
+    parent = sh('git', ['rev-parse', '--short=9', 'HEAD^']).trim();
+  } catch (error) { /* مش ريبو */ }
+  const ok = Boolean(commit) && !commit.endsWith('-dirty') && (commit === head || commit === parent);
+  add('بصمة dist', ok, commit || 'مفيش بصمة');
 }
 
 const failed = results.filter((r) => !r.ok);
