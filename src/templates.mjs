@@ -682,7 +682,7 @@ ${bottomNav({ active: 'favorites' })}`;
 // صفحة التنزيلات: بترسم من IndexedDB — الروايات اللي فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس.
 // فاضية لو مفيش حاجة منزّلة (مفيش أي كلام شرح).
 export function downloadsPage({ site, novels, stamp }) {
-  const main = `${siteHead({ site, active: 'downloads', burger: true })}
+  const main = `${siteHead({ site, active: 'downloads' })}
 <main class="wrap wrap--narrow">
   <h1 class="pvis">التنزيلات</h1>
   <div class="dlpage" id="dlpage"></div>
