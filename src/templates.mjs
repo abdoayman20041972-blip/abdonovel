@@ -117,6 +117,17 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
+<style>
+/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
+.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top)}
+.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
+.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
+.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
+.rhead{display:block}
+.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
+.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
+</style>
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
