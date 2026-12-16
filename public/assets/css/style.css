@@ -5533,3 +5533,8 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .genres .chip-row { display: flex; flex-wrap: nowrap; gap: 0.45rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
 .genres .chip-row::-webkit-scrollbar { display: none; }
 .genres .chip { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* فلترة الرئيسية: الأنواع + الترتيب + الحالة */
+.filter-group { display: grid; gap: 0.35rem; margin-bottom: 0.7rem; }
+.filter-group .genres__title { margin: 0; }
+.toolbar__row { display: grid; gap: 0.6rem; }

@@ -372,7 +372,7 @@ function novelCard({ novel, eager = false }) {
   const meta = [chapterCount(novel.chapters.length)].map((part) => `<span>${esc(part)}</span>`);
   if (novel.status) meta.push(statusBadge(novel.status));
   const tags = (novel.tags || []).join(' ');
-  return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
+  return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-status="${esc(novel.status || '')}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
         <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
@@ -470,14 +470,28 @@ function tagFilters(novels) {
 }
 
 function sortControl() {
-  return `<label class="sort">
-      <select class="sort__select" id="sort" aria-label="ترتيب الروايات">
-        <option value="updated">الأحدث</option>
-        <option value="alpha">أبجدي</option>
-        <option value="longest">الأطول</option>
-      </select>
-      ${ICONS.caret}
-    </label>`;
+  return `<div class="filter-group">
+      <h2 class="genres__title">الترتيب</h2>
+      <label class="sort">
+        <select class="sort__select" id="sort" aria-label="ترتيب الروايات">
+          <option value="updated">آخر تحديث</option>
+          <option value="new">جديد</option>
+          <option value="popular">شائع</option>
+        </select>
+        ${ICONS.caret}
+      </label>
+    </div>`;
+}
+
+function statusControl() {
+  return `<div class="filter-group">
+      <h2 class="genres__title">الحالة</h2>
+      <div class="chip-row" id="status-filters" role="group" aria-label="فلترة بالحالة">
+        <button class="chip" type="button" data-status="" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-status="مكتملة" aria-pressed="false">مكتملة</button>
+        <button class="chip" type="button" data-status="مستمرة" aria-pressed="false">مستمرة</button>
+      </div>
+    </div>`;
 }
 
 export function libraryPage({ site, tagline, novels, stamp }) {
@@ -495,6 +509,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${tagFilters(novels)}
     <div class="toolbar__row">
       ${sortControl()}
+      ${statusControl()}
       <span class="toolbar__count" id="list-count" hidden></span>
     </div>
   </div>` : ''}

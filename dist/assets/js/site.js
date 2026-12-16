@@ -228,16 +228,17 @@
     var state = {
       tag: params.get('tag') || '',
       sort: params.get('sort') || 'updated',
+      status: params.get('status') || '',
     };
+    var statusBox = document.getElementById('status-filters');
 
     function compare(a, b) {
-      if (state.sort === 'alpha') {
-        var left = a.getAttribute('data-title') || '';
-        var right = b.getAttribute('data-title') || '';
-        return collator ? collator.compare(left, right) : left.localeCompare(right);
-      }
-      if (state.sort === 'longest') {
+      if (state.sort === 'popular') {
         return Number(b.getAttribute('data-chapters')) - Number(a.getAttribute('data-chapters'));
+      }
+      if (state.sort === 'new') {
+        // «جديد» = الأقل فصولًا آخر إضافة (الروايات بتتضاف بأرقام فصول متتالية)
+        return Number(a.getAttribute('data-chapters')) - Number(b.getAttribute('data-chapters'));
       }
       var dateA = a.getAttribute('data-updated') || '';
       var dateB = b.getAttribute('data-updated') || '';
@@ -249,7 +250,9 @@
       var shown = 0;
       items.forEach(function (item) {
         var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
-        var visible = !state.tag || tags.indexOf(state.tag) >= 0;
+        var okTag = !state.tag || tags.indexOf(state.tag) >= 0;
+        var okStatus = !state.status || (item.getAttribute('data-status') || '') === state.status;
+        var visible = okTag && okStatus;
         item.hidden = !visible;
         if (visible) shown += 1;
       });
@@ -258,13 +261,18 @@
 
       if (countLabel) {
         countLabel.textContent = novelCountText(shown);
-        countLabel.hidden = !state.tag;
+        countLabel.hidden = !(state.tag || state.status);
       }
       if (emptyState) emptyState.hidden = shown > 0;
 
       if (chips) {
         chips.querySelectorAll('button[data-tag]').forEach(function (button) {
           button.setAttribute('aria-pressed', String(button.getAttribute('data-tag') === state.tag));
+        });
+      }
+      if (statusBox) {
+        statusBox.querySelectorAll('button[data-status]').forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-status') === state.status));
         });
       }
       if (sortSelect) sortSelect.value = state.sort;
@@ -290,6 +298,14 @@
         var button = event.target.closest('button[data-tag]');
         if (!button) return;
         state.tag = button.getAttribute('data-tag') || '';
+        apply();
+      });
+    }
+    if (statusBox) {
+      statusBox.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-status]');
+        if (!button) return;
+        state.status = button.getAttribute('data-status') || '';
         apply();
       });
     }
