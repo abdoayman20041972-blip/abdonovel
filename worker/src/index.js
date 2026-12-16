@@ -25,6 +25,7 @@ const LIMITS = {
   reportsPerHour: 20,
   listLimit: 300,
   maxBodyBytes: 4096,
+  hideAfterReports: 5,   // عدد أجهزة مختلفة تبلّغ عن نفس التعليق قبل ما يتخفي من العرض العام
 };
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -276,7 +277,9 @@ async function reportComment(request, env) {
   if (!Number.isInteger(id) || id <= 0) return fail(400, 'bad_id', 'التعليق مش موجود.');
 
   const comment = await env.DB.prepare(`SELECT id, status FROM comments WHERE id = ?1`).bind(id).first();
-  if (!comment || comment.status !== 'published') return fail(404, 'not_found', 'التعليق مش موجود.');
+  if (!comment) return fail(404, 'not_found', 'التعليق مش موجود.');
+  // بلاغ على تعليق متخفي أو مرفوض: مفيش خطأ، بنرد 200 بهدوء
+  if (comment.status !== 'published') return json({ ok: true, reported: true });
 
   const ipHash = await fingerprint(request, env);
 
@@ -303,9 +306,20 @@ async function reportComment(request, env) {
   await env.DB.prepare(
     `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
   ).bind(id, ipHash, nowIso()).run();
-  await env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1`).bind(id).run();
+  const counted = await env.DB.prepare(
+    `UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`,
+  ).bind(id).first();
 
-  return json({ ok: true, reported: true });
+  // الإخفاء التلقائي: بيتشال من العرض العام (status) لكنه بيفضل في الداتابيز للرجوع
+  let hidden = false;
+  if (Number(counted?.reports || 0) >= LIMITS.hideAfterReports) {
+    await env.DB.prepare(
+      `UPDATE comments SET status = 'hidden' WHERE id = ?1 AND status = 'published'`,
+    ).bind(id).run();
+    hidden = true;
+  }
+
+  return json({ ok: true, reported: true, hidden });
 }
 
 /* ---------- الدخول ---------- */
