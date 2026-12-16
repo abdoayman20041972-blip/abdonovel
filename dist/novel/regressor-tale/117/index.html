@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
 <style>
 /* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
 .site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
 .site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
 .site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -40,10 +40,10 @@
 .rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=5012dc31">
-<script src="/assets/js/theme-init.js?v=5012dc31"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=b85445fc">
+<script src="/assets/js/theme-init.js?v=b85445fc"></script>
 </head>
-<body class="page-reader" data-stamp="5012dc31" data-commit="702dcce76-dirty" data-slug="regressor-tale" data-novel="حكاية المتراجع" data-chapter="117" data-minutes="17" data-label="الفصل 117">
+<body class="page-reader" data-stamp="b85445fc" data-commit="9e06bd7a3-dirty" data-slug="regressor-tale" data-novel="حكاية المتراجع" data-chapter="117" data-minutes="17" data-label="الفصل 117">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -624,7 +624,7 @@
 <div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="قايمة الموقع" hidden>
   <div class="drawer__top">
-    <span class="drawer__brand">FoxNovel</span>
+    <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">FoxNovel</span></span>
     <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="drawer__nav" aria-label="أقسام الموقع">
@@ -645,12 +645,12 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":17,"k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":22,"k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: أنا أُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":50,"k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":56,"k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":432,"k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمرات الأعماق","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: كلمتي المفتاحية أكثر بواحدة","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":50,"k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكاية المتراجع","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":278,"k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":50,"k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّات الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب الأولى","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=5012dc31"></script>
-<script src="/assets/js/account.js?v=5012dc31"></script>
-<script src="/assets/js/prefs.js?v=5012dc31"></script>
-<script src="/assets/js/drawer.js?v=5012dc31"></script>
-<script src="/assets/js/downloads.js?v=5012dc31"></script>
-<script src="/assets/js/reader.js?v=5012dc31"></script>
-<script src="/assets/js/comments.js?v=5012dc31"></script>
+<script src="/assets/js/sw-reg.js?v=b85445fc"></script>
+<script src="/assets/js/account.js?v=b85445fc"></script>
+<script src="/assets/js/prefs.js?v=b85445fc"></script>
+<script src="/assets/js/drawer.js?v=b85445fc"></script>
+<script src="/assets/js/downloads.js?v=b85445fc"></script>
+<script src="/assets/js/reader.js?v=b85445fc"></script>
+<script src="/assets/js/comments.js?v=b85445fc"></script>
 </body>
 </html>

@@ -5196,7 +5196,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
   overflow: hidden;
 }
 .drawer[hidden] { display: none; }
-.drawer__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
+.drawer__top { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
+.drawer__close { position: absolute; inset-inline-end: 0; top: -4px; }
+.drawer__mark { width: 30px; height: 30px; display: block; flex: 0 0 auto; }
+.drawer__brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .drawer__brand {
   font-family: var(--font-ui);
   font-weight: 700;
@@ -5247,14 +5250,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .search.searchview #search-empty { grid-row: auto; grid-column: auto; padding: 8px 0 0; align-self: auto; overflow: visible; }
 .search.searchview #search-empty[hidden] { display: none; }
 
-/* هيدر: اللوجو والوردمارك في النص بالظبط، والأزرار على الجانبين */
-.site-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 8px; }
-.site-head__start { display: flex; align-items: center; gap: 2px; justify-self: start; min-width: 0; }
-.site-head__brand { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
-.site-head__end { display: flex; align-items: center; gap: 2px; justify-self: end; margin-inline-start: 0; }
-.site-head__brand .brand__logo { width: 34px; height: 34px; }
-.site-head__brand .brand__name { font-size: 1.45rem; }
-
 /* قايمة الأفاتار: من حافة الشمال، بعرض المحتوى، وما تتقصّش من الهيدر */
 .site-head { overflow: visible; }
 .account__menu {
@@ -5303,4 +5298,16 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
   inset-inline-end: 8px;
   width: max-content;
   max-width: min(22rem, calc(100vw - 16px));
+}
+
+/* وردمارك الدراور: نفس تدرّج الهيدر، مع اللوجو جنبه في النص */
+.drawer__name {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.05rem;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
