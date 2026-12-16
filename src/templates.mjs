@@ -804,13 +804,14 @@ function readerPanel({ novel, chapter, label }) {
     <div class="phead__bar" aria-hidden="true"><span id="panel-progress"></span></div>
     <button class="phead__close" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
+  <!-- نفس قاعدة شريط القارئ: التالي على اليمين بسهم يمين، والسابق على الشمال بسهم شمال -->
   <div class="panel__icons" role="group" aria-label="تنقل سريع">
-    ${iconBtn(chapter.prev, 'prev')}
+    ${iconBtn(chapter.next, 'next')}
     <a class="picon" href="/" aria-label="الرئيسية">${ICONS.home}</a>
     <button class="picon" type="button" id="pico-chapters" aria-label="فهرس الفصول" aria-controls="sheet" aria-expanded="false">${ICONS.list}</button>
     <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
     <button class="picon" type="button" id="pico-dark" aria-pressed="false" aria-label="الوضع الليلي">${ICONS.moon}</button>
-    ${iconBtn(chapter.next, 'next')}
+    ${iconBtn(chapter.prev, 'prev')}
   </div>
   <div class="panel__body">
     <section class="psec">
