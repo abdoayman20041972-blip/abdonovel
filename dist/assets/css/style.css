@@ -3819,11 +3819,11 @@ body.resume-pill-open .to-top { display: none; }
    مفاتيح منزلقة، سلايدرات بعرض كامل، ومقاسات خط مرقّمة.
    ============================================================ */
 .panel {
-  --p-bg: #14120f;
-  --p-card: #1f1b17;
-  --p-line: #332d26;
-  --p-ink: #f4efe6;
-  --p-ink-2: #c2b8a8;
+  --p-bg: #0d0d0f;
+  --p-card: #17171a;
+  --p-line: #26262b;
+  --p-ink: #eceff3;
+  --p-ink-2: #9b9ba3;
   --p-accent: #e6b083;
   --p-on: #14120f;
   background: var(--p-bg);
@@ -4537,3 +4537,64 @@ html, body { overflow-x: hidden; }
   color: var(--accent);
   text-decoration: none;
 }
+
+/* ---- مطابقة لوحة إعدادات القارئ لمرجع NovelPhoenix: أسود شبه كامل، أزرار 34px، سلايدر رفيع ---- */
+.panel { border-radius: 16px 16px 0 0; }
+.panel .pchip,
+.panel .pmode,
+.panel .ptog,
+.panel .pwide,
+.panel .pbtn {
+  height: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.panel input[type="range"] { height: 22px; }
+.panel input[type="range"]::-webkit-slider-runnable-track { height: 3px; }
+.panel input[type="range"]::-moz-range-track { height: 3px; }
+.panel input[type="range"]::-webkit-slider-thumb {
+  width: 15px;
+  height: 15px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-accent);
+  -webkit-appearance: none;
+}
+.panel input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-accent);
+}
+.psize { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.psize__step {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  background: var(--p-card);
+  color: var(--p-ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+}
+.psize__mid { flex: 1 1 auto; min-width: 0; }
+.psize__range { width: 100%; }
+.psize__marks {
+  display: flex;
+  justify-content: space-between;
+  direction: rtl;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  color: var(--p-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.dl__range { direction: rtl; }
+.dl__range-label { order: 1; }
+.dl__chips { order: 2; }
+.dl__custom { order: 3; }

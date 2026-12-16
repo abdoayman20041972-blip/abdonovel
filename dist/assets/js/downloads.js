@@ -214,6 +214,11 @@
     var staleEl = root.querySelector('[data-dl-stale]');
     var customInput = root.querySelector('[data-dl-custom]');
     var countWrap = root.querySelector('#dl-count-chips');
+    var fromInput = root.querySelector('[data-dl-from]');
+    var toInput = root.querySelector('[data-dl-to]');
+    var updateBtn = root.querySelector('[data-dl-update]');
+    var toggleBtn = root.querySelector('[data-dl-toggle]');
+    var panelEl = root.querySelector('[data-dl-panel]');
     var job = null;
     var armed = false;
     var armedTimer = 0;
@@ -229,11 +234,15 @@
         .filter(function (n) { return !isNaN(n); });
     }
 
-    function chosenCount() {
-      var custom = customInput ? parseInt(customInput.value, 10) : NaN;
-      if (!isNaN(custom) && custom > 0) return Math.min(total, custom);
-      if (countMode === 'all') return total;
-      return Math.min(total, parseInt(countMode, 10) || total);
+    function rangeNums() {
+      var all = allNums();
+      if (!all.length) return [];
+      var from = fromInput ? parseInt(fromInput.value, 10) : NaN;
+      var to = toInput ? parseInt(toInput.value, 10) : NaN;
+      if (isNaN(from)) from = all[0];
+      if (isNaN(to)) to = all[all.length - 1];
+      if (from > to) { var swap = from; from = to; to = swap; }
+      return all.filter(function (num) { return num >= from && num <= to; });
     }
 
     function markRows() {
@@ -293,13 +302,7 @@
         else if (count >= total) setMeta('كل الفصول منزّلة — ' + total + ' فصل · ' + fmtSize(bytes) + '.');
         else setMeta('منزّل ' + count + ' من ' + total + ' فصل (' + percent + '% · ' + fmtSize(bytes) + ').');
         if (clearBtn) clearBtn.hidden = count === 0;
-        if (startBtn) {
-          var missing = allNums().filter(function (num) { return !haveSet[num]; }).length;
-          var want = Math.min(chosenCount(), missing);
-          startBtn.textContent = !count
-            ? 'تنزيل ' + want + ' فصل'
-            : (missing === 0 ? 'تنزيل تاني' : 'تنزيل ' + want + ' فصل');
-        }
+        if (updateBtn) updateBtn.hidden = count === 0;
         paintStale();
         markRows();
       }).catch(function () {
@@ -335,11 +338,29 @@
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         if (job) return;
-        var missing = allNums().filter(function (num) { return !haveSet[num]; });
-        if (!missing.length) missing = allNums();
-        // الأقدم المنزّل من نسخة قديمة بيتحدّث الأول، وبعده الفصول الناقصة
-        var queue = staleNums.filter(function (num) { return missing.indexOf(num) < 0; }).concat(missing);
-        run(queue.slice(0, chosenCount()));
+        var range = rangeNums();
+        if (!range.length) return;
+        var missing = range.filter(function (num) { return !haveSet[num]; });
+        run(missing.length ? missing : range);
+      });
+    }
+
+    if (updateBtn) {
+      updateBtn.addEventListener('click', function () {
+        if (job) return;
+        var have = Object.keys(haveSet).map(Number).sort(function (a, b) { return a - b; });
+        if (have.length) run(have);
+      });
+    }
+
+    if (toggleBtn && panelEl) {
+      toggleBtn.addEventListener('click', function () {
+        var open = panelEl.hasAttribute('hidden');
+        if (open) panelEl.removeAttribute('hidden');
+        else panelEl.setAttribute('hidden', '');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        root.classList.toggle('is-open', open);
+        if (open) refresh();
       });
     }
 
