@@ -5069,3 +5069,13 @@ html, body { overflow-x: hidden; }
 .panel .picon { min-height: 34px; height: 34px; }
 .panel .picon svg { width: 18px; height: 18px; }
 .panel .pmode { font-size: 0.7rem; }
+
+/* وردمارك FoxNovel: تدرّج أفقي من البرتقالي (Fox) للأزرق (Novel) */
+.brand__name,
+.rhead__brandname {
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
