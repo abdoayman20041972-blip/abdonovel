@@ -22,6 +22,7 @@
   var bar = document.getElementById('bar');
   var readerBar = document.getElementById('reader-bar');
   var pillPct = document.getElementById('pill-pct');
+  var ppreview = document.getElementById('ppreview');
   var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -110,6 +111,7 @@
     root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
+    if (ppreview) ppreview.dataset.font = next.font;
 
     if (sizeInput) sizeInput.value = String(next.size);
     if (sizeOut) sizeOut.textContent = String(next.size);
@@ -359,8 +361,7 @@
     if (bar) bar.style.width = lastPercent + '%';
     // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
     if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
-    if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
-    if (pillPct) pillPct.textContent = lastPercent + '%';
+    if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;

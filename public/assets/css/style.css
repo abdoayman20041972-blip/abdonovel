@@ -2988,3 +2988,38 @@ button, input, select, textarea, a { font: inherit; }
   color: var(--ink-3);
   margin-inline-start: 2px;
 }
+
+/* ===== دورة 3: تلاشي تحت الشريط اللاصق، ألوان أصغر، ومعاينة حية في اللوحة ===== */
+/* الشريط بيفضل ملزوق، والتلاشي ده بيمنع القطع الحاد للسطر اللي بيدخل تحته */
+.reader-bar.rbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -10px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), transparent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.reader-bar.rbar.is-compact::after { opacity: 1; }
+/* شبكات الألوان: نقط أصغر بكتير عشان اللوحة تبقى أقصر */
+.pbox--colors .pdots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pbox--colors .pdot { max-width: 34px; max-height: 34px; justify-self: center; border-radius: 9px; }
+/* معاينة النص: بتستخدم نفس متغيّرات القراءة، فبتتغير مع أي إعداد */
+.pbox--preview { background: var(--paper-2); }
+.ppreview {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: var(--reader-ink, var(--ink));
+  text-align: right;
+  unicode-bidi: plaintext;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ppreview[data-font="kufi"] { font-family: var(--font-ui); font-size: calc(var(--reading-size) - 1px); line-height: calc(var(--reading-lh) - 0.2); }
+.ppreview[data-font="brand"] { font-family: var(--font-ui); }
