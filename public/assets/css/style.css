@@ -5081,10 +5081,8 @@ html, body { overflow-x: hidden; }
   -webkit-text-fill-color: transparent;
 }
 
-/* PWA: ممنوع السحب للتحديث وممنوع تحديد نص الواجهة */
-html, body { overscroll-behavior-y: contain; }
-body, .site-head, .rhead, .bottom-nav, .panel, .sheet, .btn, button, a, h1, h2, h3 { -webkit-user-select: none; user-select: none; }
-.prose, .prose * { -webkit-user-select: text; user-select: text; }
+/* PWA: تحديد النص مقفول على الأزرار بس — السكرول حر تمامًا */
+button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select: none; user-select: none; }
 
 /* ===== الأكسنت المختار: البلوك النهائي الملزم (بعد كل البلوكات القديمة) ===== */
 .panel,
