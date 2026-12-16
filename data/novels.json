@@ -6824,6 +6824,66 @@
           "title": "الأسر وما بعده",
           "date": "2026-12-16",
           "file": "deep-sea-embers/ch-660.json"
+        },
+        {
+          "number": 661,
+          "title": "اتجاه الميناء الأم",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-661.json"
+        },
+        {
+          "number": 662,
+          "title": "معلومات الحدود",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-662.json"
+        },
+        {
+          "number": 663,
+          "title": "غنائم أليس",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-663.json"
+        },
+        {
+          "number": 664,
+          "title": "رأس الماعز",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-664.json"
+        },
+        {
+          "number": 665,
+          "title": "عبور الحدود من جديد",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-665.json"
+        },
+        {
+          "number": 666,
+          "title": "النظرة المترصدة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-666.json"
+        },
+        {
+          "number": 667,
+          "title": "انعكاس في العين",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-667.json"
+        },
+        {
+          "number": 668,
+          "title": "محتجز في النجم الساطع",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-668.json"
+        },
+        {
+          "number": 669,
+          "title": "القبطان والدمية",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-669.json"
+        },
+        {
+          "number": 670,
+          "title": "مستقبل غامض",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-670.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
