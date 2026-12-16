@@ -1065,11 +1065,18 @@
 
   function tickScroll() {
     if (!scroller.on) return;
+    var before = window.scrollY;
     window.scrollBy(0, scroller.speed);
-    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd) {
+    var moved = Math.abs(window.scrollY - before);
+    scroller.moved = (scroller.moved || 0) + moved;
+    scroller.elapsed = Date.now() - (scroller.startedAt || Date.now());
+    var docH = document.documentElement.scrollHeight;
+    var atEnd = window.innerHeight + window.scrollY >= docH - 2;
+    // الانتقال التلقائي للفصل اللي بعده: بعد ما يتحرك فعليًا ويقعد شوية، ومش في فصل قصير
+    var longEnough = docH > window.innerHeight + 200;
+    if (atEnd && longEnough && scroller.moved > 60 && scroller.elapsed > 1500) {
       stopScroll();
-      // التمرير التلقائي بيكمّل للفصل التالي لوحده
+      writeAuto(true); // يفضل شغال في الفصل الجديد كمان
       var nextLink = document.querySelector('.rhead__nav a[rel="next"]');
       if (nextLink && nextLink.getAttribute('href')) {
         toast('الفصل التالي');
@@ -1106,6 +1113,9 @@
   }
   function startScroll() {
     scroller.on = true;
+    scroller.startedAt = Date.now();
+    scroller.moved = 0;
+    scroller.elapsed = 0;
     if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'true');
     if (body.classList.contains('panel-open')) closePanel();
     scroller.raf = window.requestAnimationFrame(tickScroll);
@@ -1118,7 +1128,8 @@
     });
   }
 
-  ['wheel', 'touchstart', 'keydown'].forEach(function (name) {
+  // التمرير اليدوي في أي وقت: بيوقف التلقائي مؤقتًا، والحالة المحفوظة بتفضل شغالة
+  ['wheel', 'touchmove', 'keydown'].forEach(function (name) {
     window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
   });
 
