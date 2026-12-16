@@ -710,6 +710,11 @@ const PREF_THEMES = ['white', 'wood', 'warm', 'dark', 'system'];
 const PREF_ALIGNS = ['start', 'center', 'justify', 'end'];
 const PREF_SIZE_MIN = 14;
 const PREF_SIZE_MAX = 30;
+const PREF_FONTS = ['naskh', 'kufi', 'brand'];
+const PREF_WIDTHS = ['narrow', 'normal', 'wide'];
+const PREF_PADS = ['tight', 'normal', 'wide'];
+// مدى كل إعداد رقمي في لوحة القارئ — أي قيمة برّه المدى بتترفض
+const PREF_RANGES = { lh: [1.6, 2.4], gap: [0.2, 2.4], indent: [0, 2], bright: [55, 100], speed: [0.3, 3] };
 
 function cleanPrefs(body) {
   const out = {};
@@ -719,17 +724,41 @@ function cleanPrefs(body) {
   }
   if (typeof body.theme === 'string' && PREF_THEMES.indexOf(body.theme) >= 0) out.theme = body.theme;
   if (typeof body.align === 'string' && PREF_ALIGNS.indexOf(body.align) >= 0) out.align = body.align;
+  if (typeof body.font === 'string' && PREF_FONTS.indexOf(body.font) >= 0) out.font = body.font;
+  if (typeof body.width === 'string' && PREF_WIDTHS.indexOf(body.width) >= 0) out.width = body.width;
+  if (typeof body.pad === 'string' && PREF_PADS.indexOf(body.pad) >= 0) out.pad = body.pad;
+  Object.keys(PREF_RANGES).forEach((key) => {
+    if (body[key] === undefined || body[key] === null) return;
+    const value = Number(body[key]);
+    if (!Number.isFinite(value)) return;
+    const range = PREF_RANGES[key];
+    if (value < range[0] || value > range[1]) return;
+    out[key] = key === 'bright' ? Math.round(value) : Math.round(value * 100) / 100;
+  });
   return out;
 }
 
 function settingsJson(row) {
   if (!row) return null;
-  return { size: row.font_size, theme: row.theme, align: row.align, updated_at: row.updated_at };
+  return {
+    size: row.font_size,
+    theme: row.theme,
+    align: row.align,
+    font: row.font,
+    lh: row.line_height,
+    gap: row.para_gap,
+    indent: row.indent,
+    bright: row.brightness,
+    speed: row.scroll_speed,
+    width: row.page_width,
+    pad: row.page_pad,
+    updated_at: row.updated_at,
+  };
 }
 
 async function settingsRoute(request, env, user) {
   if (!env.DB) return jsonOut(503, { ok: false, message: 'إعدادات الحساب محتاجة قاعدة البيانات.' });
-  const select = 'SELECT font_size, theme, align, updated_at FROM user_settings WHERE user_id = ?1';
+  const select = 'SELECT font_size, theme, align, font, line_height, para_gap, indent, brightness, scroll_speed, page_width, page_pad, updated_at FROM user_settings WHERE user_id = ?1';
 
   if (request.method === 'GET') {
     try {
@@ -747,17 +776,34 @@ async function settingsRoute(request, env, user) {
 
   try {
     await env.DB.prepare(
-      `INSERT INTO user_settings (user_id, font_size, theme, align, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
+      `INSERT INTO user_settings (user_id, font_size, theme, align, font, line_height, para_gap, indent, brightness, scroll_speed, page_width, page_pad, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
        ON CONFLICT(user_id) DO UPDATE SET
          font_size = COALESCE(excluded.font_size, user_settings.font_size),
          theme = COALESCE(excluded.theme, user_settings.theme),
          align = COALESCE(excluded.align, user_settings.align),
+         font = COALESCE(excluded.font, user_settings.font),
+         line_height = COALESCE(excluded.line_height, user_settings.line_height),
+         para_gap = COALESCE(excluded.para_gap, user_settings.para_gap),
+         indent = COALESCE(excluded.indent, user_settings.indent),
+         brightness = COALESCE(excluded.brightness, user_settings.brightness),
+         scroll_speed = COALESCE(excluded.scroll_speed, user_settings.scroll_speed),
+         page_width = COALESCE(excluded.page_width, user_settings.page_width),
+         page_pad = COALESCE(excluded.page_pad, user_settings.page_pad),
          updated_at = excluded.updated_at`,
     ).bind(
       user.uid,
       prefs.size === undefined ? null : prefs.size,
       prefs.theme === undefined ? null : prefs.theme,
       prefs.align === undefined ? null : prefs.align,
+      prefs.font === undefined ? null : prefs.font,
+      prefs.lh === undefined ? null : prefs.lh,
+      prefs.gap === undefined ? null : prefs.gap,
+      prefs.indent === undefined ? null : prefs.indent,
+      prefs.bright === undefined ? null : prefs.bright,
+      prefs.speed === undefined ? null : prefs.speed,
+      prefs.width === undefined ? null : prefs.width,
+      prefs.pad === undefined ? null : prefs.pad,
       new Date().toISOString(),
     ).run();
     const row = await env.DB.prepare(select).bind(user.uid).first();

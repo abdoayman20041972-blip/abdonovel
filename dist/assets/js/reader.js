@@ -170,8 +170,9 @@
     // المقاس والمحاذاة بيتحفظوا على الحساب كمان (لو فيه تسجيل دخول)
     if (!fromAccount && window.FoxPrefs) {
       var prefs = {};
-      if (patch.size !== undefined) prefs.size = settings.size;
-      if (patch.align !== undefined) prefs.align = settings.align;
+      ['size', 'align', 'font', 'lh', 'gap', 'indent', 'bright', 'speed', 'width', 'pad'].forEach(function (key) {
+        if (patch[key] !== undefined) prefs[key] = settings[key];
+      });
       if (Object.keys(prefs).length) window.FoxPrefs.save(prefs);
     }
   }
@@ -280,6 +281,9 @@
       var next = {};
       if (patch.size !== undefined) next.size = Math.min(30, Math.max(14, Math.round(Number(patch.size) || DEFAULTS.size)));
       if (patch.align !== undefined) next.align = patch.align;
+      ['font', 'lh', 'gap', 'indent', 'bright', 'speed', 'width', 'pad'].forEach(function (key) {
+        if (patch[key] !== undefined && patch[key] !== null) next[key] = patch[key];
+      });
       if (Object.keys(next).length) update(next, true);
       if (patch.theme) setTheme(patch.theme, true);
     });
@@ -294,12 +298,18 @@
     });
   }
 
-  document.getElementById('size-up').addEventListener('click', function () {
-    update({ size: Math.min(30, settings.size + 1) });
-  });
-  document.getElementById('size-down').addEventListener('click', function () {
-    update({ size: Math.max(14, settings.size - 1) });
-  });
+  var sizeUp = document.getElementById('size-up');
+  var sizeDown = document.getElementById('size-down');
+  if (sizeUp) {
+    sizeUp.addEventListener('click', function () {
+      update({ size: Math.min(30, settings.size + 1) });
+    });
+  }
+  if (sizeDown) {
+    sizeDown.addEventListener('click', function () {
+      update({ size: Math.max(14, settings.size - 1) });
+    });
+  }
 
   if (resetButton) {
     resetButton.addEventListener('click', function () {

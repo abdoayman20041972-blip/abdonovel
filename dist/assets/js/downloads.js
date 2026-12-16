@@ -436,6 +436,7 @@
     var host = document.getElementById('dlpage');
     if (!host) return;
     listAll().then(function (rows) {
+      // مفيش أي تنزيل = صفحة فاضية تمامًا، من غير أي كلام
       if (!rows.length) { host.textContent = ''; return; }
       var groups = {};
       rows.forEach(function (row) {
@@ -446,27 +447,47 @@
         if (!group.novel && row.novel) group.novel = row.novel;
       });
       var index = novelIndex();
+      var wanted = String(new URLSearchParams(window.location.search).get('novel') || '');
+
+      // شاشة رواية واحدة: فصولها المنزّلة بس
+      if (wanted) {
+        var one = groups[wanted];
+        var meta = index[wanted] || {};
+        var name = meta.t || (one && one.novel) || wanted;
+        var cover = meta.v ? String(meta.v).replace('/covers/', '/covers/thumbs/') : '';
+        var chapters = (one ? one.rows : []).slice().sort(function (a, b) { return a.num - b.num; });
+        host.innerHTML = '<a class="dlback" href="/downloads/">→ كل الروايات المنزّلة</a>'
+          + '<section class="dlgroup">'
+          + '<div class="dlgroup__head">'
+          + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
+          + '<span class="dlgroup__title">' + escText(name) + '</span>'
+          + '<span class="dlgroup__count">' + chapters.length + '</span>'
+          + '</div>'
+          + (chapters.length
+            ? '<ol class="chapter-list">' + chapters.map(function (row) {
+                return '<li><a class="chapter-row" href="/novel/' + escText(wanted) + '/' + row.num + '/">'
+                  + '<span class="chapter-row__main"><span class="chapter-row__title">' + escText(chapterLabel(row)) + '</span></span>'
+                  + '<span class="chapter-row__arrow" aria-hidden="true">' + ARROW + '</span>'
+                  + '</a></li>';
+              }).join('') + '</ol>'
+            : '')
+          + '</section>';
+        return;
+      }
+
+      // قايمة الروايات بس: غلاف + اسم + عدد الفصول المنزّلة
       var list = Object.keys(groups).map(function (slug) { return groups[slug]; });
       list.sort(function (a, b) { return b.last - a.last; });
       host.innerHTML = list.map(function (group) {
         var meta = index[group.slug] || {};
         var title = meta.t || group.novel || group.slug;
         var cover = meta.v ? String(meta.v).replace('/covers/', '/covers/thumbs/') : '';
-        var chapters = group.rows.slice().sort(function (a, b) { return a.num - b.num; });
         return '<section class="dlgroup">'
-          + '<a class="dlgroup__head" href="/novel/' + escText(group.slug) + '/">'
+          + '<a class="dlgroup__head" href="/downloads/?novel=' + encodeURIComponent(group.slug) + '">'
           + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
           + '<span class="dlgroup__title">' + escText(title) + '</span>'
-          + '<span class="dlgroup__count">' + chapters.length + '</span>'
-          + '</a>'
-          + '<ol class="chapter-list">'
-          + chapters.map(function (row) {
-            return '<li><a class="chapter-row" href="/novel/' + escText(group.slug) + '/' + row.num + '/">'
-              + '<span class="chapter-row__main"><span class="chapter-row__title">' + escText(chapterLabel(row)) + '</span></span>'
-              + '<span class="chapter-row__arrow" aria-hidden="true">' + ARROW + '</span>'
-              + '</a></li>';
-          }).join('')
-          + '</ol></section>';
+          + '<span class="dlgroup__count">' + group.rows.length + '</span>'
+          + '</a></section>';
       }).join('');
     }).catch(function () { host.textContent = ''; });
   }
