@@ -322,13 +322,22 @@ async function reportComment(request, env) {
 
 /* ---------- آخر فصل مقروء ---------- */
 
-async function readProgress(env, url) {
+// معرّف الحساب جاي من صفحة الموقع (هيدر x-user-id بعد التحقق من الـsession).
+// مفيش معرّف = زائر: مالوش صف على السيرفر، تقدّمه محلي في متصفحه بس.
+function userIdOf(request) {
+  const value = String(request.headers.get('x-user-id') || '');
+  return /^u_[A-Za-z0-9_-]{8,40}$/.test(value) ? value : null;
+}
+
+async function readProgress(request, env, url) {
+  const userId = userIdOf(request);
+  if (!userId) return fail(401, 'guest', 'مفيش حساب مسجّل دخول.');
   const novel = normalizeSlug(url.searchParams.get('novel'));
   if (!novel) return fail(400, 'bad_query', 'محتاجين اسم الرواية.');
   try {
     const row = await env.DB.prepare(
-      `SELECT chapter_slug, updated_at FROM reading_progress WHERE novel_slug = ?1`,
-    ).bind(novel).first();
+      `SELECT chapter_slug, updated_at FROM reading_progress WHERE user_id = ?1 AND novel_slug = ?2`,
+    ).bind(userId, novel).first();
     return json({ ok: true, progress: row ? { chapter: row.chapter_slug, updated_at: row.updated_at } : null });
   } catch (error) {
     // الجدول لسه مااتعملش: بنرجع «مفيش تقدم» بدل ما نكسر الصفحة
@@ -337,6 +346,8 @@ async function readProgress(env, url) {
 }
 
 async function saveProgress(request, env) {
+  const userId = userIdOf(request);
+  if (!userId) return fail(401, 'guest', 'مفيش حساب مسجّل دخول.');
   const body = await readJsonBody(request);
   if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
   const novel = normalizeSlug(body.data.novel);
@@ -344,9 +355,9 @@ async function saveProgress(request, env) {
   if (!novel || !chapter) return fail(400, 'bad_query', 'محتاجين اسم الرواية ورقم الفصل.');
   try {
     await env.DB.prepare(
-      `INSERT INTO reading_progress (novel_slug, chapter_slug, updated_at) VALUES (?1, ?2, ?3)
-       ON CONFLICT(novel_slug) DO UPDATE SET chapter_slug = ?2, updated_at = ?3`,
-    ).bind(novel, chapter, nowIso()).run();
+      `INSERT INTO reading_progress (user_id, novel_slug, chapter_slug, updated_at) VALUES (?1, ?2, ?3, ?4)
+       ON CONFLICT(user_id, novel_slug) DO UPDATE SET chapter_slug = ?3, updated_at = ?4`,
+    ).bind(userId, novel, chapter, nowIso()).run();
     return json({ ok: true });
   } catch (error) {
     return json({ ok: false, stored: false });
@@ -376,7 +387,7 @@ export default {
       if (path === '/api/comments' && request.method === 'POST') return await createComment(request, env);
       if (path === '/api/comments/counts' && request.method === 'GET') return await chapterCounts(env, url);
       if (path === '/api/comments/report' && request.method === 'POST') return await reportComment(request, env);
-      if (path === '/api/progress' && request.method === 'GET') return await readProgress(env, url);
+      if (path === '/api/progress' && request.method === 'GET') return await readProgress(request, env, url);
       if (path === '/api/progress' && request.method === 'POST') return await saveProgress(request, env);
       if (path === '/api/health' && request.method === 'GET') return json({ ok: true });
       return fail(404, 'not_found', 'المسار مش موجود.');

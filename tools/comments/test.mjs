@@ -50,10 +50,11 @@ function check(name, ok, extra) {
   failures.push(name + (extra === undefined ? '' : ' :: ' + JSON.stringify(extra).slice(0, 300)));
 }
 
-async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY } = {}) {
+async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY, user = null } = {}) {
   const headers = {};
   if (key !== null) headers['X-Site-Key'] = key;
   if (ip) headers['X-Client-IP'] = ip;
+  if (user) headers['X-User-Id'] = user;
   const init = { method, headers };
   if (body !== undefined) {
     init.body = typeof body === 'string' ? body : JSON.stringify(body);
@@ -175,21 +176,29 @@ check('JSON غلط = 400', (await post('not json', '10.0.3.6')).status === 400);
   check('محارف التحكم اتشالت', created.data.comment.body === 'سطر\n\nسطر تاني', created.data.comment);
 }
 
-// 13) آخر فصل مقروء
+// 13) آخر فصل مقروء — مربوط بالحساب
 {
-  const empty = await call('/api/progress?novel=demo');
+  const A = 'u_aaaaaaaaaaaaaaaaaaaaaa';
+  const B = 'u_bbbbbbbbbbbbbbbbbbbbbb';
+  const empty = await call('/api/progress?novel=demo', { user: A });
   check('تقدم فاضي في الأول', empty.status === 200 && empty.data.progress === null, empty.data);
-  check('حفظ تقدم = 200', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 } })).status === 200);
-  const after = await call('/api/progress?novel=demo');
-  check('التقدم اتحفظ', after.data.progress && after.data.progress.chapter === '5', after.data);
-  await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 9 } });
-  const updated = await call('/api/progress?novel=demo');
+  check('زائر (من غير حساب) = 401', (await call('/api/progress?novel=demo')).status === 401);
+  check('حفظ زائر = 401', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 } })).status === 401);
+  check('معرّف حساب مش على الشكل = 401', (await call('/api/progress?novel=demo', { user: 'hacker' })).status === 401);
+  check('حفظ تقدم = 200', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 }, user: A })).status === 200);
+  const after = await call('/api/progress?novel=demo', { user: A });
+  check('التقدم اتحفظ للحساب', after.data.progress && after.data.progress.chapter === '5', after.data);
+  await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 9 }, user: A });
+  const updated = await call('/api/progress?novel=demo', { user: A });
   check('التقدم بيتحدّث مش بيتكرر', updated.data.progress.chapter === '9', updated.data);
-  check('صف واحد بس لكل رواية', raw.prepare("SELECT count(*) AS n FROM reading_progress WHERE novel_slug='demo'").get().n === 1);
-  check('رواية تانية مستقلة', (await call('/api/progress?novel=other')).data.progress === null);
-  check('تقدم من غير رواية = 400', (await call('/api/progress')).status === 400);
-  check('حفظ من غير فصل = 400', (await call('/api/progress', { method: 'POST', body: { novel: 'demo' } })).status === 400);
-  check('تقدم بدون مفتاح = 403', (await call('/api/progress?novel=demo', { key: null })).status === 403);
+  check('صف واحد لكل (حساب، رواية)', raw.prepare("SELECT count(*) AS n FROM reading_progress WHERE user_id=? AND novel_slug='demo'").get(A).n === 1);
+  check('حساب تاني مش شايف تقدم الأول', (await call('/api/progress?novel=demo', { user: B })).data.progress === null);
+  await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 3 }, user: B });
+  check('الحسابين منفصلين', (await call('/api/progress?novel=demo', { user: A })).data.progress.chapter === '9' && (await call('/api/progress?novel=demo', { user: B })).data.progress.chapter === '3');
+  check('رواية تانية مستقلة', (await call('/api/progress?novel=other', { user: A })).data.progress === null);
+  check('تقدم من غير رواية = 400', (await call('/api/progress', { user: A })).status === 400);
+  check('حفظ من غير فصل = 400', (await call('/api/progress', { method: 'POST', body: { novel: 'demo' }, user: A })).status === 400);
+  check('تقدم بدون مفتاح الموقع = 403', (await call('/api/progress?novel=demo', { key: null, user: A })).status === 403);
 }
 
 // 12) مسارات غلط

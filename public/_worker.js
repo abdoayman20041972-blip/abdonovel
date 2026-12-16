@@ -57,6 +57,14 @@ async function sign(secret, data) {
   return toBase64Url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
+// معرّف الحساب: الموقع بكلمة سر واحدة، فالحساب هو صاحب الكلمة.
+// المعرّف مشتق من كلمة السر (SHA-256 مختصر) فبيبقى نفسه على كل الأجهزة،
+// ولو كلمة السر اتغيرت بيتغير معاها — أول ما يبقى في حسابات حقيقية، ده بيتبدّل بـid الحساب.
+async function accountId(password) {
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode('foxnov-account:' + String(password)));
+  return 'u_' + toBase64Url(digest).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 22);
+}
+
 function cookieHeader(value, maxAge) {
   // Secure دايمًا: بادئة __Host- بترفض الكوكي من غيرها، والموقع https أصلاً (http بيتحوّل 301)
   return [
@@ -311,6 +319,11 @@ async function proxyComments(request, env) {
     'x-client-ip': request.headers.get('cf-connecting-ip') || '',
     accept: 'application/json',
   });
+  // تقدّم القراءة مربوط بالحساب: معرّف الحساب بيتحسب هنا بعد التحقق من الـsession،
+  // ومش بييجي من المتصفح عشان محدش يقدر يكتب في سجل حساب تاني.
+  if (url.pathname.indexOf('/api/progress') === 0) {
+    headers.set('x-user-id', await accountId(env.SITE_PASS));
+  }
   if (body) headers.set('content-type', 'application/json');
 
   let upstream;
