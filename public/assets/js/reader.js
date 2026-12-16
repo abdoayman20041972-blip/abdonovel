@@ -21,6 +21,7 @@
   var prose = document.getElementById('prose');
   var bar = document.getElementById('bar');
   var readerBar = document.getElementById('reader-bar');
+  var pillPct = document.getElementById('pill-pct');
   var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -63,6 +64,8 @@
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
     var merged = Object.assign({}, DEFAULTS, saved);
+    // الموبايل: مقاس افتراضي أصغر شوية عشان السطر يبقى 35 حرف تقريبًا بدل 31 (اختيار المستخدم بيفضل زي ما هو)
+    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 18;
     // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
@@ -357,6 +360,7 @@
     // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
     if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
     if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
+    if (pillPct) pillPct.textContent = lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;

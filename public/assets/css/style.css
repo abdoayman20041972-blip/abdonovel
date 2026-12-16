@@ -913,7 +913,7 @@ body > main { flex: 1 0 auto; }
 .prose {
   max-width: var(--reading-width);
   margin-inline: auto;
-  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.1rem, 5vw, 1.6rem) 2.5rem;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 1.6rem) 2.5rem;
   font-family: var(--font-body);
   font-size: var(--reading-size);
   line-height: var(--reading-lh);
@@ -2978,4 +2978,13 @@ button, input, select, textarea, a { font: inherit; }
   font-family: var(--font-ui);
   font-size: 0.84rem;
   color: var(--ink-2);
+}
+
+/* نسبة التقدّم جوه زر الفصل: بتفضل ظاهرة في الحالة المضغوطة بدل ما تختفي مع الميتا */
+.rbar__pill-pct {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-inline-start: 2px;
 }
