@@ -328,6 +328,7 @@ function downloadBlock({ novel }) {
     <div class="dl__range">
       <span class="dl__range-label">عدد الفصول</span>
       <div class="dl__chips" id="dl-count-chips">
+        <button class="pchip" type="button" data-dl-count="1">1</button>
         <button class="pchip" type="button" data-dl-count="10">10</button>
         <button class="pchip" type="button" data-dl-count="50" aria-pressed="true">50</button>
         <button class="pchip" type="button" data-dl-count="100">100</button>
@@ -820,7 +821,8 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     const isPrev = dir === 'prev';
     const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
     const text = isPrev ? 'الفصل السابق' : 'الفصل التالي';
-    const icon = isPrev ? ICONS.back : ICONS.next;
+    // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
+    const icon = isPrev ? ICONS.next : ICONS.prev;
     return target
       ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}</a>`
       : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
