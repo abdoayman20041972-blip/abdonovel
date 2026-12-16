@@ -75,7 +75,7 @@ function searchOverlay() {
 </div>`;
 }
 
-function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', ogType = 'website' }) {
+function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', imageW = 1200, imageH = 630, ogType = 'website' }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -93,19 +93,21 @@ ${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
 <meta property="og:description" content="${esc(description)}">
 ${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
 ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
-<meta property="og:image:width" content="212">
-<meta property="og:image:height" content="318">
+<meta property="og:image:width" content="${imageW}">
+<meta property="og:image:height" content="${imageH}">
 <meta property="og:image:alt" content="${esc(siteName)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<meta name="application-name" content="Abdo Novel">
+<meta name="application-name" content="FoxNov">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Abdo Novel">
+<meta name="apple-mobile-web-app-title" content="FoxNov">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
@@ -224,7 +226,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
         <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>
-      <span class="cover__mark" aria-hidden="true">Abdo Novel</span>
+      <span class="cover__mark" aria-hidden="true">FoxNov</span>
     </div>`;
 }
 
@@ -477,7 +479,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${site} — ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
-    siteName: site, url: '/', image: novels[0] && novels[0].cover ? novels[0].cover : '',
+    siteName: site, url: '/', image: '/assets/og/default.png',
   });
 }
 
@@ -612,7 +614,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
     bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
-    siteName: site, url: novel.href, image: novel.cover || '', ogType: 'book',
+    siteName: site, url: novel.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'book',
   });
 }
 
@@ -1024,6 +1026,6 @@ ${readerPanel({ novel, chapter: { ...chapter, prev, next }, label })}`;
     scripts: ['downloads.js', 'reader.js', 'comments.js'],
     stamp,
     novels,
-    siteName: site, url: chapter.href, image: novel.cover || '', ogType: 'article',
+    siteName: site, url: chapter.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'article',
   });
 }

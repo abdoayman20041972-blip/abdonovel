@@ -127,13 +127,13 @@ async function loginPage(env, { error = '', next = '/' } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>دخول — Abdo Novel</title>
+<title>دخول — FoxNov</title>
 <link rel="icon" href="${icon}">
 <style>${css}</style>
 </head>
 <body>
 <main class="card">
-  <a class="brand" href="/login">Abdo Novel</a>
+  <a class="brand" href="/login">FoxNov</a>
   <h1>الموقع مقفول</h1>
   <p class="sub">اكتب كلمة السر عشان تفتح المكتبة.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
