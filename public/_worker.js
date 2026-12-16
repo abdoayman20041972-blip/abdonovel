@@ -180,6 +180,64 @@ h1{font-size:1.25rem;margin:0 0 .6rem}p{margin:0;color:#5d5446;font-size:.92rem}
   });
 }
 
+/* ---------- التعليقات: بروكسي لـ/api/* ---------- */
+// الصفحات بتكلّم /api/comments على نفس أصل الموقع (الـCSP فيه connect-src 'self')،
+// والـWorker بتاع التعليقات مش بيتنادى من المتصفح مباشرة: البروكسي ده هو اللي بيكلمه
+// بمفتاح مشترك (COMMENTS_KEY) وبـIP الزائر (عشان حدّ المعدّل).
+// إعدادات مشروع Pages المطلوبة: COMMENTS_API = رابط الـWorker، COMMENTS_KEY = نفس SITE_KEY بتاعه.
+
+const API_MAX_BYTES = 4096;
+
+function apiJson(status, message) {
+  return new Response(JSON.stringify({ ok: false, error: 'proxy', message }), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex, nofollow',
+    },
+  });
+}
+
+async function proxyComments(request, env) {
+  const base = String(env.COMMENTS_API || '').replace(/\/+$/, '');
+  if (!base || !env.COMMENTS_KEY) {
+    return apiJson(503, 'التعليقات مش متظبطة على السيرفر لسه.');
+  }
+  if (request.method !== 'GET' && request.method !== 'POST') {
+    return apiJson(405, 'الطلب ده مش مسموح.');
+  }
+
+  let body;
+  if (request.method === 'POST') {
+    const raw = await request.arrayBuffer();
+    if (raw.byteLength > API_MAX_BYTES) return apiJson(413, 'الطلب أكبر من المسموح.');
+    body = raw;
+  }
+
+  const url = new URL(request.url);
+  const headers = new Headers({
+    'x-site-key': String(env.COMMENTS_KEY),
+    'x-client-ip': request.headers.get('cf-connecting-ip') || '',
+    accept: 'application/json',
+  });
+  if (body) headers.set('content-type', 'application/json');
+
+  let upstream;
+  try {
+    upstream = await fetch(base + url.pathname + url.search, { method: request.method, headers, body });
+  } catch (error) {
+    return apiJson(502, 'مش قادرين نوصل لخدمة التعليقات دلوقتي. جرّب تاني.');
+  }
+
+  const out = new Headers(upstream.headers);
+  out.set('cache-control', 'no-store');
+  out.set('x-content-type-options', 'nosniff');
+  out.delete('set-cookie');
+  return new Response(upstream.body, { status: upstream.status, headers: out });
+}
+
 /* ---------- المسار الرئيسي ---------- */
 
 export default {
@@ -233,11 +291,20 @@ export default {
     }
 
     if (!(await readSession(request, password))) {
+      // مسارات الـAPI بترد JSON مش تحويل لصفحة الدخول
+      if (path === '/api' || path.indexOf('/api/') === 0) {
+        return apiJson(401, 'لازم تدخل الموقع الأول.');
+      }
       const target = path + url.search;
       return new Response(null, {
         status: 302,
         headers: { Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' },
       });
+    }
+
+    // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
+    if (/^\/api\/(comments|health)/.test(path)) {
+      return await proxyComments(request, env);
     }
 
     const response = await env.ASSETS.fetch(request);

@@ -130,6 +130,7 @@ async function computeStamp() {
     'assets/js/site.js',
     'assets/js/reader.js',
     'assets/js/downloads.js',
+    'assets/js/comments.js',
     'sw.js',
   ];
   const hash = crypto.createHash('sha1');

@@ -1,0 +1,19 @@
+# إعدادات الـWorker — تعليقات Abdo Novel
+# النشر: npx wrangler deploy   (من مجلد worker/)
+# الأسرار (مش في الملف ده):
+#   npx wrangler secret put SITE_KEY    ← نفس القيمة اللي في متغير COMMENTS_KEY في مشروع Pages
+#   npx wrangler secret put IP_SALT     ← أي نص عشوائي طويل، بيستخدم لبصمة الجهاز بدل الـIP الخام
+
+name = "abdonovel-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# مفيش routes: الـWorker مش بيتنادى من المتصفح مباشرة، الموقع بيكلمه عن طريق /api/* (بروكسي).
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abdonovel-comments"
+database_id = "PUT_DATABASE_ID_HERE"
+
+[observability]
+enabled = true

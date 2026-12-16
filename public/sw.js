@@ -9,6 +9,7 @@ const SHELL_URLS = [
   '/assets/js/site.js',
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
+  '/assets/js/comments.js',
   '/assets/js/theme-init.js',
   '/favorites/',
 ];
@@ -175,6 +176,8 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/login' || url.pathname === '/logout') return;
+  // التعليقات بتتقرا من الشبكة على طول — مفيش كاش لطلبات /api
+  if (url.pathname.indexOf('/api/') === 0) return;
 
   // التنقّل: شبكة أولًا، ولو النت وقع نرجّع النسخة المخزّنة
   if (req.mode === 'navigate') {

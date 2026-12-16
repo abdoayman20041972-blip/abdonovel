@@ -2918,3 +2918,182 @@ button, input, select, textarea, a { font: inherit; }
   font-size: 0.84rem;
   color: var(--ink-2);
 }
+
+/* 19) التعليقات — صندوق تحت الفصل + عدّاد على كروت الفصول */
+.comments {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  padding: 0 clamp(1.1rem, 5vw, 1.6rem) 1rem;
+  font-family: var(--font-ui);
+}
+.comments__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.comments__head h2 { margin: 0; font-size: 1.05rem; }
+.comments__count { font-size: 0.8rem; color: var(--ink-3); }
+
+.cform {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.cform__label { font-size: 0.78rem; color: var(--ink-2); }
+.cform__name,
+.cform__body {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.cform__name { min-height: 44px; }
+.cform__body {
+  min-height: 96px;
+  line-height: 1.85;
+  resize: vertical;
+}
+.cform__name:focus-visible,
+.cform__body:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cform__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+.cform__hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.cform__hint--error { color: var(--accent); font-weight: 700; }
+.cform__hint--ok { color: var(--ink-2); }
+.cform__left {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.cform__left--low { color: var(--accent); font-weight: 700; }
+.cform--reply {
+  margin-top: 0.7rem;
+  padding: 0.75rem;
+  box-shadow: none;
+  background: var(--paper);
+}
+.cform__replyto { margin: 0; font-size: 0.76rem; color: var(--ink-3); }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.btn[disabled]:active { transform: none; }
+
+.clist {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.citem {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.citem__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.citem__name { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+.citem__time { font-size: 0.74rem; color: var(--ink-3); }
+.citem__body {
+  margin-top: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.citem__body p { margin: 0 0 0.45rem; }
+.citem__body p:last-child { margin-bottom: 0; }
+.citem__foot {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+.clink {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.clink:hover { background: var(--accent-wash); }
+.clink--muted { color: var(--ink-3); }
+.clink--done { color: var(--ink-3); cursor: default; }
+.clink--done:hover { background: none; }
+.clist--replies {
+  margin: 0.65rem 0 0;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid var(--line);
+  gap: 0.5rem;
+}
+.citem--reply { background: var(--paper-2); }
+
+.comments__state {
+  margin: 1.1rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.comments__state .btn { margin-inline-start: 0.4rem; }
+.comments__note {
+  margin: 1.1rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+/* عدّاد التعليقات على كارت الفصل (بيظهر بس لو فيه تعليقات) */
+.chapter-row__comments {
+  justify-self: start;
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .comments { padding-inline: 0.9rem; }
+  .cform { padding: 0.8rem; }
+  .cform__hint { flex-basis: 100%; order: 3; }
+}
+
+/* عرض صندوق التعليقات يتبع عرض القراءة اللي القارئ اختاره (ضيق/متوسط/واسع) */
+.reader-main:has(.prose[data-width="narrow"]) .comments { max-width: 32rem; }
+.reader-main:has(.prose[data-width="wide"]) .comments { max-width: 46rem; }
