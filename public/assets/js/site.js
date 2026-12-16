@@ -222,10 +222,18 @@
     return (/^[اأإآ]/.test(clean) ? clean.slice(0, 2) : clean.slice(0, 1)) || '؟';
   }
 
+  function coverMarkup(row) {
+    var src = row.v ? String(row.v).replace(/^\/covers\//, '/covers/thumbs/') : '';
+    if (!src) {
+      return '<span class="mini-badge ' + esc(row.k || '') + '"><b>' + esc(badgeInitial(row.t)) + '</b></span>';
+    }
+    return '<img class="search-hit__img" src="' + esc(src) + '" alt="" width="44" height="66" loading="lazy" decoding="async">';
+  }
+
   function hitMarkup(row, query) {
     var sub = [row.a, chaptersText(row.c)].filter(Boolean).join(' · ');
     return '<a class="search-hit" href="' + esc(row.h) + '">'
-      + '<span class="search-hit__cover"><span class="mini-badge ' + esc(row.k || '') + '"><b>' + esc(badgeInitial(row.t)) + '</b></span></span>'
+      + '<span class="search-hit__cover">' + coverMarkup(row) + '</span>'
       + '<span class="search-hit__body">'
       + '<span class="search-hit__title">' + highlight(row.t, query) + '</span>'
       + '<span class="search-hit__sub">' + esc(sub) + '</span>'

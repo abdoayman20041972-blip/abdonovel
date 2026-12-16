@@ -5217,3 +5217,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* فراغ واضح بين شريط الحالة وعناصر الهيدر — كل الشاشات ما عدا شاشة القراءة */
 .site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+
+/* نتايج البحث في الدراور: غلاف الرواية + الاسم */
+.search.drawer .search-hit { align-items: center; gap: 10px; padding: 6px 4px; border-radius: 10px; }
+.search.drawer .search-hit__cover { flex: 0 0 44px; width: 44px; height: 66px; border-radius: 6px; overflow: hidden; }
+.search.drawer .search-hit__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.search.drawer .search-hit__cover .mini-badge { width: 44px; height: 66px; }
+.search.drawer .search-hit__title { font-size: 0.95rem; }
+.search.drawer .search-hit__sub { font-size: 0.72rem; }
