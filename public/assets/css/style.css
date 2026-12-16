@@ -3755,11 +3755,11 @@ body.resume-pill-open .to-top { display: none; }
    مفاتيح منزلقة، سلايدرات بعرض كامل، ومقاسات خط مرقّمة.
    ============================================================ */
 .panel {
-  --p-bg: #14120f;
-  --p-card: #1f1b17;
-  --p-line: #332d26;
-  --p-ink: #f4efe6;
-  --p-ink-2: #c2b8a8;
+  --p-bg: #000000;
+  --p-card: #1a1a1a;
+  --p-line: #2a2a2a;
+  --p-ink: #f5f5f5;
+  --p-ink-2: #bcbcbc;
   --p-accent: #e6b083;
   --p-on: #14120f;
   background: var(--p-bg);
@@ -3831,7 +3831,7 @@ body.resume-pill-open .to-top { display: none; }
   line-height: 1.5;
   color: var(--p-ink);
 }
-.phead__bar { height: 3px; border-radius: 999px; background: #2b2620; overflow: hidden; }
+.phead__bar { height: 3px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
 .phead__bar span { display: block; width: 0; height: 100%; background: var(--p-accent); }
 .phead__close {
   position: absolute;
@@ -3920,7 +3920,7 @@ body.resume-pill-open .to-top { display: none; }
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.psize__dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4b443b; }
+.psize__dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4a4a4a; }
 .psize__dot[aria-pressed="true"] { color: var(--p-accent); font-weight: 700; }
 .psize__dot[aria-pressed="true"]::before { width: 13px; height: 13px; background: var(--p-accent); }
 /* سلايدر: العنوان يمين والقيمة شمال (RTL) */
@@ -3946,9 +3946,9 @@ body.resume-pill-open .to-top { display: none; }
 .panel input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3b352c var(--fill, 0%));
+  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3a3a3a var(--fill, 0%));
 }
-.panel input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: #3b352c; }
+.panel input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: #3a3a3a; }
 .panel input[type="range"]::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--p-accent); }
 .panel input[type="range"]::-webkit-slider-thumb {
   width: 20px;
@@ -3990,7 +3990,7 @@ body.resume-pill-open .to-top { display: none; }
 }
 .panel .pchip[aria-pressed="true"] {
   border-color: var(--p-accent);
-  background: #2a231c;
+  background: #262626;
   color: var(--p-accent);
   font-weight: 700;
 }
@@ -4043,7 +4043,7 @@ body.resume-pill-open .to-top { display: none; }
   width: 44px;
   height: 26px;
   border-radius: 999px;
-  background: #3b352c;
+  background: #3a3a3a;
   transition: background-color 0.15s ease;
 }
 .ptog__sw::after {
@@ -4054,7 +4054,7 @@ body.resume-pill-open .to-top { display: none; }
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #cfc6b8;
+  background: #d4d4d4;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 .ptog[aria-pressed="true"] { color: var(--p-ink); }
