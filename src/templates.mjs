@@ -594,10 +594,10 @@ export function novelPage({ site, novels, novel, stamp }) {
   const more = novel.chapters.length > shown.length;
 
   const main = `<header class="site-head site-head--novel">
+  <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
   <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
 </header>
 <main class="wrap">
-  <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
 
   <section class="hero">
     <div class="hero__cover">${coverMarkup({ novel, eager: true })}</div>

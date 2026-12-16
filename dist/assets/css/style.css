@@ -5478,3 +5478,13 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* تحديث الكل: نص أسود على أزرق مملي — مسح الكل: نص أسود على أحمر مملي */
 .page-novel .dl__update { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
 .page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+
+/* عنوان كارد المكتبة: مفيش حجز مساحة لـ3 سطور — الفراغ يختفي لو الاسم سطر */
+.novel-card__title { min-height: 0; }
+@media (min-width: 1024px) { .novel-card__title { min-height: 0; } }
+.novel-card__title + .novel-card__meta { margin-top: 0.05rem; }
+
+/* صفحة الرواية: «كل الروايات» جوه الهيدر على نفس سطر اللوجو */
+.page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
+.page-novel .site-head--novel .back-link { margin: 0; padding: 0; }
+.page-novel .wrap { padding-top: 0.2rem; }
