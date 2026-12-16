@@ -9,3 +9,10 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "abdonovel-comments"
 database_id = "55c4fdcc-cd13-484b-99c9-81d4cab502eb"
+
+# المتغيرات العادية (مش أسرار) لازم تتكتب هنا، وإلا `wrangler pages deploy` بيمسحها.
+# الأسرار (SITE_PASS · GOOGLE_CLIENT_SECRET · COMMENTS_KEY · COMMENTS_API · GITHUB_TOKEN) بتفضل في الداشبورد.
+[vars]
+GOOGLE_CLIENT_ID = "987527188662-4adiesi9eb5tc4jeh20bp0map914g24h.apps.googleusercontent.com"
+GITHUB_REPO = "abdoayman20041972-blip/abdonovel"
+GITHUB_BRANCH = "main"

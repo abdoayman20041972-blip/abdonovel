@@ -345,14 +345,13 @@ async function googleCallback(request, env, url) {
   if (!user || !user.id) return fail('google_failed');
 
   const session = await sessionToken(String(user.id), env.SITE_PASS);
-  return new Response(null, {
-    status: 302,
-    headers: withSecurity({
-      Location: next,
-      'Set-Cookie': [cookieHeader(session.token, SESSION_SECONDS), clearCookie],
-      'cache-control': 'no-store',
-    }),
-  });
+  // كوكي الجلسة وكوكي التنظيف لازم يكونوا **هيدرين منفصلين**: لو اتحطوا في مصفوفة
+  // جوه Headers بيتجمعوا في هيدر واحد بفاصلة، والمتصفح بيرفض الاتنين — الجلسة بتضيع
+  // والرد بيبان ناجح. (اتمسك في تجربة حقيقية: صف المستخدم اتعمل والكوكي ماوصلتش.)
+  const headers = withSecurity({ Location: next, 'cache-control': 'no-store' });
+  headers.append('set-cookie', cookieHeader(session.token, SESSION_SECONDS));
+  headers.append('set-cookie', clearCookie);
+  return new Response(null, { status: 302, headers });
 }
 
 /* ---------- التحقق من مصدر طلبات الكتابة ---------- */

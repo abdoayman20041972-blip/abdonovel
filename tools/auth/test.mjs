@@ -230,6 +230,9 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('callback: كوكي الجلسة اتعملت', Boolean(session));
   check('callback: الكوكي __Host- + HttpOnly + Secure + SameSite', /__Host-abdonovel_session=/.test(session) && /HttpOnly/.test(session) && /Secure/.test(session) && /SameSite=Lax/.test(session));
   check('callback: الكوكي المؤقتة اتشالت', /__Host-abdonovel_oauth=;/.test(response.headers.get('set-cookie')));
+  // هيدرين منفصلين مش واحد مدموج بفاصلة — المتصفح بيرفض المدموج
+  const rawCookies = response.headers.getSetCookie ? response.headers.getSetCookie() : [];
+  check('callback: كوكيين في هيدرين منفصلين', rawCookies.length === 2 && !/, __Host-/.test(rawCookies[0] || ''), rawCookies.length);
 
   const row = env.DB.raw.prepare('SELECT id, email, name, role FROM users WHERE google_sub = ?').get('google-sub-1');
   check('callback: المستخدم اتخزن في D1', Boolean(row) && row.email === 'reader@gmail.com', row);
