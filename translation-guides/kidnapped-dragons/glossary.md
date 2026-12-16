@@ -111,3 +111,10 @@
 | centurion | قائد مئة | 22 | رتبة عسكرية في جيش البشر الخارقين |
 | the underground | «العالم السفلي» | 22 | الجهة اللي بتطلع الهويات المزوّرة |
 | laurel tree brooch | بروش شجرة الغار | 22 | رمز الوكر على الزيّ الاحتفالي |
+| Ha Saetbyul | ها سايتبيول | 23 | منقولة صوتيًا |
+| Danger-sensing Eye | [عين استشعار الخطر] | 23 | قدرة إشعار |
+| operator (position) | «المشغّل» | 23 | منصب عسكري، مش مشغّل آلة |
+| Chungcheong district | مقاطعة تشونغتشونغ | 23 | |
+| catastrophe (lords of demons) | «الكوارث» / أسياد الشياطين | 23 | تصنيف قوة |
+| full plate armour | معطف حديدي كامل | 23 | دروع الزوار |
+| commander of a hundred men | قائد مئة | 22–23 | |
