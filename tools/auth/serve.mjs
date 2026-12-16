@@ -108,6 +108,17 @@ globalThis.fetch = async (input, init) => {
   if (url === 'https://www.googleapis.com/oauth2/v3/certs') {
     return new Response(JSON.stringify({ keys: [jwk] }), { status: 200, headers: { 'content-type': 'application/json' } });
   }
+  if (url.startsWith('https://comments.test')) {
+    const parsed = new URL(url);
+    const headers = {};
+    new Headers(init && init.headers ? init.headers : {}).forEach((value, key) => { headers[key] = value; });
+    const body = init && init.body ? init.body : undefined;
+    return commentsWorker.fetch(new Request(`https://comments.test${parsed.pathname}${parsed.search}`, {
+      method: (init && init.method) || 'GET',
+      headers,
+      body,
+    }), { DB: db, SITE_KEY: COMMENTS_KEY, IP_SALT: 'dev-salt-0123456789abcdef' });
+  }
   return realFetch(input, init);
 };
 
@@ -118,8 +129,13 @@ function readNonce() { return lastNonce; }
 const workerModule = await import(path.join(root, 'public', '_worker.js'));
 const worker = workerModule.default;
 
+const { default: commentsWorker } = await import(path.join(root, 'worker', 'src', 'index.js'));
+const COMMENTS_KEY = 'dev-comments-key';
+
 const env = {
   SITE_PASS,
+  COMMENTS_API: 'https://comments.test',
+  COMMENTS_KEY,
   GOOGLE_CLIENT_ID: CLIENT_ID,
   GOOGLE_CLIENT_SECRET: CLIENT_SECRET,
   ADMIN_EMAILS: process.env.ADMIN_EMAILS || 'dev@gmail.com',
@@ -140,6 +156,30 @@ a{display:block;text-align:center;background:#1a73e8;color:#fff;text-decoration:
 
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, ORIGIN);
+
+  // دخول سريع للتجربة البصرية بس (DEV_LOGIN=1) — بيعمل جلسة بنفس صيغة الـWorker
+  if (process.env.DEV_LOGIN === '1' && url.pathname === '/dev/login') {
+    const email = url.searchParams.get('email') || process.env.DEV_EMAIL || 'dev@gmail.com';
+    const name = url.searchParams.get('name') || process.env.DEV_NAME || 'قارئ تجريبي';
+    const next = url.searchParams.get('next') || '/';
+    let row = raw.prepare('SELECT id FROM users WHERE google_sub = ?').get('dev-sub-1');
+    if (!row) {
+      raw.prepare('INSERT INTO users (google_sub, email, name, picture, role, created_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run('dev-sub-1', email, name, '', 'reader', new Date().toISOString(), new Date().toISOString());
+      row = raw.prepare('SELECT id FROM users WHERE google_sub = ?').get('dev-sub-1');
+    }
+    const asAdmin = url.searchParams.get('as') === 'admin';
+    const exp = Date.now() + 30 * 24 * 3600 * 1000;
+    const payload = `${asAdmin ? 'pw' : row.id}.${exp}`;
+    const sig = crypto.createHmac('sha256', SITE_PASS).update(payload).digest('base64url');
+    response.writeHead(302, {
+      location: next,
+      'set-cookie': `__Host-abdonovel_session=${payload}.${sig}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`,
+      'cache-control': 'no-store',
+    });
+    response.end();
+    return;
+  }
 
   // شاشة جوجل المحاكية
   if (url.pathname === '/mock-google') {

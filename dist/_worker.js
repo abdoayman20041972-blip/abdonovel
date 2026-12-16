@@ -763,7 +763,37 @@ function privacyPage() {
 // صفحة خفيفة: الهيكل هنا، والبيانات والزرار في /assets/js/admin.js اللي بيكلّم /api/admin/*
 // (البروكسي بيمرّر الطلب لـWorker التعليقات بهوية المسؤول الموقّعة).
 
-function adminPage(user) {
+const ADMIN_TABS = [
+  { key: 'comments', label: 'التعليقات', live: true },
+  { key: 'novels', label: 'الروايات', live: false },
+  { key: 'chapters', label: 'الفصول', live: false },
+  { key: 'reading', label: 'القراءة', live: false },
+  { key: 'users', label: 'المستخدمين', live: false },
+  { key: 'settings', label: 'إعدادات الموقع', live: false },
+  { key: 'stats', label: 'الإحصائيات', live: false },
+];
+
+function adminPage(user, active = 'comments') {
+  const current = ADMIN_TABS.some((tab) => tab.key === active) ? active : 'comments';
+  const tabs = ADMIN_TABS.map((tab) => `<a class="admin__tab${tab.key === current ? ' is-on' : ''}${tab.live ? '' : ' is-soon'}"
+    href="/admin/${tab.key === 'comments' ? '' : tab.key + '/'}">${tab.label}${tab.live ? '' : '<span class="admin__soon">قريب</span>'}</a>`).join('\n    ');
+
+  const body = current === 'comments'
+    ? `<section class="admin__panel" data-panel="comments">
+    <div class="admin__toolbar">
+      <input type="search" id="admin-q" class="admin__search" placeholder="دوّر في النص أو الاسم…" aria-label="بحث في التعليقات">
+      <span class="admin__count" id="admin-count"></span>
+    </div>
+    <nav class="admin__tabs admin__tabs--sub" aria-label="فلتر">
+      <button type="button" class="admin__tab is-on" data-filter="reported">مبلَّغ عنها</button>
+      <button type="button" class="admin__tab" data-filter="hidden">مخفية</button>
+      <button type="button" class="admin__tab" data-filter="all">كلها</button>
+    </nav>
+    <p class="admin__state" id="admin-state" role="status">بيحمّل…</p>
+    <ul class="admin__list" id="admin-list"></ul>
+  </section>`
+    : `<section class="admin__panel"><p class="admin__state">الشاشة دي في مرحلة جاية — مكانها محجوز في اللوحة.</p></section>`;
+
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -777,18 +807,15 @@ function adminPage(user) {
 <body class="page-admin">
 <main class="wrap admin">
   <header class="admin__head">
-    <h1>الإشراف على التعليقات</h1>
-    <p class="admin__who">${user.name ? `داخل باسم ${user.name}` : ''} · <a href="/logout">خروج</a></p>
+    <h1>لوحة الأدمن</h1>
+    <p class="admin__who">${user.name ? `داخل باسم ${user.name}` : ''} · <a href="/">الموقع</a> · <a href="/logout">خروج</a></p>
   </header>
-  <nav class="admin__tabs" aria-label="فلتر">
-    <button type="button" class="admin__tab is-on" data-filter="reported">مبلَّغ عنها</button>
-    <button type="button" class="admin__tab" data-filter="hidden">مخفية</button>
-    <button type="button" class="admin__tab" data-filter="all">كلها</button>
+  <nav class="admin__tabs admin__tabs--main" aria-label="أقسام اللوحة">
+    ${tabs}
   </nav>
-  <p class="admin__state" id="admin-state" role="status">بيحمّل…</p>
-  <ul class="admin__list" id="admin-list"></ul>
+  ${body}
 </main>
-<script src="/assets/js/admin.js" defer></script>
+${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' : ''}
 </body>
 </html>`;
   return new Response(html, {
@@ -925,14 +952,14 @@ export default {
       return await proxyComments(request, env, user);
     }
 
-    if (path === '/admin' || path === '/admin/') {
+    if (path === '/admin' || path.indexOf('/admin/') === 0) {
       if (!isAdmin(user)) {
         return new Response(null, {
           status: 302,
           headers: withSecurity({ Location: `/login?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),
         });
       }
-      return adminPage(user);
+      return adminPage(user, path.replace(/^\/admin\/?/, '').replace(/\/$/, '') || 'comments');
     }
 
     // القراءة مفتوحة للزوّار (PUBLIC_READING=off بيرجّع القفل القديم على كل حاجة).

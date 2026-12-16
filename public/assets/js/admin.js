@@ -9,6 +9,24 @@
   if (!state || !list) return;
 
   var current = 'reported';
+  var query = '';
+  var last = [];
+  var search = document.getElementById('admin-q');
+  var count = document.getElementById('admin-count');
+
+  if (search) {
+    search.addEventListener('input', function () {
+      query = search.value.trim().toLowerCase();
+      paint(last);
+    });
+  }
+
+  function matches(comment) {
+    if (!query) return true;
+    return String(comment.body || '').toLowerCase().indexOf(query) >= 0
+      || String(comment.author_name || '').toLowerCase().indexOf(query) >= 0
+      || String(comment.novel_slug || '').toLowerCase().indexOf(query) >= 0;
+  }
 
   function setState(text, isError) {
     state.textContent = text;
@@ -111,13 +129,21 @@
         return;
       }
       var comments = data.comments || [];
+      last = comments;
       if (!comments.length) {
         setState(current === 'reported' ? 'مفيش تعليقات مبلَّغ عنها.' : 'مفيش حاجة هنا.');
         return;
       }
-      setState(comments.length + ' تعليق');
-      comments.forEach(function (comment) { list.appendChild(item(comment)); });
+      paint(comments);
     }).catch(function () { setState('مش قادرين نوصل للسيرفر.', true); });
+  }
+
+  function paint(comments) {
+    list.textContent = '';
+    var shown = (comments || []).filter(matches);
+    setState(shown.length ? '' : 'مفيش نتايج مطابقة.');
+    if (count) count.textContent = shown.length + ' من ' + (comments || []).length;
+    shown.forEach(function (comment) { list.appendChild(item(comment)); });
   }
 
   for (var i = 0; i < tabs.length; i += 1) {
