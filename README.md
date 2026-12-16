@@ -28,11 +28,13 @@ salma-site/
 │   └── format.mjs                   تنسيق الأرقام والتواريخ ووقت القراءة
 ├── public/                          ملفات ثابتة بتتنقل زي ما هي لـ dist
 │   ├── assets/css/style.css
-│   ├── assets/js/{theme-init,site,reader}.js
+│   ├── assets/js/{theme-init,site,reader,downloads,comments}.js
 │   ├── assets/fonts/*.woff2         خطوط نوتو نسخ وكوفي (مستضافة مع الموقع)
-│   ├── _worker.js                   صفحة الدخول + الجلسة الموقّعة (Cloudflare Pages)
+│   ├── _worker.js                   صفحة الدخول + الجلسة الموقّعة + بروكسي التعليقات (Cloudflare Pages)
 │   ├── _headers                     هيدرز الأمان والكاش
 │   └── robots.txt
+├── worker/                          Worker التعليقات (Cloudflare Worker + D1) — شوف COMMENTS.md
+├── tools/comments/test.mjs          اختبارات API التعليقات (من غير مكتبات)
 ├── build.mjs                        البناء: data + public ← dist
 ├── preview.mjs                      سيرفر محلي للمعاينة
 └── dist/                            ناتج البناء — ده اللي بيترفع على الاستضافة
@@ -159,13 +161,29 @@ node preview.mjs    # يفتح http://localhost:4173
 Settings ← Variables and secrets ← عدّل `SITE_PASS` ← **Retry deployment**.
 تغييرها بيلغي كل الجلسات المفتوحة (التوقيع بيتحسب من الباسورد)، فكل القُراء هيدخلوا تاني.
 
+## التعليقات (Worker + D1)
+
+تحت كل فصل: صندوق تعليق (اسم مستعار + نص)، قايمة مرتبة بالأحدث، رد على تعليق (مستوى واحد بس)،
+وزر «إبلاغ» + عدّاد تعليقات على كارت الفصل. مفيش تسجيل دخول ولا حسابات.
+
+- **الخدمة**: Worker اسمه `abdonovel-comments` + قاعدة D1 بنفس الاسم. التفاصيل وخطوات الإعداد
+  والموديريشن والتكلفة في [`COMMENTS.md`](COMMENTS.md).
+- **المسار**: الصفحة بتكلّم `/api/comments...` على نفس أصل الموقع، و`_worker.js` بيعمل بروكسي للـWorker
+  بمفتاح مشترك. مفيش أي طلب من المتصفح لسيرفر برّه الموقع، والـCSP ما اتغيّرش.
+- **الحدود**: 15 ثانية بين تعليق وتعليق، 8/ساعة، 30/يوم لكل جهاز؛ الاسم 2–24 حرف، النص 2–800 حرف.
+- **الأمان**: النص بيتخزن زي ما اتكتب وبيتعرض بـ `textContent` (مفيش `innerHTML`، فمفيش XSS)،
+  والـIP الخام مش بيتخزن — بصمة SHA-256 بملح سري.
+- **التكلفة**: صفر. الخطة المجانية بتغطي الموقع بمسافة كبيرة (100 ألف طلب/يوم للـWorkers،
+  و5 مليون قراءة صف/يوم لـD1).
+
 ## الخصوصية
 
 - `robots.txt` فيه `Disallow: /`، وكل صفحة فيها `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">`، و`_headers` بيبعت `X-Robots-Tag` كمان.
 - مفيش أي تحليلات، ولا سكربت من نطاق تاني، ولا خطوط من جوجل — الخطوط كلها جوه `assets/fonts`.
-- `Content-Security-Policy` بيقفل الاتصال بأي نطاق تاني (`default-src 'none'` + `connect-src 'none'`).
+- `Content-Security-Policy` بيقفل الاتصال بأي نطاق تاني (`default-src 'none'` + `connect-src 'self'`).
 - `localStorage` بيحفظ على جهاز القارئ بس: الوضع (نهاري/ليلي)، إعدادات القراءة، وآخر موضع قراءة
-  (`abdonovel.resume`). مفيش حاجة بتتبعت لأي مكان.
+  (`abdonovel.resume`)، واسم التعليقات المستعار (`abdonovel:comment-name`). مفيش حاجة بتتبعت لأي مكان
+  غير التعليقات اللي بتكتبها بنفسك — دي بتتحفظ في قاعدة D1 على Cloudflare عشان تظهر لباقي القُراء.
 
 ## قرارات تقنية (ليه كده)
 

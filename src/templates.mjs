@@ -333,12 +333,17 @@ function resumeCard({ scope }) {
 </section>`;
 }
 
-function chapterRow(chapter) {
+function chapterRow(chapter, slug = '') {
+  // عدّاد التعليقات: بيبدأ مخفي، والـJS بيملاه بعد ما يجيب الأرقام (ومش بيظهر لو صفر)
+  const counter = slug
+    ? `<span class="chapter-row__comments" data-comment-count="${esc(slug)}:${chapter.number}" hidden></span>`
+    : '';
   return `<li>
       <a class="chapter-row" href="${chapter.href}" data-num="${chapterDisplay(chapter)}" data-id="${chapter.number}">
         <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
+          ${counter}
         </span>
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
@@ -579,7 +584,7 @@ export function novelPage({ site, novels, novel, stamp }) {
     </div>
     ${downloadBlock({ novel })}
     <ol class="chapter-list">
-      ${shown.map(chapterRow).join('\n      ')}
+      ${shown.map((chapter) => chapterRow(chapter, novel.slug)).join('\n      ')}
     </ol>
     ${more ? `<p class="page-note"><a href="${novel.chaptersHref}">كل الفصول</a></p>` : ''}
   </section>
@@ -592,7 +597,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
-    bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
     siteName: site, url: novel.href, image: novel.cover || '', ogType: 'book',
   });
 }
@@ -674,7 +679,7 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   </div>
   <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة في الرواية دي لسه.</p>
   <ol class="chapter-list chapter-list--full">
-    ${novel.chapters.map(chapterRow).join('\n    ')}
+    ${novel.chapters.map((chapter) => chapterRow(chapter, novel.slug)).join('\n    ')}
   </ol>
   ${similarBlock({ novel, novels })}
   <p class="page-note">${novel.plannedChapters
@@ -687,7 +692,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
-    bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
     siteName: site, url: novel.chaptersHref,
   });
 }
@@ -897,6 +902,32 @@ function chapterSheet({ novel, chapter }) {
 </div>`;
 }
 
+// صندوق التعليقات تحت الفصل: فورم + قايمة. الهيكل ثابت في الـHTML، والـJS بيرسم التعليقات.
+// مفيش أي سكربت inline (الـCSP بيسمح بـself بس) ومفيش أي طلب لسيرفر برّه الموقع.
+function commentsBlock({ novel, chapter }) {
+  return `<section class="comments" id="comments" data-comments aria-labelledby="comments-title">
+    <div class="comments__head">
+      <h2 id="comments-title">التعليقات</h2>
+      <span class="comments__count" data-comments-count></span>
+    </div>
+    <form class="cform" data-comment-form novalidate>
+      <label class="cform__label" for="cform-name">اسمك</label>
+      <input class="cform__name" id="cform-name" type="text" maxlength="24" autocomplete="nickname" placeholder="اسم مستعار" data-comment-name>
+      <label class="cform__label" for="cform-body">تعليقك</label>
+      <textarea class="cform__body" id="cform-body" rows="4" maxlength="800" placeholder="اكتب رأيك في الفصل…" data-comment-body></textarea>
+      <div class="cform__foot">
+        <span class="cform__hint" data-comment-hint role="status" aria-live="polite"></span>
+        <span class="cform__left" data-comment-left>800</span>
+        <button class="btn btn--primary btn--sm" type="submit" data-comment-send>انشر</button>
+      </div>
+    </form>
+    <p class="comments__state" data-comments-state role="status" aria-live="polite">بنجيب التعليقات…</p>
+    <ol class="clist" data-comments-list hidden></ol>
+    <p class="comments__note">التعليقات بتظهر على طول. لو شفت تعليق مش مناسب، دوس «إبلاغ» وهو هيتراجع.</p>
+    <noscript><p class="comments__note">التعليقات محتاجة JavaScript شغال في المتصفح.</p></noscript>
+  </section>`;
+}
+
 export function readerPage({ site, novels, novel, chapter, stamp }) {
   const index = novel.chapters.findIndex((c) => c.number === chapter.number);
   const prev = index > 0 ? novel.chapters[index - 1] : null;
@@ -945,6 +976,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
+  ${commentsBlock({ novel, chapter })}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
 </main>
 <nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
@@ -964,7 +996,7 @@ ${readerPanel({ prev, next })}`;
     bodyClass: 'page-reader',
     bodyAttrs: `data-slug="${esc(novel.slug)}" data-novel="${esc(novel.title)}" data-chapter="${chapter.number}" data-minutes="${chapter.minutes}" data-label="${esc(label)}"`,
     main,
-    scripts: ['downloads.js', 'reader.js'],
+    scripts: ['downloads.js', 'reader.js', 'comments.js'],
     stamp,
     novels,
     siteName: site, url: chapter.href, image: novel.cover || '', ogType: 'article',
