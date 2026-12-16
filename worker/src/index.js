@@ -64,10 +64,16 @@ async function sha256(text) {
 }
 
 // بصمة الجهاز: IP + ملح سري. الـIP الخام عمره ما بيتخزن ولا بيترجع.
+// الملح إجباري ومفيش قيمة افتراضية: لو وقع على مفتاح معروف (أو نص ثابت في الكود) أي حد يقدر
+// يعمل قاموس IP → بصمة ويوصل لنفس البصمات، وده بيكسر الغرض من التخزين المجزّأ.
+function saltOf(env) {
+  const salt = typeof env.IP_SALT === 'string' ? env.IP_SALT.trim() : '';
+  return salt.length >= 16 ? salt : '';
+}
+
 async function fingerprint(request, env) {
   const ip = request.headers.get('X-Client-IP') || request.headers.get('CF-Connecting-IP') || '';
-  const salt = env.IP_SALT || env.SITE_KEY || 'abdonovel';
-  return sha256(`${salt}:${ip}`);
+  return sha256(`${saltOf(env)}:${ip}`);
 }
 
 // تنظيف النص: نشيل محارف التحكم، نوحّد السطور، نطوي المسافات، ونقصّ الأطراف.
@@ -307,6 +313,10 @@ export default {
 
     if (!env.SITE_KEY) {
       return fail(500, 'not_configured', 'المفتاح المشترك مش متظبط على الـWorker.');
+    }
+    // مفيش ملح = مفيش تخزين بصمات: بنرفض الطلب بدل ما نخزّن بصمة قابلة للتخمين
+    if (!saltOf(env)) {
+      return fail(500, 'not_configured', 'ملح بصمة الجهاز (IP_SALT) مش متظبط أو أقصر من 16 حرف.');
     }
     if (!timingSafeEqual(request.headers.get('X-Site-Key'), env.SITE_KEY)) {
       return fail(403, 'forbidden', 'الطلب مش من الموقع.');
