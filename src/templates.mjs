@@ -919,7 +919,8 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   ${navRow}
 </nav>
 <div class="restore-wrap" id="restore-wrap" hidden>
-  <button class="restore" type="button" id="restore">أكمل من حيث توقفت</button>
+  <span class="restore-msg" id="restore-msg">رجعت لمكانك</span>
+  <button class="restore" type="button" id="restore">ابدأ من أول الفصل</button>
   <button class="restore__x" type="button" id="restore-close" aria-label="إغلاق التنبيه">✕</button>
 </div>
 ${chapterSheet({ novel, chapter })}

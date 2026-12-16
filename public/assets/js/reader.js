@@ -306,6 +306,7 @@
 
   function openPanel() {
     panel.classList.add('is-open');
+    if (panelBody) { panelBody.scrollTop = 0; syncPanelFade(); }
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('panel-open');
     panel.focus();
@@ -319,6 +320,15 @@
 
   var barSettings = document.getElementById('bar-settings');
   if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+
+  // مؤشر «فيه محتوى تحت» في اللوحة: بيظهر بس لو فيه سكرول
+  var panelBody = panel ? panel.querySelector('.panel__body') : null;
+  function syncPanelFade() {
+    if (!panelBody) return;
+    var more = panelBody.scrollHeight - panelBody.scrollTop - panelBody.clientHeight > 8;
+    panel.classList.toggle('panel--more', more);
+  }
+  if (panelBody) panelBody.addEventListener('scroll', syncPanelFade, { passive: true });
 
   if (panelClose) panelClose.addEventListener('click', closePanel);
   if (panelDone) panelDone.addEventListener('click', closePanel);
@@ -468,14 +478,14 @@
         }
       }
       window.scrollTo(0, targetY);
-      restoreButton.textContent = 'رجعت لمكانك · ابدأ من الأول';
+      restoreButton.textContent = 'ابدأ من أول الفصل';
       if (restoreWrap) restoreWrap.hidden = false; else restoreButton.hidden = false;
       body.classList.add('resume-pill-open');
       function hideRestore() {
         if (restoreWrap) restoreWrap.hidden = true; else restoreButton.hidden = true;
         body.classList.remove('resume-pill-open');
       }
-      window.setTimeout(hideRestore, 9000);
+      window.setTimeout(hideRestore, 8000);
       if (restoreClose) restoreClose.addEventListener('click', hideRestore);
       restoreButton.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });

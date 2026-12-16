@@ -3234,3 +3234,57 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
 .reader-bar__progress { height: 5px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
 /* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
 html { scroll-padding-top: 56px; }
+
+/* ===== دورة 9 (الأخيرة) ===== */
+/* البانر: رسالة نص + زرار واضح + إغلاق 44px */
+.restore-wrap {
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.5);
+  direction: rtl;
+}
+.restore-msg {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.restore-wrap .restore {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.restore__x { width: 44px; height: 44px; }
+/* زر ↑ بيتشال طول ما البانر ظاهر — نفس الوظيفة */
+body.resume-pill-open .to-top { display: none; }
+/* مسافة بين خط التقدم وأزرار الشريط المضغوط */
+.reader-bar.rbar.is-compact { padding-bottom: 9px; }
+/* الغامق: دايرة «داكن» بحدود واضحة، و«إعادة للافتراضي» تباين أعلى */
+[data-theme="dark"] .psw--dark {
+  background: #000;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+}
+[data-theme="dark"] .pbtn {
+  color: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  border-color: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+/* مؤشر إن فيه محتوى تحت في اللوحة */
+.panel.panel--more .panel__body {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+}
+/* آخر إعداد ظاهر كامل فوق الفوتر على الديسكتوب كمان */
+.panel__body { padding-bottom: 120px; }
+@media (min-width: 720px) { .panel__body { padding-bottom: 128px; } }
+[data-theme="dark"] .panel .pfoot .pbtn--prim { color: #1b1714; }
+[data-theme="dark"] .panel .pfoot .pbtn--prim:hover { color: #1b1714; }
