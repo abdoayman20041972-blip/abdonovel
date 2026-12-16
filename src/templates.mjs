@@ -62,6 +62,7 @@ function searchIndex(novels) {
 
 function searchOverlay(siteName) {
   // الدراور الجانبي = قايمة الموقع + البحث، وهو الموجود في كل الشاشات.
+  // البحث ليه وضع لوحده: المربع فوق مكان العنوان، وكل حاجة تانية تختفي.
   return `<div class="drawer-backdrop" id="drawer-backdrop" data-search-close hidden></div>
 <div class="search drawer" id="search" role="dialog" aria-modal="true" aria-label="القائمة والبحث" hidden>
   <div class="drawer__top">
@@ -73,6 +74,7 @@ function searchOverlay(siteName) {
     <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
     <a class="drawer__link" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
     <a class="drawer__link" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
+    <button class="drawer__link drawer__searchbtn" type="button" data-search-mode>${ICONS.search}<span>بحث</span></button>
   </nav>
   <div class="drawer__search">
     <div class="search__field">
