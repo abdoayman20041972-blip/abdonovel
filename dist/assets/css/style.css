@@ -3632,8 +3632,8 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mark svg { display: block; }
 .rhead__brandname {
   font-family: "Brand", var(--font-ui);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 800;
   letter-spacing: 0.2px;
 }
 /* زرار القايمة: في الهيدر على حرف الصفحة، مش في صف التنقل */
@@ -4379,7 +4379,7 @@ input[type="number"] { height: 44px; min-height: 44px; }
 .brand__name { color: var(--accent); }
 
 /* ترويسة القارئ: نفس شعار التعلب */
-.rhead__mark { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+.rhead__mark { width: 40px; height: 40px; display: block; flex: 0 0 auto; }
 
 /* منيو الحساب ما يخرجش بره الشاشة: يتثبت على حد الشاشة الداخلي وعرضه محدود */
 .account__menu {
@@ -4629,3 +4629,10 @@ html, body { overflow-x: hidden; }
   .panel .pfoot,
   .panel__preview { background: #0d0d0f; }
 }
+
+/* ترويسة القارئ: اللوجو والأيقونات أكبر ومتناسقة مع الاسم المكبّر */
+.rhead__btn { min-height: 50px; }
+.rhead__btn svg { width: 24px; height: 24px; }
+.rhead__menubtn { width: 44px; height: 44px; }
+.rhead__menubtn svg { width: 24px; height: 24px; }
+.rhead__btn--arw { flex: 0 0 52px; width: 52px; }
