@@ -60,20 +60,29 @@ function searchIndex(novels) {
   return `<script type="application/json" id="search-index">${JSON.stringify(rows).replace(/</g, '\\u003c')}</script>`;
 }
 
-function searchOverlay() {
-  // لوحة البحث = نافذة (dialog) على مستوى الصفحة: لازم تعلن نفسها للقارئ الإلكتروني
-  // وتحبس التركيز جواها لحد ما تتقفل (site.js بيعمل الاثنين).
-  return `<div class="search" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
-  <div class="search__bar">
-    <button class="icon-btn" type="button" data-search-close aria-label="رجوع">${ICONS.back}</button>
+function searchOverlay(siteName) {
+  // الدراور الجانبي = قايمة الموقع + البحث، وهو الموجود في كل الشاشات.
+  return `<div class="drawer-backdrop" id="drawer-backdrop" data-search-close hidden></div>
+<div class="search drawer" id="search" role="dialog" aria-modal="true" aria-label="القائمة والبحث" hidden>
+  <div class="drawer__top">
+    <span class="drawer__brand">${esc(siteName || 'FoxNovel')}</span>
+    <button class="icon-btn drawer__close" type="button" data-search-close aria-label="إغلاق القائمة">${ICONS.close}</button>
+  </div>
+  <nav class="drawer__nav" aria-label="أقسام الموقع">
+    <a class="drawer__link" href="/">${ICONS.home}<span>الروايات</span></a>
+    <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
+    <a class="drawer__link" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
+    <a class="drawer__link" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
+  </nav>
+  <div class="drawer__search">
     <div class="search__field">
       <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
       <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden>${ICONS.close}</button>
     </div>
-  </div>
-  <div class="search__body" id="search-results"></div>
-  <div class="empty" id="search-empty" hidden>
-    <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
+    <div class="search__body" id="search-results"></div>
+    <div class="empty" id="search-empty" hidden>
+      <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
+    </div>
   </div>
 </div>`;
 }
@@ -133,7 +142,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 </head>
 <body class="${bodyClass}" data-stamp="${stamp}"${BUILD_COMMIT ? ` data-commit="${esc(BUILD_COMMIT)}"` : ''}${bodyAttrs ? ' ' + bodyAttrs : ''}>
 ${main}
-${searchOverlay()}
+${searchOverlay(siteName)}
 ${searchIndex(novels)}
 <script src="/assets/js/sw-reg.js?v=${stamp}"></script>
 <script src="/assets/js/account.js?v=${stamp}"></script>
@@ -154,23 +163,11 @@ function themeButton() {
 function siteHead({ site, active, burger = false, headSearch = false }) {
   const link = (href, label, key) =>
     `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-  const burgerBtn = headSearch
-    ? `<button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>`
-    : (burger
-      ? `<button class="head-menu" type="button" id="head-menu-btn" aria-controls="head-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>`
-      : '');
-  const burgerMenu = burger
-    ? `<div class="head-menu__list" id="head-menu" hidden>
-    <a href="/">الروايات</a>
-    <a href="/downloads/">التنزيلات</a>
-    <a href="/favorites/">المفضلة</a>
-    <a href="/updates/">التحديثات</a>
-    <button type="button" class="head-menu__search" data-search-open aria-controls="search" aria-expanded="false">بحث</button>
-  </div>`
-    : '';
+  // زرار التلات خطوط بيفتح الدراور الجانبي الكامل (قايمة + بحث) في كل الشاشات
+  const burgerBtn = `<button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="القائمة والبحث">${ICONS.list}</button>`;
+  const burgerMenu = '';
   return `<header class="site-head">
   ${burgerBtn}
-  <button class="head-menu" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">${ICONS.search}</button>
   <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
   <a class="brand__name-link" href="/"><span class="brand__name">${esc(site)}</span></a>
   <div class="site-head__end">
@@ -1011,15 +1008,8 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
       <span class="rhead__brandname">FoxNovel</span>
     </a>
-    <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
+    <button class="rhead__menubtn" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="القائمة والبحث">${ICONS.list}</button>
     <div class="rhead__theme">${themeButton()}</div>
-    <div class="rhead__menu" id="rhead-menu" hidden>
-      <a class="rhead__mitem" href="/">${ICONS.home}<span>الروايات</span></a>
-      <a class="rhead__mitem" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
-      <a class="rhead__mitem" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
-      <a class="rhead__mitem" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
-      <button class="rhead__mitem" type="button" data-search-open aria-controls="search" aria-expanded="false">${ICONS.search}<span>البحث</span></button>
-    </div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
   <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}‏</span>${esc(chapter.title)}` : esc(label)}</h1>

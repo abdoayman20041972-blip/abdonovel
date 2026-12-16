@@ -201,6 +201,7 @@
   }
 
   var overlay = document.getElementById('search');
+  var backdrop = document.getElementById('drawer-backdrop');
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
   var emptyNote = document.getElementById('search-empty');
@@ -235,8 +236,13 @@
     if (!overlay || !results) return;
     var query = input ? input.value : '';
     var needle = normalize(query);
+    if (!needle) {
+      // مفيش اقتراحات افتراضية: النتايج تظهر بس لما المستخدم يكتب
+      results.innerHTML = '';
+      if (emptyNote) emptyNote.hidden = true;
+      return;
+    }
     var matches = index.filter(function (row) {
-      if (!needle) return true;
       return normalize(row.t).indexOf(needle) >= 0
         || normalize(row.o).indexOf(needle) >= 0
         || normalize(row.a).indexOf(needle) >= 0
@@ -274,18 +280,17 @@
     }
     lastFocus = document.activeElement;
     overlay.hidden = false;
+    if (backdrop) backdrop.hidden = false;
     setOpeners(true);
     document.body.classList.add('search-open');
+    if (input) input.value = '';
     render();
-    if (input) {
-      input.value = '';
-      input.focus();
-    }
   }
 
   function closeSearch() {
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
+    if (backdrop) backdrop.hidden = true;
     setOpeners(false);
     document.body.classList.remove('search-open');
     if (navSearch) navSearch.removeAttribute('aria-current');
