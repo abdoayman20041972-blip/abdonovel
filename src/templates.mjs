@@ -457,15 +457,10 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
-  const count = novels.length
-    ? `${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}`
-    : '';
-
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
-    ${count ? `<p class="library-count">${count}</p>` : ''}
   </section>
 
   ${resumeCard({ scope: '' })}
