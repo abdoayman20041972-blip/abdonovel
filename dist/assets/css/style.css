@@ -5139,3 +5139,21 @@ body, .site-head, .rhead, .bottom-nav, .panel, .sheet, .btn, button, a, h1, h2, 
   background: color-mix(in srgb, var(--reader-hl, var(--reader-accent, var(--accent))) 34%, transparent);
   color: var(--reader-ink, inherit);
 }
+
+/* السلايدرات: المسار رمادي، الجزء الممتلئ والمقبض باللون المختار */
+.panel input[type="range"] { accent-color: auto !important; background: transparent !important; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 999px;
+  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3b352c var(--fill, 0%)) !important;
+}
+.panel input[type="range"]::-moz-range-track {
+  height: 4px; border-radius: 999px; background: #3b352c !important;
+}
+.panel input[type="range"]::-moz-range-progress {
+  height: 4px; border-radius: 999px; background: var(--p-accent) !important;
+}
+.panel input[type="range"]::-webkit-slider-thumb {
+  background: var(--p-accent) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-accent) 22%, transparent) !important;
+}
