@@ -13,6 +13,9 @@ function statusPanel(lines) {
   return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
 }
 
+// (قبل النشر) أصل الموقع — لازم في canonical وبيانات OG (لازم يطابق الدومين المنشور)
+export const SITE_ORIGIN = 'https://abdonovel.pages.dev';
+
 const ICONS = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
   sun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -69,7 +72,7 @@ function searchOverlay() {
 </div>`;
 }
 
-function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [] }) {
+function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', ogType = 'website' }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -79,6 +82,18 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(siteName)}">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
+${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
+<meta property="og:image:width" content="212">
+<meta property="og:image:height" content="318">
+<meta property="og:image:alt" content="${esc(siteName)}">` : ''}
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -443,6 +458,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${site} — ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/', image: novels[0] && novels[0].cover ? novels[0].cover : '',
   });
 }
 
@@ -503,6 +519,7 @@ ${bottomNav({ active: 'updates' })}`;
     title: `آخر التحديثات — ${site}`,
     description: 'آخر الفصول المنشورة على الموقع.',
     bodyClass: 'page-updates', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/updates/',
   });
 }
 
@@ -576,6 +593,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
     bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    siteName: site, url: novel.href, image: novel.cover || '', ogType: 'book',
   });
 }
 
@@ -597,6 +615,7 @@ ${bottomNav({ active: '' })}`;
     title: `غير موجودة — ${site}`,
     description: 'هذه الصفحة غير موجودة.',
     bodyClass: 'page-404', main, stamp, novels,
+    siteName: site,
   });
 }
 
@@ -624,6 +643,7 @@ ${bottomNav({ active: 'favorites' })}`;
     title: `المفضلة — ${site}`,
     description: 'الروايات المحفوظة على جهازك.',
     bodyClass: 'page-favorites', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/favorites/',
   });
 }
 
@@ -668,6 +688,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
     bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    siteName: site, url: novel.chaptersHref,
   });
 }
 
@@ -917,5 +938,6 @@ ${readerPanel({ prev, next })}`;
     scripts: ['downloads.js', 'reader.js'],
     stamp,
     novels,
+    siteName: site, url: chapter.href, image: novel.cover || '', ogType: 'article',
   });
 }
