@@ -2,7 +2,9 @@
 // كلمة السر بتتقرأ من متغير البيئة SITE_PASS — مش في الكود.
 // (SITE_USER لسه متسجل في إعدادات المشروع بس مش مستخدم: الدخول بكلمة سر واحدة.)
 
-const COOKIE = 'abdonovel_session';
+// بادئة __Host- بتخلي المتصفح يرفض أي كوكي بنفس الاسم جاي من دومين فرعي أو من غير Secure —
+// يعني مفيش حد يقدر يزرع كوكي جلسة من subdomain أو من http. شرطها: Secure + Path=/ + مفيش Domain.
+const COOKIE = '__Host-abdonovel_session';
 const SESSION_SECONDS = 60 * 60 * 24 * 30; // 30 يوم
 
 const enc = new TextEncoder();
@@ -55,15 +57,16 @@ async function sign(secret, data) {
   return toBase64Url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
-function cookieHeader(value, maxAge, secure) {
+function cookieHeader(value, maxAge) {
+  // Secure دايمًا: بادئة __Host- بترفض الكوكي من غيرها، والموقع https أصلاً (http بيتحوّل 301)
   return [
     `${COOKIE}=${value}`,
     'Path=/',
     'HttpOnly',
-    secure ? 'Secure' : '',
+    'Secure',
     'SameSite=Lax',
     `Max-Age=${maxAge}`,
-  ].filter(Boolean).join('; ');
+  ].join('; ');
 }
 
 function readCookie(header) {
@@ -314,12 +317,11 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname;
-    const secure = url.protocol === 'https:';
 
     if (path === '/logout') {
       return new Response(null, {
         status: 302,
-        headers: withSecurity({ Location: '/login', 'Set-Cookie': cookieHeader('', 0, secure), 'cache-control': 'no-store' }),
+        headers: withSecurity({ Location: '/login', 'Set-Cookie': cookieHeader('', 0), 'cache-control': 'no-store' }),
       });
     }
 
@@ -356,7 +358,7 @@ export default {
             status: 302,
             headers: withSecurity({
               Location: next,
-              'Set-Cookie': cookieHeader(token, SESSION_SECONDS, secure),
+              'Set-Cookie': cookieHeader(token, SESSION_SECONDS),
               'cache-control': 'no-store',
             }),
           });
