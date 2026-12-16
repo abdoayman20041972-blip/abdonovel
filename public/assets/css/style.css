@@ -4616,3 +4616,16 @@ html, body { overflow-x: hidden; }
   font-size: 0.82rem;
   box-shadow: var(--shadow-md);
 }
+
+/* اللوحة على الموبايل: معتمة 100% بأسود المرجع، مفيش شفافية ولا بلور */
+@media (max-width: 719px) {
+  .panel {
+    background: #0d0d0f;
+    opacity: 1;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .panel__body,
+  .panel .pfoot,
+  .panel__preview { background: #0d0d0f; }
+}

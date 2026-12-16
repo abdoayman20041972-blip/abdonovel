@@ -802,12 +802,6 @@ function readerPanel({ novel, chapter, label }) {
     <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
     ${iconBtn(chapter.prev, 'prev')}
   </div>
-  <div class="panel__preview">
-    <div class="pbox--preview">
-      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
-      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
-    </div>
-  </div>
   <div class="panel__body">
     <section class="psec">
       <h3 class="psec__t">حجم الخط</h3>
