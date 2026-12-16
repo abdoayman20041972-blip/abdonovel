@@ -5,7 +5,7 @@
   'use strict';
 
   var KEY = 'abdonovel.prefs';
-  var FIELDS = ['size', 'theme', 'align'];
+  var FIELDS = ['size', 'theme', 'align', 'font', 'lh', 'gap', 'indent', 'bright', 'speed', 'width', 'pad'];
   var subs = [];
   var signedIn = false;
 

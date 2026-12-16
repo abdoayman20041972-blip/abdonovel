@@ -282,7 +282,9 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: 60px;
+  height: auto;
+  min-height: 96px;
+  padding-block: 0.5rem;
   padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
@@ -3817,11 +3819,11 @@ body.resume-pill-open .to-top { display: none; }
    مفاتيح منزلقة، سلايدرات بعرض كامل، ومقاسات خط مرقّمة.
    ============================================================ */
 .panel {
-  --p-bg: #000000;
-  --p-card: #1a1a1a;
-  --p-line: #2a2a2a;
-  --p-ink: #f5f5f5;
-  --p-ink-2: #bcbcbc;
+  --p-bg: #14120f;
+  --p-card: #1f1b17;
+  --p-line: #332d26;
+  --p-ink: #f4efe6;
+  --p-ink-2: #c2b8a8;
   --p-accent: #e6b083;
   --p-on: #14120f;
   background: var(--p-bg);
@@ -3894,7 +3896,7 @@ body.resume-pill-open .to-top { display: none; }
   line-height: 1.5;
   color: var(--p-ink);
 }
-.phead__bar { height: 3px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
+.phead__bar { height: 3px; border-radius: 999px; background: #2b2620; overflow: hidden; }
 .phead__bar span { display: block; width: 0; height: 100%; background: var(--p-accent); }
 .phead__close {
   position: absolute;
@@ -4009,9 +4011,9 @@ body.resume-pill-open .to-top { display: none; }
 .panel input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3a3a3a var(--fill, 0%));
+  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3b352c var(--fill, 0%));
 }
-.panel input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: #3a3a3a; }
+.panel input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: #3b352c; }
 .panel input[type="range"]::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--p-accent); }
 .panel input[type="range"]::-webkit-slider-thumb {
   width: 20px;
@@ -4053,7 +4055,7 @@ body.resume-pill-open .to-top { display: none; }
 }
 .panel .pchip[aria-pressed="true"] {
   border-color: var(--p-accent);
-  background: #262626;
+  background: #2a231c;
   color: var(--p-accent);
   /* الحالة المختارة بتتميز بالإطار والخلفية واللون مش بالوزن: الوزن 700 على
      شرائح الخط (نسخ/كوفي) بينزّل ملف الخط العريض (naskh-bold 44KB) في كل
@@ -4114,7 +4116,7 @@ body.resume-pill-open .to-top { display: none; }
   width: 44px;
   height: 26px;
   border-radius: 999px;
-  background: #3a3a3a;
+  background: #3b352c;
   transition: background-color 0.15s ease;
 }
 .ptog__sw::after {
@@ -4125,7 +4127,7 @@ body.resume-pill-open .to-top { display: none; }
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #d4d4d4;
+  background: #cfc6b8;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 .ptog[aria-pressed="true"] { color: var(--p-ink); }
@@ -4496,7 +4498,8 @@ html, body { overflow-x: hidden; }
 
 /* اللوجو فوق اسم الموقع وأكبر (الترويسة والقارئ) */
 .brand { flex-direction: column; gap: 0.1rem; height: auto; }
-.brand__logo { width: 34px; height: 34px; }
+.brand__logo { width: 64px; height: 64px; }
+.brand__name { font-size: 1.4rem; font-weight: 700; }
 .site-head { height: auto; padding-block: 0.55rem; padding-top: calc(0.55rem + env(safe-area-inset-top)); }
 .rhead__brand { flex-direction: column; gap: 0.05rem; }
 .rhead__mark { width: 30px; height: 30px; }
@@ -4505,4 +4508,32 @@ html, body { overflow-x: hidden; }
 @media (max-width: 719px) {
   .bottom-nav__item { font-size: 0.62rem; }
   .bottom-nav__item svg { width: 20px; height: 20px; }
+}
+
+/* أزرار لوحة القارئ أصغر (32px) عشان اللوحة تبقى أخف على الموبايل */
+.panel .pchip,
+.panel .pmode,
+.panel .ptog,
+.panel .pwide,
+.panel .pbtn {
+  min-height: 32px;
+  height: 32px;
+  font-size: 12.5px;
+  padding: 0 10px;
+}
+.panel .pmode { padding: 0 8px; }
+.panel .pmode .psw { width: 18px; height: 18px; }
+.panel .ptog { padding: 0 10px; }
+.panel .ptog__sw { width: 34px; height: 20px; }
+.panel .pwide svg { width: 16px; height: 16px; }
+/* صفحة التنزيلات: لينك رجوع لصفحة الروايات */
+.dlback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
 }

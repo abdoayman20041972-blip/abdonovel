@@ -8,6 +8,14 @@ CREATE TABLE IF NOT EXISTS user_settings (
   font_size  INTEGER,                   -- 14–30
   theme      TEXT,                      -- white | wood | warm | dark | system
   align      TEXT,                      -- start | center | justify | end
+  font       TEXT,                      -- naskh | kufi | brand
+  line_height REAL,                     -- 1.6–2.4
+  para_gap   REAL,                      -- 0.2–2.4
+  indent     REAL,                      -- 0–2
+  brightness INTEGER,                   -- 55–100
+  scroll_speed REAL,                    -- 0.3–3
+  page_width TEXT,                      -- narrow | normal | wide
+  page_pad   TEXT,                      -- tight | normal | wide
   updated_at TEXT NOT NULL
 );
 

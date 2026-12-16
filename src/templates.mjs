@@ -145,7 +145,7 @@ function siteHead({ site, active }) {
   const link = (href, label, key) =>
     `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site-head">
-  <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async"><span class="brand__name">${esc(site)}</span></a>
+  <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"><span class="brand__name">${esc(site)}</span></a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('/', 'الروايات', 'library')}
     ${link('/updates/', 'التحديثات', 'updates')}
@@ -778,8 +778,6 @@ function colorDots({ id, attr, label, pressed, black = false }) {
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
 function readerPanel({ novel, chapter, label }) {
-  const sizes = Array.from({ length: 9 }, (_, i) => 14 + i * 2);
-  const sizeDots = sizes.map((n) => `<button class="psize__dot" type="button" data-size="${n}" aria-pressed="false" aria-label="حجم الخط ${n}"><span>${n}</span></button>`).join('');
   const slider = (id, out, min, max, step, value, text, label) => `<div class="prow">
         <span class="prow__t">${label}</span>
         <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
@@ -823,13 +821,7 @@ function readerPanel({ novel, chapter, label }) {
   <div class="panel__body">
     <section class="psec">
       <h3 class="psec__t">حجم الخط</h3>
-      <div class="psize">
-        <button class="psize__step" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
-        <div class="psize__scale" id="size-dots" role="group" aria-label="مقاس الخط">${sizeDots}</div>
-        <button class="psize__step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
-      </div>
-      <input class="pvis" type="range" id="size" min="14" max="30" step="1" value="18" aria-label="حجم الخط">
-      <output class="pvis" id="size-out" for="size">20</output>
+      ${slider('size', 'size-out', '14', '30', '1', '18', '18', 'حجم الخط')}
       <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
         <button class="pchip" type="button" data-font="kufi">كوفي</button>
