@@ -22,6 +22,11 @@
   var bar = document.getElementById('bar');
   var readerBar = document.getElementById('reader-bar');
   var pillPct = document.getElementById('pill-pct');
+  var panelPct = document.getElementById('panel-pct');
+  var panelProgress = document.getElementById('panel-progress');
+  var sizeDots = document.getElementById('size-dots');
+  var autoNext = document.getElementById('auto-next');
+  var picoComments = document.getElementById('pico-comments');
   var ppreview = document.getElementById('ppreview');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -55,8 +60,8 @@
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
   var novelTitle = body.dataset.novel || '';
-  var nextLink = document.querySelector('.rbar__nav [rel="next"]');
-  var prevLink = document.querySelector('.rbar__nav [rel="prev"]');
+  var nextLink = document.querySelector('.rhead__nav [rel="next"]');
+  var prevLink = document.querySelector('.rhead__nav [rel="prev"]');
 
   var settings = readSettings();
   applySettings(settings);
@@ -140,6 +145,8 @@
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
     pressOnly('auto-chips', 'data-auto', next.auto);
+    pressOnly('size-dots', 'data-size', String(next.size));
+    if (autoNext) autoNext.setAttribute('aria-pressed', String(next.auto === 'next'));
     pressOnly('btn-chips', 'data-btn', next.btn);
     pressOnly('text-chips', 'data-text', next.text);
     pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
@@ -169,7 +176,7 @@
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(16, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
   bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
@@ -182,6 +189,36 @@
       var button = event.target.closest('button[' + attribute + ']');
       if (!button) return;
       update({ [key]: button.getAttribute(attribute) });
+    });
+  }
+
+  // مقاسات الخط المرقّمة: الضغطة بتحدّث نفس الـinput المخفي عشان كل الحسابات تفضل في مكان واحد
+  if (sizeDots) {
+    sizeDots.addEventListener('click', function (event) {
+      var dot = event.target.closest('[data-size]');
+      if (!dot) return;
+      sizeInput.value = dot.getAttribute('data-size');
+      sizeInput.dispatchEvent(new Event('input'));
+    });
+  }
+
+  if (autoNext) {
+    autoNext.addEventListener('click', function () {
+      update({ auto: settings.auto === 'next' ? 'off' : 'next' });
+    });
+  }
+
+  // أيقونة التعليقات في اللوحة: تقفل اللوحة وتنزّل لصندوق التعليقات
+  if (picoComments) {
+    picoComments.addEventListener('click', function () {
+      closePanel();
+      var box = document.getElementById('comments');
+      if (!box) return;
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // الهيدر ملزوق فوق، فبننزّل بمقدار ارتفاعه عشان الصندوق ما يغطّيهوش
+      var headH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+      var top = box.getBoundingClientRect().top + window.scrollY - headH - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
     });
   }
 
@@ -251,7 +288,7 @@
   var lastScrollY = window.scrollY;
   // زر «للأعلى» يختفي لما شريط التنقل اللي آخر الفصل يبان، عشان ما يركبش عليه
   var bottomNavInView = false;
-  var bottomNav = document.querySelector('.rbar--bottom');
+  var bottomNav = document.querySelector('.rhead__nav--bottom');
   if (bottomNav && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       bottomNavInView = entries[0].isIntersecting;
@@ -262,6 +299,54 @@
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  /* ---------- الهيدر الملزوق: حالة «مثبّت» عشان يتقلّص على الموبايل ---------- */
+  if (readerBar) {
+    var headStuck = false;
+    var headTitle = readerBar.querySelector('.rhead__title');
+    var headMeta = readerBar.querySelector('.rhead__meta');
+    // قد إيه بيتشال من الهيدر لما يتقلّص — بنقيسه وهو مفرود، وبنجوّضه بهامش عشان مفيش قفزة
+    function measureHeadCut() {
+      var was = readerBar.classList.contains('is-stuck');
+      if (was) readerBar.classList.remove('is-stuck');
+      var cut = 0;
+      [headTitle, headMeta].forEach(function (el) {
+        if (el) cut += el.getBoundingClientRect().height;
+      });
+      root.style.setProperty('--rhead-cut', Math.round(cut) + 'px');
+      if (was) readerBar.classList.add('is-stuck');
+    }
+    var headHidden = false;
+    var anchorY = window.scrollY;
+    function syncHeadStuck() {
+      var y = window.scrollY;
+      var nextStuck = y > 24;
+      if (nextStuck !== headStuck) {
+        headStuck = nextStuck;
+        readerBar.classList.toggle('is-stuck', headStuck);
+      }
+      // اختفاء/رجوع الهيدر مع اتجاه السكرول. أي حركة أقل من 10px بتتجاهل عشان مايرفرفش.
+      var dy = y - anchorY;
+      if (Math.abs(dy) < 10) return;
+      if (dy > 0) {
+        if (y > 80 && !headHidden) {
+          headHidden = true;
+          readerBar.classList.add('is-hidden');
+        }
+      } else if (headHidden) {
+        headHidden = false;
+        readerBar.classList.remove('is-hidden');
+      }
+      anchorY = y;
+    }
+    window.addEventListener('scroll', syncHeadStuck, { passive: true });
+    window.addEventListener('resize', function () {
+      measureHeadCut();
+      syncHeadStuck();
+    });
+    measureHeadCut();
+    syncHeadStuck();
   }
 
   /* ---------- درج الفصول: انتقال لرقم فصل + ترتيب ---------- */
@@ -318,8 +403,43 @@
     body.classList.remove('panel-open');
   }
 
+  // قايمة الموقع في هيدر القارئ: بتفتح من زرار صغير، وجواها «إعدادات القراءة»
+  var menuBtn = document.getElementById('rhead-menu-btn');
+  var menu = document.getElementById('rhead-menu');
+
+  function closeMenu() {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var opening = menu.hidden;
+      menu.hidden = !opening;
+      menuBtn.setAttribute('aria-expanded', String(opening));
+    });
+    document.addEventListener('click', function (event) {
+      if (menu.hidden) return;
+      if (event.target.closest('#rhead-menu, #rhead-menu-btn')) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menu.hidden) return;
+      closeMenu();
+      menuBtn.focus();
+    });
+  }
+
   var barSettings = document.getElementById('bar-settings');
-  if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+  if (barSettings) {
+    barSettings.addEventListener('click', function (event) {
+      event.stopPropagation();
+      closeMenu();
+      openPanel();
+    });
+  }
 
   // مؤشر «فيه محتوى تحت» في اللوحة: بيظهر بس لو فيه سكرول
   var panelBody = panel ? panel.querySelector('.panel__body') : null;
@@ -407,9 +527,9 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
-    if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
     if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
+    if (panelPct) panelPct.textContent = lastPercent + '%';
+    if (panelProgress) panelProgress.style.width = lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
@@ -433,7 +553,8 @@
   function savePosition() {
     // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
     var pIndex = null;
-    var barH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+    // الشريط بقى في مسار الصفحة، فالمهم آخره على الشاشة مش طوله (بيسيب الشاشة بالسكرول)
+    var barH = readerBar ? Math.max(0, readerBar.getBoundingClientRect().bottom) : 0;
     var paras = prose.querySelectorAll('p');
     for (var pi = 0; pi < paras.length; pi++) {
       if (paras[pi].getBoundingClientRect().top >= barH - 4) { pIndex = pi; break; }
@@ -484,7 +605,7 @@
       if (typeof saved.pIndex === 'number') {
         var targetPara = prose.querySelectorAll('p')[saved.pIndex];
         if (targetPara) {
-          var barNow = readerBar ? readerBar.getBoundingClientRect().height : 0;
+          var barNow = readerBar ? Math.max(0, readerBar.getBoundingClientRect().bottom) : 0;
           targetY = Math.max(0, targetPara.getBoundingClientRect().top + window.scrollY - barNow - 8);
         }
       }
@@ -528,7 +649,7 @@
 
   function navTargets() {
     var list = [];
-    document.querySelectorAll('.rbar__nav [rel]').forEach(function (node) {
+    document.querySelectorAll('.rhead__nav [rel]').forEach(function (node) {
       var dir = node.getAttribute('rel');
       if (dir !== 'prev' && dir !== 'next') return;
       list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
@@ -627,7 +748,7 @@
   }
 
   function markOfflineChip() {
-    var meta = document.querySelector('.rbar__meta');
+    var meta = document.querySelector('.rhead__meta');
     if (!meta) return;
     var chip = document.getElementById('offline-chip');
     if (!offlineActive()) {
@@ -637,7 +758,7 @@
     if (!chip) {
       chip = document.createElement('span');
       chip.id = 'offline-chip';
-      chip.className = 'rbar__off';
+      chip.className = 'rhead__off';
       chip.textContent = 'أوفلاين';
       meta.appendChild(chip);
     }
