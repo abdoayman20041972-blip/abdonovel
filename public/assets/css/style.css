@@ -5369,3 +5369,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .set__note { margin: 0; font-size: 0.82rem; color: var(--ink-3); }
 .set__out { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 0.9rem; text-decoration: none; }
 .set__out:hover { color: var(--accent); }
+
+/* ضمان: أي عنصر [hidden] مش بيظهر مهما كان الكلاس بتاعه */
+.empty[hidden], #search-empty[hidden], .drawer[hidden], .searchdrawer[hidden], .drawer-backdrop[hidden] { display: none !important; }
