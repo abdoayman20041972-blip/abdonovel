@@ -13,6 +13,9 @@ function statusPanel(lines) {
   return `<aside class="statpanel">\n      ${rows.join('\n      ')}\n    </aside>`;
 }
 
+// (قبل النشر) أصل الموقع — لازم في canonical وبيانات OG (لازم يطابق الدومين المنشور)
+export const SITE_ORIGIN = 'https://abdonovel.pages.dev';
+
 const ICONS = {
   moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
   sun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -69,7 +72,7 @@ function searchOverlay() {
 </div>`;
 }
 
-function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [] }) {
+function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', ogType = 'website' }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -79,10 +82,27 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(siteName)}">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
+${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
+<meta property="og:image:width" content="212">
+<meta property="og:image:height" content="318">
+<meta property="og:image:alt" content="${esc(siteName)}">` : ''}
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta name="application-name" content="Abdo Novel">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abdo Novel">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
@@ -164,12 +184,16 @@ function coverSrc(cover, small) {
   return small ? cover.replace(/^\/covers\//, '/covers/thumbs/') : cover;
 }
 
-function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
+function coverMarkup({ novel, thumb = false, card = false, mini = false, eager = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
   const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
   const small = card || mini;
+  // (قبل النشر) أغلفة فوق الطية بتحمّل eager عشان متتأخرش كـLCP، والباقي lazy
+  const loading = eager
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
   const image = novel.cover
-    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" loading="lazy" decoding="async">`
+    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" ${loading}>`
     : '';
   const imageClass = novel.cover ? ' cover--image' : '';
   if (card) {
@@ -182,7 +206,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
   }
   if (mini) {
     if (novel.cover) {
-      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(coverSrc(novel.cover, true))}" alt="" width="212" height="318" loading="lazy" decoding="async"></span>`;
+      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(coverSrc(novel.cover, true))}" alt="" width="212" height="318" ${loading}></span>`;
     }
     const initial = badgeInitial(novel.coverTitle || novel.title);
     return `<span class="mini-badge${theme}" aria-hidden="true"><b>${esc(initial)}</b></span>`;
@@ -284,13 +308,13 @@ function favoriteButton({ novel }) {
   return `<button class="fav-btn" type="button" data-fav="${esc(novel.slug)}" aria-pressed="false" aria-label="حفظ «${esc(novel.title)}» في المفضلة" title="حفظ في المفضلة">${ICONS.bookmark}<span class="fav-btn__text">حفظ</span></button>`;
 }
 
-function novelCard({ novel }) {
+function novelCard({ novel, eager = false }) {
   const meta = [chapterCount(novel.chapters.length)];
   if (novel.status) meta.push(novel.status);
   const tags = (novel.tags || []).join(' ');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
-        <span class="novel-card__cover">${coverMarkup({ novel, card: true })}</span>
+        <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
         <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
         <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
         <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
@@ -395,7 +419,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
-    ${novels.map((novel) => novelCard({ novel })).join('\n    ')}
+    ${novels.map((novel, index) => novelCard({ novel, eager: index < 3 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>لا توجد روايات هنا بعد.</p></div>';
   const count = novels.length
@@ -434,6 +458,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${site} — ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/', image: novels[0] && novels[0].cover ? novels[0].cover : '',
   });
 }
 
@@ -494,6 +519,7 @@ ${bottomNav({ active: 'updates' })}`;
     title: `آخر التحديثات — ${site}`,
     description: 'آخر الفصول المنشورة على الموقع.',
     bodyClass: 'page-updates', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/updates/',
   });
 }
 
@@ -528,7 +554,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
 
   <section class="hero">
-    <div class="hero__cover">${coverMarkup({ novel })}</div>
+    <div class="hero__cover">${coverMarkup({ novel, eager: true })}</div>
     <div class="hero__body">
       <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
@@ -567,6 +593,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
     bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    siteName: site, url: novel.href, image: novel.cover || '', ogType: 'book',
   });
 }
 
@@ -588,6 +615,7 @@ ${bottomNav({ active: '' })}`;
     title: `غير موجودة — ${site}`,
     description: 'هذه الصفحة غير موجودة.',
     bodyClass: 'page-404', main, stamp, novels,
+    siteName: site,
   });
 }
 
@@ -615,6 +643,7 @@ ${bottomNav({ active: 'favorites' })}`;
     title: `المفضلة — ${site}`,
     description: 'الروايات المحفوظة على جهازك.',
     bodyClass: 'page-favorites', main, scripts: ['site.js'], stamp, novels,
+    siteName: site, url: '/favorites/',
   });
 }
 
@@ -659,6 +688,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
     bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    siteName: site, url: novel.chaptersHref,
   });
 }
 
@@ -937,5 +967,6 @@ ${readerPanel({ prev, next })}`;
     scripts: ['downloads.js', 'reader.js'],
     stamp,
     novels,
+    siteName: site, url: chapter.href, image: novel.cover || '', ogType: 'article',
   });
 }

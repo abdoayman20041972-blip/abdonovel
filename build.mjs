@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, SITE_ORIGIN } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -147,7 +147,8 @@ function assertClean(name, text, prose = [], allowedUrls = []) {
   if (easternDigits) {
     throw new Error(`${name}: فيه أرقام هندية في الواجهة (${easternDigits.slice(0, 5).join('')}) — المطلوب 0-9 بس`);
   }
-  const withoutAllowed = allowedUrls.reduce((acc, url) => acc.split(url).join(''), text);
+  // (قبل النشر) أصل الموقع نفسه مسموح في canonical وOG؛ أي أصل تاني لسه ممنوع
+  const withoutAllowed = allowedUrls.reduce((acc, url) => acc.split(url).join(''), text).split(SITE_ORIGIN).join('');
   if (/https?:\/\//.test(withoutAllowed.replace(/https?:\/\/www\.w3\.org[^"' ]*/g, ''))) {
     throw new Error(`${name}: فيه رابط خارجي (http/https) — الموقع ممنوع يطلب حاجة من بره`);
   }
@@ -197,6 +198,28 @@ async function main() {
       ));
     }
   }
+
+  // sitemap.xml — بيتبني من نفس الداتا. الموقع noindex/محمي بكلمة سر، فالملف
+  // جاهز للفهرسة لو المالك فتح الموقع يوم، ومش بيفتح أي حاجة لوحده.
+  const sitemapUrls = [
+    { loc: '/', lastmod: today },
+    { loc: '/updates/', lastmod: today },
+  ];
+  for (const novel of novels) {
+    const stampDate = novel.updated || today;
+    sitemapUrls.push({ loc: novel.href, lastmod: stampDate });
+    sitemapUrls.push({ loc: novel.chaptersHref, lastmod: stampDate });
+    for (const chapter of novel.chapters) {
+      sitemapUrls.push({ loc: chapter.href, lastmod: chapter.date || stampDate });
+    }
+  }
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod>${item.lastmod}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+  await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
+  console.log(`  sitemap.xml ${sitemapUrls.length} رابط`);
 
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);

@@ -10,6 +10,12 @@ const SHELL_URLS = [
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
   '/assets/js/theme-init.js',
+  '/assets/fonts/naskh-regular.woff2',
+  '/assets/fonts/kufi-regular.woff2',
+  '/assets/fonts/punct.woff2',
+  '/assets/icons/icon-192.png',
+  '/manifest.webmanifest',
+  '/offline.html',
   '/favorites/',
 ];
 
@@ -192,6 +198,9 @@ self.addEventListener('fetch', function (event) {
         if (stored) return stored;
         const cached = await caches.match(req);
         if (cached) return cached;
+        // صفحة «مفيش إنترنت» الثابتة (متخزّنة مع الهيكل) قبل الصفحة اللي بتتولّد هنا
+        const fallback = await caches.match('/offline.html', { ignoreSearch: true });
+        if (fallback) return fallback;
         return await offlinePage(url.pathname);
       }
     })());
@@ -205,7 +214,8 @@ self.addEventListener('fetch', function (event) {
     if (cached) return cached;
     try {
       const res = await fetch(req);
-      if (res && res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0)) {
+      if (res && res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0
+        || url.pathname === '/manifest.webmanifest' || url.pathname === '/offline.html')) {
         try { const c = await caches.open(SHELL); await c.put(req, res.clone()); } catch (e) {}
       }
       return res;

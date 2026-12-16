@@ -2379,7 +2379,7 @@ button, input, select, textarea, a { font: inherit; }
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
-.rbar__name { color: var(--ink-3); font-size: 11px; text-decoration: none; }
+.rbar__name { color: var(--ink-3); font-size: 11px; text-decoration: none; display: inline-block; padding: 4px 0; margin: -4px 0; }
 .rbar__name:hover { color: var(--ink-2); }
 .rbar__dot { opacity: 0.5; }
 .rbar__nav {
@@ -2964,6 +2964,15 @@ button, input, select, textarea, a { font: inherit; }
   background: color-mix(in srgb, var(--surface) 88%, transparent);
 }
 .novel-grid__item > .fav-btn .fav-btn__text { display: none; }
+/* (قبل النشر) هدف لمس 44px للزر من غير ما حجمه الظاهر يتغيّر */
+@media (pointer: coarse) {
+  .novel-grid__item > .fav-btn::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+  }
+}
 .hero__cta .fav-btn { min-height: 44px; padding: 0 0.9rem; font-size: 0.82rem; }
 .fav-cover {
   display: block;
