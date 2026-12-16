@@ -6644,6 +6644,66 @@
           "title": "سفينة الأكاديمية",
           "date": "2026-12-16",
           "file": "deep-sea-embers/ch-630.json"
+        },
+        {
+          "number": 631,
+          "title": "دعوة ولقاء",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-631.json"
+        },
+        {
+          "number": 632,
+          "title": "كابوس وصدع",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-632.json"
+        },
+        {
+          "number": 633,
+          "title": "الغوص في الحلم",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-633.json"
+        },
+        {
+          "number": 634,
+          "title": "في أعماق الحلم",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-634.json"
+        },
+        {
+          "number": 635,
+          "title": "الاستعادة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-635.json"
+        },
+        {
+          "number": 636,
+          "title": "الإبحار في كابوس الآلهة القدماء",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-636.json"
+        },
+        {
+          "number": 637,
+          "title": "تصادم",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-637.json"
+        },
+        {
+          "number": 638,
+          "title": "تصادم العالمين",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-638.json"
+        },
+        {
+          "number": 639,
+          "title": "نحو الشمس الغاربة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-639.json"
+        },
+        {
+          "number": 640,
+          "title": "التحليق في السماوات",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-640.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
