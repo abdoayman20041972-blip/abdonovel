@@ -52,7 +52,9 @@ function searchIndex(novels) {
 }
 
 function searchOverlay() {
-  return `<div class="search" id="search" hidden>
+  // لوحة البحث = نافذة (dialog) على مستوى الصفحة: لازم تعلن نفسها للقارئ الإلكتروني
+  // وتحبس التركيز جواها لحد ما تتقفل (site.js بيعمل الاثنين).
+  return `<div class="search" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
   <div class="search__bar">
     <button class="icon-btn" type="button" data-search-close aria-label="رجوع">${ICONS.back}</button>
     <div class="search__field">
@@ -114,7 +116,7 @@ function siteHead({ site, active }) {
     ${link('/updates/', 'التحديثات', 'updates')}
   </nav>
   <div class="site-head__end">
-    <button class="head-search" type="button" data-search-open aria-label="بحث">
+    <button class="head-search" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">
       ${ICONS.search}<span>بحث</span>
     </button>
     ${themeButton()}
@@ -127,7 +129,7 @@ function bottomNav({ active }) {
   const item = (href, label, icon, key, isButton = false) => {
     const current = key === active ? ' aria-current="page"' : '';
     return isButton
-      ? `<button type="button" class="bottom-nav__item" data-search-open data-nav-search>${icon}<span>${label}</span></button>`
+      ? `<button type="button" class="bottom-nav__item" data-search-open data-nav-search aria-controls="search" aria-expanded="false">${icon}<span>${label}</span></button>`
       : `<a class="bottom-nav__item" href="${href}"${current}>${icon}<span>${label}</span></a>`;
   };
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
