@@ -367,6 +367,7 @@ function resumeCard({ scope }) {
     <span class="resume__label">آخر ما وقفت عنده</span>
     <span class="resume__value" id="resume-value"></span>
   </div>
+  <div class="resume__bar" aria-hidden="true"><span id="resume-bar"></span></div>
   <a class="btn btn--primary btn--sm" id="resume-link" href="#">أكمل</a>
 </section>`;
 }

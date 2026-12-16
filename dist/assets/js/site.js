@@ -87,6 +87,8 @@
       if (!scope || saved.slug === scope) {
         value.textContent = (scope ? '' : saved.title + ' · ') + saved.label + ' — ' + saved.percent + '%';
         link.href = saved.href;
+        var bar = document.getElementById('resume-bar');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, saved.percent)) + '%';
         card.hidden = false;
       }
     }
