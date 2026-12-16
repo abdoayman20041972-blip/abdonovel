@@ -528,7 +528,7 @@
 
   function navTargets() {
     var list = [];
-    document.querySelectorAll('.rbar__nav [rel], .chapter-nav [rel], #pico-prev, #pico-next').forEach(function (node) {
+    document.querySelectorAll('.rbar__nav [rel]').forEach(function (node) {
       var dir = node.getAttribute('rel');
       if (dir !== 'prev' && dir !== 'next') return;
       list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
