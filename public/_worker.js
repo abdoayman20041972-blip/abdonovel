@@ -355,17 +355,23 @@ export default {
         const next = safeNext(String(form.get('next') || '/'));
 
         const attemptKeyValue = await attemptKey(request, password);
-        const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
-        if (blockedFor) {
-          return loginPage(env, {
-            error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
-            next,
-            status: 429,
-            retryAfter: blockedFor,
-          });
+        const correct = timingSafeEqual(given, password);
+
+        // الحجب بيتطبق على المحاولات الغلط بس: صاحب الموقع بكلمة السر الصح بيدخل دايمًا،
+        // حتى لو حد تاني كان بيخمّن من نفس الشبكة أو من شبكات كتير (مفيش قفل على الحساب).
+        if (!correct) {
+          const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
+          if (blockedFor) {
+            return loginPage(env, {
+              error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
+              next,
+              status: 429,
+              retryAfter: blockedFor,
+            });
+          }
         }
 
-        if (timingSafeEqual(given, password)) {
+        if (correct) {
           loginFails.delete(attemptKeyValue);
           const exp = Date.now() + SESSION_SECONDS * 1000;
           const token = `${exp}.${await sign(password, String(exp))}`;
