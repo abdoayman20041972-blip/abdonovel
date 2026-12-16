@@ -193,8 +193,6 @@ def glue_scan(root, rel_dir, files, dictionary, lexicon):
                     tail = w[len(head):]
                     if tail in GLUE_TAIL_OK or tail.startswith('ة'):
                         continue
-                    if head == 'ثم' and tail[:1] in 'ارة':
-                        continue
                     if not known(tail, dictionary, lexicon):
                         continue
                     if joined_is_word and head != 'ثم':
