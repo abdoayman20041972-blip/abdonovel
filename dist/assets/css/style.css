@@ -5305,9 +5305,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
   -webkit-text-fill-color: transparent;
 }
 
-/* لون الأزرار المختار = --accent على مستوى الموقع كله، والافتراضي أزرق */
-:root {
-  --accent-choice: #1f5fd0;
+/* لون الأزرار المختار = --accent على مستوى الموقع كله، والافتراضي أزرق.
+   نفس خصوصية بلوكات الثيمات (:root[data-theme]) عشان يغلبها — الكود ده آخر الملف. */
+:root { --accent-choice: #1f5fd0; }
+:root,
+:root[data-theme] {
   --accent: var(--accent-choice);
   --accent-2: var(--accent-choice);
   --accent-wash: color-mix(in srgb, var(--accent-choice) 14%, var(--paper));
