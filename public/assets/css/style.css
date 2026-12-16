@@ -3688,29 +3688,32 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mitem:hover { background: var(--paper-2); }
 .rhead__novel {
   display: block;
-  margin-block: 6px 0;
+  /* اسم الرواية هو العنوان الأكبر في البلوك، وبعده مسافة واضحة عن اللوجو */
+  margin-block: 12px 0;
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--accent);
   text-align: start;
   text-decoration: none;
 }
 .rhead__title {
-  margin-block: 1px 0;
+  /* سطر الفصل تابع لاسم الرواية: أصغر منه بدرجة، وبعده مسافة باينة */
+  margin-block: 8px 0;
   font-family: var(--font-ui);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--ink);
   text-align: start;
 }
 .rhead__label {
+  /* رقم الفصل وعنوانه بنفس الحجم ونفس الوزن — التمييز باللون بس */
   margin-inline-end: 6px;
   color: var(--ink-3);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: inherit;
+  font-weight: inherit;
 }
 .rhead__meta {
   display: flex;
