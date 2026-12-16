@@ -113,3 +113,22 @@
 - فصل 117 سطر 321 (ملاحظة مترجم عن مصطلح «Ignant Mortal») تُحذف من المصدر.
 - علامات مائية مدسوسة: فصل 117 «freeweɓnøvel.com» (سطر 145)، فصل 119 «ƒгeewebnovёl.com» (سطر 29)، فصل 121 «ƒrēewebnoѵёl.cσm» (سطر 94).
 - فصل 121: «Rain ()» و«Collide ()» رموز هانجا ناقصة في المصدر؛ نُقلت كما هي مع أقواسها.
+
+## جولة و: الفصول 122–136 (إتمام المدى 87–136)
+
+### مصطلحات جديدة
+- Heavenly Tribulation = المحنة السماوية · Heavenly Rejection = رفض السماء · Heavenly Rejected = المرفوض من السماء · Heavenly Lightning = برق السماء
+- Colorless Glass Sword forms: Color = اللون · Natural = الطبيعة · All Heavens = كل السماوات
+- Treading Heaven Beyond the Path = دوس السماء ما بعد الطريق · Beyond the Path to Heavens = ما بعد طريق السماوات · Transcending Peaks = تجاوز القمم
+- Attaching Spirit Great Spell = تعويذة ربط الروح العظمى · Ghost Festival = مهرجان الأشباح · Black Ghost Curse Banner = راية لعنة الشبح الأسود
+- Blood Body = جسد الدم · Bloodwood Ghost Corpses = جثث أشباح الخشب الدموي · Summoning Wind, True Blood Transformation = استدعاء الريح، تحول الدم الحقيقي (الاسم الحقيقي: تجميد نواة الدم)
+- Blue Sky Heavenly Net = شبكة السماء الزرقاء السماوية · Wall and Mountain Formation = تشكيل الجدار والجبل · Yin Spirit Devilish Fire Ghost Formation = تشكيل أشباح نار الين الشيطانية
+- Upper realms: Blood Yin = ين الدم · True Devil = الشيطان الحقيقي · Ancient Force = القوة القديمة · Nether Ghost = شبح العالم السفلي · Purple Gold = الذهب البنفسجي · Bright Cold = البرد الساطع
+- White Orchid Blessing Incantation = تعويذة بركة الأوركيد الأبيض · Heavenly Lightning Banner = راية البرق السماوي · Golden Deity Yang Su-jin = الإله الذهبي يانغ سو-جين
+- Makli Clan = عشيرة ماكلي · Jinlu Clan = عشيرة جينلو · Byeok Mun-seong = بيوك مون-سونغ · Manli Min-lap = مانلي مين-لاب
+
+### ملاحظات على المصدر
+- فصل 122: 502 فقرة (طويل جدًا). فصل 128: 435. فصل 136: 420.
+- علامات مائية مدسوسة حُذفت: فصل 122 (frёeωebɳovel)، فصل 125، فصل 128 (freewёbnoνel)، فصل 132، فصل 135 (fгeewёbnoѵel).
+- فصل 130 و133: سطر ملاحظة/إهداء في النهاية يُحذف من المصدر (فصل 133: «Donated Chapter by Deflubs»).
+- فصل 133: المصدر يفقد علامات الحوار في كثير من الأسطر؛ أُضيفت "..." في العربية.
