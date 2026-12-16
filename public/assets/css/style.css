@@ -72,6 +72,8 @@
   --accent: #8d4b2c;
   --accent-2: #a8623c;
   --accent-wash: #f4e7da;
+  --status-complete: #b3261e;
+  --status-ongoing: #1a5fb4;
   --shadow-sm: 0 1px 2px rgba(34, 30, 25, 0.05);
   --shadow-md: 0 2px 4px rgba(34, 30, 25, 0.05), 0 18px 40px -28px rgba(34, 30, 25, 0.5);
 
@@ -97,6 +99,8 @@
   --accent: #d69a70;
   --accent-2: #e2ac86;
   --accent-wash: #2a211b;
+  --status-complete: #ff8a7a;
+  --status-ongoing: #8ab4ff;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
 }
@@ -113,6 +117,8 @@
     --accent: #d69a70;
     --accent-2: #e2ac86;
     --accent-wash: #2a211b;
+    --status-complete: #ff8a7a;
+    --status-ongoing: #8ab4ff;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
   }
@@ -130,6 +136,20 @@ a { font: inherit; }
 *::after { box-sizing: border-box; }
 
 [hidden] { display: none !important; }
+
+/* قراءة الشاشة بس — نص مخفي بصريًا */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -1420,6 +1440,25 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink-3);
 }
 .novel-card__dot { color: var(--line); }
+
+/* نقطة حالة الرواية جنب كلمة «مكتملة» / «مستمرة» */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+}
+.status-dot::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-dot);
+}
+.status-dot--complete { --status-dot: var(--status-complete); }
+.status-dot--ongoing { --status-dot: var(--status-ongoing); }
+
 /* الدورة 5 — ملاحظة 1: عنوان الكارت بياخد 3 سطور على الديسكتوب بدل 2،
    وبخط أصغر شوية، عشان أطول عنوان في المكتبة يبان كامل من غير «…».
    الـ min-height محسوب على 3 سطور لكل الكروت، فالشبكة تفضل مستوية. */
