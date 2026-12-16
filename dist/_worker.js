@@ -632,7 +632,7 @@ async function readJsonBody(request, maxBytes = 4096) {
 // فورًا حتى لو الكوكي لسه معاه).
 async function currentUser(env, session) {
   if (!session) return null;
-  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', email: '', role: 'admin' };
+  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', email: String(env.ADMIN_EMAIL || ''), role: 'admin' };
   if (!env.DB) return null;
   const id = Number(session.uid);
   if (!Number.isInteger(id) || id <= 0) return null;

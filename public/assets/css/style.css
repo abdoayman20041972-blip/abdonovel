@@ -5335,3 +5335,25 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* زرار «تنزيل الكل» جنب زرار التنزيل العادي */
 .dl__top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .dl__all[data-stopping] { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+/* لستة الفصول: زرار تنزيل لكل فصل، وشارة «منزّل» + سلة مهملات للفصول المنزّلة */
+.chapter-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.chapter-act { display: flex; align-items: center; gap: 6px; }
+.chapter-act__btn {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.chapter-act__btn:hover { border-color: var(--accent); color: var(--accent); }
+.chapter-act__del[data-armed="1"] { border-color: #b3261e; color: #b3261e; font-size: 0.72rem; padding: 0 8px; font-family: var(--font-ui); }
+.chapter-act .chapter-row__dl { margin: 0; }
+
+/* قايمة الأفاتار: كل عنصر في سطر لوحده */
+.account__menu a { display: flex; align-items: center; }

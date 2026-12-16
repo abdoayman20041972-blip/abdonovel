@@ -392,7 +392,7 @@ function chapterRow(chapter, slug = '') {
   const counter = slug
     ? `<span class="chapter-row__comments" data-comment-count="${esc(slug)}:${chapter.number}" hidden></span>`
     : '';
-  return `<li>
+  return `<li class="chapter-item">
       <a class="chapter-row" href="${chapter.href}" data-num="${chapterDisplay(chapter)}" data-id="${chapter.number}">
         <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
@@ -401,6 +401,7 @@ function chapterRow(chapter, slug = '') {
         </span>
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
+      <span class="chapter-act" data-chapter-act="${chapter.number}"></span>
     </li>`;
 }
 

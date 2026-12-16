@@ -123,6 +123,16 @@
     });
   }
 
+  // مسح فصل واحد من المنزّل
+  function deleteOne(slug, num) {
+    return write(function (chapters, meta) {
+      var key = keyOf(slug, num);
+      chapters.delete(key);
+      meta.delete(key);
+      return true;
+    });
+  }
+
   function currentStamp() {
     return (document.body && document.body.getAttribute('data-stamp')) || '1';
   }
@@ -248,22 +258,44 @@
       return all.filter(function (num) { return num >= from && num <= to; });
     }
 
+    var TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>';
+    var DL_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>';
+
     function markRows() {
       var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         var num = parseInt(row.getAttribute('data-id'), 10);
-        var badge = row.querySelector('.chapter-row__dl');
         var have = !!haveSet[num];
         row.setAttribute('data-downloaded', have ? '1' : '0');
-        if (have && !badge) {
-          badge = document.createElement('span');
-          badge.className = 'chapter-row__dl';
-          badge.textContent = 'منزّل';
-          var main = row.querySelector('.chapter-row__main');
-          (main || row).appendChild(badge);
-        } else if (!have && badge) {
-          badge.parentNode.removeChild(badge);
+        var badge = row.querySelector('.chapter-row__dl');
+        if (badge) badge.parentNode.removeChild(badge);
+        var act = document.querySelector('[data-chapter-act="' + num + '"]');
+        if (!act) continue;
+        var want = have ? 'del' : 'get';
+        if (act.getAttribute('data-state') === want) continue;
+        act.setAttribute('data-state', want);
+        act.textContent = '';
+        if (have) {
+          var tag = document.createElement('span');
+          tag.className = 'chapter-row__dl';
+          tag.textContent = 'منزّل';
+          act.appendChild(tag);
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'chapter-act__btn chapter-act__del';
+          del.setAttribute('data-chapter-del', String(num));
+          del.setAttribute('aria-label', 'امسح الفصل ' + num + ' من المنزّل');
+          del.innerHTML = TRASH;
+          act.appendChild(del);
+        } else {
+          var get = document.createElement('button');
+          get.type = 'button';
+          get.className = 'chapter-act__btn';
+          get.setAttribute('data-chapter-get', String(num));
+          get.setAttribute('aria-label', 'نزّل الفصل ' + num);
+          get.innerHTML = DL_ICON;
+          act.appendChild(get);
         }
       }
       applyFilter();
@@ -360,6 +392,35 @@
           else if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
           else setMeta('نزّلت ' + state.done + ' فصل — هيفتحوا من غير نت.');
         });
+      });
+    }
+
+    var listEl = document.querySelector('.chapter-list');
+    if (listEl) {
+      listEl.addEventListener('click', function (event) {
+        var getBtn = event.target.closest('[data-chapter-get]');
+        if (getBtn) {
+          event.preventDefault();
+          if (job) return;
+          run([parseInt(getBtn.getAttribute('data-chapter-get'), 10)]);
+          return;
+        }
+        var delBtn = event.target.closest('[data-chapter-del]');
+        if (delBtn) {
+          event.preventDefault();
+          if (delBtn.getAttribute('data-armed') !== '1') {
+            delBtn.setAttribute('data-armed', '1');
+            delBtn.textContent = 'متأكد؟';
+            window.setTimeout(function () {
+              if (!delBtn.isConnected) return;
+              delBtn.removeAttribute('data-armed');
+              delBtn.innerHTML = TRASH;
+            }, 4000);
+            return;
+          }
+          var num = parseInt(delBtn.getAttribute('data-chapter-del'), 10);
+          deleteOne(slug, num).then(function () { return refresh(); }).catch(function () { /* فشل المسح */ });
+        }
       });
     }
 
