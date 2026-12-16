@@ -2659,6 +2659,9 @@ button, input, select, textarea, a { font: inherit; }
   color: var(--reader-accent, var(--accent));
   font-weight: 700;
 }
+/* شرائح اختيار الخط: الحالة المختارة بتتميز باللون والإطار، مش بالوزن —
+   الوزن 700 على خط نسخ كان بينزّل ملف naskh-bold (44KB) في كل صفحة فصل علشان 3 حروف */
+.pchips--font .pchip[aria-pressed="true"] { font-weight: 400; }
 .pchips--font .pchip[data-font="naskh"] { font-family: "Naskh", var(--font-body); font-size: 0.92rem; }
 .pchips--font .pchip[data-font="kufi"] { font-family: "Kufi", var(--font-ui); }
 .pchips--font .pchip[data-font="brand"] { font-family: "Brand", var(--font-ui); }
