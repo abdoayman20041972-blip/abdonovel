@@ -93,6 +93,12 @@ function safeNext(raw) {
   if (!raw) return '/';
   if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
   if (/[\s\\]/.test(raw)) return '/';
+  // فك الترميز مرتين: /%2F%2Fevil.com أو /%252F%252Fevil.com لازم يترفضوا كمان
+  let decoded = raw;
+  for (let i = 0; i < 2; i += 1) {
+    try { decoded = decodeURIComponent(decoded); } catch (error) { return '/'; }
+    if (decoded.startsWith('//') || /[\s\\]/.test(decoded) || !decoded.startsWith('/')) return '/';
+  }
   return raw;
 }
 
