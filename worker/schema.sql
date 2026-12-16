@@ -65,3 +65,23 @@ CREATE TABLE IF NOT EXISTS reading_progress (
   updated_at   TEXT NOT NULL,
   PRIMARY KEY (user_id, novel_slug)
 );
+
+-- إعدادات القراءة على الحساب (حجم الخط · الوضع · المحاذاة)
+CREATE TABLE IF NOT EXISTS user_settings (
+  user_id    TEXT PRIMARY KEY,
+  font_size  INTEGER,
+  theme      TEXT,
+  align      TEXT,
+  updated_at TEXT NOT NULL
+);
+
+-- آخر موضع قراءة جوه الفصل لكل (حساب، رواية)
+CREATE TABLE IF NOT EXISTS reading_positions (
+  user_id      TEXT NOT NULL,
+  novel_slug   TEXT NOT NULL,
+  chapter_slug TEXT NOT NULL,
+  percent      INTEGER,
+  para         INTEGER,
+  updated_at   TEXT NOT NULL,
+  PRIMARY KEY (user_id, novel_slug)
+);

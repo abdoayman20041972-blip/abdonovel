@@ -632,7 +632,7 @@ async function readJsonBody(request, maxBytes = 4096) {
 // فورًا حتى لو الكوكي لسه معاه).
 async function currentUser(env, session) {
   if (!session) return null;
-  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', role: 'admin' };
+  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', email: '', role: 'admin' };
   if (!env.DB) return null;
   const id = Number(session.uid);
   if (!Number.isInteger(id) || id <= 0) return null;
@@ -641,6 +641,7 @@ async function currentUser(env, session) {
   return {
     uid: String(row.id),
     name: cleanName(row.name) || String(row.email || '').split('@')[0],
+    email: String(row.email || ''),
     role: 'reader',
   };
 }
@@ -699,6 +700,124 @@ async function favoritesRoute(request, env, user, url) {
   }
 
   return jsonOut(200, { ok: true, slugs: await favoritesList(env, owner) });
+}
+
+/* ---------- إعدادات القراءة وموضع القراءة على الحساب ---------- */
+// حجم الخط والوضع والمحاذاة، وآخر موضع جوه الفصل — كلها مربوطة بالحساب (user_settings / reading_positions).
+// لو الجداول لسه مااتعملتش على القاعدة، الرد بيفضل 200 بـok:false والصفحة بتكمل محليًا.
+
+const PREF_THEMES = ['white', 'wood', 'warm', 'dark', 'system'];
+const PREF_ALIGNS = ['start', 'center', 'justify', 'end'];
+const PREF_SIZE_MIN = 14;
+const PREF_SIZE_MAX = 30;
+
+function cleanPrefs(body) {
+  const out = {};
+  if (body.size !== undefined && body.size !== null) {
+    const size = Number(body.size);
+    if (Number.isInteger(size) && size >= PREF_SIZE_MIN && size <= PREF_SIZE_MAX) out.size = size;
+  }
+  if (typeof body.theme === 'string' && PREF_THEMES.indexOf(body.theme) >= 0) out.theme = body.theme;
+  if (typeof body.align === 'string' && PREF_ALIGNS.indexOf(body.align) >= 0) out.align = body.align;
+  return out;
+}
+
+function settingsJson(row) {
+  if (!row) return null;
+  return { size: row.font_size, theme: row.theme, align: row.align, updated_at: row.updated_at };
+}
+
+async function settingsRoute(request, env, user) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'إعدادات الحساب محتاجة قاعدة البيانات.' });
+  const select = 'SELECT font_size, theme, align, updated_at FROM user_settings WHERE user_id = ?1';
+
+  if (request.method === 'GET') {
+    try {
+      const row = await env.DB.prepare(select).bind(user.uid).first();
+      return jsonOut(200, { ok: true, settings: settingsJson(row) });
+    } catch (error) {
+      return jsonOut(200, { ok: true, settings: null });
+    }
+  }
+
+  const body = await readJsonBody(request);
+  if (body.error) return jsonOut(400, { ok: false, message: 'الطلب مش مفهوم.' });
+  const prefs = cleanPrefs(body.data);
+  if (!Object.keys(prefs).length) return jsonOut(400, { ok: false, message: 'مفيش إعدادات مفهومة في الطلب.' });
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO user_settings (user_id, font_size, theme, align, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
+       ON CONFLICT(user_id) DO UPDATE SET
+         font_size = COALESCE(excluded.font_size, user_settings.font_size),
+         theme = COALESCE(excluded.theme, user_settings.theme),
+         align = COALESCE(excluded.align, user_settings.align),
+         updated_at = excluded.updated_at`,
+    ).bind(
+      user.uid,
+      prefs.size === undefined ? null : prefs.size,
+      prefs.theme === undefined ? null : prefs.theme,
+      prefs.align === undefined ? null : prefs.align,
+      new Date().toISOString(),
+    ).run();
+    const row = await env.DB.prepare(select).bind(user.uid).first();
+    return jsonOut(200, { ok: true, settings: settingsJson(row) });
+  } catch (error) {
+    return jsonOut(200, { ok: false, stored: false });
+  }
+}
+
+async function positionRoute(request, env, user, url) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'الموضع محتاج قاعدة البيانات.' });
+
+  if (request.method === 'GET') {
+    const novel = String(url.searchParams.get('novel') || '').trim().toLowerCase();
+    if (!SLUG_RE.test(novel)) return jsonOut(400, { ok: false, message: 'الرواية مش معروفة.' });
+    try {
+      const row = await env.DB.prepare(
+        'SELECT chapter_slug, percent, para, updated_at FROM reading_positions WHERE user_id = ?1 AND novel_slug = ?2',
+      ).bind(user.uid, novel).first();
+      return jsonOut(200, {
+        ok: true,
+        position: row
+          ? { chapter: row.chapter_slug, percent: row.percent, para: row.para, updated_at: row.updated_at }
+          : null,
+      });
+    } catch (error) {
+      return jsonOut(200, { ok: true, position: null });
+    }
+  }
+
+  const body = await readJsonBody(request);
+  if (body.error) return jsonOut(400, { ok: false, message: 'الطلب مش مفهوم.' });
+  const novel = String(body.data.novel || '').trim().toLowerCase();
+  const chapter = String(body.data.chapter || '').trim();
+  if (!SLUG_RE.test(novel) || !/^[0-9]{1,6}$/.test(chapter)) {
+    return jsonOut(400, { ok: false, message: 'محتاجين اسم الرواية ورقم الفصل.' });
+  }
+  const percent = Number(body.data.percent);
+  const para = Number(body.data.para);
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO reading_positions (user_id, novel_slug, chapter_slug, percent, para, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+       ON CONFLICT(user_id, novel_slug) DO UPDATE SET
+         chapter_slug = excluded.chapter_slug,
+         percent = excluded.percent,
+         para = excluded.para,
+         updated_at = excluded.updated_at`,
+    ).bind(
+      user.uid,
+      novel,
+      chapter,
+      Number.isFinite(percent) ? Math.max(0, Math.min(100, Math.round(percent))) : null,
+      Number.isFinite(para) ? Math.max(0, Math.round(para)) : null,
+      new Date().toISOString(),
+    ).run();
+    return jsonOut(200, { ok: true });
+  } catch (error) {
+    return jsonOut(200, { ok: false, stored: false });
+  }
 }
 
 /* ---------- التعليقات: بروكسي لـ/api/* ---------- */
@@ -1006,8 +1125,8 @@ export default {
 
     if (path === '/api/me') {
       return jsonOut(200, user
-        ? { ok: true, signedIn: true, name: user.name, role: isAdmin(user) ? 'admin' : 'reader' }
-        : { ok: true, signedIn: false, name: '', role: '' });
+        ? { ok: true, signedIn: true, name: user.name, email: user.email || '', role: isAdmin(user) ? 'admin' : 'reader' }
+        : { ok: true, signedIn: false, name: '', email: '', role: '' });
     }
 
     if (path === '/api/favorites' || path === '/api/favorites/sync') {
@@ -1016,6 +1135,17 @@ export default {
         return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
       }
       return await favoritesRoute(request, env, user, url);
+    }
+
+    // إعدادات القراءة وموضع القراءة على الحساب
+    if (path === '/api/settings' || path === '/api/position') {
+      if (!user) return jsonOut(401, { ok: false, message: 'سجّل دخول الأول عشان تتحفظ إعداداتك على حسابك.' });
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
+      }
+      return path === '/api/settings'
+        ? await settingsRoute(request, env, user)
+        : await positionRoute(request, env, user, url);
     }
 
     // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني

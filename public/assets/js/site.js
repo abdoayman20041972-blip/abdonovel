@@ -27,12 +27,14 @@
   }
 
   // الاختيار بيتخزّن زي ما هو (أبيض/خشبي/دافئ/داكن/النظام) — مش «light» القديمة
-  function setTheme(choice) {
+  function setTheme(choice, fromAccount) {
     var resolved = choice === 'system' ? systemTheme() : choice;
     if (THEMES.indexOf(resolved) < 0) resolved = 'wood';
     root.dataset.theme = resolved;
     root.dataset.themeChoice = choice;
     try { localStorage.setItem(THEME_KEY, choice); } catch (error) { /* التخزين مقفول */ }
+    // الوضع بيتحفظ على الحساب كمان (لو فيه تسجيل دخول)
+    if (!fromAccount && window.FoxPrefs) window.FoxPrefs.save({ theme: choice });
   }
 
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
@@ -46,8 +48,15 @@
     });
   });
 
-  /* ---------- كارت «كمّل من حيث وقفت» ---------- */
+  // الوضع بيتزامن مع الحساب: بنقرا اللي على الحساب أول ما الصفحة تفتح، وبنطبّقه لو هو الأحدث
+  if (window.FoxPrefs) {
+    window.FoxPrefs.on(function (patch) {
+      if (patch && patch.theme) setTheme(patch.theme, true);
+    });
+    window.FoxPrefs.pull();
+  }
 
+  /* ---------- كارت «كمّل من حيث وقفت» ---------- */
   function resume() {
     var saved;
     try { saved = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (error) { saved = null; }

@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -129,6 +129,7 @@ async function computeStamp() {
     'assets/css/style.css',
     'assets/js/theme-init.js',
     'assets/js/site.js',
+    'assets/js/prefs.js',
     'assets/js/reader.js',
     'assets/js/downloads.js',
     'assets/js/comments.js',
@@ -206,6 +207,7 @@ async function main() {
   written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
   written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
   written.push(await writePage('favorites/index.html', favoritesPage({ ...model, stamp })));
+  written.push(await writePage('downloads/index.html', downloadsPage({ ...model, stamp })));
   written.push(await writePage('404.html', notFoundPage({ ...model, stamp })));
 
   for (const novel of novels) {

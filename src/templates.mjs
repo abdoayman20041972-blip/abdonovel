@@ -42,6 +42,7 @@ const ICONS = {
   scroll: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>',
   eraser: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 6-6 7 7-3 3H8z"/><path d="M13 6l5 5"/><path d="M4 21h16"/></svg>',
   sort: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6M8 6 5 9M8 6l3 3"/><path d="M16 4v14M16 18l-3-3M16 18l3-3"/></svg>',
+  download: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>',
 };
 
 // فهرس البحث: بيتحط في كل صفحة كـ JSON (مفيش أي طلب شبكة، والـ CSP مقفول على self)
@@ -73,8 +74,6 @@ function searchOverlay() {
   <div class="search__body" id="search-results"></div>
   <div class="empty" id="search-empty" hidden>
     <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
-    <p class="empty__hint">جرّب اسم الرواية، أو اسم المؤلف، أو كلمة أقصر.</p>
-    <button class="btn btn--sm" type="button" data-search-close>ارجع للمكتبة</button>
   </div>
 </div>`;
 }
@@ -128,6 +127,7 @@ ${searchOverlay()}
 ${searchIndex(novels)}
 <script src="/assets/js/sw-reg.js?v=${stamp}"></script>
 <script src="/assets/js/account.js?v=${stamp}"></script>
+<script src="/assets/js/prefs.js?v=${stamp}"></script>
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>
@@ -169,10 +169,11 @@ function bottomNav({ active }) {
       : `<a class="bottom-nav__item" href="${href}"${current}>${icon}<span>${label}</span></a>`;
   };
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
-  ${item('/', 'الروايات', ICONS.home, 'library')}
-  ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
-  ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
   ${item('', 'بحث', ICONS.search, 'search', true)}
+  ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
+  ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
+  ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
+  ${item('/', 'الروايات', ICONS.home, 'library')}
 </nav>`;
 }
 
@@ -404,11 +405,7 @@ function downloadBlock({ novel }) {
     <div class="dl__range">
       <span class="dl__range-label">عدد الفصول</span>
       <div class="dl__chips" id="dl-count-chips">
-        <button class="pchip" type="button" data-dl-count="1">1</button>
-        <button class="pchip" type="button" data-dl-count="10">10</button>
-        <button class="pchip" type="button" data-dl-count="50" aria-pressed="true">50</button>
-        <button class="pchip" type="button" data-dl-count="100">100</button>
-        <button class="pchip" type="button" data-dl-count="all">الكل</button>
+        <button class="pchip" type="button" data-dl-count="all" aria-pressed="true">الكل</button>
       </div>
       <label class="dl__custom"><span>رقم مخصص</span>
         <input type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="${novel.chapters.length}" placeholder="${novel.chapters.length}" data-dl-custom aria-label="عدد فصول مخصص للتنزيل">
@@ -416,7 +413,6 @@ function downloadBlock({ novel }) {
     </div>
     <p class="dl__stale" data-dl-stale role="status" aria-live="polite" hidden></p>
     <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
-    <p class="dl__hint">الفصول المنزّلة بتفتح من غير نت. المساحة المتاحة على الجهاز: <span data-dl-quota>—</span></p>
   </section>`;
 }
 
@@ -473,7 +469,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
-    <p class="library-lede">${esc(tagline)}.</p>
     ${count ? `<p class="library-count">${count}</p>` : ''}
   </section>
 
@@ -489,9 +484,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 
   ${list}
   <div class="empty" id="list-empty" hidden>
-    <p class="empty__title">مفيش روايات في النوع ده لسه</p>
-    <p class="empty__hint">النوع ده فاضي لسه. جرّب نوع تاني، أو اتفرج على المكتبة كلها.</p>
-    <button class="btn btn--sm" type="button" id="list-empty-reset">تصفّح كل الروايات</button>
+    <p class="empty__title">مفيش روايات في النوع ده</p>
   </div>
 </main>
 ${siteFoot({ site })}
@@ -550,7 +543,6 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-lede">آخر الفصول اللي نزلت، الأحدث الأول.</p>
     <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
@@ -645,7 +637,6 @@ export function notFoundPage({ site, novels = [], stamp }) {
 <main class="wrap wrap--narrow">
   <header class="page-head">
     <h1>الصفحة دي مش موجودة</h1>
-    <p class="page-note">يمكن الرابط قديم، أو فيه غلطة في الكتابة.</p>
   </header>
   <div class="actions">
     <a class="btn btn--primary" href="/">كل الروايات</a>
@@ -674,10 +665,8 @@ export function favoritesPage({ site, novels, stamp }) {
 <main class="wrap">
   <header class="page-head">
     <h1>المفضلة</h1>
-    <p class="page-head__sub">الروايات اللي حفظتها على الجهاز ده.</p>
   </header>
   <ul class="novel-grid" id="fav-list"></ul>
-  <p class="fav-empty" id="fav-empty" hidden>لسه مفيش روايات في المفضلة. دوس أيقونة الحفظ على أي رواية، وهتلاقيها هنا حتى من غير نت.</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'favorites' })}`;
@@ -690,8 +679,26 @@ ${bottomNav({ active: 'favorites' })}`;
   });
 }
 
-export function chaptersPage({ site, novels, novel, stamp }) {
-  // أقصى رقم معروض = عدد الفصول (الترقيم المعروض متصل 1..n)
+// صفحة التنزيلات: بترسم من IndexedDB — الروايات اللي فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس.
+// فاضية لو مفيش حاجة منزّلة (مفيش أي كلام شرح).
+export function downloadsPage({ site, novels, stamp }) {
+  const main = `${siteHead({ site, active: 'downloads' })}
+<main class="wrap wrap--narrow">
+  <h1 class="pvis">التنزيلات</h1>
+  <div class="dlpage" id="dlpage"></div>
+</main>
+${siteFoot({ site })}
+${bottomNav({ active: 'downloads' })}`;
+
+  return shell({
+    title: `التنزيلات — ${site}`,
+    description: `الفصول المنزّلة من ${site}.`,
+    bodyClass: 'page-downloads', main, scripts: ['downloads.js', 'site.js'], stamp, novels,
+    siteName: site, url: '/downloads/',
+  });
+}
+
+export function chaptersPage({ site, novels, novel, stamp }) {  // أقصى رقم معروض = عدد الفصول (الترقيم المعروض متصل 1..n)
   // أقصى رقم معروض = أقصى رقم فصل مخزّن (الترقيم بقى أرقام المصدر، مش متسلسل)
   const maxNumber = novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 1);
   const main = `${siteHead({ site, active: 'library' })}
@@ -710,19 +717,15 @@ export function chaptersPage({ site, novels, novel, stamp }) {
     ${sortButton()}
   </div>
   <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
-  ${downloadBlock({ novel })}
   <div class="chapter-filter" id="chapter-filter" role="group" aria-label="عرض الفصول">
     <button class="pchip" type="button" data-filter="all" aria-pressed="true">كل الفصول</button>
     <button class="pchip" type="button" data-filter="dl" aria-pressed="false">المنزّل بس</button>
   </div>
-  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة في الرواية دي لسه.</p>
+  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة</p>
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map((chapter) => chapterRow(chapter, novel.slug)).join('\n    ')}
   </ol>
   ${similarBlock({ novel, novels })}
-  <p class="page-note">${novel.plannedChapters
-    ? `من ${novel.plannedChapters}. الباقي هينزل هنا أول ما يخلص.`
-    : 'الباقي هينزل هنا أول ما يخلص.'}</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
@@ -775,7 +778,7 @@ function colorDots({ id, attr, label, pressed, black = false }) {
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
 function readerPanel({ novel, chapter, label }) {
-  const sizes = Array.from({ length: 14 }, (_, i) => 14 + i * 2);
+  const sizes = Array.from({ length: 9 }, (_, i) => 14 + i * 2);
   const sizeDots = sizes.map((n) => `<button class="psize__dot" type="button" data-size="${n}" aria-pressed="false" aria-label="حجم الخط ${n}"><span>${n}</span></button>`).join('');
   const slider = (id, out, min, max, step, value, text, label) => `<div class="prow">
         <span class="prow__t">${label}</span>
@@ -825,7 +828,7 @@ function readerPanel({ novel, chapter, label }) {
         <div class="psize__scale" id="size-dots" role="group" aria-label="مقاس الخط">${sizeDots}</div>
         <button class="psize__step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
       </div>
-      <input class="pvis" type="range" id="size" min="14" max="40" step="1" value="20" aria-label="حجم الخط">
+      <input class="pvis" type="range" id="size" min="14" max="30" step="1" value="18" aria-label="حجم الخط">
       <output class="pvis" id="size-out" for="size">20</output>
       <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
@@ -857,7 +860,6 @@ function readerPanel({ novel, chapter, label }) {
 
     <section class="psec">
       <h3 class="psec__t">التمييز</h3>
-      <p class="psec__hint">اختار لون وبعدين علّم على أي كلام</p>
       <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
         ${PHOENIX_COLORS.map(([, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
       </div>
@@ -974,7 +976,6 @@ function commentsBlock() {
     </form>
     <p class="comments__state" data-comments-state role="status" aria-live="polite">بنجيب التعليقات…</p>
     <ol class="clist" data-comments-list hidden></ol>
-    <p class="comments__note">التعليقات بتظهر على طول. لو شفت تعليق مش مناسب، دوس «إبلاغ» وهو هيتراجع.</p>
     <noscript><p class="comments__note">التعليقات محتاجة JavaScript شغال في المتصفح.</p></noscript>
   </section>`;
 }
