@@ -230,6 +230,7 @@
     var toInput = root.querySelector('[data-dl-to]');
     var updateBtn = root.querySelector('[data-dl-update]');
     var allBtn = root.querySelector('[data-dl-all]');
+    var allState = root.querySelector('[data-dl-allstate]');
     var toggleBtn = root.querySelector('[data-dl-toggle]');
     var panelEl = root.querySelector('[data-dl-panel]');
     var job = null;
@@ -361,10 +362,12 @@
       var all = allNums();
       var missing = all.filter(function (num) { return !haveSet[num]; });
       if (!missing.length) {
-        allBtn.disabled = true;
-        allBtn.textContent = 'كله منزّل (' + all.length + ')';
+        allBtn.hidden = true;
+        if (allState) allState.hidden = false;
         return;
       }
+      allBtn.hidden = false;
+      if (allState) allState.hidden = true;
       allBtn.disabled = false;
       allBtn.textContent = (missing.length === all.length ? 'تنزيل الكل (' : 'تنزيل الباقي (') + missing.length + ')';
     }
