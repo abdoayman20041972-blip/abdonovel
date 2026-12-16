@@ -74,3 +74,21 @@
 - **King / Monarch / Emperor:** King = «ملك»، Monarch = «عاهل»، Emperor = «إمبراطور» (قرار صاحب الموقع 15 ديسمبر 2026). في الرواية دي ظهر «ملك التنانين البحرية» و«الإمبراطور»، وممنوع استخدام «ملك» للإمبراطور.
 - **طائفة / قبيلة / فصيل** مش مترادفات: طائفة = sect (تنظيم زراعة)، قبيلة = clan (نسب دم)، فصيل = faction (تنظيم بيأسسه البطل).
 - المصطلحات الصينية/الكورية اللي في الأصل بين قوسين (삼화취정 · 越修窮武錄 · 武林盟) بتتنقل زي ما هي بين قوسين، زي المنشور.
+
+## 6. مصطلحات الفصول 137–186 (قبيلة الأرض)
+
+- **Serving Command Ark** = «سفينة أوامر الخدمة» (مقر تحالف التنين الحقيقي، سبعة طوابق: الحياة، الزراعة، الحصاد، الموت، الأرض، التخزين، الفراغ).
+- **Serving Command Palace** = «قصر أوامر الخدمة».
+- **True Dragon Alliance** = «تحالف التنين الحقيقي»؛ **Earth Tribe Territory** = «أراضي قبيلة الأرض».
+- **Dragon Registry** = «سجل التنانين»؛ **Dragon King Mausoleum** = «ضريح ملوك التنانين»؛ **Dragon Communication Pond** = «بركة تواصل التنانين».
+- **Cloud Heart Lake** = «بحيرة قلب السحاب»؛ **Sea Dragon Palace** = «قصر تنانين البحر»؛ **Sea Dragon Race** = «عرق تنانين البحر».
+- **Immortal Beast** = «الوحش الخالد»؛ **Immortal Beast Blood Fusion** = «اندماج دم الوحوش الخالدة»؛ **Immortal Beast True Blood** = «دم الوحوش الخالدة الحقيقي».
+- **Summoning Wind, Dragon Transformation** = «استدعاء الريح، تحول التنين»؛ **Summoning Wind, True Blood Transformation** = «استدعاء الريح، تحول الدم الحقيقي»؛ **Summoning Wind, Sacred Blood Transformation** = «استدعاء الريح، تحول الدم المقدس».
+- **Vast Cold Formula** = «صيغة البرد الشاسع» (الأسلوب الأساسي لوحوش الشياطين).
+- **Shrinking Earth Technique** = «تقنية تقليص الأرض».
+- **Entering Nirvana stage** = «مرحلة دخول النيرفانا»؛ **True Devil Realm** = «عالم الشياطين الحقيقي».
+- **Ender (End Fate Person)** = «مُنهي القدر»؛ **Three Thousand Worlds** = «العوالم الثلاثة آلاف».
+- **Heart Tribe** = «قبيلة القلب»؛ **Mystical Scaled Fish Commanding Sect** = «طائفة الأسماك الحرشفية الصوفية القائدة».
+- **Heavenly Lightning Banner** = «راية البرق السماوي»؛ **Flying Immortal Platform** = «منصة الخالد الطائر».
+- **Black Ghost Valley** = «وادي الأشباح السوداء»؛ **Golden Divine Heavenly Thunder Sect** = «طائفة الرعد السماوي الذهبي الإلهي»؛ **Heavenly Human Island** = «جزيرة الإنسان السماوي».
+- الوحوش الخالدة السبعة: التنين الأسود · النمر الأعلى · البِنغ الأزرق · طاووس الطلاء اللامع · السلحفاة السوداء شبح الين · قرد الشياطين مدمّر الجبال · الحصان المجنح السماوي الأبيض الأجنحة.
