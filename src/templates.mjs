@@ -298,7 +298,7 @@ function resumeCard({ scope }) {
 
 function chapterRow(chapter) {
   return `<li>
-      <a class="chapter-row" href="${chapter.href}" data-num="${chapterDisplay(chapter)}">
+      <a class="chapter-row" href="${chapter.href}" data-num="${chapterDisplay(chapter)}" data-id="${chapter.number}">
         <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
@@ -307,6 +307,25 @@ function chapterRow(chapter) {
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
     </li>`;
+}
+
+// التنزيل للقراءة أوفلاين — الأرقام المخزّنة كلها بتيجي في data-nums عشان التنزيل يبقى للرواية كلها
+function downloadBlock({ novel }) {
+  const nums = novel.chapters.map((chapter) => chapter.number).join(',');
+  return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}">
+    <div class="dl__head">
+      <div class="dl__text">
+        <span class="dl__title">القراءة أوفلاين</span>
+        <p class="dl__meta" data-dl-meta role="status" aria-live="polite">بنجهّز حالة التنزيل…</p>
+      </div>
+      <div class="dl__actions">
+        <button class="btn btn--primary btn--sm" type="button" data-dl-start>تنزيل الفصول</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-dl-clear hidden>مسح</button>
+      </div>
+    </div>
+    <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
+    <p class="dl__hint">الفصول المنزّلة بتفتح من غير نت. المساحة المتاحة على الجهاز: <span data-dl-quota>—</span></p>
+  </section>`;
 }
 
 function metaLine({ novel, withCount = true }) {
@@ -505,6 +524,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       <h2 id="chapters-title">الفصول</h2>
       <span class="block__count">${esc(chapterCount(novel.chapters.length))}</span>
     </div>
+    ${downloadBlock({ novel })}
     <ol class="chapter-list">
       ${shown.map(chapterRow).join('\n      ')}
     </ol>
@@ -519,7 +539,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
-    bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['site.js'], stamp, novels,
+    bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'site.js'], stamp, novels,
   });
 }
 
@@ -569,6 +589,7 @@ export function chaptersPage({ site, novels, novel, stamp }) {
     ${sortButton()}
   </div>
   <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
+  ${downloadBlock({ novel })}
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map(chapterRow).join('\n    ')}
   </ol>
@@ -583,7 +604,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
-    bodyClass: 'page-chapters', main, scripts: ['site.js'], stamp, novels,
+    bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'site.js'], stamp, novels,
   });
 }
 

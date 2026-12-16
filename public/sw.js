@@ -7,6 +7,7 @@ const PAGES = 'pages-' + VERSION;
 const SHELL_URLS = [
   '/assets/css/style.css',
   '/assets/js/site.js',
+  '/assets/js/downloads.js',
   '/assets/js/reader.js',
   '/assets/js/theme-init.js',
 ];
@@ -49,6 +50,51 @@ function offlinePage() {
   );
 }
 
+// الفصل المنزّل: مفتاحه <slug>#<رقم مخزَّن> في IndexedDB
+function chapterKeyFromPath(pathname) {
+  const match = /^\/novel\/([a-z0-9-]+)\/(\d+)\/?$/.exec(pathname);
+  return match ? match[1] + '#' + Number(match[2]) : null;
+}
+
+function storedChapter(pathname) {
+  const key = chapterKeyFromPath(pathname);
+  if (!key) return Promise.resolve(null);
+  return new Promise(function (resolve) {
+    let settled = false;
+    function done(value) { if (!settled) { settled = true; resolve(value); } }
+    try {
+      const req = indexedDB.open('abdonovel-dl', 1);
+      req.onupgradeneeded = function () {
+        try {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+        } catch (e) {}
+      };
+      req.onerror = function () { done(null); };
+      req.onblocked = function () { done(null); };
+      req.onsuccess = function () {
+        const db = req.result;
+        try {
+          if (!db.objectStoreNames.contains('chapters')) { db.close(); done(null); return; }
+          const tx = db.transaction('chapters', 'readonly');
+          const get = tx.objectStore('chapters').get(key);
+          get.onsuccess = function () {
+            const record = get.result;
+            try { db.close(); } catch (e) {}
+            if (!record || !record.html) { done(null); return; }
+            done(new Response(record.html, {
+              status: 200,
+              headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Abdonovel-Offline': '1' }
+            }));
+          };
+          get.onerror = function () { try { db.close(); } catch (e) {} done(null); };
+        } catch (e) { done(null); }
+      };
+    } catch (e) { done(null); }
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -67,6 +113,9 @@ self.addEventListener('fetch', function (event) {
         }
         return res;
       } catch (e) {
+        // النت قطع: لو الفصل منزّل نرجّعه من التخزين، وبعده الكاش العادي
+        const stored = await storedChapter(url.pathname);
+        if (stored) return stored;
         const cached = await caches.match(req);
         if (cached) return cached;
         return offlinePage();
@@ -75,9 +124,10 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // الملفات الثابتة: كاش أولًا
+  // الملفات الثابتة: كاش أولًا (من غير ما نعلّق على ?v= النسخة، عشان
+  // فصل منزّل قبل نشر جديد يفضل شكله سليم أوفلاين)
   event.respondWith((async function () {
-    const cached = await caches.match(req);
+    const cached = await caches.match(req, { ignoreSearch: true });
     if (cached) return cached;
     try {
       const res = await fetch(req);

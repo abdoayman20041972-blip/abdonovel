@@ -2360,3 +2360,48 @@ button, input, select, textarea, a { font: inherit; }
   white-space: nowrap;
   vertical-align: bottom;
 }
+
+/* ---------- التنزيل أوفلاين (المرحلة ب) ---------- */
+.dl {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.dl__head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.dl__text { min-width: 0; flex: 1 1 11rem; }
+.dl__title { display: block; font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700; }
+.dl__meta {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.dl__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.dl__actions .btn { min-height: 42px; white-space: nowrap; }
+.dl__bar { margin: 0.7rem 0 0; height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.dl__fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width 0.2s ease; }
+.dl__hint {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.dl__actions .btn.is-armed { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.chapter-row__dl {
+  justify-self: start;
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.chapter-row[data-downloaded="1"] .chapter-row__arrow { color: var(--accent); }
