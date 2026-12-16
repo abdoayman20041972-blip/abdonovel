@@ -514,6 +514,7 @@ body > main { flex: 1 0 auto; }
 }
 /* كعب الكتاب على اليمين (RTL) */
 /* غلاف بصورة فنية: الصورة تملأ 2:3، والعنوان بيفضل نص فوقها بظل يضمن القراية */
+.cover picture { display: contents; }
 .cover__img {
   position: absolute;
   inset: 0;
