@@ -7,7 +7,6 @@
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import path from 'node:path';
 
 const results = [];
 const add = (name, ok, detail = '') => results.push({ name, ok, detail });
@@ -70,7 +69,7 @@ try {
 // 5) جرد العلامات الوظيفية (PUBLISH.md §10)
 if (built) {
   const signals = [
-    ['رؤوس الأمان', count('dist/_worker.js', 'Strict-Transport-Security'), 1],
+    ['رؤوس الأمان', count('dist/_worker.js', 'strict-transport-security'), 1],
     ['مسح الكاش عند الخروج', count('public/sw.js', "pathname === '/logout'"), 1],
     ['حارس إعادة التوجيه', count('public/sw.js', 'opaqueredirect'), 1],
     ['فهرس الفصول عند الفتح', count('src/templates.mjs', 'sheetIndexJson'), 2],
