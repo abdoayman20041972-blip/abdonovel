@@ -12,7 +12,7 @@
 
   var DEFAULTS = {
     size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
-    font: 'naskh', width: 'normal', align: 'start', progress: 'pct', auto: 'off',
+    font: 'naskh', width: 'normal', pad: 'normal', align: 'start', progress: 'pct', auto: 'off',
     btn: '', text: ''
   };
 
@@ -20,6 +20,9 @@
   var body = document.body;
   var prose = document.getElementById('prose');
   var bar = document.getElementById('bar');
+  var readerBar = document.getElementById('reader-bar');
+  var pillPct = document.getElementById('pill-pct');
+  var ppreview = document.getElementById('ppreview');
   var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -35,9 +38,12 @@
   var indentInput = document.getElementById('indent');
   var indentOut = document.getElementById('indent-out');
   var brightInput = document.getElementById('bright');
+  var speedInput = document.getElementById('scroll-speed');
   var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
+  var restoreWrap = document.getElementById('restore-wrap');
+  var restoreClose = document.getElementById('restore-close');
   var offlineNote = document.getElementById('offline-note');
   var sheet = document.getElementById('sheet');
   var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
@@ -62,6 +68,8 @@
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
     var merged = Object.assign({}, DEFAULTS, saved);
+    // الموبايل: مقاس افتراضي أصغر شوية عشان السطر يبقى 35 حرف تقريبًا بدل 31 (اختيار المستخدم بيفضل زي ما هو)
+    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 18;
     // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
@@ -89,6 +97,12 @@
     input.style.setProperty('--fill', Math.max(0, Math.min(100, percent)) + '%');
   }
 
+  // الدرجة الأفتح لنفس اللون (محسوبة في القالب) — للوضع الغامق
+  function darkVariant(hex) {
+    var dot = document.querySelector('[data-text="' + hex + '"]');
+    return dot && dot.dataset.dark ? dot.dataset.dark : hex;
+  }
+
   function applySettings(next) {
     root.style.setProperty('--reading-size', next.size + 'px');
     root.style.setProperty('--reading-lh', String(next.lh));
@@ -96,14 +110,18 @@
     root.style.setProperty('--reading-indent', String(next.indent) + 'em');
     root.style.setProperty('--reading-brightness', String(next.bright));
     // لون الأزرار: «افتراضي» = لون الموقع، وغيره من ألوان فونيكس الـ12
-    root.style.setProperty('--reader-accent', next.btn ? next.btn : 'var(--accent)');
-    // لون النص: نفس الـ12 لون، وسطوع النص بيدخل في الخلط مع الورق
-    var textBase = next.text ? next.text : 'var(--ink)';
+    root.style.setProperty('--reader-accent-raw', next.btn ? next.btn : 'var(--accent)');
+    // لون النص: في الغامق بنستخدم الدرجة الأفتح من نفس اللون عشان يفضل مقروء
+    var textBase = next.text ? (currentTheme() === 'dark' ? darkVariant(next.text) : next.text) : 'var(--ink)';
     root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
 
     prose.dataset.width = next.width;
+    prose.dataset.pad = next.pad || 'normal';
+    // نفس عرض عمود القراءة بيتاح للشريط فوق عشان سطر التنقل يمشي على حرف النص
+    root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
+    if (ppreview) ppreview.dataset.font = next.font;
 
     if (sizeInput) sizeInput.value = String(next.size);
     if (sizeOut) sizeOut.textContent = String(next.size);
@@ -115,16 +133,17 @@
     if (indentOut) indentOut.textContent = Number(next.indent).toFixed(1);
     if (brightInput) brightInput.value = String(next.bright);
     if (brightOut) brightOut.textContent = String(next.bright);
-    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput);
+    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput); paintFill(speedInput);
 
     pressOnly('width-chips', 'data-width', next.width);
+    pressOnly('pad-chips', 'data-pad', next.pad || 'normal');
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
     pressOnly('auto-chips', 'data-auto', next.auto);
     pressOnly('btn-chips', 'data-btn', next.btn);
     pressOnly('text-chips', 'data-text', next.text);
-    pressOnly('theme-chips', 'data-theme', currentTheme());
+    pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
     if (picoDark) picoDark.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
 
@@ -168,6 +187,7 @@
   }
 
   bindChips('width-chips', 'data-width', 'width');
+  bindChips('pad-chips', 'data-pad', 'pad');
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
   bindChips('progress-chips', 'data-progress', 'progress');
@@ -177,13 +197,26 @@
 
   /* ---------- أوضاع القراءة الأربعة ---------- */
 
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  function systemTheme() { return darkQuery.matches ? 'dark' : 'wood'; }
+
   function setTheme(theme) {
-    if (THEMES.indexOf(theme) < 0) return;
-    root.dataset.theme = theme;
+    // «النظام» بيتبع إعداد الجهاز، والباقي أوضاع ثابتة
+    var resolved = theme === 'system' ? systemTheme() : theme;
+    if (THEMES.indexOf(resolved) < 0) return;
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
     pressOnly('theme-chips', 'data-theme', theme);
-    if (picoDark) picoDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    if (picoDark) picoDark.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
+    // لون النص بيعتمد على الوضع، فبنعيد التطبيق لو كان «النظام» واتغيّر
+    if (theme === 'system') applySettings(settings);
   }
+
+  // لو المستخدم مختار «النظام» والجهاز غيّر وضعه، الصفحة بتتغيّر معاه
+  darkQuery.addEventListener('change', function () {
+    if (root.dataset.themeChoice === 'system') setTheme('system');
+  });
 
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
@@ -274,6 +307,7 @@
 
   function openPanel() {
     panel.classList.add('is-open');
+    if (panelBody) { panelBody.scrollTop = 0; syncPanelFade(); }
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('panel-open');
     panel.focus();
@@ -284,6 +318,18 @@
     panel.setAttribute('aria-hidden', 'true');
     body.classList.remove('panel-open');
   }
+
+  var barSettings = document.getElementById('bar-settings');
+  if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+
+  // مؤشر «فيه محتوى تحت» في اللوحة: بيظهر بس لو فيه سكرول
+  var panelBody = panel ? panel.querySelector('.panel__body') : null;
+  function syncPanelFade() {
+    if (!panelBody) return;
+    var more = panelBody.scrollHeight - panelBody.scrollTop - panelBody.clientHeight > 8;
+    panel.classList.toggle('panel--more', more);
+  }
+  if (panelBody) panelBody.addEventListener('scroll', syncPanelFade, { passive: true });
 
   if (panelClose) panelClose.addEventListener('click', closePanel);
   if (panelDone) panelDone.addEventListener('click', closePanel);
@@ -351,7 +397,9 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
+    // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
+    if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
+    if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
@@ -373,7 +421,15 @@
   }
 
   function savePosition() {
+    // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
+    var pIndex = null;
+    var barH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+    var paras = prose.querySelectorAll('p');
+    for (var pi = 0; pi < paras.length; pi++) {
+      if (paras[pi].getBoundingClientRect().top >= barH - 4) { pIndex = pi; break; }
+    }
     var payload = {
+      pIndex: pIndex,
       slug: slug,
       title: novelTitle,
       chapter: chapter,
@@ -412,15 +468,31 @@
     var worthRestoring = sameChapter && saved.y > 200 && saved.percent >= 3 && saved.percent <= 97;
 
     if (worthRestoring) {
-      restoreButton.hidden = false;
+      // الرجوع تلقائي لمكان الوقوف، والزر بيبقى تأكيد صغير + طريق سريع للبداية
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var targetY = saved.y;
+      if (typeof saved.pIndex === 'number') {
+        var targetPara = prose.querySelectorAll('p')[saved.pIndex];
+        if (targetPara) {
+          var barNow = readerBar ? readerBar.getBoundingClientRect().height : 0;
+          targetY = Math.max(0, targetPara.getBoundingClientRect().top + window.scrollY - barNow - 8);
+        }
+      }
+      window.scrollTo(0, targetY);
+      restoreButton.textContent = 'ابدأ من أول الفصل';
+      if (restoreWrap) restoreWrap.hidden = false; else restoreButton.hidden = false;
+      body.classList.add('resume-pill-open');
+      function hideRestore() {
+        if (restoreWrap) restoreWrap.hidden = true; else restoreButton.hidden = true;
+        body.classList.remove('resume-pill-open');
+      }
+      window.setTimeout(hideRestore, 8000);
+      if (restoreClose) restoreClose.addEventListener('click', hideRestore);
       restoreButton.addEventListener('click', function () {
-        window.scrollTo({ top: saved.y, behavior: 'smooth' });
-        restoreButton.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        hideRestore();
       });
     }
-    window.addEventListener('scroll', function () {
-      if (!restoreButton.hidden && window.scrollY > 60) restoreButton.hidden = true;
-    }, { passive: true });
   }
 
   /* ---------- التنقل أوفلاين: أقرب فصل منزّل ---------- */

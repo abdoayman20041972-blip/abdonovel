@@ -671,9 +671,23 @@ const PHOENIX_COLORS = [
 ];
 
 // كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
+// درجة أفتح للوضع الغامق: نفس اللون ممزوج بأبيض لحد ما يوصل تباين 4.5:1 على الورق الغامق
+function lightenForDark(hex, ratio) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c) => Math.round(c + (255 - c) * ratio);
+  const r = mix((n >> 16) & 255), g = mix((n >> 8) & 255), b = mix(n & 255);
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function colorDots({ id, attr, label, pressed }) {
-  const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
-  return `<div class="pbox">
+  const auto = `<button class="pdot pdot--auto" type="button" ${attr}="" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}">اف</button>`;
+  const dots = PHOENIX_COLORS.map(([hex, name], index) => {
+    const dark = lightenForDark(hex, 0.55);
+    const weak = ['#9d9129', '#c47813'].includes(hex) ? ' pdot--weak-light' : '';
+    return `<button class="pdot pdot--c${index}${weak}" type="button" ${attr}="${hex}" data-dark="${dark}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`;
+  });
+  dots.unshift(auto);
+  return `<div class="pbox pbox--colors">
     <div class="pbox__t">${label}</div>
     <div class="pdots" id="${id}" role="group" aria-label="${label}">
       ${dots.join('\n      ')}
@@ -697,16 +711,14 @@ function readerPanel({ prev, next }) {
     <h2 id="panel-title">إعدادات القراءة</h2>
     <button class="icon-btn" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
-  <div class="panel__body">
-    <div class="pbox">
-      <div class="picons">
-        ${pico(next, 'next', ICONS.prev, 'التالي', ' rel="next" id="pico-next"')}
-        <a class="pico" href="/">${ICONS.home}<span>الرئيسية</span></a>
-        <button class="pico" type="button" id="pico-chapters" aria-controls="sheet">${ICONS.list}<span>الفصول</span></button>
-        <button class="pico" type="button" id="pico-dark" aria-pressed="false">${ICONS.moon}<span>داكن</span></button>
-        ${pico(prev, 'prev', ICONS.next, 'السابق', ' rel="prev" id="pico-prev"')}
-      </div>
+  <div class="panel__preview">
+    <div class="pbox pbox--preview">
+      <div class="pbox__t">معاينة</div>
+      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
     </div>
+  </div>
+  <div class="panel__body">
     <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
       <div class="psize">
@@ -731,10 +743,14 @@ function readerPanel({ prev, next }) {
         <button class="pmode" type="button" data-theme="wood" aria-pressed="false"><span class="psw psw--wood" aria-hidden="true"></span><span>خشبي</span></button>
         <button class="pmode" type="button" data-theme="warm" aria-pressed="false"><span class="psw psw--warm" aria-hidden="true"></span><span>دافئ</span></button>
         <button class="pmode" type="button" data-theme="dark" aria-pressed="false"><span class="psw psw--dark" aria-hidden="true"></span><span>داكن</span></button>
+        <button class="pmode" type="button" data-theme="system" aria-pressed="false"><span class="psw psw--system" aria-hidden="true"></span><span>النظام</span></button>
       </div>
     </div>
-    ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
-    ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+    <details class="pbox pbox--more pbox--colors-more">
+      <summary class="pbox__t">ألوان الأزرار والنص</summary>
+      ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
+      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+    </details>
     <div class="pbox">
       <div class="pbox__t">النص</div>
       <div class="pfield">
@@ -769,6 +785,14 @@ function readerPanel({ prev, next }) {
           <button class="pchip" type="button" data-width="narrow">ضيق</button>
           <button class="pchip" type="button" data-width="normal">متوسط</button>
           <button class="pchip" type="button" data-width="wide">واسع</button>
+        </div>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>الهوامش الجانبية</span></div>
+        <div class="pchips" id="pad-chips">
+          <button class="pchip" type="button" data-pad="tight">ضيقة</button>
+          <button class="pchip" type="button" data-pad="normal">عادية</button>
+          <button class="pchip" type="button" data-pad="wide">واسعة</button>
         </div>
       </div>
       <div class="pfield">
@@ -857,18 +881,19 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
     const icon = isPrev ? ICONS.next : ICONS.prev;
     return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}</a>`
-      : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
+      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></a>`
+      : `<span class="${cls}" aria-disabled="true">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></span>`;
   };
 
   // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
   const navRow = `<div class="rbar__nav">
     ${barNav(next, 'next')}
-    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
+    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span><span class="rbar__pill-pct" id="pill-pct" dir="ltr">0%</span></button>
+    <button class="rbar__btn rbar__btn--gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
     ${barNav(prev, 'prev')}
   </div>`;
 
-  const main = `<header class="reader-bar rbar">
+  const main = `<header class="reader-bar rbar" id="reader-bar">
   <div class="rbar__meta">
     <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
@@ -895,7 +920,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 <nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
   ${navRow}
 </nav>
-<button class="restore" type="button" id="restore" hidden>أكمل من حيث توقفت</button>
+<div class="restore-wrap" id="restore-wrap" hidden>
+  <span class="restore-msg" id="restore-msg">رجعت لمكانك</span>
+  <button class="restore" type="button" id="restore">ابدأ من أول الفصل</button>
+  <button class="restore__x" type="button" id="restore-close" aria-label="إغلاق التنبيه">✕</button>
+</div>
 ${chapterSheet({ novel, chapter })}
 ${readerPanel({ prev, next })}`;
 

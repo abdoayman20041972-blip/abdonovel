@@ -913,7 +913,7 @@ body > main { flex: 1 0 auto; }
 .prose {
   max-width: var(--reading-width);
   margin-inline: auto;
-  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.1rem, 5vw, 1.6rem) 2.5rem;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 1.6rem) 2.5rem;
   font-family: var(--font-body);
   font-size: var(--reading-size);
   line-height: var(--reading-lh);
@@ -2325,6 +2325,37 @@ button, input, select, textarea, a { font: inherit; }
   display: block;
   height: auto;
   padding: 6px 12px 8px;
+  /* الشريط بيفضل ملزوق فوق: التقدّم والتنقل في متناول اليد طول الفصل */
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.15s ease;
+}
+/* على الديسكتوب سطر التنقل بيمشي على عرض عمود القراءة، فالأسهم على حرف النص */
+.rbar__nav,
+.rbar__meta {
+  width: 100%;
+  max-width: var(--reading-col, var(--reading-width));
+  margin-inline: auto;
+}
+.rbar__pct {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  color: var(--ink-2);
+}
+/* الحالة المضغوطة: بعد ما تنزل في الفصل الميتا بتختفي والشريط يبقى سطر واحد */
+.reader-bar.rbar.is-compact {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  box-shadow: var(--shadow-sm);
+}
+.reader-bar.rbar.is-compact .rbar__meta {
+  display: none;
+}
+.reader-bar.rbar.is-compact .rbar__nav {
+  margin-top: 0;
 }
 .rbar__meta {
   display: flex;
@@ -2948,3 +2979,375 @@ button, input, select, textarea, a { font: inherit; }
   font-size: 0.84rem;
   color: var(--ink-2);
 }
+
+/* نسبة التقدّم جوه زر الفصل: بتفضل ظاهرة في الحالة المضغوطة بدل ما تختفي مع الميتا */
+.rbar__pill-pct {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-inline-start: 2px;
+}
+
+/* ===== دورة 3: تلاشي تحت الشريط اللاصق، ألوان أصغر، ومعاينة حية في اللوحة ===== */
+/* الشريط بيفضل ملزوق، والتلاشي ده بيمنع القطع الحاد للسطر اللي بيدخل تحته */
+.reader-bar.rbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -10px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), transparent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.reader-bar.rbar.is-compact::after { opacity: 1; }
+/* شبكات الألوان: نقط أصغر بكتير عشان اللوحة تبقى أقصر */
+.pbox--colors .pdots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pbox--colors .pdot { max-width: 34px; max-height: 34px; justify-self: center; border-radius: 9px; }
+/* معاينة النص: بتستخدم نفس متغيّرات القراءة، فبتتغير مع أي إعداد */
+.pbox--preview { background: var(--paper-2); }
+.ppreview {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--reading-size);
+  line-height: var(--reading-lh);
+  color: var(--reader-ink, var(--ink));
+  text-align: right;
+  unicode-bidi: plaintext;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ppreview[data-font="kufi"] { font-family: var(--font-ui); font-size: calc(var(--reading-size) - 1px); line-height: calc(var(--reading-lh) - 0.2); }
+.ppreview[data-font="brand"] { font-family: var(--font-ui); }
+
+/* ===== دورة 4: الألوان في قسم بيتفتح، وبانر «رجعت لمكانك» مبقاش يغطي النص ===== */
+.pbox--colors-more { padding-bottom: 2px; }
+.pbox--colors-more[open] { padding-bottom: 12px; }
+.pbox--colors-more .pbox { padding: 0; border: 0; background: transparent; margin-top: 10px; }
+.pbox--colors-more .pbox__t { font-size: 0.72rem; color: var(--ink-2); }
+body.resume-pill-open .reader-main { padding-bottom: 84px; }
+.restore { font-size: 0.8rem; min-height: 42px; }
+
+/* ===== دورة 4 (تكملة): فصل واضح تحت الشريط، خط تقدّم ملزوق بيه، وبانر بزر إغلاق ===== */
+.reader-bar.rbar { box-shadow: 0 1px 0 var(--line); }
+.reader-bar.rbar::after {
+  height: 22px;
+  bottom: -22px;
+  opacity: 1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 92%, transparent), color-mix(in srgb, var(--paper) 55%, transparent) 45%, transparent);
+}
+.reader-bar__progress { height: 3px; bottom: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.reader-bar__progress span { background: var(--reader-accent, var(--accent)); }
+.restore-wrap {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 1.6rem);
+  margin-inline: auto;
+}
+.restore-wrap[hidden] { display: none; }
+.restore-wrap .restore { position: static; inset-inline: auto; bottom: auto; margin-inline: 0; }
+.restore__x {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+[data-theme="dark"] .panel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), color-mix(in srgb, var(--ink) 26%, var(--paper)) var(--fill, 0%));
+}
+[data-theme="dark"] .panel input[type="range"]::-moz-range-track { background: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
+
+/* ===== دورة 5 ===== */
+/* تسميات التالي/السابق + زر إعدادات في الشريط */
+.rbar__btn { flex-direction: column; gap: 1px; padding: 2px 8px; }
+.rbar__btn-label { font-size: 9px; line-height: 1.1; color: var(--ink-3); font-weight: 500; }
+.rbar__btn.is-disabled .rbar__btn-label { opacity: 0.8; }
+.rbar__btn--gear { flex: 0 0 auto; min-width: 44px; border-radius: 12px; }
+@media (min-width: 720px) { .rbar__btn-label { font-size: 10px; } }
+/* مساحة الأمان للشاشات اللي فيها نوتش */
+.reader-bar.rbar { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+.rbar__nav, .rbar__meta { max-width: min(var(--reading-col, var(--reading-width)), calc(100vw - 24px)); }
+/* خط التقدّم: بعرض الشريط كله من غير قطع */
+.reader-bar.rbar { overflow: visible; }
+.reader-bar__progress { inset-inline: 0; width: 100%; }
+/* تلاشي أطول تحت الشريط */
+.reader-bar.rbar::after { height: 26px; bottom: -26px; }
+/* نقاط الألوان: مساحة لمس 44px + علامة ✓ على المختار */
+.pbox--colors .pdots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pbox--colors .pdot { width: 100%; max-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; justify-self: center; border-radius: 12px; }
+.pdot[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.pdot--auto[aria-pressed="true"]::after { content: "✓"; font-size: 16px; }
+/* الألوان الضعيفة على الورق الفاتح مش بتتعرض فيه */
+[data-theme="white"] .pdot--weak-light,
+[data-theme="wood"] .pdot--weak-light,
+[data-theme="warm"] .pdot--weak-light { display: none; }
+/* زر «تم» في الغامق: نص غامق على البرتقالي الفاتح */
+[data-theme="dark"] .pbtn--prim { color: #1b1714; }
+[data-theme="dark"] .pbtn--prim:hover { color: #1b1714; }
+/* المعاينة بتفضل مثبتة أول اللوحة وبتعرض لون الأزرار */
+.pbox--preview { position: sticky; top: 0; z-index: 2; background: var(--paper-2); }
+.ppreview-btns { display: flex; gap: 6px; margin-top: 10px; }
+.ppreview-btn {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--reader-accent, var(--accent));
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+}
+[data-theme="dark"] .ppreview-btn { color: #1b1714; }
+.ppreview-btn--ghost { background: transparent; border: 1px solid var(--reader-accent, var(--accent)); color: var(--reader-accent, var(--accent)); }
+[data-theme="dark"] .ppreview-btn--ghost { color: var(--reader-accent, var(--accent)); }
+/* هوامش القراءة */
+.prose[data-pad="tight"] { padding-inline: clamp(0.7rem, 3vw, 1rem); }
+.prose[data-pad="wide"] { padding-inline: clamp(1.5rem, 7vw, 2.6rem); }
+/* الرجوع لأول الفقرة: الهدف ما يختبيش تحت الشريط */
+.prose p { scroll-margin-top: 76px; }
+/* مفيش مقبض سحب للوحة على الديسكتوب */
+@media (min-width: 720px) { .panel__grip { display: none; } }
+/* لون الأزرار في الغامق بيتفتّح تلقائيًا لحد تباين مقروء */
+:root { --reader-accent: var(--reader-accent-raw, var(--accent)); }
+[data-theme="dark"] { --reader-accent: color-mix(in srgb, var(--reader-accent-raw, var(--accent)) 58%, #ffffff); }
+
+/* ===== دورة 5 (تكملة ملاحظات عبده ١) ===== */
+/* تلاشي أقوى: بيبدأ من لون الورق نفسه وينتهي بشفاف */
+.reader-bar.rbar::after {
+  height: 30px;
+  bottom: -30px;
+  background: linear-gradient(to bottom, var(--paper) 0%, color-mix(in srgb, var(--paper) 72%, transparent) 38%, color-mix(in srgb, var(--paper) 32%, transparent) 72%, transparent 100%);
+}
+/* خط التقدّم: جوّه عرض شريط المحتوى على الديسكتوب + مسار فاضي باين في الغامق */
+.reader-bar__progress { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+@media (min-width: 720px) {
+  .reader-bar__progress {
+    inset-inline: 0;
+    width: min(var(--reading-col, var(--reading-width)), calc(100vw - 24px));
+    margin-inline: auto;
+    border-radius: 2px;
+  }
+}
+/* تسميات الخيارات غير المحددة: تباين أعلى في الغامق */
+[data-theme="dark"] .panel .pchip,
+[data-theme="dark"] .panel .pmode,
+[data-theme="dark"] .panel .pico,
+[data-theme="dark"] .panel .pstep { color: color-mix(in srgb, var(--ink) 82%, var(--paper)); }
+[data-theme="dark"] .panel .pchip[aria-pressed="true"],
+[data-theme="dark"] .panel .pmode[aria-pressed="true"] { color: var(--ink); }
+
+/* ===== دورة 5 (تكملة): الشريط ما يبقاش مزحوم ===== */
+.rbar__btn { min-height: 42px; padding: 2px 6px; white-space: nowrap; }
+.rbar__btn--list { flex: 1 1 auto; min-width: 0; max-width: 46%; }
+.rbar__btn--list span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbar__btn--gear { padding: 2px 4px; }
+.reader-bar.rbar.is-compact .rbar__btn-label { display: none; }
+.reader-bar.rbar.is-compact .rbar__btn { min-height: 40px; }
+.rbar__meta { margin-bottom: 2px; }
+.rbar__btn--list { flex-direction: row; align-items: center; justify-content: center; gap: 6px; }
+
+/* ===== دورة 6: وضع «النظام» ===== */
+.psw--system {
+  background: linear-gradient(135deg, #ffffff 0 50%, #1b1714 50% 100%);
+  border-color: var(--line);
+}
+.pmodes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* ===== دورة 7 (الأخيرة) ===== */
+/* هوامش أوسع شوية كافتراضي على الموبايل */
+.prose { padding-inline: clamp(1.25rem, 6vw, 1.85rem); }
+.prose[data-pad="tight"] { padding-inline: clamp(0.8rem, 3vw, 1.1rem); }
+.prose[data-pad="wide"] { padding-inline: clamp(1.7rem, 8vw, 2.8rem); }
+/* «التالي» المعطّل: حالة مقصودة وواضحة مش عطل */
+.rbar__btn.is-disabled {
+  opacity: 0.45;
+  border-style: dashed;
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.rbar__btn.is-disabled .rbar__btn-label { color: var(--ink-3); }
+/* مسار التقدم الفاضي يبان على الموبايل كمان */
+.reader-bar__progress { height: 4px; background: color-mix(in srgb, var(--ink) 24%, transparent); }
+/* المعاينة: نقطة لون الأزرار بدل زرين ممكن يتلخبطوا مع تنقل حقيقي */
+.ppreview-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+.ppreview-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--reader-accent, var(--accent));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+/* آخر إعداد ما يختفيش ورا الفوتر */
+.panel__body { padding-bottom: 96px; }
+
+/* ===== دورة 8 (صغيرة ومحدودة): رأس الحرف ما يتقطعش + مسار التقدم يبان ===== */
+/* التلاشي بقى بيغطي أول ~15px من تحت الشريط بلون الورق كامل، فالسطر اللي في نص الحد
+   بيختفي خالص بدل ما يبان مقصوص، وبعده تدريج لحد 34px */
+.reader-bar.rbar::after {
+  height: 34px;
+  bottom: -34px;
+  background: linear-gradient(
+    to bottom,
+    var(--paper) 0%,
+    var(--paper) 52%,
+    color-mix(in srgb, var(--paper) 88%, transparent) 66%,
+    color-mix(in srgb, var(--paper) 50%, transparent) 82%,
+    transparent 100%
+  );
+}
+/* مسار التقدم الفاضي: تباين 35% وسماكة 5px */
+.reader-bar__progress { height: 5px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
+html { scroll-padding-top: 56px; }
+
+/* ===== دورة 9 (الأخيرة) ===== */
+/* البانر: رسالة نص + زرار واضح + إغلاق 44px */
+.restore-wrap {
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.5);
+  direction: rtl;
+}
+.restore-msg {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.restore-wrap .restore {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.restore__x { width: 44px; height: 44px; }
+/* زر ↑ بيتشال طول ما البانر ظاهر — نفس الوظيفة */
+body.resume-pill-open .to-top { display: none; }
+/* مسافة بين خط التقدم وأزرار الشريط المضغوط */
+.reader-bar.rbar.is-compact { padding-bottom: 9px; }
+/* الغامق: دايرة «داكن» بحدود واضحة، و«إعادة للافتراضي» تباين أعلى */
+[data-theme="dark"] .psw--dark {
+  background: #000;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+}
+[data-theme="dark"] .pbtn {
+  color: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  border-color: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+/* مؤشر إن فيه محتوى تحت في اللوحة */
+.panel.panel--more .panel__body {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent 100%);
+}
+/* آخر إعداد ظاهر كامل فوق الفوتر على الديسكتوب كمان */
+.panel__body { padding-bottom: 120px; }
+@media (min-width: 720px) { .panel__body { padding-bottom: 128px; } }
+[data-theme="dark"] .panel .pfoot .pbtn--prim { color: #1b1714; }
+[data-theme="dark"] .panel .pfoot .pbtn--prim:hover { color: #1b1714; }
+
+/* ===== دورة 10 (تحسينات نهائية) ===== */
+/* كارت المعاينة: خلفية معتمة + حافة سفلية وظل، فالصف اللي بيعدي تحته بيبان ورا شريط مش مقصوص */
+.pbox--preview {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 18px -14px rgba(0, 0, 0, 0.55);
+  padding-bottom: 10px;
+}
+.pbox--preview .ppreview { -webkit-line-clamp: 2; }
+/* مسار التقدم الفاضي: أفتح بكتير عشان الفرق مع المملوء يبان */
+:root, [data-theme="white"], [data-theme="wood"], [data-theme="warm"] {
+  --track-empty: #ddd5c8;
+}
+[data-theme="dark"] { --track-empty: #4a453f; }
+.reader-bar__progress { background: var(--track-empty); }
+/* زر إغلاق اللوحة: أكبر وجوه حاوية زي باقي عناصر الواجهة */
+.panel__head .icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.panel__head .icon-btn svg { width: 22px; height: 22px; }
+/* اتجاه تعبئة السلايدرات موحّد: من اليمين للشمال في كل اللوحة */
+.panel input[type="range"] { direction: rtl; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), var(--track-empty, var(--line)) var(--fill, 0%));
+}
+/* علامة ✓ واضحة على لون التمييز المفعّل */
+#hl-chips .pdot[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+#hl-chips .pdot[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* المعاينة بقت فوق منطقة السكرول: مفيش صف بيتقص تحتها، وهي ظاهرة دايمًا */
+.panel__preview { padding: 8px 1.1rem 0; flex: 0 0 auto; }
+.pbox--preview {
+  position: static;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  box-shadow: none;
+}
+.panel__body { padding-top: 10px; }
