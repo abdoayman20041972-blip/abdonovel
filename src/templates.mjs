@@ -159,8 +159,8 @@ function siteHead({ site, active, burger = false, headSearch = false }) {
     : '';
   return `<header class="site-head">
   ${burgerBtn}
-  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
   <button class="head-menu" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">${ICONS.search}</button>
+  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
   <a class="brand__name-link" href="/"><span class="brand__name">${esc(site)}</span></a>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
