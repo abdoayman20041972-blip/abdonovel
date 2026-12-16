@@ -915,7 +915,7 @@ function readerPanel({ novel, chapter, label }) {
       <button class="pbtn pfoot__reset" type="button" id="reset">رجّع الافتراضي</button>
     </section>
   </div>
-  <div class="pfoot">
+  <div class="pfoot" hidden>
     <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
   </div>
 </aside>`;

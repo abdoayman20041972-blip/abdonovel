@@ -237,15 +237,35 @@
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
   (function () {
-    // مؤشر التقدم: واحد بس شغّال — تشغيل واحد يقفل التاني
+    // مؤشر التقدم: النسبة ورقم الفصل مستقلين وشغالين مع بعض (both / pct / chapter / none)
     var box = document.getElementById('progress-chips');
     if (!box) return;
+    function flags(value) {
+      return { pct: value === 'pct' || value === 'both', chapter: value === 'chapter' || value === 'both' };
+    }
+    function valueOf(f) {
+      if (f.pct && f.chapter) return 'both';
+      if (f.pct) return 'pct';
+      if (f.chapter) return 'chapter';
+      return 'none';
+    }
+    function paint(value) {
+      var f = flags(value);
+      box.querySelectorAll('button[data-progress]').forEach(function (button) {
+        var key = button.getAttribute('data-progress');
+        button.setAttribute('aria-pressed', String(key === 'pct' ? f.pct : f.chapter));
+      });
+    }
+    paint(settings.progress || 'pct');
     box.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-progress]');
       if (!button) return;
-      var value = button.getAttribute('data-progress');
-      if (value === settings.progress) return; // مش بنقفل الاتنين
-      update({ progress: value });
+      var key = button.getAttribute('data-progress');
+      var f = flags(settings.progress || 'pct');
+      if (key === 'pct') f.pct = !f.pct; else f.chapter = !f.chapter;
+      var next = valueOf(f);
+      update({ progress: next });
+      paint(next);
     });
   })();
   bindChips('auto-chips', 'data-auto', 'auto');
@@ -552,11 +572,15 @@
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
     if (pillPct) {
-      // مؤشر واحد بس: إما النسبة أو رقم الفصل
+      // النسبة ورقم الفصل بيشتغلوا مع بعض
       var chapterNo = body.getAttribute('data-chapter') || '';
-      pillPct.textContent = settings.progress === 'chapter'
-        ? (chapterNo ? 'فصل ' + chapterNo : '')
-        : lastPercent + '%';
+      var p = settings.progress || 'pct';
+      var showPct = p === 'pct' || p === 'both';
+      var showChapter = p === 'chapter' || p === 'both';
+      var bits = [];
+      if (showChapter && chapterNo) bits.push('فصل ' + chapterNo);
+      if (showPct) bits.push(lastPercent + '%');
+      pillPct.textContent = bits.join(' · ');
     }
     if (panelPct) panelPct.textContent = lastPercent + '%';
     if (panelProgress) panelProgress.style.width = lastPercent + '%';
@@ -1091,6 +1115,14 @@
     // بنستأنف بعد ما الصفحة تترسم
     window.requestAnimationFrame(function () { startScroll(); });
   }
+
+  // الضغط برة اللوحة (على الحاجز) بيقفلها — مفيش زرار «تم»
+  document.addEventListener('click', function (event) {
+    if (!body.classList.contains('panel-open')) return;
+    if (panel && panel.contains(event.target)) return;
+    if (event.target.closest && event.target.closest('.rhead__menubtn, #sheet-settings')) return;
+    closePanel();
+  });
 
   applyStoredHighlights();
 
