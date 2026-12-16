@@ -281,7 +281,7 @@
           var want = Math.min(chosenCount(), missing);
           startBtn.textContent = !count
             ? 'تنزيل ' + want + ' فصل'
-            : (missing === 0 ? 'إعادة التنزيل' : 'تنزيل ' + want + ' فصل');
+            : (missing === 0 ? 'تنزيل تاني' : 'تنزيل ' + want + ' فصل');
         }
         paintStale();
         markRows();
