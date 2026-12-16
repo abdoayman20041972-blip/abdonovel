@@ -5462,3 +5462,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .novel-card__cover { margin-bottom: 0.3rem; }
 .novel-card__title { margin: 0 0 0.05rem; }
 .novel-card__title + .novel-card__meta { margin-top: 0; }
+
+/* المفضلة: علامة الحفظ نفسها بتتملى بلون الأكسنت (مش حلقة حوالينها بس) */
+.fav-btn[aria-pressed="true"] svg path { fill: var(--accent); stroke: var(--accent); }
+.fav-btn[aria-pressed="true"] svg { color: var(--accent); }
