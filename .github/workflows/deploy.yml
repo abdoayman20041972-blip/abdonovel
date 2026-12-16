@@ -14,9 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: فحص ثابت قبل النشر (ESLint + أسرار)
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --no-banner --redact --verbose
       - name: Build
         run: node build.mjs
       - name: Deploy to Cloudflare Pages
