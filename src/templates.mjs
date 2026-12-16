@@ -83,6 +83,11 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta name="application-name" content="Abdo Novel">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abdo Novel">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
