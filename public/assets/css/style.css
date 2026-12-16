@@ -3747,10 +3747,11 @@ body.resume-pill-open .to-top { display: none; }
   min-width: 0;
   min-height: 44px;
   padding: 0;
-  border: 1px solid var(--accent);
+  /* لون أزرار التنقل بيتبع «لون الأزرار» من الإعدادات (كان --accent ثابت) */
+  border: 1px solid var(--reader-accent, var(--accent));
   /* مستطيل بحواف مدورة قليلة زي المرجع، مش دائرة */
   border-radius: 6px;
-  background: var(--accent);
+  background: var(--reader-accent, var(--accent));
   color: #fff;
   font-family: var(--font-ui);
   font-size: 12.5px;
@@ -3775,7 +3776,7 @@ body.resume-pill-open .to-top { display: none; }
 }
 .rhead__btn--arw { flex: 0 0 48px; width: 48px; }
 .rhead__btn--arw svg { display: block; }
-.rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.rhead__btn:hover { background: var(--reader-accent, var(--accent-2)); border-color: var(--reader-accent, var(--accent-2)); filter: brightness(1.06); }
 .rhead__btn.is-off {
   border-color: var(--line);
   background: var(--paper-2);

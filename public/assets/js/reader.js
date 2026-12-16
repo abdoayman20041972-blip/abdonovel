@@ -144,6 +144,8 @@
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
+    // تغيير «نسبة/رقم الفصل» كان مابيبانش غير بعد التمرير — بنعيد القياس فورًا
+    if (typeof measure === 'function') measure();
     pressOnly('auto-chips', 'data-auto', next.auto);
     pressOnly('size-dots', 'data-size', String(next.size));
     if (autoNext) autoNext.setAttribute('aria-pressed', String(next.auto === 'next'));
