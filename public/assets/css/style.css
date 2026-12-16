@@ -4950,3 +4950,15 @@ html, body { overflow-x: hidden; }
 .site-head .brand__logo-link, .site-head .head-menu,
 .site-head .site-head__end, .site-head .account, .site-head .theme-toggle { flex: 0 0 auto; }
 @media (max-width: 380px) { .site-head .brand__name { font-size: 1.25rem; } }
+
+/* تسجيل الدخول: ممنوع أي كسر حرف أو التفاف */
+.site-head .account,
+.site-head .account * {
+  flex: 0 0 auto !important;
+  min-width: max-content;
+  white-space: nowrap !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  writing-mode: horizontal-tb !important;
+}
+.site-head .account { display: inline-flex; align-items: center; gap: 4px; }
