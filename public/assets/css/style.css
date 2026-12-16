@@ -5466,3 +5466,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* المفضلة: علامة الحفظ نفسها بتتملى بلون الأكسنت (مش حلقة حوالينها بس) */
 .fav-btn[aria-pressed="true"] svg path { fill: var(--accent); stroke: var(--accent); }
 .fav-btn[aria-pressed="true"] svg { color: var(--accent); }
+
+/* كارت التنزيلات: الشارة أزرق، تحديث الكل نص أزرق، مسح الكل نص أسود على أحمر مملي */
+.chapter-act .chapter-row__dl,
+.chapter-row__dl { color: var(--accent); background: var(--accent-wash); border-color: var(--accent); }
+.page-novel .dl__update { color: var(--accent); border-color: var(--accent); }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+.page-novel .dl__danger.is-armed { background: #b3261e; color: #ffffff; }
+.page-novel .dl__row--all { gap: 0.9rem; }

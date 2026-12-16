@@ -361,14 +361,14 @@
       allBtn.removeAttribute('data-stopping');
       var all = allNums();
       var missing = all.filter(function (num) { return !haveSet[num]; });
+      allBtn.hidden = false;
+      allBtn.disabled = false;
       if (!missing.length) {
-        allBtn.hidden = true;
+        allBtn.textContent = 'تنزيل الكل';
         if (allState) allState.hidden = false;
         return;
       }
-      allBtn.hidden = false;
       if (allState) allState.hidden = true;
-      allBtn.disabled = false;
       allBtn.textContent = (missing.length === all.length ? 'تنزيل الكل (' : 'تنزيل الباقي (') + missing.length + ')';
     }
 

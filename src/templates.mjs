@@ -424,10 +424,8 @@ function downloadBlock({ novel }) {
       <button class="btn btn--ghost btn--sm dl__icon" type="button" data-dl-start aria-label="تنزيل الفصول المحددة">${ICONS.download}</button>
     </div>
     <div class="dl__row">
-      <button class="btn btn--ghost btn--sm" type="button" data-dl-update>تحديث التنزيلات</button>
-    </div>
-    <div class="dl__row">
-      <button class="btn btn--ghost btn--sm dl__danger" type="button" data-dl-clear>مسح كل التنزيلات</button>
+      <button class="btn btn--ghost btn--sm dl__update" type="button" data-dl-update>تحديث الكل</button>
+      <button class="btn btn--ghost btn--sm dl__danger" type="button" data-dl-clear>مسح الكل</button>
     </div>
     <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
   </section>`;
