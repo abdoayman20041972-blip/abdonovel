@@ -3,17 +3,46 @@
   'use strict';
 
   var THEME_KEY = 'abdonovel.theme';
+  var LAST_LIGHT_KEY = 'abdonovel.theme.lastlight';
   var RESUME_KEY = 'abdonovel.resume';
+  var THEMES = ['white', 'wood', 'warm', 'dark'];
   var root = document.documentElement;
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+  function systemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'wood';
+  }
+
+  // الوضع اللي كان المستخدم شايفه قبل ما يطفّي النور — عشان زر الوضع الليلي يرجّعه زي ما كان
+  function lastLight() {
+    var saved = '';
+    try { saved = localStorage.getItem(LAST_LIGHT_KEY) || ''; } catch (error) { saved = ''; }
+    if (THEMES.indexOf(saved) >= 0 && saved !== 'dark') return saved;
+    return 'wood';
+  }
+
+  function currentChoice() {
+    var choice = root.dataset.themeChoice || '';
+    if (choice === 'system' || THEMES.indexOf(choice) >= 0) return choice;
+    return root.dataset.theme === 'dark' ? 'dark' : 'wood';
+  }
+
+  // الاختيار بيتخزّن زي ما هو (أبيض/خشبي/دافئ/داكن/النظام) — مش «light» القديمة
+  function setTheme(choice) {
+    var resolved = choice === 'system' ? systemTheme() : choice;
+    if (THEMES.indexOf(resolved) < 0) resolved = 'wood';
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = choice;
+    try { localStorage.setItem(THEME_KEY, choice); } catch (error) { /* التخزين مقفول */ }
   }
 
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      if (root.dataset.theme === 'dark') { setTheme(lastLight()); return; }
+      var keep = currentChoice();
+      // «النظام» وهو غامق أصلًا مش هيبان كفرق، فبنرجّع الخشبي
+      if (keep === 'dark' || (keep === 'system' && systemTheme() === 'dark')) keep = 'wood';
+      try { localStorage.setItem(LAST_LIGHT_KEY, keep); } catch (error) { /* التخزين مقفول */ }
+      setTheme('dark');
     });
   });
 
@@ -153,6 +182,12 @@
   var navSearch = document.querySelector('[data-nav-search]');
   var navPrev = null;
 
+  function setOpeners(expanded) {
+    document.querySelectorAll('[data-search-open]').forEach(function (button) {
+      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+  }
+
   function openSearch() {
     if (!overlay) return;
     if (navSearch) {
@@ -165,6 +200,7 @@
     }
     lastFocus = document.activeElement;
     overlay.hidden = false;
+    setOpeners(true);
     document.body.classList.add('search-open');
     render();
     if (input) {
@@ -176,6 +212,7 @@
   function closeSearch() {
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
+    setOpeners(false);
     document.body.classList.remove('search-open');
     if (navSearch) navSearch.removeAttribute('aria-current');
     if (navPrev) navPrev.setAttribute('aria-current', 'page');
@@ -248,6 +285,20 @@
   document.querySelectorAll('[data-search-close]').forEach(function (button) {
     button.addEventListener('click', closeSearch);
   });
+  // فخ التركيز: Tab جوه اللوحة بيلف على عناصرها بدل ما يطلع للصفحة اللي وراها
+  if (overlay) {
+    overlay.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var items = Array.prototype.slice.call(overlay.querySelectorAll('button, input, a[href]'))
+        .filter(function (el) { return !el.disabled && !el.hidden && el.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  }
+
   var clearButton = document.getElementById('search-clear');
   function syncClear() {
     if (clearButton) clearButton.hidden = !input || !input.value;
@@ -383,19 +434,42 @@
   var jump = document.querySelector('[data-chapter-jump]');
   if (jump) {
     var jumpInput = jump.querySelector('input');
+    var jumpMsg = document.querySelector('[data-chapter-jump-msg]');
+    // خريطة الرقم المعروض (1..n) → مسار الفصل المخزَّن
+    var hrefs = {};
+    [].slice.call(document.querySelectorAll('.chapter-list--full a[href]')).forEach(function (link) {
+      var shown = Number(link.getAttribute('data-num'));
+      if (shown) hrefs[shown] = link.getAttribute('href');
+    });
+    var jumpSay = function (text) {
+      if (!jumpMsg) return;
+      jumpMsg.textContent = text || '';
+      if (text) jumpMsg.removeAttribute('hidden');
+      else jumpMsg.setAttribute('hidden', '');
+    };
     jump.addEventListener('submit', function (event) {
       event.preventDefault();
       var max = Number(jump.getAttribute('data-max')) || 0;
       var n = Math.round(Number(jumpInput && jumpInput.value));
       if (!n || n < 1 || n > max) {
         if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
+        jumpSay('اكتب رقم فصل من 1 إلى ' + max + '.');
+        return;
+      }
+      if (!hrefs[n]) {
+        if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
+        jumpSay('الفصل ده لسه مش منشور.');
         return;
       }
       if (jumpInput) jumpInput.removeAttribute('aria-invalid');
-      location.href = jump.getAttribute('data-base') + n + '/';
+      jumpSay('');
+      location.href = hrefs[n];
     });
     if (jumpInput) {
-      jumpInput.addEventListener('input', function () { jumpInput.removeAttribute('aria-invalid'); });
+      jumpInput.addEventListener('input', function () {
+        jumpInput.removeAttribute('aria-invalid');
+        jumpSay('');
+      });
     }
   }
 
@@ -419,4 +493,104 @@
     if (label) label.textContent = asc ? 'الأقدم أولًا' : 'الأحدث أولًا';
   }
 
+})();
+
+/* المفضلة — محفوظة على الجهاز (localStorage)، بتشتغل أوفلاين */
+(function () {
+  'use strict';
+
+  var KEY = 'abdonovel.fav';
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (error) { return []; }
+  }
+
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function slugOf(href) {
+    return String(href || '').replace(/^\/novel\//, '').replace(/\/$/, '');
+  }
+
+  function paint() {
+    var list = read();
+    var nodes = document.querySelectorAll('[data-fav]');
+    for (var i = 0; i < nodes.length; i++) {
+      var button = nodes[i];
+      var on = list.indexOf(button.getAttribute('data-fav')) >= 0;
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      button.classList.toggle('is-on', on);
+      var text = button.querySelector('.fav-btn__text');
+      if (text) text.textContent = on ? 'محفوظة' : 'حفظ';
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-fav]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var slug = button.getAttribute('data-fav');
+    var list = read();
+    var at = list.indexOf(slug);
+    if (at >= 0) list.splice(at, 1); else list.push(slug);
+    write(list);
+    paint();
+    if (document.body.classList.contains('page-favorites')) render();
+  }, true);
+
+  function index() {
+    var node = document.getElementById('search-index');
+    if (!node) return [];
+    try { return JSON.parse(node.textContent) || []; } catch (error) { return []; }
+  }
+
+  function thumb(path) {
+    return path ? String(path).replace('/covers/', '/covers/thumbs/') : '';
+  }
+
+  function esc(text) {
+    return String(text || '').replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function card(row) {
+    var slug = slugOf(row.h);
+    var cover = thumb(row.v);
+    return `<li class="novel-grid__item">
+      <a class="novel-card" href="${esc(row.h)}">
+        <span class="novel-card__cover">${cover ? `<img class="fav-cover" src="${esc(cover)}" alt="" loading="lazy">` : ''}</span>
+        <span class="novel-card__title" title="${esc(row.t)}">${esc(row.t)}</span>
+        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span></span>
+      </a>
+      <button class="fav-btn is-on" type="button" data-fav="${esc(slug)}" aria-pressed="true" aria-label="شيل من المفضلة">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>
+        <span class="fav-btn__text">محفوظة</span>
+      </button>
+    </li>`;
+  }
+
+  function render() {
+    var grid = document.getElementById('fav-list');
+    if (!grid) return;
+    var list = read();
+    var rows = index().filter(function (row) { return list.indexOf(slugOf(row.h)) >= 0; });
+    rows.sort(function (a, b) { return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h)); });
+    grid.innerHTML = rows.map(card).join('');
+    var empty = document.getElementById('fav-empty');
+    if (empty) empty.hidden = rows.length > 0;
+    paint();
+  }
+
+  function start() {
+    paint();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.addEventListener('storage', function (event) { if (event.key === KEY) start(); });
 })();
