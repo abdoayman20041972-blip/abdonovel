@@ -5384,7 +5384,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .site-head--novel { justify-content: flex-end; border-bottom: 0; }
 
 /* هيدر: أيقونات أكبر شوية والمسافة العلوية 20px */
-.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 20px); }
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
 .site-head .brand__logo { width: 50px; height: 50px; }
 .site-head .head-menu svg, .site-head .theme-toggle svg { width: 27px; height: 27px; }
 .site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
@@ -5392,3 +5392,19 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* التلات أزرار في صفحة الرواية: نفس الشكل ومتراصة على نفس الخط من تحت */
 .hero__actions, .novel-actions, .actions { align-items: flex-end; }
 .hero__actions > *, .novel-actions > *, .actions > * { border-radius: 12px; }
+
+/* أزرار صفحة الرواية (محفوظة · مشاركة · أكمل القراءة): نفس الشكل الهندسي ومتراصة على نفس الخط من تحت */
+.hero__cta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
+.hero__cta > .btn,
+.hero__cta > .fav-btn {
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1;
+}
