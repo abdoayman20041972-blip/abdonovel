@@ -160,3 +160,7 @@
 | Ayase / Hasegawa / Jefferson / Austin / Hansen | أياسي / هاسيغاوا / جيفرسون / أوستن / هانسن | 31 | مرشحون وأولياؤهم |
 | Junhyun | جونهيون | 31 | مسؤول اختيار الأعضاء |
 | restricted area (prohibited entry) | المنطقة المحظورة (ممنوع الدخول) | 31 | |
+| Evileyes | «العيون الشريرة» | 32 | عيون مراقبة للشياطين |
+| sacrifice | القربان | 32 | مصطلح الشياطين لضحاياهم |
+| Seat (of the demon organisation) | «مقعد» / «مقاعد» | 32 | رتبة عليا في منظمة الشياطين |
+| identification tag | بطاقة تعريف | 32 | |
