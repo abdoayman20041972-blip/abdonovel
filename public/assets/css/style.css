@@ -180,6 +180,22 @@ svg { display: block; }
 }
 .wrap--narrow { max-width: 640px; }
 
+/* الدورة 3: عرض الهيدر بيتبع عرض عمود المحتوى — عشان حافة الهيدر تتحاذى مع حافة الشبكة على الديسكتوب،
+   ويفضل 640 على القارئ والتحديثات وصفحة 404 (اللي محتواها ضيق). */
+:root { --head-max: 640px; }
+@media (min-width: 1024px) { :root { --head-max: 940px; } }
+@media (min-width: 1280px) { :root { --head-max: 1140px; } }
+body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
+
+/* الدورة 2: على الديسكتوب الكبير الحاوية بقت أوسع، عشان شبكة الأغلفة ما تبقاش صغيرة وسط فراغ.
+   القارئ (wrap--narrow) وصفحة التحديثات (wrap--updates) مش بيتأثروا. */
+@media (min-width: 1024px) {
+  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 940px; }
+}
+@media (min-width: 1280px) {
+  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 1140px; }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -246,7 +262,7 @@ svg { display: block; }
   justify-content: space-between;
   gap: 1rem;
   height: 60px;
-  padding-inline: max(var(--gutter), calc((100% - 640px) / 2 + var(--gutter)));
+  padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
@@ -1523,9 +1539,23 @@ input[type="range"]::-moz-range-thumb {
   padding-inline: var(--gutter);
 }
 .chip-row::-webkit-scrollbar { display: none; }
+
 .chip-row {
   -webkit-mask-image: linear-gradient(to left, transparent 0, #000 1.6rem, #000 calc(100% - 1.6rem), transparent 100%);
   mask-image: linear-gradient(to left, transparent 0, #000 1.6rem, #000 calc(100% - 1.6rem), transparent 100%);
+}
+
+/* الدورة 4: على الديسكتوب فيه مساحة، فصف التصنيفات بيلف بدل ما يتقص عند الحافة.
+   على الموبايل بيفضل شريط سكرول أفقي زي ما هو. */
+@media (min-width: 1024px) {
+  .chip-row {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 .chip {
   flex: 0 0 auto;
