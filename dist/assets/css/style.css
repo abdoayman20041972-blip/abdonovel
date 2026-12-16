@@ -5421,3 +5421,22 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .hero { padding-top: 0; margin-top: 0; }
 .page-novel .back-link { margin-block: 0 0.5rem; }
 .page-novel .hero__cover, .page-novel .hero__body { margin-top: 0; padding-top: 0; }
+
+/* صفحة الرواية: المسافة بين الشرائح وسطر «الفصول» أصغر، والتنزيل نص عادي بدون بورد */
+.hero__tags { margin-bottom: 0.45rem; }
+.page-novel .block__head { margin-bottom: 0.4rem; }
+.page-novel .dl { margin-top: 0; }
+.page-novel .dl__top { justify-content: flex-end; gap: 1rem; margin: 0 0 0.6rem; }
+.page-novel .dl__toggle,
+.page-novel .dl__all {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  min-height: 34px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+.page-novel .dl__toggle:hover,
+.page-novel .dl__all:hover { color: var(--accent); text-decoration: underline; }
