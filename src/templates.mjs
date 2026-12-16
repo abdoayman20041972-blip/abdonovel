@@ -899,7 +899,7 @@ function chapterSheet({ novel, chapter }) {
 
 // صندوق التعليقات تحت الفصل: فورم + قايمة. الهيكل ثابت في الـHTML، والـJS بيرسم التعليقات.
 // مفيش أي سكربت inline (الـCSP بيسمح بـself بس) ومفيش أي طلب لسيرفر برّه الموقع.
-function commentsBlock({ novel, chapter }) {
+function commentsBlock() {
   return `<section class="comments" id="comments" data-comments aria-labelledby="comments-title">
     <div class="comments__head">
       <h2 id="comments-title">التعليقات</h2>
@@ -971,7 +971,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
-  ${commentsBlock({ novel, chapter })}
+  ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
 </main>
 <nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
