@@ -5488,3 +5488,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
 .page-novel .site-head--novel .back-link { margin: 0; padding: 0; }
 .page-novel .wrap { padding-top: 0.2rem; }
+
+/* كارت التنزيل: مسافات منتظمة + «التنزيل» toggle بيفتح ويقفل المحتوى */
+.page-novel .dl { display: grid; gap: 0.55rem; }
+.page-novel .dl__toggle { justify-self: start; }
+.page-novel .dl__panel { display: grid; gap: 0.55rem; }
+.page-novel .dl__panel[hidden] { display: none; }
+.page-novel .dl__row { gap: 0.5rem; }
+.page-novel .dl__row--all { gap: 0.9rem; }

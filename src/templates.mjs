@@ -412,6 +412,8 @@ function downloadBlock({ novel }) {
   const first = novel.chapters.length ? novel.chapters[0].number : 1;
   const last = novel.chapters.length ? novel.chapters[novel.chapters.length - 1].number : 1;
   return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}">
+    <button class="btn btn--ghost btn--sm dl__toggle" type="button" data-dl-toggle aria-expanded="false" aria-controls="dl-panel-${esc(novel.slug)}">التنزيل</button>
+    <div class="dl__panel" id="dl-panel-${esc(novel.slug)}" data-dl-panel hidden>
     <div class="dl__row dl__row--all">
       <button class="btn btn--primary btn--sm dl__all" type="button" data-dl-all>تنزيل الكل</button>
       <span class="dl__state" data-dl-allstate hidden>كله منزّل</span>
@@ -428,6 +430,7 @@ function downloadBlock({ novel }) {
       <button class="btn btn--ghost btn--sm dl__danger" type="button" data-dl-clear>مسح الكل</button>
     </div>
     <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
+    </div>
   </section>`;
 }
 
