@@ -3597,9 +3597,11 @@ body.resume-pill-open .to-top { display: none; }
      مفيش تثبيت ولا إخفاء ولا تصغير أثناء التمرير. */
   position: static;
   /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
-     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
+     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور.
+     العرض بيتبع اختيار القارئ (ضيق/متوسط/واسع) زي المقال بالظبط —
+     الـJS بيحط --reading-col من نفس إعداد العرض. */
   width: 100%;
-  max-width: var(--reading-width);
+  max-width: var(--reading-col, var(--reading-width));
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
@@ -3731,7 +3733,7 @@ body.resume-pill-open .to-top { display: none; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  max-width: var(--reading-width);
+  max-width: var(--reading-col, var(--reading-width));
   /* مسافة واضحة بين سطر عدد الكلمات وصف الأزرار (المرجع: 20px) */
   margin: 20px auto 12px;
 }
