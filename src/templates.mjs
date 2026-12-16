@@ -31,6 +31,7 @@ const ICONS = {
   back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg>',
   share: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 6.5 12 3l4 3.5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
   close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  comment: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a7.4 7.4 0 0 1-10.9 6.6L4 19.6l1.4-4.5A7.4 7.4 0 1 1 20 11.6Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
   updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
@@ -733,13 +734,17 @@ function lightenForDark(hex, ratio) {
   return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
 
-function colorDots({ id, attr, label, pressed }) {
+function colorDots({ id, attr, label, pressed, black = false }) {
   const auto = `<button class="pdot pdot--auto" type="button" ${attr}="" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}">اف</button>`;
   const dots = PHOENIX_COLORS.map(([hex, name], index) => {
     const dark = lightenForDark(hex, 0.55);
     const weak = ['#9d9129', '#c47813'].includes(hex) ? ' pdot--weak-light' : '';
     return `<button class="pdot pdot--c${index}${weak}" type="button" ${attr}="${hex}" data-dark="${dark}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`;
   });
+  // أسود صريح: خيار زيادة لألوان النص في الأوضاع الفاتحة بس (في الغامق تباينه وحش)
+  if (black) {
+    dots.unshift(`<button class="pdot pdot--black pdot--weak-dark" type="button" ${attr}="#000000" data-dark="${lightenForDark('#000000', 0.55)}" title="أسود" aria-label="أسود" aria-pressed="${pressed === '#000000' ? 'true' : 'false'}"></button>`);
+  }
   dots.unshift(auto);
   return `<div class="pbox pbox--colors">
     <div class="pbox__t">${label}</div>
@@ -751,135 +756,140 @@ function colorDots({ id, attr, label, pressed }) {
 
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
-function readerPanel() {
+function readerPanel({ novel, chapter, label }) {
+  const sizes = Array.from({ length: 14 }, (_, i) => 14 + i * 2);
+  const sizeDots = sizes.map((n) => `<button class="psize__dot" type="button" data-size="${n}" aria-pressed="false" aria-label="حجم الخط ${n}"><span>${n}</span></button>`).join('');
+  const slider = (id, out, min, max, step, value, text, label) => `<div class="prow">
+        <span class="prow__t">${label}</span>
+        <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
+        <output class="prow__v" id="${out}" for="${id}">${text}</output>
+      </div>`;
+  const iconBtn = (target, dir) => {
+    const isPrev = dir === 'prev';
+    const aria = isPrev ? 'الفصل السابق' : 'الفصل التالي';
+    const icon = isPrev ? ICONS.next : ICONS.prev;
+    return target
+      ? `<a class="picon" href="${target.href}" rel="${dir}" aria-label="${aria}">${icon}</a>`
+      : `<span class="picon is-off" aria-disabled="true">${icon}</span>`;
+  };
+
   return `<aside class="panel" id="panel" role="dialog" tabindex="-1" aria-labelledby="panel-title" aria-hidden="true">
-  <span class="panel__grip" aria-hidden="true"></span>
+  <div class="panel__grip" aria-hidden="true"></div>
+  <h2 class="pvis" id="panel-title">إعدادات القراءة</h2>
   <div class="panel__head">
-    <h2 id="panel-title">إعدادات القراءة</h2>
-    <button class="icon-btn" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
-  </div>
-  <div class="panel__preview">
-    <div class="pbox pbox--preview">
-      <div class="pbox__t">معاينة</div>
-      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
-      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
+    <div class="phead__row">
+      <p class="phead__novel" id="panel-novel">${esc(novel.title)}</p>
+      <span class="phead__pct" id="panel-pct" dir="ltr">0%</span>
     </div>
+    <p class="phead__title">${chapter.title ? `${esc(label)} — ${esc(chapter.title)}` : esc(label)}</p>
+    <div class="phead__bar" aria-hidden="true"><span id="panel-progress"></span></div>
+    <button class="phead__close" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
+  </div>
+  <div class="panel__icons" role="group" aria-label="تنقل سريع">
+    ${iconBtn(chapter.prev, 'prev')}
+    <a class="picon" href="/" aria-label="الرئيسية">${ICONS.home}</a>
+    <button class="picon" type="button" id="pico-chapters" aria-label="فهرس الفصول" aria-controls="sheet" aria-expanded="false">${ICONS.list}</button>
+    <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
+    <button class="picon" type="button" id="pico-dark" aria-pressed="false" aria-label="الوضع الليلي">${ICONS.moon}</button>
+    ${iconBtn(chapter.next, 'next')}
   </div>
   <div class="panel__body">
-    <div class="pbox">
-      <div class="pbox__t">حجم الخط</div>
+    <section class="psec">
+      <h3 class="psec__t">حجم الخط</h3>
       <div class="psize">
-        <button class="pstep" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
-        <input type="range" id="size" min="16" max="40" step="1" value="20" aria-label="حجم الخط">
-        <output id="size-out" for="size">20</output>
-        <button class="pstep" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
+        <button class="psize__step" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
+        <div class="psize__scale" id="size-dots" role="group" aria-label="مقاس الخط">${sizeDots}</div>
+        <button class="psize__step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
       </div>
-    </div>
-    <div class="pbox">
-      <div class="pbox__t">نوع الخط</div>
-      <div class="pchips pchips--font" id="font-chips">
+      <input class="pvis" type="range" id="size" min="14" max="40" step="1" value="20" aria-label="حجم الخط">
+      <output class="pvis" id="size-out" for="size">20</output>
+      <div class="pbox--preview">
+        <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+      </div>
+      <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
         <button class="pchip" type="button" data-font="kufi">كوفي</button>
         <button class="pchip" type="button" data-font="brand">حديث</button>
       </div>
-    </div>
-    <div class="pbox">
-      <div class="pbox__t">وضع القراءة</div>
-      <div class="pmodes" id="theme-chips">
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">ارتفاع السطر</h3>
+      ${slider('lh', 'lh-out', '1.6', '2.4', '0.05', '1.95', '1.95', 'ارتفاع السطر')}
+      ${slider('gap', 'gap-out', '0.2', '2.4', '0.1', '1', '1.0', 'تباعد الفقرات')}
+      ${slider('indent', 'indent-out', '0', '2', '0.1', '0', '0', 'إزاحة الفقرة')}
+      ${slider('bright', 'bright-out', '55', '100', '1', '100', '100', 'سطوع النص')}
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">الخلفية</h3>
+      <div class="pmodes" id="theme-chips" role="group" aria-label="وضع القراءة">
         <button class="pmode" type="button" data-theme="white" aria-pressed="false"><span class="psw psw--white" aria-hidden="true"></span><span>أبيض</span></button>
         <button class="pmode" type="button" data-theme="wood" aria-pressed="false"><span class="psw psw--wood" aria-hidden="true"></span><span>خشبي</span></button>
         <button class="pmode" type="button" data-theme="warm" aria-pressed="false"><span class="psw psw--warm" aria-hidden="true"></span><span>دافئ</span></button>
         <button class="pmode" type="button" data-theme="dark" aria-pressed="false"><span class="psw psw--dark" aria-hidden="true"></span><span>داكن</span></button>
         <button class="pmode" type="button" data-theme="system" aria-pressed="false"><span class="psw psw--system" aria-hidden="true"></span><span>النظام</span></button>
       </div>
-    </div>
-    <details class="pbox pbox--more pbox--colors-more">
-      <summary class="pbox__t">ألوان الأزرار والنص</summary>
       ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
-      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
-    </details>
-    <div class="pbox">
-      <div class="pbox__t">النص</div>
-      <div class="pfield">
-        <div class="pfield__head"><span>سطوع النص</span><output id="bright-out" for="bright">100</output></div>
-        <input type="range" id="bright" min="55" max="100" step="1" value="100" aria-label="سطوع النص">
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>ارتفاع السطر</span><output id="lh-out" for="lh">1.95</output></div>
-        <input type="range" id="lh" min="1.6" max="2.4" step="0.05" value="1.95" aria-label="ارتفاع السطر">
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>تباعد الفقرات</span><output id="gap-out" for="gap">1.0</output></div>
-        <input type="range" id="gap" min="0.2" max="2.4" step="0.1" value="1" aria-label="تباعد الفقرات">
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>إزاحة الفقرة</span><output id="indent-out" for="indent">0</output></div>
-        <input type="range" id="indent" min="0" max="2" step="0.1" value="0" aria-label="إزاحة الفقرة">
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>مؤشر التقدم</span></div>
-        <div class="pchips" id="progress-chips">
-          <button class="pchip" type="button" data-progress="pct">نسبة</button>
-          <button class="pchip" type="button" data-progress="chapter">رقم الفصل</button>
-        </div>
-      </div>
-    </div>
-    <details class="pbox pbox--more">
-      <summary class="pbox__t">عرض ومحاذاة</summary>
-      <div class="pfield">
-        <div class="pfield__head"><span>عرض الصفحة</span></div>
-        <div class="pchips" id="width-chips">
-          <button class="pchip" type="button" data-width="narrow">ضيق</button>
-          <button class="pchip" type="button" data-width="normal">متوسط</button>
-          <button class="pchip" type="button" data-width="wide">واسع</button>
-        </div>
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>الهوامش الجانبية</span></div>
-        <div class="pchips" id="pad-chips">
-          <button class="pchip" type="button" data-pad="tight">ضيقة</button>
-          <button class="pchip" type="button" data-pad="normal">عادية</button>
-          <button class="pchip" type="button" data-pad="wide">واسعة</button>
-        </div>
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>المحاذاة</span></div>
-        <div class="pchips" id="align-chips">
-          <button class="pchip" type="button" data-align="start">يمين</button>
-          <button class="pchip" type="button" data-align="center">وسط</button>
-          <button class="pchip" type="button" data-align="justify">ضبط</button>
-          <button class="pchip" type="button" data-align="end">يسار</button>
-        </div>
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>الفصل التالي</span></div>
-        <div class="pchips" id="auto-chips">
-          <button class="pchip" type="button" data-auto="off">يدوي</button>
-          <button class="pchip" type="button" data-auto="next">تلقائي</button>
-        </div>
-      </div>
-    </details>
-    <div class="pbox">
-      <div class="pbox__t">أدوات</div>
-      <div class="picons">
-        <button class="pico" type="button" id="copy-text">${ICONS.copy}<span>نسخ النص</span></button>
-        <button class="pico" type="button" id="auto-scroll" aria-pressed="false">${ICONS.scroll}<span>تمرير تلقائي</span></button>
-        <button class="pico" type="button" id="hl-clear">${ICONS.eraser}<span>امسح التمييز</span></button>
-      </div>
-      <div class="pfield">
-        <div class="pfield__head"><span>سرعة التمرير</span><output id="scroll-out" for="scroll-speed">1.0</output></div>
-        <input type="range" id="scroll-speed" min="0.3" max="3" step="0.1" value="1" aria-label="سرعة التمرير التلقائي">
-      </div>
-    </div>
-    <div class="pbox">
-      <div class="pbox__t">لون التمييز — اختار لون وبعدين علّم على أي كلام</div>
+      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto', black: true })}
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">التمييز</h3>
+      <p class="psec__hint">اختار لون وبعدين علّم على أي كلام</p>
       <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
         ${PHOENIX_COLORS.map(([, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
       </div>
-    </div>
+      <button class="pwide" type="button" id="hl-clear">${ICONS.eraser}<span>امسح التمييز</span></button>
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">التمرير</h3>
+      <div class="ptoggles">
+        <button class="ptog" type="button" id="auto-scroll" aria-pressed="false"><span class="ptog__sw" aria-hidden="true"></span><span>تمرير تلقائي</span></button>
+        <button class="ptog" type="button" id="auto-next" aria-pressed="false"><span class="ptog__sw" aria-hidden="true"></span><span>الفصل التالي تلقائي</span></button>
+      </div>
+      ${slider('scroll-speed', 'scroll-out', '0.3', '3', '0.1', '1', '1.0', 'سرعة التمرير')}
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">مؤشر التقدم</h3>
+      <div class="ptoggles" id="progress-chips" role="group" aria-label="مؤشر التقدم">
+        <button class="ptog" type="button" data-progress="pct"><span class="ptog__sw" aria-hidden="true"></span><span>نسبة</span></button>
+        <button class="ptog" type="button" data-progress="chapter"><span class="ptog__sw" aria-hidden="true"></span><span>رقم الفصل</span></button>
+      </div>
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">عرض ومحاذاة</h3>
+      <div class="pchips" id="width-chips" role="group" aria-label="عرض الصفحة">
+        <button class="pchip" type="button" data-width="narrow">ضيق</button>
+        <button class="pchip" type="button" data-width="normal">متوسط</button>
+        <button class="pchip" type="button" data-width="wide">واسع</button>
+      </div>
+      <div class="pchips" id="pad-chips" role="group" aria-label="الهوامش الجانبية">
+        <button class="pchip" type="button" data-pad="tight">هوامش ضيقة</button>
+        <button class="pchip" type="button" data-pad="normal">عادية</button>
+        <button class="pchip" type="button" data-pad="wide">واسعة</button>
+      </div>
+      <div class="pchips" id="align-chips" role="group" aria-label="المحاذاة">
+        <button class="pchip" type="button" data-align="start">يمين</button>
+        <button class="pchip" type="button" data-align="center">وسط</button>
+        <button class="pchip" type="button" data-align="justify">ضبط</button>
+        <button class="pchip" type="button" data-align="end">يسار</button>
+      </div>
+    </section>
+
+    <section class="psec">
+      <h3 class="psec__t">أدوات</h3>
+      <button class="pwide" type="button" id="copy-text">${ICONS.copy}<span>نسخ نص الفصل</span></button>
+    </section>
+
+    <section class="psec psec--reset">
+      <button class="pbtn pfoot__reset" type="button" id="reset">إعادة للافتراضي</button>
+    </section>
   </div>
   <div class="pfoot">
-    <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
     <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
   </div>
 </aside>`;
@@ -945,69 +955,78 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const prev = index > 0 ? novel.chapters[index - 1] : null;
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
+  // سطر رقم الفصل في الهيدر: «الفصل 4775:» — النقطتين بعد الرقم عشان مايتقريش جزء من العنوان،
+  // والـRLM بعدهم بيثبّتهم على شمال الرقم في اتجاه القراءة العربي.
+  const headLabel = /\d/.test(label) ? `${label}:` : label;
 
-  // سهم التنقل: أزرار الأطراف في الشريطين (فوق وتحت)
-  const barNav = (target, dir) => {
+  // زر تنقل: سهم بس من غير كلام — التالي سهمه على الشمال، والسابق سهمه على اليمين.
+  // من غير نص، فالسهم لازم يتعلن: aria-label ثابت على الحالتين (شغّال ومعطّل).
+  const navBtn = (target, dir) => {
     const isPrev = dir === 'prev';
-    const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
-    const text = isPrev ? 'الفصل السابق' : 'الفصل التالي';
-    // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
-    const icon = isPrev ? ICONS.next : ICONS.prev;
+    const aria = isPrev ? 'الفصل السابق' : 'الفصل التالي';
+    const icon = isPrev ? ICONS.prev : ICONS.next;
     return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></a>`
-      : `<span class="${cls}" aria-disabled="true">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></span>`;
+      ? `<a class="rhead__btn rhead__btn--arw" href="${target.href}" rel="${dir}" aria-label="${aria}">${icon}</a>`
+      : `<span class="rhead__btn rhead__btn--arw is-off" role="button" aria-disabled="true" aria-label="${aria}">${icon}</span>`;
   };
 
-  // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
-  const navRow = `<div class="rbar__nav">
-    ${barNav(next, 'next')}
-    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span><span class="rbar__pill-pct" id="pill-pct" dir="ltr">0%</span></button>
-    <button class="rbar__btn rbar__btn--gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
-    ${barNav(prev, 'prev')}
-  </div>`;
-
-  const main = `<header class="reader-bar rbar" id="reader-bar">
-  <div class="rbar__meta">
-    <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
-    <span class="rbar__dot" aria-hidden="true">·</span>
-    <span>${chapter.words} كلمة</span>
+  // هيدر القارئ: لوجو، اسم الرواية، اسم الفصل، عدد الكلمات، وصف تنقل واحد
+  // (الشريط في مسار الصفحة — ظاهر في أول الفصل وبيختفي بالسكرول، مفيش sticky)
+  const readerHead = `<header class="rhead" id="reader-bar">
+  <div class="rhead__brandrow">
+    <a class="rhead__brand" href="/">
+      <span class="rhead__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19 12l-7 9.4L5 12z"/><path d="M8.4 19.8h7.2" stroke-linecap="round" opacity=".65"/></svg></span>
+      <span class="rhead__brandname">Abdo Novel</span>
+    </a>
+    <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
+    <div class="rhead__menu" id="rhead-menu" hidden>
+      <a class="rhead__mitem" href="/">${ICONS.home}<span>الروايات</span></a>
+      <a class="rhead__mitem" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
+      <a class="rhead__mitem" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
+      <button class="rhead__mitem" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false">${ICONS.gear}<span>إعدادات القراءة</span></button>
+    </div>
   </div>
-  ${navRow}
-  <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
+  <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
+  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}‏</span>${esc(chapter.title)}` : esc(label)}</h1>
+  <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
+  <div class="rhead__nav">
+    ${navBtn(prev, 'prev')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(next, 'next')}
+  </div>
+  <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose">
-    <header class="chapter-head">
-      <p class="chapter-head__kicker">${esc(label)}</p>
-      ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
-    </header>
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
+  <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
+    ${navBtn(prev, 'prev')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(next, 'next')}
+  </nav>
   ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
 </main>
-<nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
-  ${navRow}
-</nav>
 <div class="restore-wrap" id="restore-wrap" hidden>
   <span class="restore-msg" id="restore-msg">رجعت لمكانك</span>
   <button class="restore" type="button" id="restore">ابدأ من أول الفصل</button>
   <button class="restore__x" type="button" id="restore-close" aria-label="إغلاق التنبيه">✕</button>
 </div>
 ${chapterSheet({ novel, chapter })}
-${readerPanel()}`;
+${readerPanel({ novel, chapter: { ...chapter, prev, next }, label })}`;
 
   return shell({
     title: `${label} — ${novel.title} · ${site}`,
     description: `${label} من رواية ${novel.title}.`,
     bodyClass: 'page-reader',
     bodyAttrs: `data-slug="${esc(novel.slug)}" data-novel="${esc(novel.title)}" data-chapter="${chapter.number}" data-minutes="${chapter.minutes}" data-label="${esc(label)}"`,
-    main,
+    main: readerHead,
     scripts: ['downloads.js', 'reader.js', 'comments.js'],
     stamp,
     novels,

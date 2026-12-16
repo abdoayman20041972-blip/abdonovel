@@ -2956,14 +2956,6 @@ button, input, select, textarea, a { font: inherit; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rbar--bottom {
-  position: static;
-  margin: 0.4rem 14px 2rem;
-  padding: 10px 0 0;
-  border-top: 1px solid var(--line);
-  background: transparent;
-}
-.rbar--bottom .rbar__nav { margin-top: 0; }
 /* الشريطان بقوا جزء من الصفحة، فمفيش مساحة إضافية مطلوبة */
 .prose { padding-bottom: 72px; }
 .offline-note { margin-bottom: 0.6rem; }
@@ -3589,6 +3581,628 @@ body.resume-pill-open .to-top { display: none; }
 /* عرض صندوق التعليقات يتبع عرض القراءة اللي القارئ اختاره (ضيق/متوسط/واسع) */
 .reader-main:has(.prose[data-width="narrow"]) .comments { max-width: 32rem; }
 .reader-main:has(.prose[data-width="wide"]) .comments { max-width: 46rem; }
+
+
+/* ============================================================
+   16) هيدر القارئ (دورة 7): لوجو + اسم الرواية + اسم الفصل + صف تنقل واحد
+   الشريط في مسار الصفحة (مش sticky): ظاهر وملزوق في أول الفصل، وبيختفي بالسكرول.
+   الأسماء هنا مستقلة (rhead__) عن شريط القارئ القديم اللي بقى من غير استخدام.
+   ============================================================ */
+.rhead {
+  /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
+  --brand-fixed: #a8623c;
+  /* ملزوق فوق: بيفضل ظاهر وانت بتنزل في نص الفصل.
+     sticky مش fixed، فمكانه في التخطيط محجوز — مفيش قفزة أول ما يثبت. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
+     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
+  background: var(--paper);
+  /* بيختفي وانت بتنزل ويرجع لما تطلع — transform بس، فالتخطيط مايتغيّرش */
+  transition: transform 0.18s ease;
+}
+.rhead.is-hidden { transform: translateY(-100%); }
+.rhead__brandrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.rhead__brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  color: var(--brand-fixed);
+  text-decoration: none;
+}
+.rhead__mark { display: inline-flex; }
+.rhead__mark svg { display: block; }
+.rhead__brandname {
+  font-family: "Brand", var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+/* زرار القايمة: في الهيدر على حرف الصفحة، مش في صف التنقل */
+.rhead__menubtn {
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rhead__menubtn:hover { background: var(--paper-2); color: var(--ink); }
+.rhead__menu {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% - 2px);
+  z-index: 70;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.rhead__menu[hidden] { display: none; }
+.rhead__mitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rhead__mitem svg { width: 20px; height: 20px; color: var(--ink-3); flex: 0 0 auto; }
+.rhead__mitem:hover { background: var(--paper-2); }
+.rhead__novel {
+  display: block;
+  /* اسم الرواية هو العنوان الأكبر في البلوك، وبعده مسافة واضحة عن اللوجو */
+  margin-block: 12px 0;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent);
+  text-align: start;
+  text-decoration: none;
+}
+.rhead__title {
+  /* سطر الفصل تابع لاسم الرواية: أصغر منه بدرجة، وبعده مسافة باينة */
+  margin-block: 8px 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  text-align: start;
+}
+.rhead__label {
+  /* رقم الفصل وعنوانه بنفس الحجم ونفس الوزن — التمييز باللون بس */
+  margin-inline-end: 6px;
+  color: var(--ink-3);
+  font-size: inherit;
+  font-weight: inherit;
+}
+.rhead__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin-block: 2px 0;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.rhead__pct:empty { display: none; }
+.rhead__pct::after { content: "·"; margin-inline-start: 6px; opacity: 0.6; }
+.rhead__nav {
+  /* مجموعة متوسطة في النص: سهم السابق يمين، «كل الفصول» في النص، سهم التالي شمال */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: var(--reading-width);
+  /* مسافة واضحة بين سطر عدد الكلمات وصف الأزرار (المرجع: 20px) */
+  margin: 20px auto 12px;
+}
+.rhead__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  /* مستطيل بحواف مدورة قليلة زي المرجع، مش دائرة */
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.rhead__btn--all {
+  flex: 0 0 auto;
+  width: 170px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (min-width: 720px) {
+  .rhead__btn--all { width: 200px; }
+}
+.rhead__btn--arw { flex: 0 0 48px; width: 48px; }
+.rhead__btn--arw svg { display: block; }
+.rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.rhead__btn.is-off {
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  cursor: default;
+}
+.rhead__btn.is-hop { border-color: var(--reader-accent, var(--accent)); }
+[data-theme="dark"] .rhead__btn { color: #1a1210; }
+[data-theme="dark"] .rhead__btn.is-off { color: var(--ink-3); }
+.rhead__progress {
+  height: 3px;
+  margin: 0 calc(-1 * clamp(1.25rem, 6vw, 1.85rem));
+  /* المسار شفاف: مفيش خط فاصل تحت الهيدر، بس الجزء المقروء هو اللي بيبان */
+  background: transparent;
+}
+.rhead__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--reader-accent, var(--accent));
+}
+/* علامة «أوفلاين» جنب عدد الكلمات */
+.rhead__off {
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.7;
+}
+/* على الموبايل الهيدر طويل، فلما يثبت بيتقلّص: عنوان الفصل وعدد الكلمات بيسيبوا المكان
+   واللوجو واسم الرواية وصف الأزرار بيفضلوا. الانتقال على max-height عشان مفيش قفزة. */
+@media (max-width: 719px) {
+  .rhead__title,
+  .rhead__meta {
+    max-height: 120px;
+    overflow: hidden;
+    transition: max-height 0.22s ease, opacity 0.18s ease;
+  }
+  .rhead__meta { max-height: 48px; }
+  .rhead.is-stuck .rhead__title,
+  .rhead.is-stuck .rhead__meta {
+    max-height: 0;
+    opacity: 0;
+  }
+  /* بنعوّض الجزء اللي اتشال بهامش سفلي، فالمقال مايتحركش ولا سطر لما الهيدر يتقلّص */
+  .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhead, .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
+}
+/* أسود صريح في ألوان النص: بيظهر في الأوضاع الفاتحة بس (تباينه في الغامق وحش) */
+.pdot--black { --dot: #000000; }
+[data-theme="dark"] .pdot--weak-dark { display: none; }
+
+/* ============================================================
+   17) لوحة إعدادات القراءة (دورة 8): غامقة دايمًا، أقسام بعناوين،
+   مفاتيح منزلقة، سلايدرات بعرض كامل، ومقاسات خط مرقّمة.
+   ============================================================ */
+.panel {
+  --p-bg: #000000;
+  --p-card: #1a1a1a;
+  --p-line: #2a2a2a;
+  --p-ink: #f5f5f5;
+  --p-ink-2: #bcbcbc;
+  --p-accent: #e6b083;
+  --p-on: #14120f;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  border: 1px solid var(--p-line);
+  box-shadow: 0 24px 60px -30px #000;
+}
+@media (max-width: 719px) {
+  .panel {
+    inset: auto 0 0 0;
+    width: auto;
+    height: min(88vh, 780px);
+    border-radius: 20px 20px 0 0;
+    border-inline-end: 1px solid var(--p-line);
+    transform: translateY(101%);
+  }
+  .panel.is-open { transform: none; }
+}
+@media (min-width: 720px) {
+  .panel { padding-block-start: 0; inset-block: 10px; inset-inline-start: 10px; border-radius: 18px; }
+}
+.pvis {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.panel__grip { display: none; }
+@media (max-width: 719px) {
+  .panel__grip {
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+    background: var(--p-line);
+  }
+}
+/* هيدر اللوحة */
+.panel__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--p-line);
+  background: var(--p-bg);
+}
+.phead__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline-end: 46px;
+}
+.phead__novel { margin: 0; font-family: var(--font-ui); font-size: 13px; color: var(--p-accent); }
+.phead__pct { font-family: var(--font-ui); font-size: 12.5px; color: var(--p-ink-2); font-variant-numeric: tabular-nums; }
+.phead__title {
+  margin: 3px 0 9px;
+  padding-inline-end: 46px;
+  text-align: start;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--p-ink);
+}
+.phead__bar { height: 3px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
+.phead__bar span { display: block; width: 0; height: 100%; background: var(--p-accent); }
+.phead__close {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--p-ink-2);
+  cursor: pointer;
+}
+.phead__close:hover { background: var(--p-card); color: var(--p-ink); }
+/* صف الأيقونات */
+.panel__icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--p-line);
+}
+.picon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--p-ink-2);
+  text-decoration: none;
+  cursor: pointer;
+}
+.picon svg { width: 20px; height: 20px; }
+.picon:hover { border-color: var(--p-ink-2); color: var(--p-ink); }
+.picon[aria-pressed="true"] { border-color: var(--p-accent); color: var(--p-accent); }
+.picon.is-off { opacity: 0.35; pointer-events: none; }
+/* الأقسام */
+.panel__body { display: block; padding: 0 16px 8px; background: var(--p-bg); }
+.psec { padding: 14px 0; border-bottom: 1px solid var(--p-line); }
+.psec:last-child { border-bottom: 0; }
+.psec__t {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p-ink);
+}
+.psec__hint { margin: -4px 0 9px; font-family: var(--font-ui); font-size: 11px; color: var(--p-ink-2); }
+/* مقاسات الخط */
+.psize { display: flex; align-items: center; gap: 8px; }
+.psize__step {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  cursor: pointer;
+}
+.psize__scale { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; }
+.psize__dot {
+  display: inline-flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--p-ink-2);
+  font-family: var(--font-ui);
+  font-size: 8px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.psize__dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4a4a4a; }
+.psize__dot[aria-pressed="true"] { color: var(--p-accent); font-weight: 700; }
+.psize__dot[aria-pressed="true"]::before { width: 13px; height: 13px; background: var(--p-accent); }
+/* سلايدر: العنوان يمين والقيمة شمال (RTL) */
+.prow {
+  display: grid;
+  grid-template-columns: 1fr 56px;
+  grid-template-areas: "t v" "s s";
+  gap: 4px 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.prow:last-child { margin-bottom: 0; }
+.prow__t { grid-area: t; font-family: var(--font-ui); font-size: 12.5px; color: var(--p-ink-2); }
+.prow__v {
+  grid-area: v;
+  justify-self: start;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+.prow input[type="range"] { grid-area: s; width: 100%; height: 26px; direction: rtl; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3a3a3a var(--fill, 0%));
+}
+.panel input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: #3a3a3a; }
+.panel input[type="range"]::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--p-accent); }
+.panel input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.panel input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--p-accent);
+}
+/* معاينة حية على ورق القراءة الحقيقي */
+.pbox--preview {
+  margin: 12px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.panel .ppreview { color: var(--reader-ink, var(--ink)); }
+/* شرائح */
+.panel .pchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.panel .pchips:last-child { margin-bottom: 0; }
+.panel .pchip {
+  flex: 1 1 auto;
+  min-height: 44px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-ink-2);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+}
+.panel .pchip[aria-pressed="true"] {
+  border-color: var(--p-accent);
+  background: #262626;
+  color: var(--p-accent);
+  font-weight: 700;
+}
+.panel .pmodes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.panel .pmode {
+  min-height: 60px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-ink-2);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+}
+.panel .pmode[aria-pressed="true"] { border-color: var(--p-accent); color: var(--p-accent); }
+.panel .pbox--colors { margin-top: 10px; padding: 0; border: 0; background: transparent; }
+.panel .pbox__t { color: var(--p-ink-2); font-family: var(--font-ui); font-size: 11.5px; }
+.panel .pdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.panel .pdot {
+  width: 100%;
+  max-width: none;
+  min-height: 34px;
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+.panel .pdot[aria-pressed="true"] { border-color: var(--p-ink); }
+.panel .pdot--auto { background: var(--p-accent); color: var(--p-on); }
+.pdot[aria-pressed="true"]::after { color: var(--p-ink); text-shadow: none; font-size: 16px; }
+.pdot--black[aria-pressed="true"]::after { color: #fff; }
+/* مفاتيح منزلقة */
+.ptoggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 12px; }
+.ptoggles:last-child { margin-bottom: 0; }
+.ptog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--p-ink-2);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.ptog__sw {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #3a3a3a;
+  transition: background-color 0.15s ease;
+}
+.ptog__sw::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d4d4d4;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.ptog[aria-pressed="true"] { color: var(--p-ink); }
+.ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
+.ptog[aria-pressed="true"] .ptog__sw::after { background: var(--p-on); transform: translateX(-18px); }
+/* زرار عريض */
+.pwide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-ink);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.pwide svg { width: 18px; height: 18px; color: var(--p-ink-2); }
+/* إعادة الافتراضي + الفوتر */
+.psec--reset { padding: 18px 0 10px; }
+.panel .pfoot__reset {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--p-accent);
+  border-radius: 12px;
+  background: var(--p-accent);
+  color: var(--p-on);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.panel .pfoot {
+  display: block;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--p-line);
+  background: var(--p-bg);
+}
+.panel .pfoot .pbtn {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-card);
+  color: var(--p-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+}
+.panel .pfoot .pbtn--prim { background: var(--p-accent); color: var(--p-on); border-color: var(--p-accent); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .ptog__sw, .ptog__sw::after { transition: none; }
+}
+
+/* شريط التنقل آخر الفصل: بين آخر فقرة والتعليقات، وبيتحرك مع الصفحة (مش sticky) */
+.rhead__nav--bottom {
+  margin: 0 auto 1.8rem;
+  padding-inline: clamp(1rem, 4vw, 1.6rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.1rem;
+}
 
 /* ---------- حساب القارئ في الهيدر ---------- */
 /* الخانة مخفية لحد ما /api/me يرد، فمفيش قفزة في التخطيط للزوّار. */
