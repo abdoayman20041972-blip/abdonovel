@@ -70,3 +70,23 @@
 - سطور «Translator Notes» و«Donated chapter by …» بتتشال كمان (كلام مترجم مش نص).
 - السايت بيحقن علامة مائية (`freewebnøvel.coɱ`) جوه فقرة أحيانًا — بتتشال.
 - الأسماء الصينية/الكورية المكتوبة بالهانجا بتتشال من المصدر وساعات تسيب أقواس فاضية `Gold joy ().` — العربي بيتكتب بالمعنى من غير أقواس فاضية، والواقعة بتتسجل.
+
+## إضافات الفصل 29–30
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Severing Mountain Swordsmanship (斷岳劍法) | فن سيف قطع الجبل (斷岳劍法) | منشور من قبل |
+| Mountain and Valley Transformation | تحول الجبل والوادي | حركة |
+| Mountain Echoes, Valley Responds | صدى الجبل، استجابة الوادي | حركة |
+| Flowing Ridge / Deep Mountain | الحرف المنساب / الجبل العميق | حركتان |
+| Joy of Mountains and Peaks | بهجة الجبال والقمم | حركة |
+| Severing Vein Saber Method | فن صارم قطع العروق | فن مختلف |
+| Mountain Wind / Qi Mountain, Heart Heaven | ريح الجبل / جبل التشي، سماء القلب | حركتان |
+| Lions Roar | زئير الأسد | تقنية صوتية |
+| Transcending Cultivation Formation | تشكيل تجاوز الزراعة | |
+| Heavenly Demon Army | جيش الشيطان السماوي | |
+| Gang Qi Compression Sphere (罡氣壓縮球) | كرة ضغط طاقة الغانغ (罡氣壓縮球) | |
+| Jiangshi | جيانغشي | زومبي صيني |
+| underground battle | معركة تحت الأرض | مصطلح سياسي بين القبيلتين |
+| Cheombyeok City | مدينة تشومبيوك | |
+| Yunryung | يونريونغ | مكان تجمع |
