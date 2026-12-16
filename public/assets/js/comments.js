@@ -133,18 +133,48 @@
     var cooldownUntil = 0;
     var cooldownTimer = 0;
 
+    var nameRow = $('[data-name-row]', box);
+    var nameAs = $('[data-name-as]', box);
+    var nameValue = $('[data-name-value]', box);
+    var nameEdit = $('[data-name-edit]', box);
+
+    // الاسم ثابت: بيتحفظ مرة واحدة على الجهاز، ولو الحساب مسجّل بناخده من الإيميل.
+    function showNameState() {
+      var current = (nameInput.value || '').trim();
+      var known = current.length >= 2;
+      if (nameRow) nameRow.hidden = known;
+      if (nameAs) nameAs.hidden = !known;
+      if (nameValue) nameValue.textContent = current;
+    }
+
     nameInput.value = readStore(NAME_KEY);
 
-    // داخل بحساب؟ نملّي الاسم باسمه (ويقدر يغيّره لاسم مستعار — الاسم المستعار بيتحفظ على الجهاز).
     if (!nameInput.value && window.fetch) {
       fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
         .then(function (response) { return response.ok ? response.json() : null; })
         .then(function (data) {
-          if (data && data.ok && data.signedIn && data.name && !nameInput.value) {
-            nameInput.value = String(data.name).slice(0, MAX_NAME);
+          if (!data || !data.ok || !data.signedIn || nameInput.value) return;
+          var fromMail = String(data.email || '').split('@')[0].trim();
+          var fallback = String(data.name || '').trim();
+          var picked = (fromMail || fallback || '').slice(0, MAX_NAME);
+          if (picked.length >= 2) {
+            nameInput.value = picked;
+            writeStore(NAME_KEY, picked);
+            showNameState();
           }
         })
         .catch(function () { /* مش مشكلة */ });
+    }
+
+    showNameState();
+
+    if (nameEdit) {
+      nameEdit.addEventListener('click', function () {
+        if (nameRow) nameRow.hidden = false;
+        if (nameAs) nameAs.hidden = true;
+        nameInput.focus();
+        nameInput.select();
+      });
     }
     bodyInput.value = readStore(DRAFT_KEY);
 
@@ -356,6 +386,8 @@
               return;
             }
             writeStore(NAME_KEY, name);
+          showNameState();
+            showNameState();
             var reply = result.data.comment;
             var listNode = $('.clist--replies', li);
             if (!listNode) {
@@ -400,6 +432,7 @@
             return;
           }
           writeStore(NAME_KEY, name);
+          showNameState();
           writeStore(DRAFT_KEY, '');
           bodyInput.value = '';
           updateLeft();
@@ -418,7 +451,7 @@
       writeStore(DRAFT_KEY, bodyInput.value);
     });
     nameInput.addEventListener('change', function () {
-      if (nameInput.value.trim().length >= 2) writeStore(NAME_KEY, nameInput.value.trim());
+      if (nameInput.value.trim().length >= 2) { writeStore(NAME_KEY, nameInput.value.trim()); showNameState(); }
     });
 
     updateLeft();

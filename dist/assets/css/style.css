@@ -5500,3 +5500,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* الرئيسية: مفيش فاصل/فوتر تحت آخر صف كروت، والفراغ قبل البار السفلي 60% */
 .page-library .site-foot { display: none; }
 .page-library .wrap { padding-bottom: 1rem; }
+
+/* التعليقات: سطر «بتعلّق باسم» بدل خانة الاسم لما يكون معروف */
+.cform__namerow[hidden] { display: none; }
+.cform__asname { margin: 0 0 0.6rem; font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-2); }
+.cform__asname[hidden] { display: none; }
+.cform__asname b { color: var(--ink); font-weight: 700; }
+.cform__nameedit { border: 0; background: transparent; color: var(--accent); font-family: var(--font-ui); font-size: 0.84rem; cursor: pointer; padding: 0 4px; text-decoration: underline; }

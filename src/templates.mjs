@@ -998,8 +998,11 @@ function commentsBlock() {
       <span class="comments__count" data-comments-count></span>
     </div>
     <form class="cform" data-comment-form novalidate>
-      <label class="cform__label" for="cform-name">اسمك</label>
-      <input class="cform__name" id="cform-name" type="text" maxlength="24" autocomplete="nickname" placeholder="اسم مستعار" data-comment-name>
+      <div class="cform__namerow" data-name-row>
+        <label class="cform__label" for="cform-name">اسمك</label>
+        <input class="cform__name" id="cform-name" type="text" maxlength="24" autocomplete="nickname" placeholder="اسم مستعار" data-comment-name>
+      </div>
+      <p class="cform__asname" data-name-as hidden>بتعلّق باسم <b data-name-value></b> · <button type="button" class="cform__nameedit" data-name-edit>تغيير</button></p>
       <label class="cform__label" for="cform-body">تعليقك</label>
       <textarea class="cform__body" id="cform-body" rows="4" maxlength="800" placeholder="اكتب رأيك في الفصل…" data-comment-body></textarea>
       <div class="cform__foot">
