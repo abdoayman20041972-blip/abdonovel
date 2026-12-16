@@ -4980,3 +4980,11 @@ html, body { overflow-x: hidden; }
 }
 .site-head .head-menu, .site-head .theme-toggle, .site-head .account,
 .site-head .brand__logo-link { height: 44px; line-height: 44px; }
+
+/* سويتش الثيم في هيدر القارئ: الناحية الشمال */
+.rhead__theme {
+  position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center;
+}
+.rhead__theme .theme-toggle { width: 44px; height: 44px; }
+.rhead__theme .theme-toggle svg { width: 24px; height: 24px; }

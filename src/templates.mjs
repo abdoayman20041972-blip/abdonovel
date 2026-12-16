@@ -918,6 +918,7 @@ function chapterSheet({ novel, chapter }) {
     <span class="sheet__grip" aria-hidden="true"></span>
     <div class="sheet__top">
       <a class="sheet__novel" href="${novel.href}">${ICONS.back}<span>${esc(novel.title)}</span></a>
+      <button class="icon-btn" type="button" id="sheet-settings" aria-label="إعدادات القراءة">${ICONS.gear}</button>
       <button class="icon-btn" type="button" id="sheet-close" aria-label="إغلاق فهرس الفصول">${ICONS.close}</button>
     </div>
     <div class="sheet__tools">
@@ -1001,7 +1002,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       <span class="rhead__brandname">FoxNovel</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
-    <button class="rhead__gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
+    <div class="rhead__theme">${themeButton()}</div>
     <div class="rhead__menu" id="rhead-menu" hidden>
       <a class="rhead__mitem" href="/">${ICONS.home}<span>الروايات</span></a>
       <a class="rhead__mitem" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>

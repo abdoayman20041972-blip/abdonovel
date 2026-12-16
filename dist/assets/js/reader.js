@@ -417,11 +417,12 @@
     });
   }
 
-  var barSettings = document.getElementById('bar-settings');
-  if (barSettings) {
-    barSettings.addEventListener('click', function (event) {
+  // إعدادات القراءة بقت تفتح من فهرس الفصول (زرار الجير جوه الشيت)
+  var sheetSettings = document.getElementById('sheet-settings');
+  if (sheetSettings) {
+    sheetSettings.addEventListener('click', function (event) {
       event.stopPropagation();
-      closeMenu();
+      if (typeof closeSheet === 'function') closeSheet();
       openPanel();
     });
   }
