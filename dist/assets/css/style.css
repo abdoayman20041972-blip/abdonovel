@@ -4500,9 +4500,9 @@ html, body { overflow-x: hidden; }
 .dlgroup .chapter-row { grid-template-columns: minmax(0, 1fr) auto; }
 
 /* اللوجو فوق اسم الموقع وأكبر (الترويسة والقارئ) */
-.brand { flex-direction: row; align-items: center; gap: 0.55rem; height: auto; }
-.brand__logo { width: 64px; height: 64px; }
-.brand__name { font-size: 1.4rem; font-weight: 700; }
+.brand { flex-direction: row; align-items: center; gap: 0.75rem; height: auto; }
+.brand__logo { width: 68px; height: 68px; }
+.brand__name { font-size: 1.7rem; font-weight: 800; letter-spacing: 0; }
 .site-head { height: auto; padding-block: 0.55rem; padding-top: calc(0.55rem + env(safe-area-inset-top)); }
 .rhead__brand { flex-direction: column; gap: 0.05rem; }
 .rhead__mark { width: 30px; height: 30px; }
