@@ -9654,6 +9654,12 @@
           "title": "المهرج والعرض (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-212.json"
+        },
+        {
+          "number": 213,
+          "title": "المهرج والعرض (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-213.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
