@@ -5167,3 +5167,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .rhead__brandrow { margin-bottom: 0; min-height: 40px; }
 .rhead__novel { margin-block: 2px 0; }
 .rhead__title { margin-block: 3px 0; }
+
+/* اللوحة تمتد لحد الحافة السفلية بالكامل: مفيش فراغ تحت */
+@media (max-width: 719px) {
+  .panel { inset-block-end: 0; margin-bottom: 0; border-radius: 18px 18px 0 0; max-height: 100dvh; height: 100dvh; }
+  .panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+.panel { margin-bottom: 0; }
+.panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
