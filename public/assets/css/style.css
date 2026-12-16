@@ -4079,9 +4079,11 @@ body.resume-pill-open .to-top { display: none; }
 .panel .pdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
 .panel .pdot {
   width: 100%;
-  max-width: none;
-  min-height: 34px;
+  max-width: 44px;
+  /* مساحة لمس 44px: المربع مش أصغر من كده على أي شاشة */
+  min-height: 44px;
   aspect-ratio: 1 / 1;
+  justify-self: center;
   border: 2px solid transparent;
   border-radius: 10px;
 }
