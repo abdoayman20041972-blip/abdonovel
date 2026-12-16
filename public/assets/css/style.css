@@ -5417,7 +5417,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* كارد الرواية: المسافة بين اسم الرواية والسطر التفصيلي تحته = نص المسافة القديمة */
 .novel-card__title + .novel-card__excerpt { margin-top: -0.22rem; }
 
-/* هيرو صفحة الرواية: نص المسافات بين الاسم والاسم الإنجليزي والمؤلف (مفيش حركة لعناصر ولا مقاسات) */
-.hero__title { margin-bottom: 0.25rem; }
-.hero__original { margin: -0.1rem 0 0.35rem; }
-.hero__author { margin-bottom: 0.38rem; }
+/* صفحة الرواية: الفراغ الكبير بين سطر (اللوجو + كل الروايات) والهيرو يتشال */
+.page-novel .hero { padding-top: 0; margin-top: 0; }
+.page-novel .back-link { margin-block: 0 0.5rem; }
+.page-novel .hero__cover, .page-novel .hero__body { margin-top: 0; padding-top: 0; }
