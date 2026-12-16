@@ -460,10 +460,13 @@ function tagFilters(novels) {
   }
   if (counts.size === 0) return '';
   const tags = [...counts.keys()];
-  return `<div class="chip-row" id="tag-filters" role="group" aria-label="فلترة بالنوع">
+  return `<div class="genres">
+    <h2 class="genres__title">الأنواع</h2>
+    <div class="chip-row" id="tag-filters" role="group" aria-label="فلترة بالنوع">
       <button class="chip" type="button" data-tag="" aria-pressed="true">الكل</button>
       ${tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('\n      ')}
-    </div>`;
+    </div>
+  </div>`;
 }
 
 function sortControl() {
@@ -486,10 +489,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
-  <section class="library-head">
-    <h1>الروايات</h1>
-  </section>
-
   ${resumeCard({ scope: '' })}
 
   ${novels.length ? `<div class="toolbar">

@@ -5526,3 +5526,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* صفحة الرواية: اللوجو + (الحساب والوضع الليلي) على سطر واحد */
 .page-novel .site-head--novel .site-head__end { display: flex; align-items: center; gap: 4px; }
+
+/* قسم الأنواع: شرائح أفقية قابلة للسحب باتجاه RTL */
+.genres { margin: 0 0 0.9rem; }
+.genres__title { font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--ink); }
+.genres .chip-row { display: flex; flex-wrap: nowrap; gap: 0.45rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.genres .chip-row::-webkit-scrollbar { display: none; }
+.genres .chip { flex: 0 0 auto; scroll-snap-align: start; }
