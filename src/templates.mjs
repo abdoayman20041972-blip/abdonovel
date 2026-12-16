@@ -158,7 +158,6 @@ function siteHead({ site, active, burger = false, headSearch = false }) {
   </div>`
     : '';
   return `<header class="site-head">
-  ${burgerBtn}
   <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"><span class="brand__name">${esc(site)}</span></a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('/', 'الروايات', 'library')}
@@ -171,6 +170,7 @@ function siteHead({ site, active, burger = false, headSearch = false }) {
     </button>
     ${themeButton()}
   </div>
+  ${burgerBtn}
   ${burgerMenu}
 </header>`;
 }

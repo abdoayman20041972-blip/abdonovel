@@ -4900,3 +4900,10 @@ html, body { overflow-x: hidden; }
 }
 .site-head__end { margin-inline-end: 0; padding-inline-end: 2px; }
 .site-head .theme-toggle { flex: 0 0 auto; }
+
+/* الترويسة على الموبايل: الاسم أصغر شوية عشان الصف يبقى مرتاح */
+@media (max-width: 480px) {
+  .site-head .brand__name { font-size: 1.45rem; }
+  .site-head .brand__logo { width: 40px; height: 40px; }
+  .site-head .account { font-size: 0.7rem; }
+}
