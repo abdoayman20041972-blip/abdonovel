@@ -9768,6 +9768,12 @@
           "title": "قبيلة الأرض (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-181.json"
+        },
+        {
+          "number": 182,
+          "title": "قبيلة الأرض (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-182.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
