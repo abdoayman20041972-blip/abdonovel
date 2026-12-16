@@ -5050,7 +5050,8 @@ html, body { overflow-x: hidden; }
 .panel .pchip[aria-pressed="true"] { border-color: var(--p-accent); color: var(--p-accent); }
 .panel .pwide { border-color: var(--p-line); }
 .panel .pfoot .pbtn--prim { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
-.rhead__progress, .rhead__progress > span { background: var(--reader-accent, var(--accent)); }
+.rhead__progress { background: var(--line); }
+.rhead__progress > span { background: var(--reader-accent, var(--accent)); }
 
 /* تصغير إضافي للوحة (خطوتين تلاتة) */
 .panel__body { gap: 0.55rem; padding: 8px 10px 12px; }
@@ -5079,3 +5080,8 @@ html, body { overflow-x: hidden; }
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
+
+/* PWA: ممنوع السحب للتحديث وممنوع تحديد نص الواجهة */
+html, body { overscroll-behavior-y: contain; }
+body, .site-head, .rhead, .bottom-nav, .panel, .sheet, .btn, button, a, h1, h2, h3 { -webkit-user-select: none; user-select: none; }
+.prose, .prose * { -webkit-user-select: text; user-select: text; }

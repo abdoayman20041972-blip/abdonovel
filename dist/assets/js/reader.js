@@ -1127,14 +1127,6 @@
     window.requestAnimationFrame(function () { startScroll(); });
   }
 
-  // الضغط برة اللوحة (على الحاجز) بيقفلها — مفيش زرار «تم»
-  document.addEventListener('click', function (event) {
-    if (!body.classList.contains('panel-open')) return;
-    if (panel && panel.contains(event.target)) return;
-    if (event.target.closest && event.target.closest('.rhead__menubtn, #sheet-settings')) return;
-    closePanel();
-  });
-
   applyStoredHighlights();
 
   /* ---------- الكيبورد ---------- */
