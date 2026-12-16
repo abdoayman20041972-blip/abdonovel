@@ -20,6 +20,7 @@
   var body = document.body;
   var prose = document.getElementById('prose');
   var bar = document.getElementById('bar');
+  var readerBar = document.getElementById('reader-bar');
   var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -102,6 +103,8 @@
     root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
 
     prose.dataset.width = next.width;
+    // نفس عرض عمود القراءة بيتاح للشريط فوق عشان سطر التنقل يمشي على حرف النص
+    root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
 
@@ -351,6 +354,8 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
+    // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
+    if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
     if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
@@ -412,15 +417,17 @@
     var worthRestoring = sameChapter && saved.y > 200 && saved.percent >= 3 && saved.percent <= 97;
 
     if (worthRestoring) {
+      // الرجوع تلقائي لمكان الوقوف، والزر بيبقى تأكيد صغير + طريق سريع للبداية
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, saved.y);
+      restoreButton.textContent = 'رجعت لمكانك · ابدأ من الأول';
       restoreButton.hidden = false;
+      window.setTimeout(function () { restoreButton.hidden = true; }, 7000);
       restoreButton.addEventListener('click', function () {
-        window.scrollTo({ top: saved.y, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         restoreButton.hidden = true;
       });
     }
-    window.addEventListener('scroll', function () {
-      if (!restoreButton.hidden && window.scrollY > 60) restoreButton.hidden = true;
-    }, { passive: true });
   }
 
   /* ---------- التنقل أوفلاين: أقرب فصل منزّل ---------- */

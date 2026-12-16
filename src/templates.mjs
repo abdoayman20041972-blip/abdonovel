@@ -868,11 +868,13 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     ${barNav(prev, 'prev')}
   </div>`;
 
-  const main = `<header class="reader-bar rbar">
+  const main = `<header class="reader-bar rbar" id="reader-bar">
   <div class="rbar__meta">
     <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
     <span>${chapter.words} كلمة</span>
+    <span class="rbar__dot" aria-hidden="true">·</span>
+    <span class="rbar__pct" id="pct" dir="ltr">0%</span>
   </div>
   ${navRow}
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>

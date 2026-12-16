@@ -2325,6 +2325,37 @@ button, input, select, textarea, a { font: inherit; }
   display: block;
   height: auto;
   padding: 6px 12px 8px;
+  /* الشريط بيفضل ملزوق فوق: التقدّم والتنقل في متناول اليد طول الفصل */
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.15s ease;
+}
+/* على الديسكتوب سطر التنقل بيمشي على عرض عمود القراءة، فالأسهم على حرف النص */
+.rbar__nav,
+.rbar__meta {
+  width: 100%;
+  max-width: var(--reading-col, var(--reading-width));
+  margin-inline: auto;
+}
+.rbar__pct {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  color: var(--ink-2);
+}
+/* الحالة المضغوطة: بعد ما تنزل في الفصل الميتا بتختفي والشريط يبقى سطر واحد */
+.reader-bar.rbar.is-compact {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  box-shadow: var(--shadow-sm);
+}
+.reader-bar.rbar.is-compact .rbar__meta {
+  display: none;
+}
+.reader-bar.rbar.is-compact .rbar__nav {
+  margin-top: 0;
 }
 .rbar__meta {
   display: flex;
