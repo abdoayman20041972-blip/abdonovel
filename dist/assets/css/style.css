@@ -4775,3 +4775,42 @@ html, body { overflow-x: hidden; }
 
 /* 4) صورة الثعلب أكبر (الـSVG جواه هامش داخلي) */
 .rhead .rhead__mark { width: 68px; height: 68px; }
+
+/* ===== اللوحة سودة دايمًا في كل الأوضاع (زي المرجع) ===== */
+.panel,
+[data-theme="white"] .panel, [data-theme="wood"] .panel,
+[data-theme="warm"] .panel, [data-theme="dark"] .panel {
+  --p-bg: #0d0d0f; --p-card: #17171a; --p-line: #26262b;
+  --p-ink: #eceff3; --p-ink-2: #9b9ba3; --p-accent: #e6b083; --p-on: #14120f;
+  background: #0d0d0f; color: var(--p-ink);
+}
+.panel__body, .panel__head, .panel .pfoot, .panel__icons { background: #0d0d0f; }
+
+/* أزرار اللوحة: مقاسات وحدود ونصف قطر ومسافات موحّدة */
+.panel button { border-radius: 12px; }
+.psize { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 10px; }
+.psize__step { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+.pchip { height: 40px; min-height: 40px; border-radius: 12px; font-size: 0.86rem; }
+.pchips { gap: 8px; }
+.pchips--font { margin-top: 16px; }
+.prow { min-height: 44px; }
+.pwide { min-height: 44px; border-radius: 12px; }
+.ptoggles { display: grid; gap: 10px; }
+.ptog {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; min-height: 48px; padding: 0 12px;
+  border: 1px solid var(--p-line); border-radius: 12px;
+  background: var(--p-card); color: var(--p-ink);
+  font-family: var(--font-ui); font-size: 0.9rem;
+}
+.ptog__sw {
+  position: relative; flex: 0 0 44px; width: 44px; height: 26px;
+  border-radius: 999px; background: #2a2a30; transition: background .18s ease;
+}
+.ptog__sw::after {
+  content: ""; position: absolute; top: 3px; inset-inline-start: 3px;
+  width: 20px; height: 20px; border-radius: 50%; background: #8b8b93;
+  transition: transform .18s ease, background .18s ease;
+}
+.ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
+.ptog[aria-pressed="true"] .ptog__sw::after { transform: translateX(-21px); background: #14120f; }
