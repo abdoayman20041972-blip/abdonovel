@@ -173,7 +173,7 @@
       var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
-        var num = parseInt(row.getAttribute('data-num'), 10);
+        var num = parseInt(row.getAttribute('data-id'), 10);
         var badge = row.querySelector('.chapter-row__dl');
         if (haveSet[num]) {
           row.setAttribute('data-downloaded', '1');
