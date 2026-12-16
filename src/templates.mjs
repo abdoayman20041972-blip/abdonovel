@@ -14,6 +14,10 @@ function statusPanel(lines) {
 }
 
 // (قبل النشر) أصل الموقع — لازم في canonical وبيانات OG (لازم يطابق الدومين المنشور)
+// الموقع عام دلوقتي: بيظهر في جوجل. الإغلاق: SEO_OPEN=0 node build.mjs
+const SEO_OPEN = process.env.SEO_OPEN !== '0';
+
+// (قبل النشر) أصل الموقع — لازم في canonical وبيانات OG (لازم يطابق الدومين المنشور)
 export const SITE_ORIGIN = 'https://abdonovel.pages.dev';
 
 const ICONS = {
@@ -80,7 +84,7 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="robots" content="${SEO_OPEN ? 'index, follow, max-image-preview:large' : 'noindex, nofollow, noarchive, nosnippet, noimageindex'}">
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -164,7 +168,7 @@ function bottomNav({ active }) {
 
 function siteFoot({ site }) {
   return `<footer class="site-foot">
-  <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. لا تحليلات ولا تتبع ولا إعلانات.</p>
+  <p><span class="brand-latin">${esc(site)}</span> — لا تحليلات ولا تتبع ولا إعلانات.</p>
 </footer>`;
 }
 

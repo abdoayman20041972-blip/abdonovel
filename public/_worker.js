@@ -159,11 +159,10 @@ function redirectUri(url) {
   return `${url.origin}/auth/google/callback`;
 }
 
-function adminEmails(env) {
-  return String(env.ADMIN_EMAILS || '')
-    .split(',')
-    .map((value) => value.trim().toLowerCase())
-    .filter(Boolean);
+// الأدمن هو اللي داخل بكلمة السر وبس. حساب جوجل قارئ دايمًا، حتى لو بريده في أي قائمة.
+// (ADMIN_EMAILS اتشال عن قصد: قائمة بريدات كانت هتخلي أي حساب جوجل ياخد إشراف.)
+function isAdmin(user) {
+  return Boolean(user && user.uid === PASSWORD_UID);
 }
 
 // مفاتيح جوجل العامة بتتغير ببطء — بنكاشها في الذاكرة ساعة، وبنعيد الجلب مرة لو الـkid مش موجود.
@@ -268,7 +267,7 @@ async function startGoogle(env, url) {
 
 async function upsertUser(env, claims) {
   const email = String(claims.email).trim().toLowerCase();
-  const role = adminEmails(env).includes(email) ? 'admin' : 'reader';
+  const role = 'reader';
   const name = cleanName(claims.name) || email.split('@')[0];
   const picture = /^https:\/\//.test(String(claims.picture || '')) ? String(claims.picture) : '';
   const now = new Date().toISOString();
@@ -581,7 +580,7 @@ async function currentUser(env, session) {
   return {
     uid: String(row.id),
     name: cleanName(row.name) || String(row.email || '').split('@')[0],
-    role: row.role === 'admin' ? 'admin' : 'reader',
+    role: 'reader',
   };
 }
 
@@ -687,9 +686,10 @@ async function proxyComments(request, env, user) {
     const stamp = String(Date.now());
     headers.set('x-user-id', user.uid);
     headers.set('x-user-name', encodeURIComponent(user.name || ''));
-    headers.set('x-user-role', user.role === 'admin' ? 'admin' : 'reader');
+    const role = isAdmin(user) ? 'admin' : 'reader';
+    headers.set('x-user-role', role);
     headers.set('x-user-ts', stamp);
-    headers.set('x-user-sig', await sign(String(env.COMMENTS_KEY), `${user.uid}|${user.name || ''}|${user.role}|${stamp}`));
+    headers.set('x-user-sig', await sign(String(env.COMMENTS_KEY), `${user.uid}|${user.name || ''}|${role}|${stamp}`));
   }
   if (body) headers.set('content-type', 'application/json');
 
@@ -892,7 +892,7 @@ export default {
 
     if (path === '/api/me') {
       return jsonOut(200, user
-        ? { ok: true, signedIn: true, name: user.name, role: user.role }
+        ? { ok: true, signedIn: true, name: user.name, role: isAdmin(user) ? 'admin' : 'reader' }
         : { ok: true, signedIn: false, name: '', role: '' });
     }
 
@@ -916,7 +916,7 @@ export default {
     }
 
     if (path === '/api/admin' || path.indexOf('/api/admin/') === 0) {
-      if (!user || user.role !== 'admin') {
+      if (!isAdmin(user)) {
         return jsonOut(403, { ok: false, message: 'الصفحة دي للمسؤول بس.' });
       }
       if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
@@ -926,7 +926,7 @@ export default {
     }
 
     if (path === '/admin' || path === '/admin/') {
-      if (!user || user.role !== 'admin') {
+      if (!isAdmin(user)) {
         return new Response(null, {
           status: 302,
           headers: withSecurity({ Location: `/login?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),
@@ -951,7 +951,9 @@ export default {
 
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    headers.set('x-robots-tag', 'noindex, nofollow, noarchive, nosnippet');
+    // لما الموقع يبقى عام ومفتوح لجوجل، الـnoindex بيتشال من الهيدر كمان مش من robots.txt بس.
+    if (publicReading) headers.delete('x-robots-tag');
+    else headers.set('x-robots-tag', 'noindex, nofollow, noarchive, nosnippet');
     if (!path.startsWith('/assets/')) {
       headers.set('cache-control', 'private, no-store');
     }

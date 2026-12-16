@@ -186,6 +186,13 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   const fav = await call(env, '/api/favorites');
   check('زائر: المفضلة 401', fav.status === 401, fav.status);
 
+  const adminPage = await call(env, '/admin/');
+  check('زائر: /admin/ 302 للدخول', adminPage.status === 302 && adminPage.headers.get('location').startsWith('/login?next='), adminPage.headers.get('location'));
+  const adminApi = await call(env, '/api/admin/comments?filter=all');
+  check('زائر: /api/admin 403', adminApi.status === 403, adminApi.status);
+  const chapter = await call(env, '/novel/cleaver-of-sin/1/');
+  check('زائر: صفحة فصل 200', chapter.status === 200, chapter.status);
+
   const post = await call(env, '/api/comments', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
@@ -350,25 +357,37 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('POST من غير sec-fetch-site: 403', response.status === 403, response.status);
 }
 
-// 10) الأدمن: قائمة بريدات + الإشراف
+// 10) الأدمن = كلمة السر بس. حساب جوجل مايفتحش الإشراف بأي حال
 {
-  const env = makeEnv({ ADMIN_EMAILS: 'Owner@Gmail.com , second@gmail.com' });
+  // حتى لو البريد في ADMIN_EMAILS (المتغير اتشال من الكود أصلًا) — الحساب قارئ
+  const env = makeEnv({ ADMIN_EMAILS: 'owner@gmail.com,second@gmail.com' });
   const { response } = await completeFlow(env, { claims: { email: 'owner@gmail.com', sub: 'sub-owner', name: 'صاحب الموقع' } });
   const cookie = cookiePair(cookieOf(response, '__Host-abdonovel_session'));
   const me = await call(env, '/api/me', { headers: { cookie } });
   const meBody = await me.json();
-  check('قائمة أدمن: البريد الأدمن بقى admin', meBody.role === 'admin', meBody);
+  check('حساب جوجل: الدور reader دايمًا', meBody.role === 'reader', meBody);
 
   const adminPage = await call(env, '/admin/', { headers: { cookie } });
-  check('أدمن: /admin/ 200', adminPage.status === 200, adminPage.status);
+  check('حساب جوجل: /admin/ بتحويل للدخول', adminPage.status === 302, adminPage.status);
+  const adminApi = await call(env, '/api/admin/comments?filter=all', { headers: { cookie } });
+  check('حساب جوجل: /api/admin 403', adminApi.status === 403, adminApi.status);
+  const adminPost = await call(env, '/api/admin/comments', {
+    method: 'POST',
+    headers: { cookie, 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' },
+    body: JSON.stringify({ id: 1, action: 'delete' }),
+  });
+  check('حساب جوجل: إجراء إشراف 403', adminPost.status === 403, adminPost.status);
 
-  const otherEnv = makeEnv({ ADMIN_EMAILS: 'owner@gmail.com' });
-  const other = await completeFlow(otherEnv, { claims: { email: 'someone@gmail.com', sub: 'sub-2' } });
-  const otherCookie = cookiePair(cookieOf(other.response, '__Host-abdonovel_session'));
-  const otherAdmin = await call(otherEnv, '/admin/', { headers: { cookie: otherCookie } });
-  check('قارئ عادي: /admin/ بتحويل للدخول', otherAdmin.status === 302, otherAdmin.status);
-  const otherApi = await call(otherEnv, '/api/admin/comments?filter=all', { headers: { cookie: otherCookie } });
-  check('قارئ عادي: /api/admin 403', otherApi.status === 403, otherApi.status);
+  // وكلمة السر بتفتح
+  const pass = await call(env, '/login', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', 'sec-fetch-site': 'same-origin' },
+    body: 'password=test-pass-123',
+  });
+  const passCookie = cookiePair(cookieOf(pass, '__Host-abdonovel_session'));
+  const passMe = await (await call(env, '/api/me', { headers: { cookie: passCookie } })).json();
+  check('كلمة السر: الدور admin', passMe.role === 'admin', passMe);
+  check('كلمة السر: /admin/ 200', (await call(env, '/admin/', { headers: { cookie: passCookie } })).status === 200);
 }
 
 // 11) المفضلة: إضافة/شيل/دمج أول دخول
