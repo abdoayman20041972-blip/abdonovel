@@ -330,22 +330,20 @@ async function reportComment(request, env) {
 
   const ipHash = await fingerprint(request, env);
 
+  // الفحوصات التلاتة (سبق الإبلاغ / آخر إبلاغ / عدّاد الساعة) في استعلام واحد:
+  // رحلة شبكة واحدة للـD1 بدل تلات، ونفس الترتيب ونفس رسائل الرفض بالحرف.
+  const limits = await env.DB.prepare(
+    `SELECT
+       (SELECT id FROM comment_reports WHERE comment_id = ?1 AND ip_hash = ?2 LIMIT 1) AS already_id,
+       (SELECT created_at FROM comment_reports WHERE ip_hash = ?2 ORDER BY id DESC LIMIT 1) AS last_at,
+       (SELECT COUNT(*) FROM comment_reports WHERE ip_hash = ?2 AND created_at >= ?3) AS hour_n`,
+  ).bind(id, ipHash, secondsAgoIso(3600)).first();
   // نفس الجهاز مبيبلّغش عن نفس التعليق مرتين — الطلب التاني بيرجع نجاح من غير ما يزود العدّاد
-  const already = await env.DB.prepare(
-    `SELECT id FROM comment_reports WHERE comment_id = ?1 AND ip_hash = ?2 LIMIT 1`,
-  ).bind(id, ipHash).first();
-  if (already) return json({ ok: true, reported: true });
-
-  const last = await env.DB.prepare(
-    `SELECT created_at FROM comment_reports WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1`,
-  ).bind(ipHash).first();
-  if (last && Date.parse(last.created_at) > Date.now() - LIMITS.reportGapSeconds * 1000) {
+  if (limits?.already_id) return json({ ok: true, reported: true });
+  if (limits?.last_at && Date.parse(limits.last_at) > Date.now() - LIMITS.reportGapSeconds * 1000) {
     return fail(429, 'too_fast', 'استنى لحظة قبل إبلاغ تاني.');
   }
-  const hour = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comment_reports WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(3600)).first();
-  if (Number(hour?.n || 0) >= LIMITS.reportsPerHour) {
+  if (Number(limits?.hour_n || 0) >= LIMITS.reportsPerHour) {
     return fail(429, 'rate_hour', 'عدد الإبلاغات كتير. جرّب بعد شوية.');
   }
 
