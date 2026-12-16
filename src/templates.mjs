@@ -152,6 +152,7 @@ function siteHead({ site, active, burger = false }) {
     <a href="/downloads/">التنزيلات</a>
     <a href="/favorites/">المفضلة</a>
     <a href="/updates/">التحديثات</a>
+    <button type="button" class="head-menu__search" data-search-open aria-controls="search" aria-expanded="false">بحث</button>
   </div>`
     : '';
   return `<header class="site-head">
@@ -185,7 +186,6 @@ function bottomNav({ active }) {
   ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
   ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
   ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
-  ${item('', 'بحث', ICONS.search, 'search', true)}
 </nav>`;
 }
 
