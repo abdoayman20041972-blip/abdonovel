@@ -1024,7 +1024,6 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
-  <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose" data-align="start">
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
