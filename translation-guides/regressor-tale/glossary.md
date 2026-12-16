@@ -154,3 +154,17 @@
 | divine consciousness | الوعي الإلهي | |
 | Jeon Myeong-hoon / Oh Hyun-seok / Kang Min-hee / Oh Hye-seo / Kim Yeon | جيون ميونغ-هون / أو هيون-سوك / كانغ مين-هي / أو هاي-سو / كيم يون | زملاء الشركة الخمسة |
 | Deputy Manager Seo | نائب المدير سيو | لقب الراوي في الشركة (منشور) |
+
+## إضافات الفصل 36
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Lianshan City (連山城) | مدينة ليانشان (連山城) | أول مدينة يسقط فيها |
+| Byeokra | بيوكرا | بلد فانين |
+| Cheongmun Clan | قبيلة تشونغ-مون | |
+| Earthen Listening Technique / Law View | تقنية الإصغاء الترابي / رؤية القانون | |
+| Heavenly / True / Mixed Spiritual Nature | الطبيعة الروحية السماوية / الحقيقية / المختلطة | |
+| Body Refinement Technique | تقنية صقل الجسد | |
+| zhang (丈) | تشانغ (丈) | 30 تشانغ = 100 متر حسب المصدر |
+| Sir Chang-ho | السيد تشانغ-هو | زارع في الدرع الأزرق |
+| Sea Dragon King Seo Hweol | ملك التنانين البحرية سيو هويول | منشور |
