@@ -215,10 +215,7 @@
       var box = document.getElementById('comments');
       if (!box) return;
       var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // الهيدر ملزوق فوق، فبننزّل بمقدار ارتفاعه عشان الصندوق ما يغطّيهوش
-      var headH = readerBar ? readerBar.getBoundingClientRect().height : 0;
-      var top = box.getBoundingClientRect().top + window.scrollY - headH - 8;
-      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+      box.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     });
   }
 
@@ -299,54 +296,6 @@
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }
-
-  /* ---------- الهيدر الملزوق: حالة «مثبّت» عشان يتقلّص على الموبايل ---------- */
-  if (readerBar) {
-    var headStuck = false;
-    var headTitle = readerBar.querySelector('.rhead__title');
-    var headMeta = readerBar.querySelector('.rhead__meta');
-    // قد إيه بيتشال من الهيدر لما يتقلّص — بنقيسه وهو مفرود، وبنجوّضه بهامش عشان مفيش قفزة
-    function measureHeadCut() {
-      var was = readerBar.classList.contains('is-stuck');
-      if (was) readerBar.classList.remove('is-stuck');
-      var cut = 0;
-      [headTitle, headMeta].forEach(function (el) {
-        if (el) cut += el.getBoundingClientRect().height;
-      });
-      root.style.setProperty('--rhead-cut', Math.round(cut) + 'px');
-      if (was) readerBar.classList.add('is-stuck');
-    }
-    var headHidden = false;
-    var anchorY = window.scrollY;
-    function syncHeadStuck() {
-      var y = window.scrollY;
-      var nextStuck = y > 24;
-      if (nextStuck !== headStuck) {
-        headStuck = nextStuck;
-        readerBar.classList.toggle('is-stuck', headStuck);
-      }
-      // اختفاء/رجوع الهيدر مع اتجاه السكرول. أي حركة أقل من 10px بتتجاهل عشان مايرفرفش.
-      var dy = y - anchorY;
-      if (Math.abs(dy) < 10) return;
-      if (dy > 0) {
-        if (y > 80 && !headHidden) {
-          headHidden = true;
-          readerBar.classList.add('is-hidden');
-        }
-      } else if (headHidden) {
-        headHidden = false;
-        readerBar.classList.remove('is-hidden');
-      }
-      anchorY = y;
-    }
-    window.addEventListener('scroll', syncHeadStuck, { passive: true });
-    window.addEventListener('resize', function () {
-      measureHeadCut();
-      syncHeadStuck();
-    });
-    measureHeadCut();
-    syncHeadStuck();
   }
 
   /* ---------- درج الفصول: انتقال لرقم فصل + ترتيب ---------- */

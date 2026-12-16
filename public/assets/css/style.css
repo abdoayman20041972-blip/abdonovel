@@ -3552,22 +3552,14 @@ body.resume-pill-open .to-top { display: none; }
 .rhead {
   /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
   --brand-fixed: #a8623c;
-  /* ملزوق فوق: بيفضل ظاهر وانت بتنزل في نص الفصل.
-     sticky مش fixed، فمكانه في التخطيط محجوز — مفيش قفزة أول ما يثبت. */
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
-     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
+  /* جزء من محتوى الصفحة: أول حاجة في عمود القراءة، وبتنزل مع الكلام عادي.
+     مفيش sticky ولا fixed ولا transform — الترويسة سطر في المقال مش بار فوقه. */
   width: 100%;
   max-width: var(--reading-width);
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
-  /* بيختفي وانت بتنزل ويرجع لما تطلع — transform بس، فالتخطيط مايتغيّرش */
-  transition: transform 0.18s ease;
 }
-.rhead.is-hidden { transform: translateY(-100%); }
 .rhead__brandrow {
   position: relative;
   display: flex;
@@ -3649,7 +3641,8 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mitem:hover { background: var(--paper-2); }
 .rhead__novel {
   display: block;
-  margin-block: 6px 0;
+  /* المسافة بين اللوجو واسم الرواية (المرجع: 40px) */
+  margin-block: 40px 0;
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
@@ -3659,7 +3652,8 @@ body.resume-pill-open .to-top { display: none; }
   text-decoration: none;
 }
 .rhead__title {
-  margin-block: 1px 0;
+  /* المسافة بين اسم الرواية والعنوان (المرجع: 10px) */
+  margin-block: 10px 0;
   font-family: var(--font-ui);
   font-size: 17px;
   font-weight: 700;
@@ -3678,7 +3672,7 @@ body.resume-pill-open .to-top { display: none; }
   align-items: center;
   justify-content: flex-start;
   gap: 6px;
-  margin-block: 2px 0;
+  margin-block: 6px 0;
   font-family: var(--font-ui);
   font-size: 11px;
   color: var(--ink-3);
@@ -3693,7 +3687,8 @@ body.resume-pill-open .to-top { display: none; }
   justify-content: center;
   gap: 6px;
   max-width: var(--reading-width);
-  margin: 10px auto;
+  /* المسافة بين العنوان وصف الأزرار (المرجع: 15px) */
+  margin: 15px auto 0;
 }
 .rhead__btn {
   display: inline-flex;
@@ -3761,26 +3756,8 @@ body.resume-pill-open .to-top { display: none; }
   font-size: 10px;
   line-height: 1.7;
 }
-/* على الموبايل الهيدر طويل، فلما يثبت بيتقلّص: عنوان الفصل وعدد الكلمات بيسيبوا المكان
-   واللوجو واسم الرواية وصف الأزرار بيفضلوا. الانتقال على max-height عشان مفيش قفزة. */
-@media (max-width: 719px) {
-  .rhead__title,
-  .rhead__meta {
-    max-height: 120px;
-    overflow: hidden;
-    transition: max-height 0.22s ease, opacity 0.18s ease;
-  }
-  .rhead__meta { max-height: 48px; }
-  .rhead.is-stuck .rhead__title,
-  .rhead.is-stuck .rhead__meta {
-    max-height: 0;
-    opacity: 0;
-  }
-  /* بنعوّض الجزء اللي اتشال بهامش سفلي، فالمقال مايتحركش ولا سطر لما الهيدر يتقلّص */
-  .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .rhead, .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
+  .rhead__btn, .rhead__menubtn { transition: none; }
 }
 /* أسود صريح في ألوان النص: بيظهر في الأوضاع الفاتحة بس (تباينه في الغامق وحش) */
 .pdot--black { --dot: #000000; }
