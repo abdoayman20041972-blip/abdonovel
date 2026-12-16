@@ -4114,3 +4114,11 @@ body.resume-pill-open .to-top { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ptog__sw, .ptog__sw::after { transition: none; }
 }
+
+/* شريط التنقل آخر الفصل: بين آخر فقرة والتعليقات، وبيتحرك مع الصفحة (مش sticky) */
+.rhead__nav--bottom {
+  margin: 0 auto 1.8rem;
+  padding-inline: clamp(1rem, 4vw, 1.6rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.1rem;
+}

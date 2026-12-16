@@ -984,6 +984,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
+  <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
+    ${navBtn(next, 'next')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(prev, 'prev')}
+  </nav>
   ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
 </main>
