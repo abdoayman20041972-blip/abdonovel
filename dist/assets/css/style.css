@@ -1110,7 +1110,19 @@ body > main { flex: 1 0 auto; }
 .panel:focus-visible { outline: none; }
 .sheet__panel:focus,
 .sheet__panel:focus-visible { outline: none; }
-body.panel-open { overflow: hidden; }
+body.panel-open { overflow: hidden; overscroll-behavior: none; }
+/* اللوحة مفتوحة: حاجز ثابت فوق الفصل يمنع أي لمس أو تمرير وراها */
+body.panel-open::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgba(0, 0, 0, .38);
+  touch-action: none;
+  overscroll-behavior: none;
+}
+.panel__body { overscroll-behavior: contain; }
+.panel.is-open { overscroll-behavior: contain; touch-action: pan-y; }
 /* من غير تعتيم: اللوحة شيت من تحت والمعاينة الحية لازم تفضل بسطوعها الطبيعي */
 .panel__head {
   position: sticky;
