@@ -68,7 +68,11 @@ async function sha256(text) {
 // يعمل قاموس IP → بصمة ويوصل لنفس البصمات، وده بيكسر الغرض من التخزين المجزّأ.
 function saltOf(env) {
   const salt = typeof env.IP_SALT === 'string' ? env.IP_SALT.trim() : '';
-  return salt.length >= 16 ? salt : '';
+  if (salt.length < 16) return '';
+  // الطول لوحده مش دليل: «aaaaaaaaaaaaaaaa» ملح ضعيف. لازم تنوّع حروف معقول.
+  // التوليد الصح: openssl rand -hex 32
+  const distinct = new Set(salt).size;
+  return distinct >= 8 ? salt : '';
 }
 
 async function fingerprint(request, env) {

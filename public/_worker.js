@@ -101,14 +101,14 @@ function safeNext(raw) {
 // SameSite=Lax بيمنع الكوكي في POST من موقع تاني، وده خط تاني فوقه.
 function isSameOriginWrite(request, url) {
   const site = request.headers.get('sec-fetch-site');
-  if (site && site !== 'same-origin' && site !== 'none') return false;
+  if (site !== 'same-origin') return false;   // مفيش إشارة موثوقة = مرفوض (مش بنعدّي بالافتراض)
   const origin = request.headers.get('origin');
   // مع referrer-policy: no-referrer المتصفح بيبعت Origin: null في POST من نفس الصفحة،
   // فبنعتمد على Sec-Fetch-Site في الحالة دي (اتأكد بتجربة كروم حقيقية).
   if (origin && origin !== 'null') {
     try { return new URL(origin).host === url.host; } catch (error) { return false; }
   }
-  return site === 'same-origin' || site === 'none';
+  return true;
 }
 
 /* ---------- حدّ محاولات الدخول ---------- */
@@ -118,12 +118,21 @@ function isSameOriginWrite(request, url) {
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 const LOGIN_MAX_FAILS = 10;
 const LOGIN_MAX_TRACKED = 2000;
+const LOGIN_GLOBAL_MAX = 60;   // سقف كل الـisolate: بيمسك التوزيع على شبكات كتير
 const loginFails = new Map();
+const loginGlobal = { count: 0, first: Date.now(), until: 0 };
 
 async function attemptKey(request, secret) {
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${secret}:${ip}`));
   return toBase64Url(new Uint8Array(digest)).slice(0, 24);
+}
+
+function globalBlocked() {
+  const now = Date.now();
+  if (loginGlobal.until && loginGlobal.until > now) return Math.ceil((loginGlobal.until - now) / 1000);
+  if (now - loginGlobal.first > LOGIN_WINDOW_MS) { loginGlobal.count = 0; loginGlobal.first = now; loginGlobal.until = 0; }
+  return 0;
 }
 
 function loginBlocked(key) {
@@ -142,6 +151,10 @@ function noteLoginFail(key) {
   entry.count += 1;
   if (entry.count >= LOGIN_MAX_FAILS) entry.until = now + LOGIN_WINDOW_MS;
   loginFails.set(key, entry);
+  // سقف عام + سطر لوج من غير أي بيانات شخصية (لا IP ولا كلمة سر)
+  loginGlobal.count += 1;
+  if (loginGlobal.count >= LOGIN_GLOBAL_MAX) loginGlobal.until = now + LOGIN_WINDOW_MS;
+  if (entry.count === LOGIN_MAX_FAILS) console.warn('login: تم حجب محاولات متكررة (حد الـIP)');
   if (loginFails.size > LOGIN_MAX_TRACKED) {
     for (const [staleKey, stale] of loginFails) {
       if (now - stale.first > LOGIN_WINDOW_MS) loginFails.delete(staleKey);
@@ -342,7 +355,7 @@ export default {
         const next = safeNext(String(form.get('next') || '/'));
 
         const attemptKeyValue = await attemptKey(request, password);
-        const blockedFor = loginBlocked(attemptKeyValue);
+        const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
         if (blockedFor) {
           return loginPage(env, {
             error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
