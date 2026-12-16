@@ -8809,6 +8809,66 @@
           "title": "اختيار أعضاء الإعلان (2)",
           "date": "2026-12-16",
           "file": "kidnapped-dragons/ch-030.json"
+        },
+        {
+          "number": 31,
+          "title": "تغيرات الجولة السابعة",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-031.json"
+        },
+        {
+          "number": 32,
+          "title": "حفل الافتتاح",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-032.json"
+        },
+        {
+          "number": 33,
+          "title": "النظرة (1)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-033.json"
+        },
+        {
+          "number": 34,
+          "title": "النظرة (2)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-034.json"
+        },
+        {
+          "number": 35,
+          "title": "النظرة (3)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-035.json"
+        },
+        {
+          "number": 36,
+          "title": "هذا هو فرحي (1)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-036.json"
+        },
+        {
+          "number": 37,
+          "title": "هذا هو فرحي (1)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-037.json"
+        },
+        {
+          "number": 38,
+          "title": "هذا هو فرحي (2)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-038.json"
+        },
+        {
+          "number": 39,
+          "title": "محاكاة حرب ضد الشياطين (1)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-039.json"
+        },
+        {
+          "number": 40,
+          "title": "محاكاة حرب ضد الشياطين (2)",
+          "date": "2026-12-16",
+          "file": "kidnapped-dragons/ch-040.json"
         }
       ]
     },
