@@ -2,16 +2,27 @@
 
 الموقع: https://abdonovel.pages.dev
 الريبو: `abdoayman20041972-blip/abdonovel` (خاص) — الفرع `main`
-البناء والنشر: GitHub Actions (`.github/workflows/deploy.yml`) بيشغّل `node build.mjs` ويرفع `dist` على Cloudflare Pages. أي push على `main` بينشر تلقائيًا.
+**النشر دلوقتي يدوي.** GitHub Actions واقف على الحساب (رسالة spending limit)، فالـworkflow `.github/workflows/deploy.yml` موجود بس مش بيشتغل. النشر الفعلي:
+
+```bash
+node tools/publish/preflight.mjs          # بوابة: أسرار + lint + تستات + بناء + جرد العلامات
+npx wrangler pages deploy dist --project-name abdonovel --branch main
+node tools/publish/verify-live.mjs        # اللايف على نفس الكوميت؟
+```
+
+`wrangler` محتاج `CLOUDFLARE_API_TOKEN` (Pages: Edit + D1: Edit). التوكن مش في الـvault — اللي بينشر بيوفّره في البيئة. لو رجع Actions شغال، الـworkflow بيعمل نفس الحاجة تلقائيًا، ووقتها `preflight` و`verify-live` لسه لازم يتشغلوا.
 
 ## 1) التوكن (سر — متكتبهوش في أي ملف ولا رسالة)
 
-- مكانه: `/home/sandbox/.vault/github-token-write-8ffe73/password` في **صندوق العمل** (الـsandbox اللي فيه `/workspace` و`/downloads`)، ملف بصلاحيات 600.
+- مكانه: إدخال الـvault باسم **`GITHUB_TOKEN abdonovel`** (توكن fine-grained)، ونسخته في صندوق العمل: `/home/sandbox/.vault/github-token-abdonovel-77d8e4/password` (صلاحيات 600).
+- الإدخال القديم `github-token-write-8ffe73` (توكن `ghp_`) **متقفل ومش مستخدم** — متستخدمهوش.
 - مش متغير بيئة، ومش في الريبو.
-- الاستخدام:
+- الاستخدام من غير ما التوكن يظهر في الأمر نفسه (`ps`/history):
   ```bash
-  TOK=$(cat /home/sandbox/.vault/github-token-write-8ffe73/password)
-  URL="https://x-access-token:$TOK@github.com/abdoayman20041972-blip/abdonovel.git"
+  printf '#!/bin/sh\ncat /home/sandbox/.vault/github-token-abdonovel-77d8e4/password\n' > /tmp/askpass.sh
+  chmod 700 /tmp/askpass.sh
+  export GIT_ASKPASS=/tmp/askpass.sh GIT_TERMINAL_PROMPT=0
+  git clone https://github.com/abdoayman20041972-blip/abdonovel.git /workspace/pub
   ```
 - لو الملف مش موجود في الساندبوكس بتاعك: **متخمّنش ومتعملش توكن جديد**. بلّغ اللي كلّمك واطلب منه يوفّر الوصول.
 
@@ -152,6 +163,28 @@ done
 | كاش الأصول سنة | `grep -c immutable public/_headers` | 2 |
 | حلقة إشارة الشريحة | `grep -c 'inset 0 0 0 1.5px currentColor' public/assets/css/style.css` | 1 |
 | فحص الأسرار | `grep -rIn -E 'ghp_[A-Za-z0-9]{20,}\|github_pat_\|BEGIN .*PRIVATE KEY' --exclude-dir=node_modules --exclude-dir=.git .` | فاضي |
+
+### خطوة 4 — جرد ما بعد الدمج (إجباري بعد أي دمج)
+
+`git` بيعتبر الدمج ناجح لو مفيش تعارض نصّي، حتى لو نسخة الطرف التاني من الملف مسحت شغل الفرع. حصل فعلًا في 16 ديسمبر 2026: دمج `main` (الدخول بجوجل) مع `hillclimb/security-b` ضيّع **3 حاجات** والدليل إنها كانت شغالة:
+
+| اللي ضاع | الدليل | الأثر |
+|---|---|---|
+| فك الترميز المزدوج في `safeNext` | `?next=/%2F%2Fevil.com` رجع `Location` برّه الموقع | ثغرة إعادة توجيه مفتوحة (اتصلحت في `2129bee98`) |
+| دمج استعلامات حدود التعليق | 4 استعلامات للتعليق الواحد بدل 2 | زمن رد أطول (اتصلحت في `60cb103d1`) |
+| `DB.batch` في الإبلاغ | رحلتين للقاعدة بدل واحدة | نفس السبب (اتصلحت في `fb5ee31aa`) |
+
+الفحص:
+
+```bash
+node tools/publish/merge-audit.mjs --base <merge-base> --branch <الفرع اللي اندمج>
+# ✓ مفيش أسطر ضايعة (17 ملف اتفحص)
+# ✗ N سطر من الفرع مش موجود في النسخة المدمجة (M ملف)
+```
+
+- الأسطر اللي مقصود إنها غايبة بتتسجل في `tools/publish/merge-audit.baseline.txt` (بعد مراجعة كل سطر)، وأي ضياع جديد بيفشل الفحص.
+- `dist/` مستثنى لأنها مولّدة (بصمة الأصول بتتغيّر مع كل بناء).
+- الفحص ده **بعد** كل دمج، حتى لو الدمج عدّى من غير تعارضات.
 
 ### خطوة 3 — التحقق بعد الإرجاع
 

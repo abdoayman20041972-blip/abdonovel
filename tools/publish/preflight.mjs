@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// بوابة ما قبل النشر: كل الفحوصات اللي لازم تعدي قبل أي نشر، في أمر واحد.
+//
+// ليه: القاعدة في الملف 18 إن الفحص الثابت بيمشي قبل النشر مش بعده. وقبل كده كان
+// كل فحص بيتعمل بالإيد في كل مرة، وواحد منهم بينسى.
+// الاستخدام: node tools/publish/preflight.mjs   (كود خروج 0 = كل حاجة عدت)
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const results = [];
+const add = (name, ok, detail = '') => results.push({ name, ok, detail });
+
+function sh(cmd, args) {
+  return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+}
+
+function read(file) {
+  try { return fs.readFileSync(file, 'utf8'); } catch (error) { return ''; }
+}
+
+function count(file, pattern) {
+  const text = read(file);
+  if (!text) return 0;
+  const matches = text.match(new RegExp(pattern, 'g'));
+  return matches ? matches.length : 0;
+}
+
+// 1) فحص الأسرار — مفيش توكن ولا مفتاح خاص في أي ملف متتبَّع
+{
+  const files = sh('git', ['ls-files']).split('\n').filter(Boolean);
+  const bad = [];
+  for (const file of files) {
+    if (/\.(png|jpg|jpeg|webp|avif|woff2|ico|svg)$/i.test(file)) continue;
+    const text = read(file);
+    if (!text) continue;
+    if (/ghp_[A-Za-z0-9]{20,}/.test(text) || /github_pat_[A-Za-z0-9_]{20,}/.test(text) || /BEGIN [A-Z ]*PRIVATE KEY/.test(text)) bad.push(file);
+  }
+  add('فحص الأسرار', bad.length === 0, bad.length ? bad.slice(0, 3).join(' · ') : 'مفيش');
+}
+
+// 2) ESLint
+try {
+  sh('npm', ['run', 'lint', '--silent']);
+  add('ESLint', true);
+} catch (error) {
+  add('ESLint', false, String(error.stdout || error.stderr || '').slice(0, 200));
+}
+
+// 3) الاختبارات (auth + comments)
+try {
+  const out = sh('npm', ['test', '--silent']);
+  const counts = out.match(/نجح: (\d+)/g) || [];
+  add('التستات', true, counts.join(' · '));
+} catch (error) {
+  add('التستات', false, String(error.stdout || error.stderr || '').slice(0, 200));
+}
+
+// 4) البناء
+let built = false;
+try {
+  sh('node', ['build.mjs']);
+  built = true;
+  add('البناء', true);
+} catch (error) {
+  add('البناء', false, String(error.stdout || error.stderr || '').slice(0, 200));
+}
+
+// 5) جرد العلامات الوظيفية (PUBLISH.md §10)
+if (built) {
+  const signals = [
+    ['رؤوس الأمان', count('dist/_worker.js', 'Strict-Transport-Security'), 1],
+    ['مسح الكاش عند الخروج', count('public/sw.js', "pathname === '/logout'"), 1],
+    ['حارس إعادة التوجيه', count('public/sw.js', 'opaqueredirect'), 1],
+    ['فهرس الفصول عند الفتح', count('src/templates.mjs', 'sheetIndexJson'), 2],
+    ['أغلفة AVIF', fs.existsSync('public/covers/thumbs') ? fs.readdirSync('public/covers/thumbs').filter((f) => f.endsWith('.avif')).length : 0, 12],
+    ['picture للأغلفة', count('src/templates.mjs', 'coverPicture'), 2],
+    ['دمج استعلامات D1', count('worker/src/index.js', 'DB.batch'), 1],
+    ['كاش الأصول سنة', count('public/_headers', 'immutable'), 2],
+    ['بصمة الكوميت في الصفحات', count('dist/index.html', 'data-commit='), 1],
+  ];
+  const failed = signals.filter(([, value, min]) => value < min);
+  add('جرد العلامات', failed.length === 0, failed.length ? failed.map(([n, v, m]) => `${n}: ${v}/${m}`).join(' · ') : `${signals.length} علامة`);
+}
+
+// 6) dist مبني من نفس الشجرة (مفيش -dirty)
+{
+  const html = read('dist/index.html');
+  const commit = (html.match(/data-commit="([^"]*)"/) || [])[1] || '';
+  add('الـdist مطابق للشجرة', Boolean(commit) && !commit.endsWith('-dirty'), commit || 'مفيش بصمة');
+}
+
+const failed = results.filter((r) => !r.ok);
+for (const r of results) console.log(`${r.ok ? '✓' : '✗'} ${r.name}${r.detail ? ' :: ' + r.detail : ''}`);
+console.log(failed.length ? `\n✗ ${failed.length} فحص فشل — مفيش نشر` : '\n✓ كل فحوصات ما قبل النشر عدت');
+process.exit(failed.length ? 1 : 0);

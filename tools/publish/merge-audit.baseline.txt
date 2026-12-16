@@ -1,0 +1,20 @@
+# أسطر من الفروع القديمة مقصود إنها مش في النسخة المدمجة (راجعها قبل ما تزوّد)
+async function accountId(password) {
+const digest = await crypto.subtle.digest('SHA-256', enc.encode('foxnov-account:' + String(password)));
+return 'u_' + toBase64Url(digest).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 22);
+function cookieHeader(value, maxAge) {
+if (url.pathname.indexOf('/api/progress') === 0) {
+headers.set('x-user-id', await accountId(env.SITE_PASS));
+const sha256b64 = async (v) => toBase64(await crypto.subtle.digest('SHA-256', enc.encode(v)));
+const correct = timingSafeEqual(await sha256b64(given), await sha256b64(password));
+'Set-Cookie': cookieHeader(token, SESSION_SECONDS),
+const db = { raw, prepare: (sql) => new Statement(raw, sql), batch: async (statements) => Promise.all(statements.map((st
+async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY, user = null } = {}) {
+if (user) headers['X-User-Id'] = user;
+const A = 'u_aaaaaaaaaaaaaaaaaaaaaa';
+const B = 'u_bbbbbbbbbbbbbbbbbbbbbb';
+check('زائر (من غير حساب) = 401', (await call('/api/progress?novel=demo')).status === 401);
+check('حفظ زائر = 401', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 } })).status ==
+check('معرّف حساب مش على الشكل = 401', (await call('/api/progress?novel=demo', { user: 'hacker' })).status === 401);
+check('صف واحد لكل (حساب، رواية)', raw.prepare("SELECT count(*) AS n FROM reading_progress WHERE user_id=? AND novel_slu
+check('تقدم بدون مفتاح الموقع = 403', (await call('/api/progress?novel=demo', { key: null, user: A })).status === 403);
