@@ -5162,3 +5162,8 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .rhead__nav { margin: 16px auto 2px; }
 .reader-main { margin-top: 0; }
 .prose { padding-top: clamp(0.75rem, 2.2vw, 1.25rem); }
+
+/* مسافات أضيق في هيدر القارئ: الاسم قريب من الهيدر، وعنوان الفصل ملتصق بيه */
+.rhead__brandrow { margin-bottom: 0; min-height: 40px; }
+.rhead__novel { margin-block: 2px 0; }
+.rhead__title { margin-block: 3px 0; }
