@@ -8346,6 +8346,12 @@
           "title": "اصطياد ضوء الشمس (2)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-582.json"
+        },
+        {
+          "number": 583,
+          "title": "اصطياد ضوء الشمس (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-583.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
