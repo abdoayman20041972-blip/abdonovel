@@ -9312,6 +9312,12 @@
           "title": "الرعد السماوي (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-54.json"
+        },
+        {
+          "number": 55,
+          "title": "الرعد السماوي (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-55.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
