@@ -4224,3 +4224,8 @@ input[type="number"] { height: 44px; min-height: 44px; }
 
 /* الوضع الغامق: اسم الموقع كان #a8623c على خلفية #131110 = 4.0:1 (تحت 4.5) */
 [data-theme="dark"] .rhead__brandname { color: var(--accent); }
+
+/* safe-area: مع viewport-fit=cover لازم مساحة فوق للهيدرين الملزوقين ومساحة جانبية للّوحة */
+.site-head { padding-top: env(safe-area-inset-top); }
+.rhead { padding-top: env(safe-area-inset-top); }
+.panel { padding-inline-start: env(safe-area-inset-left); }
