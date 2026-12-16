@@ -76,3 +76,20 @@
 - المصدر يكتب حوارات التحقيق الذهني بلا علامات تنصيص؛ وُضعت بين "..." في العربية.
 - ملاحظة المؤلف/المترجم في نهاية الفصل تُحذف من المصدر قبل البناء (فصل 106 سطر 370، فصل 107 سطر 224)، والسطر الفارغ بعدها أيضًا.
 - فصل 106: أُزيل سطر «The Martial Art scene was a bait kek…» قبل البناء.
+
+## جولة د: الفصول 108–114
+
+### مصطلحات جديدة
+- Blood Sacrifice Formation = تشكيل تضحية الدم · Blood Spirit = الروح الدموية · Blood Soul = الروح الدموية
+- Bloodwood Practitioner (Yuan Li) = ممارس الخشب الدموي (يوان لي) · Blood Sea Overwhelming Light = ضوء بحر الدم الجارف
+- Blood, Tree, Sea = دم، شجر، بحر · Tree Sea = بحر الشجر · Eight Trigrams Spirit Absorbing Sealing Formation = تشكيل الختم الماص للروح بالمثلثات الثمانية
+- Liberation Palace = قصر التحرير (اسم آخر لقصر القيادة) · Serving Command Palace = قصر القيادة
+- Core Formation Grand Perfection = الكمال الأعظم لتكوين النواة · Nascent Soul = الروح الوليدة · Heavenly Being = الكائن السماوي
+- Cheongmun Jung-jin = تشيونغ-مون جونغ-جين · Gongmyo Ryeong = غونغ-ميو رييونغ (رئيسة القبيلة، امرأة) · Wolryang = وولريانغ
+- Buk Hyang-hwa's gift = «السيف الزجاجي العديم اللون» (Colorless Glass Sword)
+- Saber Tomb = قبر السيف · Byeokra glass burial custom = هدايا قبور زجاجية
+
+### ملاحظات على المصدر
+- فصل 110: الفصل طويل جدًا (481 فقرة)؛ السطر الأخير في المصدر ليس له فاصل سطر — انتبه لعدّ الفقرات.
+- فصل 112 و113 و114: ملاحظات المترجم/المؤلف في النهاية تُحذف من المصدر (فصل 112: سطران عن Chang-ho؛ فصل 113: سطر عن العنوان الكوري؛ فصل 114: علامة موقع مدسوسة داخل نص).
+- علامات مائية مدسوسة: فصل 110 «freewёbn૦νeɭ.com»، فصل 112 «ƒгeewёbnovel.com»، فصل 114 «freёwebnovel.com».
