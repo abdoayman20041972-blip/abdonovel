@@ -23,7 +23,11 @@
       slot.appendChild(login);
     } else {
       // دايرة أول حرف بس — الاسم الكامل ما يظهرش
-      var initial = (String(data.name || '؟').trim()[0] || '؟');
+      // أول حرف من اسم الحساب الحقيقي. لو الاسم مش متاح أو اسم افتراضي،
+      // بنستخدم حرف ثابت («F») عشان الحرف ما يتغيّرش من «A» لـ«م» بعد التحميل.
+      var rawName = String(data.name || '').trim();
+      if (!rawName || rawName === 'مستخدم' || rawName === '؟') rawName = 'FoxNov';
+      var initial = (rawName[0] || 'F').toUpperCase();
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'account__avatar';

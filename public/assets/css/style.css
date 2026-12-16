@@ -4357,3 +4357,66 @@ input[type="number"] { height: 44px; min-height: 44px; }
   color: var(--ink); text-decoration: none; font-size: 0.82rem;
 }
 .account__menu a:hover { background: var(--paper-2); }
+
+/* ===== إصلاحات 16/12: اللوجو في الترويسة، المنيو، ثبات الأزرار، المسافة تحت ===== */
+
+/* اللوجو جنب الاسم في ترويسة الموقع — في RTL أول عنصر بيبقى على اليمين */
+.brand { display: inline-flex; align-items: center; gap: 0.45rem; }
+.brand__logo { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+.brand__name { color: var(--accent); }
+
+/* ترويسة القارئ: نفس شعار التعلب */
+.rhead__mark { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+
+/* منيو الحساب ما يخرجش بره الشاشة: يتثبت على حد الشاشة الداخلي وعرضه محدود */
+.account__menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  max-width: calc(100vw - 1.5rem);
+}
+
+/* خط دفاع: مفيش سكرول أفقي في الصفحة */
+html, body { overflow-x: hidden; }
+
+/* زر المفضلة في صف الأزرار: عرض ثابت في الحالتين («حفظ» / «محفوظة»)
+   عشان «ابدأ القراءة» ما يتحركش ولا يتغيّر حجمه لما الحالة تتغيّر */
+.hero__cta .fav-btn { min-width: 6.6rem; justify-content: center; }
+.hero__cta .fav-btn .fav-btn__text { display: inline-block; min-width: 3.2rem; text-align: center; }
+
+/* المتن: كل سطر يبدأ من اليمين حتى قبل ما الجافاسكريبت يحدد الإعداد */
+.prose p { text-align: right; }
+
+/* مسافة تحت الصفحة عشان الشريط السفلي الثابت ما يغطّيش آخر سطر */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+}
+
+/* الأفاتار: توسيط دقيق للحرف في الدايرة + لون من بالِت الموقع بدل الأزرق */
+.account__avatar {
+  display: grid; place-items: center;
+  padding: 0; line-height: 1; text-align: center;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 0.95rem;
+}
+
+/* أيقونة المفضلة جوه الدايرة على الغلاف: توسيط تام في الاتجاهين */
+.novel-grid__item > .fav-btn {
+  display: grid; place-items: center;
+  padding: 0; width: 34px; min-width: 34px; min-height: 34px;
+  line-height: 0;
+}
+.novel-grid__item > .fav-btn svg { display: block; margin: 0; }
+
+/* اللوجو فوق الاسم (زي فينيكس) — في ترويسة الموقع وترويسة القارئ */
+.brand { flex-direction: column; gap: 0.15rem; line-height: 1.1; }
+.brand__logo { width: 22px; height: 22px; }
+.rhead__brand { flex-direction: column; align-items: center; gap: 0.1rem; line-height: 1.1; }
+.rhead__mark { width: 22px; height: 22px; }
+
+/* أزرار إعدادات القراءة: أصغر شوية لكن هدف لمس 36px على الأقل */
+.pchip, .psize__dot, .ptog { min-height: 36px; font-size: 0.78rem; }
+.psize__dot { min-width: 36px; }
+
+/* الأفاتار: أزرق هادي بدل الفاقع، تباين كويس مع الحرف الأبيض */
+.account__avatar { background: #3b6ea5; color: #fff; }
+@media (prefers-color-scheme: dark) { .account__avatar { background: #4a7fba; color: #0f0d0c; } }

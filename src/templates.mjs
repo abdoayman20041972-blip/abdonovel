@@ -145,7 +145,7 @@ function siteHead({ site, active }) {
   const link = (href, label, key) =>
     `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site-head">
-  <a class="brand" href="/">${esc(site)}</a>
+  <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async"><span class="brand__name">${esc(site)}</span></a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('/', 'الروايات', 'library')}
     ${link('/updates/', 'التحديثات', 'updates')}
@@ -991,7 +991,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const navBtn = (target, dir) => {
     const isPrev = dir === 'prev';
     const aria = isPrev ? 'الفصل السابق' : 'الفصل التالي';
-    const icon = isPrev ? ICONS.prev : ICONS.next;
+    const icon = isPrev ? ICONS.next : ICONS.prev;
     return target
       ? `<a class="rhead__btn rhead__btn--arw" href="${target.href}" rel="${dir}" aria-label="${aria}">${icon}</a>`
       : `<span class="rhead__btn rhead__btn--arw is-off" role="button" aria-disabled="true" aria-label="${aria}">${icon}</span>`;
@@ -1002,7 +1002,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const readerHead = `<header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
-      <span class="rhead__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19 12l-7 9.4L5 12z"/><path d="M8.4 19.8h7.2" stroke-linecap="round" opacity=".65"/></svg></span>
+      <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
       <span class="rhead__brandname">FoxNov</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
@@ -1025,7 +1025,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 </header>
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
-  <article class="prose" id="prose">
+  <article class="prose" id="prose" data-align="start">
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);

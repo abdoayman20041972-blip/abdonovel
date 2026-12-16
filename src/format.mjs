@@ -5,11 +5,6 @@ const MONTHS = [
   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
 ];
 
-const ORDINALS = [
-  'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس',
-  'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر',
-];
-
 export function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -100,8 +95,8 @@ export function wordCount(count) {
 
 export function chapterLabel(number) {
   if (number === 0) return 'المقدمة';
-  const ordinal = ORDINALS[number - 1];
-  return ordinal ? `الفصل ${ordinal}` : `الفصل ${number}`;
+  // الأرقام بالأرقام دايمًا («الفصل 2» مش «الفصل الثاني») — طلب المستخدم 16/12.
+  return `الفصل ${number}`;
 }
 
 // الرقم المعروض = رقم الفصل المخزَّن (نفس رقم المصدر)؛ والمسار بيستخدمه برضه
