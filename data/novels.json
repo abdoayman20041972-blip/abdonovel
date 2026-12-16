@@ -9306,6 +9306,12 @@
           "title": "السماوات فوق (3)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-53.json"
+        },
+        {
+          "number": 54,
+          "title": "الرعد السماوي (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-54.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
