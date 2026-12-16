@@ -80,7 +80,7 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <html lang="ar-EG" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>

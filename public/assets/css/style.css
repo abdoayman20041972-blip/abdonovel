@@ -1084,6 +1084,8 @@ body > main { flex: 1 0 auto; }
 .panel {
   position: fixed;
   inset-block: 0;
+  /* مع interactive-widget=resizes-content الهيدر بيتقصر مع الكيبورد، واللوحة تفضل جوه الشاشة */
+  max-height: 100dvh;
   inset-inline-start: 0;
   z-index: 60;
   display: flex;
@@ -4216,3 +4218,6 @@ body.resume-pill-open .to-top { display: none; }
 .chapter-jump__input, .download-count, input[type="number"] { min-width: 44px; width: auto; }
 .btn--primary.btn--sm, .btn--sm { height: 44px; }
 input[type="number"] { height: 44px; min-height: 44px; }
+
+/* الكيبورد على الموبايل: خانة التعليق متفضلش تحت الشريط السفلي */
+#cform-body, [data-comment-form] textarea { scroll-margin-bottom: 96px; }
