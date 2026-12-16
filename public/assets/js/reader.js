@@ -22,6 +22,11 @@
   var bar = document.getElementById('bar');
   var readerBar = document.getElementById('reader-bar');
   var pillPct = document.getElementById('pill-pct');
+  var panelPct = document.getElementById('panel-pct');
+  var panelProgress = document.getElementById('panel-progress');
+  var sizeDots = document.getElementById('size-dots');
+  var autoNext = document.getElementById('auto-next');
+  var picoComments = document.getElementById('pico-comments');
   var ppreview = document.getElementById('ppreview');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
@@ -140,6 +145,8 @@
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
     pressOnly('auto-chips', 'data-auto', next.auto);
+    pressOnly('size-dots', 'data-size', String(next.size));
+    if (autoNext) autoNext.setAttribute('aria-pressed', String(next.auto === 'next'));
     pressOnly('btn-chips', 'data-btn', next.btn);
     pressOnly('text-chips', 'data-text', next.text);
     pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
@@ -169,7 +176,7 @@
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(16, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
   bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
@@ -182,6 +189,33 @@
       var button = event.target.closest('button[' + attribute + ']');
       if (!button) return;
       update({ [key]: button.getAttribute(attribute) });
+    });
+  }
+
+  // مقاسات الخط المرقّمة: الضغطة بتحدّث نفس الـinput المخفي عشان كل الحسابات تفضل في مكان واحد
+  if (sizeDots) {
+    sizeDots.addEventListener('click', function (event) {
+      var dot = event.target.closest('[data-size]');
+      if (!dot) return;
+      sizeInput.value = dot.getAttribute('data-size');
+      sizeInput.dispatchEvent(new Event('input'));
+    });
+  }
+
+  if (autoNext) {
+    autoNext.addEventListener('click', function () {
+      update({ auto: settings.auto === 'next' ? 'off' : 'next' });
+    });
+  }
+
+  // أيقونة التعليقات في اللوحة: تقفل اللوحة وتنزّل لصندوق التعليقات
+  if (picoComments) {
+    picoComments.addEventListener('click', function () {
+      closePanel();
+      var box = document.getElementById('comments');
+      if (!box) return;
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     });
   }
 
@@ -434,6 +468,8 @@
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
     if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
+    if (panelPct) panelPct.textContent = lastPercent + '%';
+    if (panelProgress) panelProgress.style.width = lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
