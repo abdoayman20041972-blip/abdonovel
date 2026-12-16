@@ -112,13 +112,12 @@
 
   function download(slug, nums, onProgress) {
     var queue = nums.slice();
-    var state = { done: 0, failed: 0, total: nums.length, cancelled: false };
+    var state = { done: 0, failed: 0, total: nums.length };
     var stamp = currentStamp();
 
     function tick() { if (onProgress) { try { onProgress(state); } catch (e) { /* تجاهل */ } } }
 
     function worker() {
-      if (state.cancelled) return Promise.resolve();
       var num = queue.shift();
       if (num === undefined) return Promise.resolve();
       var url = '/novel/' + encodeURIComponent(slug) + '/' + num + '/';
@@ -139,8 +138,7 @@
 
     return {
       state: state,
-      promise: Promise.all(workers).then(function () { return state; }),
-      cancel: function () { state.cancelled = true; queue.length = 0; }
+      promise: Promise.all(workers).then(function () { return state; })
     };
   }
 
