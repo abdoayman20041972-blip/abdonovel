@@ -178,7 +178,6 @@ function bottomNav({ active }) {
 
 function siteFoot({ site }) {
   return `<footer class="site-foot">
-  <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
 </footer>`;
 }
 

@@ -27,7 +27,13 @@
       // بنستخدم حرف ثابت («F») عشان الحرف ما يتغيّرش من «A» لـ«م» بعد التحميل.
       var rawName = String(data.name || '').trim();
       if (!rawName || rawName === 'مستخدم' || rawName === '؟') rawName = 'FoxNov';
-      var initial = (rawName[0] || 'F').toUpperCase();
+      // أول حرف لاتيني دايمًا: لو الاسم عربي بنحوّل الحرف الأول لحرف لاتيني قريب
+      var AR2LAT = { 'ا':'A','أ':'A','إ':'A','آ':'A','ب':'B','ت':'T','ث':'T','ج':'J','ح':'H','خ':'K',
+        'د':'D','ذ':'D','ر':'R','ز':'Z','س':'S','ش':'S','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'A','غ':'G',
+        'ف':'F','ق':'Q','ك':'K','ل':'L','م':'M','ن':'N','ه':'H','و':'W','ي':'Y','ى':'Y','ة':'H','ء':'A',
+        'ئ':'Y','ؤ':'W','ٱ':'A' };
+      var firstChar = rawName[0] || 'A';
+      var initial = (AR2LAT[firstChar] || (/[A-Za-z]/.test(firstChar) ? firstChar : 'A')).toUpperCase();
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'account__avatar';

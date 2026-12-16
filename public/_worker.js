@@ -472,14 +472,17 @@ input[type=password]:focus-visible{outline:2px solid var(--accent);outline-offse
 button{width:100%;min-height:48px;margin-top:.9rem;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 button:active{transform:translateY(1px)}
 .hint{margin:1.15rem 0 0;color:var(--ink-3);font-size:.76rem;line-height:1.7}
-.wm{position:fixed;inset:0;pointer-events:none;z-index:0;background:url("${logo}") center 84%/min(46%,320px) no-repeat;opacity:.2}
-@media (prefers-color-scheme:dark){.wm{opacity:.26}}
 .card{position:relative;z-index:1}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
 .gbtn:active{transform:translateY(1px)}
 .gbtn svg{width:18px;height:18px;flex:none}
 .or{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .2rem;color:var(--ink-3);font-size:.74rem}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{text-align:center}
+.hero-logo{display:block;width:96px;height:96px;margin:0 auto 1rem}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-bottom:1.1rem}
+.brand__logo{width:22px;height:22px;display:block;flex:0 0 auto}
+.brand__name{color:var(--accent);font-size:1.05rem}
 `.trim();
 }
 
@@ -507,23 +510,22 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 <style>${css}</style>
 </head>
 <body>
-<div class="wm" aria-hidden="true"></div>
 <main class="card">
-  <a class="brand" href="/login">FoxNov</a>
+  <img class="hero-logo" src="${logo}" alt="" width="96" height="96">
+  <a class="brand" href="/login"><img class="brand__logo" src="${logo}" alt="" width="22" height="22"><span class="brand__name">FoxNov</span></a>
   <h1>تسجيل دخول</h1>
-  <p class="sub">ادخل بحساب جوجل عشان تحفظ اللي بتقراه وتعلّق. القراية نفسها مش محتاجة حساب.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
   ${google ? `<a class="gbtn" href="/auth/google/start?next=${encodeURIComponent(next)}">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4H24v7.6h12.1c-.2 2-1.5 5-4.4 7l6.7 5.2c4-3.7 6.7-9.1 6.7-15.8z"/><path fill="#34A853" d="M24 46c5.9 0 10.8-1.9 14.4-5.3l-6.7-5.2c-1.9 1.3-4.4 2.2-7.7 2.2-5.9 0-10.9-3.9-12.7-9.3l-7 5.4C7.9 41.1 15.3 46 24 46z"/><path fill="#FBBC05" d="M11.3 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4l-7-5.4C2.8 17 2 20.4 2 24s.8 7 2.3 9.8l7-5.4z"/><path fill="#EA4335" d="M24 10.9c3.3 0 5.6 1.4 6.9 2.6l5.9-5.7C33.3 4.3 28.9 2 24 2 15.3 2 7.9 6.9 4.3 14.2l7 5.4c1.8-5.4 6.8-8.7 12.7-8.7z"/></svg>
     الدخول بحساب جوجل
   </a>
-  <p class="hint">مفيش حسابات ولا كلمة سر — كل حاجة بجوجل.</p>` : `<form method="post" action="/login">
+` : `<form method="post" action="/login">
     <input type="hidden" name="next" value="${nextAttr}">
     <label for="password">كلمة السر</label>
     <input id="password" name="password" type="password" required autofocus autocomplete="current-password" spellcheck="false" dir="ltr">
     <button type="submit">دخول</button>
   </form>
-  <p class="hint">الدخول بجوجل مش متظبط على السيرفر لسه.</p>`}
+`}
 </main>
 </body>
 </html>`;

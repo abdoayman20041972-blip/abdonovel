@@ -73,7 +73,7 @@
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
     var merged = Object.assign({}, DEFAULTS, saved);
     // الموبايل: مقاس افتراضي أصغر شوية عشان السطر يبقى 35 حرف تقريبًا بدل 31 (اختيار المستخدم بيفضل زي ما هو)
-    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 18;
+    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 20;
     // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
