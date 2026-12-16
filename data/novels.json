@@ -9516,6 +9516,18 @@
           "title": "قبيلة الأرض (9)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-189.json"
+        },
+        {
+          "number": 190,
+          "title": "ذو الاسم (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-190.json"
+        },
+        {
+          "number": 191,
+          "title": "ذو الاسم (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-191.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
