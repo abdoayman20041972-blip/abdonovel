@@ -1427,6 +1427,9 @@ input[type="range"]::-moz-range-thumb {
     -webkit-line-clamp: 3;
     min-height: calc(3 * 1.4em);
   }
+  /* الدورة 5 — ملاحظة 2: وصف الكارت وبيانات الفصل أكبر وأوضح على الديسكتوب */
+  .novel-card__excerpt { font-size: 0.86rem; color: var(--ink); }
+  .novel-card__meta { font-size: 0.78rem; color: var(--ink-2); }
 }
 
 /* غلاف مصغّر لكارت الرواية: العنوان والزخرفة بس */
