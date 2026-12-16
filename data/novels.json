@@ -7664,6 +7664,66 @@
           "title": "التحديق في المستقبل",
           "date": "2026-12-16",
           "file": "deep-sea-embers/ch-800.json"
+        },
+        {
+          "number": 801,
+          "title": "حج يوم القيامة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-801.json"
+        },
+        {
+          "number": 802,
+          "title": "الطبّاخ الوحيد على المتن يتولى المهمة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-802.json"
+        },
+        {
+          "number": 803,
+          "title": "أغاثا الفطنة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-803.json"
+        },
+        {
+          "number": 804,
+          "title": "المادة الخام",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-804.json"
+        },
+        {
+          "number": 805,
+          "title": "عن الرماد",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-805.json"
+        },
+        {
+          "number": 806,
+          "title": "بعيدًا عن الديار",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-806.json"
+        },
+        {
+          "number": 807,
+          "title": "جزيرة الرماد",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-807.json"
+        },
+        {
+          "number": 808,
+          "title": "المدينة غير المرئية",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-808.json"
+        },
+        {
+          "number": 809,
+          "title": "رماد مع الريح",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-809.json"
+        },
+        {
+          "number": 810,
+          "title": "تآكل الريح والرمل",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-810.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
