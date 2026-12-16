@@ -4988,3 +4988,26 @@ html, body { overflow-x: hidden; }
 }
 .rhead__theme .theme-toggle { width: 44px; height: 44px; }
 .rhead__theme .theme-toggle svg { width: 24px; height: 24px; }
+
+/* أزرار ترويسة القارئ: تتبع «لون الأزرار» المختار (افتراضي = لون الثيم البني) */
+.rhead__btn, .rhead__btn--all, .rhead__btn--arw {
+  background: var(--reader-accent, var(--accent));
+  border-color: var(--reader-accent, var(--accent));
+  color: #fff;
+  height: 44px; min-height: 44px; border-radius: 12px;
+}
+.rhead__btn:hover {
+  background: var(--reader-accent, var(--accent));
+  border-color: var(--reader-accent, var(--accent));
+  color: #fff; filter: brightness(1.08);
+}
+.rhead__btn.is-off { background: var(--paper-2); border-color: var(--line); color: var(--ink-3); }
+
+/* مربعات الألوان: صفوف ممتلئة بلا فراغات */
+.pdots {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  grid-template-columns: none !important;
+}
+.pdots .pdot { flex: 1 1 34px; min-width: 34px; max-width: none; width: auto; height: 34px; }
