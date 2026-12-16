@@ -190,7 +190,7 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('زائر: /admin/ 302 للدخول', adminPage.status === 302 && adminPage.headers.get('location').startsWith('/login?next='), adminPage.headers.get('location'));
   const adminApi = await call(env, '/api/admin/comments?filter=all');
   check('زائر: /api/admin 403', adminApi.status === 403, adminApi.status);
-  const chapter = await call(env, '/novel/cleaver-of-sin/1/');
+  const chapter = await call(env, '/novel/cleaver-of-sin/1333/');
   check('زائر: صفحة فصل 200', chapter.status === 200, chapter.status);
 
   const post = await call(env, '/api/comments', {
