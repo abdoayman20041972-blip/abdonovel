@@ -1,4 +1,4 @@
-// صفحة القراءة: إعدادات الخط، شريط التقدّم، حفظ الموضع، ولوحة الإعدادات
+// صفحة القراءة: إعدادات العرض، شريط التقدّم، حفظ الموضع، التنقل أوفلاين، ولوحة الإعدادات
 (function () {
   'use strict';
 
@@ -6,7 +6,15 @@
   var RESUME_KEY = 'abdonovel.resume';
   var THEME_KEY = 'abdonovel.theme';
 
-  var DEFAULTS = { size: 20, lh: 1.95, gap: 1, bright: 100, accent: 'default', width: 'normal', font: 'naskh', align: 'start', progress: 'pct', auto: 'off' };
+  // أوضاع القراءة الأربعة + «افتراضي» للون (معناه لون الموقع حسب الوضع)
+  var THEMES = ['white', 'wood', 'warm', 'dark'];
+  var LEGACY_THEMES = { light: 'wood', sepia: 'warm' };
+
+  var DEFAULTS = {
+    size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
+    font: 'naskh', width: 'normal', align: 'start', progress: 'pct', auto: 'off',
+    btn: 'auto', text: 'auto'
+  };
 
   var root = document.documentElement;
   var body = document.body;
@@ -16,36 +24,34 @@
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
   var panel = document.getElementById('panel');
-  var panelOpen = document.getElementById('panel-open');
   var panelClose = document.getElementById('panel-close');
+  var panelDone = document.getElementById('panel-done');
   var sizeInput = document.getElementById('size');
   var sizeOut = document.getElementById('size-out');
   var lhInput = document.getElementById('lh');
   var lhOut = document.getElementById('lh-out');
   var gapInput = document.getElementById('gap');
   var gapOut = document.getElementById('gap-out');
+  var indentInput = document.getElementById('indent');
+  var indentOut = document.getElementById('indent-out');
   var brightInput = document.getElementById('bright');
   var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
+  var offlineNote = document.getElementById('offline-note');
   var sheet = document.getElementById('sheet');
   var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
   var sheetOpen = document.getElementById('sheet-open');
   var sheetClose = document.getElementById('sheet-close');
   var sheetList = document.getElementById('sheet-list');
+  var picoChapters = document.getElementById('pico-chapters');
+  var picoDark = document.getElementById('pico-dark');
 
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
   var novelTitle = body.dataset.novel || '';
-  var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]');
-  var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]');
-
-  var ACCENTS = {
-    default: 'var(--accent)',
-    gold: '#b8892b',
-    green: '#3f7d52',
-    blue: '#2f6f9f'
-  };
+  var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]') || document.querySelector('.chapter-nav [rel="next"]');
+  var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]') || document.querySelector('.chapter-nav [rel="prev"]');
 
   var settings = readSettings();
   applySettings(settings);
@@ -55,11 +61,22 @@
   function readSettings() {
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
-    return Object.assign({}, DEFAULTS, saved);
+    var merged = Object.assign({}, DEFAULTS, saved);
+    // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
+    if (['default', 'gold', 'green', 'blue'].indexOf(merged.btn) >= 0) merged.btn = 'auto';
+    if (['default', 'gold', 'green', 'blue'].indexOf(merged.text) >= 0) merged.text = 'auto';
+    if (!(Number(merged.indent) >= 0)) merged.indent = DEFAULTS.indent;
+    return merged;
   }
 
   function writeSettings() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function currentTheme() {
+    var theme = root.dataset.theme;
+    if (LEGACY_THEMES[theme]) return LEGACY_THEMES[theme];
+    return THEMES.indexOf(theme) >= 0 ? theme : 'wood';
   }
 
   // تعبئة مسار السلايدر لحد القيمة، عشان «ممتلئ» يبان مش مجرد مقبض
@@ -68,16 +85,22 @@
     var min = Number(input.min) || 0;
     var max = Number(input.max) || 100;
     var value = Number(input.value);
-    var pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
-    input.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
+    var percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--fill', Math.max(0, Math.min(100, percent)) + '%');
   }
 
   function applySettings(next) {
     root.style.setProperty('--reading-size', next.size + 'px');
     root.style.setProperty('--reading-lh', String(next.lh));
     root.style.setProperty('--reading-gap', String(next.gap) + 'em');
+    root.style.setProperty('--reading-indent', String(next.indent) + 'em');
     root.style.setProperty('--reading-brightness', String(next.bright));
-    root.style.setProperty('--reader-accent', ACCENTS[next.accent] || 'var(--accent)');
+    // لون الأزرار: «افتراضي» = لون الموقع، وغيره من ألوان فونيكس الـ12
+    root.style.setProperty('--reader-accent', next.btn === 'auto' ? 'var(--accent)' : next.btn);
+    // لون النص: نفس الـ12 لون، وسطوع النص بيدخل في الخلط مع الورق
+    var textBase = next.text === 'auto' ? 'var(--ink)' : next.text;
+    root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
+
     prose.dataset.width = next.width;
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
@@ -88,17 +111,21 @@
     if (lhOut) lhOut.textContent = Number(next.lh).toFixed(2);
     if (gapInput) gapInput.value = String(next.gap);
     if (gapOut) gapOut.textContent = Number(next.gap).toFixed(1);
+    if (indentInput) indentInput.value = String(next.indent);
+    if (indentOut) indentOut.textContent = Number(next.indent).toFixed(1);
     if (brightInput) brightInput.value = String(next.bright);
     if (brightOut) brightOut.textContent = String(next.bright);
-    paintFill(lhInput); paintFill(gapInput); paintFill(brightInput);
+    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput);
 
     pressOnly('width-chips', 'data-width', next.width);
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
     pressOnly('auto-chips', 'data-auto', next.auto);
-    pressOnly('accent-chips', 'data-accent', next.accent);
-    pressOnly('theme-chips', 'data-theme', root.dataset.theme || 'light');
+    pressOnly('btn-chips', 'data-btn', next.btn);
+    pressOnly('text-chips', 'data-text', next.text);
+    pressOnly('theme-chips', 'data-theme', currentTheme());
+    if (picoDark) picoDark.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
 
   function pressOnly(containerId, attribute, value) {
@@ -124,8 +151,9 @@
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(16, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
+  bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
   bindRange(lhInput, 'lh', function (value) { return Math.round(value * 100) / 100; });
 
@@ -144,17 +172,33 @@
   bindChips('align-chips', 'data-align', 'align');
   bindChips('progress-chips', 'data-progress', 'progress');
   bindChips('auto-chips', 'data-auto', 'auto');
-  bindChips('accent-chips', 'data-accent', 'accent');
+  bindChips('btn-chips', 'data-btn', 'btn');
+  bindChips('text-chips', 'data-text', 'text');
+
+  /* ---------- أوضاع القراءة الأربعة ---------- */
+
+  function setTheme(theme) {
+    if (THEMES.indexOf(theme) < 0) return;
+    root.dataset.theme = theme;
+    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+    pressOnly('theme-chips', 'data-theme', theme);
+    if (picoDark) picoDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
 
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
     themeChips.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-theme]');
       if (!button) return;
-      var theme = button.getAttribute('data-theme');
-      root.dataset.theme = theme;
-      try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
-      pressOnly('theme-chips', 'data-theme', theme);
+      setTheme(button.getAttribute('data-theme'));
+    });
+  }
+
+  if (picoDark) {
+    picoDark.addEventListener('click', function () {
+      var theme = currentTheme();
+      setTheme(theme === 'dark' ? (settings.lastLight || 'wood') : 'dark');
+      if (theme !== 'dark') settings = Object.assign({}, settings, { lastLight: theme });
     });
   }
 
@@ -162,12 +206,13 @@
     update({ size: Math.min(40, settings.size + 1) });
   });
   document.getElementById('size-down').addEventListener('click', function () {
-    update({ size: Math.max(14, settings.size - 1) });
+    update({ size: Math.max(16, settings.size - 1) });
   });
 
   if (resetButton) {
     resetButton.addEventListener('click', function () {
-      update({ size: DEFAULTS.size, lh: DEFAULTS.lh, gap: DEFAULTS.gap, bright: DEFAULTS.bright, accent: DEFAULTS.accent, width: DEFAULTS.width, font: DEFAULTS.font, align: DEFAULTS.align, progress: DEFAULTS.progress, auto: DEFAULTS.auto });
+      update(Object.assign({}, DEFAULTS));
+      setTheme('wood');
     });
   }
 
@@ -222,7 +267,6 @@
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('panel-open');
-    if (panelOpen) panelOpen.setAttribute('aria-expanded', 'true');
     panel.focus();
   }
 
@@ -230,20 +274,16 @@
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     body.classList.remove('panel-open');
-    if (panelOpen) {
-      panelOpen.setAttribute('aria-expanded', 'false');
-      panelOpen.focus();
-    }
   }
 
-  if (panelOpen) panelOpen.addEventListener('click', openPanel);
-  panelClose.addEventListener('click', closePanel);
+  if (panelClose) panelClose.addEventListener('click', closePanel);
+  if (panelDone) panelDone.addEventListener('click', closePanel);
 
   // ضغطة عادية في نص الشاشة (مش على لينك ولا زر) تفتح/تقفل لوحة إعدادات القراءة
   var readerMain = document.querySelector('.reader-main');
   if (readerMain) {
     readerMain.addEventListener('click', function (event) {
-      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top')) return;
+      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note')) return;
       if (body.classList.contains('panel-open')) closePanel();
       else openPanel();
     });
@@ -252,7 +292,6 @@
   document.addEventListener('click', function (event) {
     if (!body.classList.contains('panel-open')) return;
     if (panel.contains(event.target)) return;
-    if (panelOpen && panelOpen.contains(event.target)) return;
     if (readerMain && readerMain.contains(event.target)) return;
     closePanel();
   });
@@ -261,6 +300,7 @@
 
   function openSheet() {
     if (!sheet || !sheetPanel) return;
+    if (body.classList.contains('panel-open')) closePanel();
     sheet.hidden = false;
     sheetPanel.setAttribute('aria-hidden', 'false');
     body.classList.add('sheet-open');
@@ -284,6 +324,7 @@
   }
 
   if (sheetOpen) sheetOpen.addEventListener('click', openSheet);
+  if (picoChapters) picoChapters.addEventListener('click', openSheet);
   if (sheetClose) sheetClose.addEventListener('click', closeSheet);
   if (sheet) {
     sheet.querySelectorAll('[data-sheet-close]').forEach(function (node) {
@@ -375,6 +416,149 @@
       if (!restoreButton.hidden && window.scrollY > 60) restoreButton.hidden = true;
     }, { passive: true });
   }
+
+  /* ---------- التنقل أوفلاين: أقرب فصل منزّل ---------- */
+
+  var downloaded = null; // Set أرقام الفصول المنزّلة، null = لسه بتتحمّل
+
+  function chapterNumberFromHref(href) {
+    var match = /\/novel\/[^/]+\/(\d+)\/?$/.exec(String(href || ''));
+    return match ? Number(match[1]) : null;
+  }
+
+  function nearestDownloaded(direction) {
+    if (!downloaded || !downloaded.size) return null;
+    var nums = Array.from(downloaded).sort(function (a, b) { return a - b; });
+    var i;
+    if (direction < 0) {
+      for (i = nums.length - 1; i >= 0; i--) { if (nums[i] < chapter) return nums[i]; }
+      return null;
+    }
+    for (i = 0; i < nums.length; i++) { if (nums[i] > chapter) return nums[i]; }
+    return null;
+  }
+
+  function navTargets() {
+    var list = [];
+    document.querySelectorAll('.rbar__nav [rel], .chapter-nav [rel], #pico-prev, #pico-next').forEach(function (node) {
+      var dir = node.getAttribute('rel');
+      if (dir !== 'prev' && dir !== 'next') return;
+      list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
+    });
+    return list;
+  }
+
+  function offlineActive() {
+    return navigator.onLine === false;
+  }
+
+  // علامة «أقرب منزّل» على زر التنقل: في أزرار النص بنكتبها مكان عنوان الفصل،
+  // وفي أزرار الأسهم بنكتفي باللون والـaria-label عشان الشريط يفضل سطر واحد.
+  function markHop(node, dir, target) {
+    var strong = node.querySelector('strong');
+    if (strong) {
+      if (!node.dataset.origLabel) node.dataset.origLabel = strong.textContent;
+      strong.textContent = 'أقرب منزّل · الفصل ' + target;
+    }
+    node.setAttribute('aria-label', (dir === 'prev' ? 'السابق' : 'التالي') + ': أقرب فصل منزّل هو ' + target);
+  }
+
+  function clearHop(node) {
+    var strong = node.querySelector('strong');
+    if (strong && node.dataset.origLabel) strong.textContent = node.dataset.origLabel;
+    node.removeAttribute('aria-label');
+  }
+
+  function applyOfflineNav() {
+    if (!downloaded) return;
+    var offline = offlineActive();
+
+    navTargets().forEach(function (item) {
+      var node = item.node;
+      if (!node.dataset.href) node.dataset.href = node.getAttribute('href') || '';
+      var num = item.num;
+      if (num === null) return;
+      var stored = downloaded.has(num);
+      if (!offline || stored) {
+        if (node.classList.contains('is-hop')) {
+          node.classList.remove('is-hop');
+          if (node.dataset.href) node.setAttribute('href', node.dataset.href);
+          if (node.getAttribute('aria-disabled') === 'true') node.removeAttribute('aria-disabled');
+          clearHop(node);
+        }
+        return;
+      }
+      var target = nearestDownloaded(item.dir === 'prev' ? -1 : 1);
+      node.classList.add('is-hop');
+      if (target === null) {
+        node.setAttribute('aria-disabled', 'true');
+        node.removeAttribute('href');
+        clearHop(node);
+        return;
+      }
+      node.setAttribute('href', '/novel/' + slug + '/' + target + '/');
+      markHop(node, item.dir, target);
+    });
+
+    if (!offlineNote) return;
+    if (!offline) {
+      offlineNote.hidden = true;
+      return;
+    }
+    if (!downloaded.size) {
+      offlineNote.textContent = 'إنت أوفلاين ومفيش فصول منزّلة على الجهاز. التنقل بين الفصول محتاج نت أو تنزيل.';
+      offlineNote.hidden = false;
+      return;
+    }
+    var nextNum = chapterNumberFromHref(nextLink && nextLink.dataset.href ? nextLink.dataset.href : (nextLink && nextLink.getAttribute('href')));
+    var messages = [];
+    if (nextNum !== null && !downloaded.has(nextNum)) {
+      var hop = nearestDownloaded(1);
+      messages.push(hop === null
+        ? 'إنت أوفلاين. الفصل ' + nextNum + ' مش منزّل، ومفيش فصول منزّلة بعده.'
+        : 'إنت أوفلاين. الفصل ' + nextNum + ' مش منزّل — زر «التالي» بيوديك على الفصل ' + hop + '، أقرب فصل منزّل.');
+    }
+    if (!messages.length) {
+      offlineNote.hidden = true;
+      return;
+    }
+    offlineNote.textContent = messages.join(' ');
+    offlineNote.hidden = false;
+  }
+
+  function loadDownloaded() {
+    if (!window.NovelDL || !window.NovelDL.listMeta) return;
+    window.NovelDL.listMeta(slug).then(function (rows) {
+      downloaded = new Set((rows || []).map(function (row) { return row.num; }));
+      applyOfflineNav();
+      markOfflineChip();
+    }).catch(function () {
+      downloaded = new Set();
+      applyOfflineNav();
+    });
+  }
+
+  function markOfflineChip() {
+    var meta = document.querySelector('.rbar__meta');
+    if (!meta) return;
+    var chip = document.getElementById('offline-chip');
+    if (!offlineActive()) {
+      if (chip) chip.hidden = true;
+      return;
+    }
+    if (!chip) {
+      chip = document.createElement('span');
+      chip.id = 'offline-chip';
+      chip.className = 'rbar__off';
+      chip.textContent = 'أوفلاين';
+      meta.appendChild(chip);
+    }
+    chip.hidden = false;
+  }
+
+  window.addEventListener('online', function () { applyOfflineNav(); markOfflineChip(); });
+  window.addEventListener('offline', function () { applyOfflineNav(); markOfflineChip(); });
+  loadDownloaded();
 
   /* ---------- الكيبورد ---------- */
 

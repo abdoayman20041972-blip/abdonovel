@@ -323,6 +323,19 @@ function downloadBlock({ novel }) {
         <button class="btn btn--ghost btn--sm" type="button" data-dl-clear hidden>مسح</button>
       </div>
     </div>
+    <div class="dl__range">
+      <span class="dl__range-label">عدد الفصول</span>
+      <div class="dl__chips" id="dl-count-chips">
+        <button class="pchip" type="button" data-dl-count="10">10</button>
+        <button class="pchip" type="button" data-dl-count="50" aria-pressed="true">50</button>
+        <button class="pchip" type="button" data-dl-count="100">100</button>
+        <button class="pchip" type="button" data-dl-count="all">الكل</button>
+      </div>
+      <label class="dl__custom"><span>رقم مخصص</span>
+        <input type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="${novel.chapters.length}" placeholder="${novel.chapters.length}" data-dl-custom aria-label="عدد فصول مخصص للتنزيل">
+      </label>
+    </div>
+    <p class="dl__stale" data-dl-stale role="status" aria-live="polite" hidden></p>
     <div class="dl__bar" data-dl-bar hidden><span class="dl__fill" data-dl-fill></span></div>
     <p class="dl__hint">الفصول المنزّلة بتفتح من غير نت. المساحة المتاحة على الجهاز: <span data-dl-quota>—</span></p>
   </section>`;
@@ -590,6 +603,11 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   </div>
   <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
   ${downloadBlock({ novel })}
+  <div class="chapter-filter" id="chapter-filter" role="group" aria-label="عرض الفصول">
+    <button class="pchip" type="button" data-filter="all" aria-pressed="true">كل الفصول</button>
+    <button class="pchip" type="button" data-filter="dl" aria-pressed="false">المنزّل بس</button>
+  </div>
+  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة في الرواية دي لسه.</p>
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map(chapterRow).join('\n    ')}
   </ol>
@@ -608,97 +626,137 @@ ${bottomNav({ active: 'library' })}`;
   });
 }
 
-function readerPanel() {
+// ألوان لوحة Novel Phoenix اللايف — نفس الـ12 درجة بالظبط (اتسحبت من متغيّرات اللوحة نفسها).
+// «افتراضي» أول عنصر = لون الموقع حسب الوضع المختار، مش درجة جديدة.
+const PHOENIX_COLORS = [
+  ['#727272', 'رمادي'], ['#1c7cbc', 'أزرق'], ['#574dbb', 'بنفسجي'], ['#405189', 'أزرق رمادي'],
+  ['#3c59bc', 'أزرق فاتح'], ['#2b6f93', 'أزرق بحري'], ['#3a7c45', 'أخضر'], ['#496614', 'زيتي'],
+  ['#9d9129', 'أصفر'], ['#9a3c3c', 'أحمر'], ['#c47813', 'برتقالي'], ['#9747a0', 'بمبي'],
+];
+
+function colorDots({ id, attr, label, pressed }) {
+  const dots = PHOENIX_COLORS.map(([hex, name]) => `<button class="pdot" type="button" ${attr}="${hex}" style="--dot:${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
+  const auto = `<button class="pdot pdot--auto" type="button" ${attr}="auto" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}"></button>`;
+  return `<div class="pbox">
+    <div class="pbox__t">${label}</div>
+    <div class="pdots" id="${id}" role="group" aria-label="${label}">
+      ${auto}
+      ${dots.join('\n      ')}
+    </div>
+  </div>`;
+}
+
+// لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
+// كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
+function readerPanel({ prev, next }) {
+  const pico = (target, dir, icon, label, extra = '') => {
+    const cls = `pico${target ? '' : ' is-off'}`;
+    const inner = `${icon}<span>${label}</span>`;
+    if (!target) return `<span class="${cls}" aria-disabled="true">${inner}</span>`;
+    return `<a class="${cls}" href="${target.href}"${extra}>${inner}</a>`;
+  };
+
   return `<aside class="panel" id="panel" role="dialog" tabindex="-1" aria-labelledby="panel-title" aria-hidden="true">
+  <span class="panel__grip" aria-hidden="true"></span>
   <div class="panel__head">
     <h2 id="panel-title">إعدادات القراءة</h2>
     <button class="icon-btn" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
   <div class="panel__body">
-    <div class="field">
-      <div class="field__head"><span>الوضع</span></div>
-      <div class="mode-row" id="theme-chips" role="group" aria-label="وضع العرض">
-        <button type="button" class="mode" data-theme="light" aria-pressed="true"><span class="mode__dot mode__dot--light" aria-hidden="true"></span><span>فاتح</span></button>
-        <button type="button" class="mode" data-theme="dark" aria-pressed="false"><span class="mode__dot mode__dot--dark" aria-hidden="true"></span><span>داكن</span></button>
-        <button type="button" class="mode" data-theme="sepia" aria-pressed="false"><span class="mode__dot mode__dot--sepia" aria-hidden="true"></span><span>سيبيا</span></button>
+    <div class="pbox">
+      <div class="picons">
+        ${pico(prev, 'prev', ICONS.back, 'السابق', ' rel="prev" id="pico-prev"')}
+        <a class="pico" href="/">${ICONS.home}<span>الرئيسية</span></a>
+        <button class="pico" type="button" id="pico-chapters" aria-controls="sheet">${ICONS.list}<span>الفصول</span></button>
+        <button class="pico" type="button" id="pico-dark" aria-pressed="false">${ICONS.moon}<span>داكن</span></button>
+        ${pico(next, 'next', ICONS.next, 'التالي', ' rel="next" id="pico-next"')}
       </div>
     </div>
-    <div class="field">
-      <div class="field__head">
-        <span>حجم الخط</span>
-        <span class="field__steps">
-          <button class="step" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
-          <output id="size-out" for="size">20</output>
-          <button class="step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
-        </span>
+    <div class="pbox">
+      <div class="pbox__t">حجم الخط</div>
+      <div class="psize">
+        <button class="pstep" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
+        <input type="range" id="size" min="16" max="40" step="1" value="20" aria-label="حجم الخط">
+        <output id="size-out" for="size">20</output>
+        <button class="pstep" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
       </div>
     </div>
-    <div class="field">
-      <div class="field__head"><span>نوع الخط</span></div>
-      <div class="chips chips--font" id="font-chips">
-        <button type="button" data-font="naskh">نسخ</button>
-        <button type="button" data-font="kufi">كوفي</button>
-        <button type="button" data-font="brand">حديث</button>
+    <div class="pbox">
+      <div class="pbox__t">نوع الخط</div>
+      <div class="pchips pchips--font" id="font-chips">
+        <button class="pchip" type="button" data-font="naskh">نسخ</button>
+        <button class="pchip" type="button" data-font="kufi">كوفي</button>
+        <button class="pchip" type="button" data-font="brand">حديث</button>
       </div>
     </div>
-    <details class="adv">
-      <summary>خيارات متقدمة</summary>
-      <div class="adv__body">
-        <div class="field">
-          <div class="field__head"><span>ارتفاع السطر</span><output id="lh-out" for="lh">1.95</output></div>
-          <input type="range" id="lh" min="1.6" max="2.4" step="0.05" value="1.95" aria-label="ارتفاع السطر">
+    <div class="pbox">
+      <div class="pbox__t">وضع القراءة</div>
+      <div class="pmodes" id="theme-chips">
+        <button class="pmode" type="button" data-theme="white" aria-pressed="false"><span class="psw psw--white" aria-hidden="true"></span><span>أبيض</span></button>
+        <button class="pmode" type="button" data-theme="wood" aria-pressed="false"><span class="psw psw--wood" aria-hidden="true"></span><span>خشبي</span></button>
+        <button class="pmode" type="button" data-theme="warm" aria-pressed="false"><span class="psw psw--warm" aria-hidden="true"></span><span>دافئ</span></button>
+        <button class="pmode" type="button" data-theme="dark" aria-pressed="false"><span class="psw psw--dark" aria-hidden="true"></span><span>داكن</span></button>
+      </div>
+    </div>
+    ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
+    ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+    <div class="pbox">
+      <div class="pbox__t">النص</div>
+      <div class="pfield">
+        <div class="pfield__head"><span>سطوع النص</span><output id="bright-out" for="bright">100</output></div>
+        <input type="range" id="bright" min="55" max="100" step="1" value="100" aria-label="سطوع النص">
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>ارتفاع السطر</span><output id="lh-out" for="lh">1.95</output></div>
+        <input type="range" id="lh" min="1.6" max="2.4" step="0.05" value="1.95" aria-label="ارتفاع السطر">
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>تباعد الفقرات</span><output id="gap-out" for="gap">1.0</output></div>
+        <input type="range" id="gap" min="0.2" max="2.4" step="0.1" value="1" aria-label="تباعد الفقرات">
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>إزاحة الفقرة</span><output id="indent-out" for="indent">0</output></div>
+        <input type="range" id="indent" min="0" max="2" step="0.1" value="0" aria-label="إزاحة الفقرة">
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>مؤشر التقدم</span></div>
+        <div class="pchips" id="progress-chips">
+          <button class="pchip" type="button" data-progress="pct">نسبة</button>
+          <button class="pchip" type="button" data-progress="chapter">رقم الفصل</button>
         </div>
-        <div class="field">
-          <div class="field__head"><span>تباعد الفقرات</span><output id="gap-out" for="gap">1.0</output></div>
-          <input type="range" id="gap" min="0.2" max="2.4" step="0.1" value="1" aria-label="تباعد الفقرات">
+      </div>
+    </div>
+    <details class="pbox pbox--more">
+      <summary class="pbox__t">عرض ومحاذاة</summary>
+      <div class="pfield">
+        <div class="pfield__head"><span>عرض الصفحة</span></div>
+        <div class="pchips" id="width-chips">
+          <button class="pchip" type="button" data-width="narrow">ضيق</button>
+          <button class="pchip" type="button" data-width="normal">متوسط</button>
+          <button class="pchip" type="button" data-width="wide">واسع</button>
         </div>
-        <div class="field">
-          <div class="field__head"><span>عرض الصفحة</span></div>
-          <div class="chips" id="width-chips">
-            <button type="button" data-width="narrow">ضيق</button>
-            <button type="button" data-width="normal">متوسط</button>
-            <button type="button" data-width="wide">واسع</button>
-          </div>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>المحاذاة</span></div>
+        <div class="pchips" id="align-chips">
+          <button class="pchip" type="button" data-align="start">يمين</button>
+          <button class="pchip" type="button" data-align="center">وسط</button>
+          <button class="pchip" type="button" data-align="justify">ضبط</button>
+          <button class="pchip" type="button" data-align="end">يسار</button>
         </div>
-        <div class="field">
-          <div class="field__head"><span>المحاذاة</span></div>
-          <div class="chips" id="align-chips">
-            <button type="button" data-align="start">يمين</button>
-            <button type="button" data-align="center">وسط</button>
-            <button type="button" data-align="justify">ضبط</button>
-            <button type="button" data-align="end">يسار</button>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field__head"><span>لون التمييز</span></div>
-          <div class="chips" id="accent-chips">
-            <button type="button" data-accent="default">افتراضي</button>
-            <button type="button" data-accent="gold">ذهبي</button>
-            <button type="button" data-accent="green">أخضر</button>
-            <button type="button" data-accent="blue">أزرق</button>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field__head"><span>سطوع النص</span><output id="bright-out" for="bright">100</output></div>
-          <input type="range" id="bright" min="55" max="100" step="1" value="100" aria-label="سطوع النص">
-        </div>
-        <div class="field">
-          <div class="field__head"><span>مؤشر التقدم</span></div>
-          <div class="chips" id="progress-chips">
-            <button type="button" data-progress="pct">نسبة</button>
-            <button type="button" data-progress="chapter">رقم الفصل</button>
-          </div>
-        </div>
-        <div class="field">
-          <div class="field__head"><span>الفصل التالي</span></div>
-          <div class="chips" id="auto-chips">
-            <button type="button" data-auto="off">يدوي</button>
-            <button type="button" data-auto="next">تلقائي</button>
-          </div>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>الفصل التالي</span></div>
+        <div class="pchips" id="auto-chips">
+          <button class="pchip" type="button" data-auto="off">يدوي</button>
+          <button class="pchip" type="button" data-auto="next">تلقائي</button>
         </div>
       </div>
     </details>
-    <button class="btn btn--ghost" type="button" id="reset">إعادة الإعدادات للأصل</button>
+    <div class="pfoot">
+      <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
+      <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
+    </div>
   </div>
 </aside>`;
 }
@@ -793,11 +851,12 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     ${navBtn(prev, 'prev')}
     ${navBtn(next, 'next')}
   </nav>
+  <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
   <a class="chapter-nav__all" href="${novel.chaptersHref}">كل الفصول</a>
 </main>
 <button class="restore" type="button" id="restore" hidden>أكمل من حيث توقفت</button>
 ${chapterSheet({ novel, chapter })}
-${readerPanel()}`;
+${readerPanel({ prev, next })}`;
 
   return shell({
     title: `${label} — ${novel.title} · ${site}`,
@@ -805,7 +864,7 @@ ${readerPanel()}`;
     bodyClass: 'page-reader',
     bodyAttrs: `data-slug="${esc(novel.slug)}" data-novel="${esc(novel.title)}" data-chapter="${chapter.number}" data-minutes="${chapter.minutes}" data-label="${esc(label)}"`,
     main,
-    scripts: ['reader.js'],
+    scripts: ['downloads.js', 'reader.js'],
     stamp,
     novels,
   });

@@ -129,6 +129,8 @@ async function computeStamp() {
     'assets/js/theme-init.js',
     'assets/js/site.js',
     'assets/js/reader.js',
+    'assets/js/downloads.js',
+    'sw.js',
   ];
   const hash = crypto.createHash('sha1');
   for (const file of files) {

@@ -101,7 +101,7 @@
   --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="sepia"]) {
+  :root:not([data-theme]) {
     color-scheme: dark;
     --paper: #131110;
     --paper-2: #1b1714;
@@ -2405,3 +2405,358 @@ button, input, select, textarea, a { font: inherit; }
   line-height: 1.6;
 }
 .chapter-row[data-downloaded="1"] .chapter-row__arrow { color: var(--accent); }
+
+/* ============================================================
+   12) أوضاع القراءة الأربعة (أبيض / خشبي / دافئ / داكن)
+   الخشبي هو الافتراضي (نفس ألوان الموقع)، والداكن بيغيّر color-scheme.
+   ============================================================ */
+:root[data-theme="white"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-2: #f4f3f1;
+  --surface: #ffffff;
+  --ink: #171614;
+  --ink-2: #4e4a44;
+  --ink-3: #6a655d;
+  --line: #e4e1db;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #f6ece5;
+  --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.06);
+  --shadow-md: 0 2px 4px rgba(23, 22, 20, 0.06), 0 18px 40px -28px rgba(23, 22, 20, 0.45);
+}
+:root[data-theme="warm"] {
+  color-scheme: light;
+  --paper: #f6e7c8;
+  --paper-2: #efdab2;
+  --surface: #fdf4e1;
+  --ink: #2a2118;
+  --ink-2: #5f5140;
+  --ink-3: #6d5f4c;
+  --line: #e0caa2;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #f2dfbe;
+  --shadow-sm: 0 1px 2px rgba(42, 33, 24, 0.07);
+  --shadow-md: 0 2px 4px rgba(42, 33, 24, 0.07), 0 18px 40px -28px rgba(42, 33, 24, 0.5);
+}
+/* الوضع الداكن: بياناته محفوظة من فوق، والقيم دي بتضمن إنه يفضل داكن مهما كان الجهاز */
+
+/* لون النص المختار + إزاحة الفقرة */
+.prose { color: var(--reader-ink, var(--ink)); }
+.prose p { text-indent: var(--reading-indent, 0); }
+
+/* ============================================================
+   13) لوحة إعدادات القراءة — المرحلة أ (شكل Novel Phoenix):
+   كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق وتحت.
+   ============================================================ */
+.panel__grip {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 7px auto 2px;
+  border-radius: 999px;
+  background: var(--line);
+  flex: 0 0 auto;
+}
+.panel__head { padding: 0.35rem 0.9rem 0.5rem; border-bottom: 1px solid var(--line); }
+.panel__head h2 { font-size: 0.9rem; }
+.panel__body {
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem calc(0.55rem + env(safe-area-inset-bottom));
+  background: var(--paper-2);
+}
+.pbox {
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.pbox__t {
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+}
+.picons { display: flex; gap: 4px; }
+.pico {
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 2px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pico svg { width: 17px; height: 17px; }
+.pico:hover,
+.pico:active,
+.pico[aria-pressed="true"] { border-color: var(--reader-accent, var(--accent)); color: var(--reader-accent, var(--accent)); }
+.pico.is-off { opacity: 0.4; pointer-events: none; }
+.psize { display: flex; align-items: center; gap: 6px; }
+.pstep {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.psize input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.psize output {
+  flex: 0 0 auto;
+  min-width: 1.4rem;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.pchips,
+.pmodes,
+.pdots { display: flex; gap: 5px; }
+.pchips { flex-wrap: wrap; }
+.pchip {
+  flex: 1 1 0;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.pchip[aria-pressed="true"] {
+  border-color: var(--reader-accent, var(--accent));
+  background: var(--accent-wash);
+  color: var(--reader-accent, var(--accent));
+  font-weight: 700;
+}
+.pchips--font .pchip[data-font="naskh"] { font-family: "Naskh", var(--font-body); font-size: 0.92rem; }
+.pchips--font .pchip[data-font="kufi"] { font-family: "Kufi", var(--font-ui); }
+.pchips--font .pchip[data-font="brand"] { font-family: "Brand", var(--font-ui); }
+.pmodes { gap: 4px; }
+.pmode {
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 1px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+.pmode[aria-pressed="true"] {
+  border-color: var(--reader-accent, var(--accent));
+  box-shadow: inset 0 0 0 1px var(--reader-accent, var(--accent));
+  color: var(--ink);
+}
+.psw {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+.psw--white { background: #ffffff; }
+.psw--wood { background: #f7f1e6; }
+.psw--warm { background: #f4e3c3; }
+.psw--dark { background: #131110; }
+.pdots { flex-wrap: wrap; gap: 5px; }
+.pdot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--dot);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+.pdot[aria-pressed="true"] { border-color: var(--ink); }
+.pdot--auto { background: var(--accent); }
+.pdot--auto::after {
+  content: "اف";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  color: #fff;
+}
+.pfield + .pfield { margin-top: 8px; }
+.pfield__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+.pfield__head output { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pbox--more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  list-style: none;
+  cursor: pointer;
+}
+.pbox--more > summary::-webkit-details-marker { display: none; }
+.pbox--more > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.pbox--more[open] > summary::after { transform: rotate(-135deg); }
+.pbox--more[open] > summary { margin-bottom: 6px; }
+.pfoot { display: flex; gap: 6px; padding-top: 2px; }
+.pbtn {
+  flex: 1 1 0;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.pbtn--prim {
+  border-color: var(--reader-accent, var(--accent));
+  background: var(--reader-accent, var(--accent));
+  color: #fff;
+  font-weight: 700;
+}
+@media (max-width: 719px) {
+  .panel { max-height: 84dvh; }
+}
+/* شريط التقدّم والأزرار بتاخد لون الأزرار المختار */
+.reader-bar__progress span { background: var(--reader-accent, var(--accent)); }
+.chapter-head__kicker { color: var(--reader-accent, var(--accent)); }
+.chapter-nav__btn:hover { border-color: var(--reader-accent, var(--accent)); }
+
+/* التنقل أوفلاين: الفصل اللي جنبه مش منزّل */
+.chapter-nav__btn.is-hop small { color: var(--reader-accent, var(--accent)); }
+.chapter-nav__btn.is-hop strong { color: var(--ink-2); }
+.rbar__btn.is-hop { border-color: var(--reader-accent, var(--accent)); }
+.hop {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  line-height: 1.1;
+  color: var(--reader-accent, var(--accent));
+}
+.rbar__off {
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 0.62rem;
+  color: var(--ink-2);
+}
+.offline-note {
+  max-width: var(--reading-width);
+  margin: 0.7rem auto 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  text-align: center;
+}
+.offline-note[hidden] { display: none; }
+
+/* فلتر «المنزّل بس» + نطاق التنزيل */
+.chapter-filter { display: flex; gap: 6px; margin: 0.9rem 0 0.4rem; }
+.chapter-filter .pchip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; }
+.chapter-filter__empty {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.chapter-filter__empty[hidden] { display: none; }
+.dl__range { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 0.7rem 0 0; }
+.dl__range-label { font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
+.dl__chips { display: flex; gap: 4px; }
+.dl__chips .pchip { flex: 0 0 auto; min-width: 44px; min-height: 34px; }
+.dl__custom { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
+.dl__custom input {
+  width: 5.2rem;
+  min-height: 34px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+.dl__stale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.7rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.dl__stale[hidden] { display: none; }
+
+.chapter-list li[hidden] { display: none !important; }
+
+/* تظبيطات المرحلة أ بعد المراجعة البصرية */
+.panel::after { display: none; }
+.pdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.pdot { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+/* السلايدر في العربي: الأصغر يمين والأكبر شمال، والمسارات بتتملي من اليمين */
+.panel input[type="range"] { direction: rtl; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), var(--line) var(--fill, 0%));
+}
+.panel input[type="range"]::-webkit-slider-thumb { background: var(--reader-accent, var(--accent)); }
+.panel input[type="range"]::-moz-range-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), var(--line) var(--fill, 0%));
+}
+.panel input[type="range"]::-moz-range-thumb { background: var(--reader-accent, var(--accent)); }
+/* أزرار اللوحة السفلية ثابتة عشان «تم» و«إعادة للافتراضي» يفضلوا في المتناول */
+.pfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 2px;
+  padding: 6px 0 0;
+  background: var(--paper-2);
+}

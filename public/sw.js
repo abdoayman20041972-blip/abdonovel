@@ -37,17 +37,89 @@ self.addEventListener('activate', function (event) {
   })());
 });
 
-function offlinePage() {
+// أقرب فصل منزّل للرواية دي: بيستخدمه صفحة «مفيش نت» عشان يودّي المستخدم لفصل بيقراه فعلًا
+function nearestStoredChapter(slug, num) {
+  return new Promise(function (resolve) {
+    let settled = false;
+    function done(value) { if (!settled) { settled = true; resolve(value); } }
+    try {
+      const req = indexedDB.open('abdonovel-dl', 1);
+      req.onupgradeneeded = function () {
+        try {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+        } catch (e) {}
+      };
+      req.onerror = function () { done(null); };
+      req.onblocked = function () { done(null); };
+      req.onsuccess = function () {
+        const db = req.result;
+        try {
+          if (!db.objectStoreNames.contains('meta')) { db.close(); done(null); return; }
+          const tx = db.transaction('meta', 'readonly');
+          const all = tx.objectStore('meta').getAll();
+          all.onsuccess = function () {
+            const rows = (all.result || []).filter(function (row) { return row && row.slug === slug; })
+              .map(function (row) { return row.num; })
+              .sort(function (a, b) { return a - b; });
+            try { db.close(); } catch (e) {}
+            let before = null;
+            let after = null;
+            rows.forEach(function (value) {
+              if (value < num && (before === null || value > before)) before = value;
+              if (value > num && (after === null || value < after)) after = value;
+            });
+            done({ total: rows.length, before: before, after: after });
+          };
+          all.onerror = function () { try { db.close(); } catch (e) {} done(null); };
+        } catch (e) { done(null); }
+      };
+    } catch (e) { done(null); }
+  });
+}
+
+function offlineShell(title, paragraph, action) {
+  const link = action
+    ? '<a href="' + action.href + '" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;'
+      + 'padding:0 18px;border-radius:12px;background:#8d4b2c;color:#fff;text-decoration:none;font-weight:700">'
+      + action.label + '</a>'
+    : '';
   return new Response(
     '<!doctype html><html lang="ar-EG" dir="rtl"><head><meta charset="utf-8">'
-    + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>مفيش إنترنت</title></head>'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title></head>'
     + '<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7f1e6;color:#221e19;'
     + 'display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px">'
-    + '<div><h1 style="font-size:1.3rem;margin:0 0 10px">مفيش إنترنت دلوقتي</h1>'
-    + '<p style="color:#5d5446;line-height:1.8;margin:0">الصفحة دي مش متخزّنة على جهازك.<br>'
-    + 'الفصول اللي نزّلتها هتفتح عادي من غير نت.</p></div></body></html>',
+    + '<div><h1 style="font-size:1.3rem;margin:0 0 10px">' + title + '</h1>'
+    + '<p style="color:#5d5446;line-height:1.8;margin:0 0 18px">' + paragraph + '</p>' + link + '</div></body></html>',
     { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
   );
+}
+
+function offlinePage(pathname) {
+  const key = chapterKeyFromPath(pathname || '');
+  if (!key) {
+    return offlineShell('مفيش إنترنت دلوقتي', 'الصفحة دي مش متخزّنة على جهازك.<br>الفصول اللي نزّلتها هتفتح عادي من غير نت.', null);
+  }
+  const parts = key.split('#');
+  const slug = parts[0];
+  const num = Number(parts[1]);
+  return nearestStoredChapter(slug, num).then(function (info) {
+    if (!info || !info.total) {
+      return offlineShell(
+        'الفصل ' + num + ' مش منزّل',
+        'إنت أوفلاين ومفيش فصول منزّلة للرواية دي على الجهاز.',
+        { href: '/novel/' + slug + '/chapters/', label: 'الفصول' }
+      );
+    }
+    const target = info.after !== null ? info.after : info.before;
+    const label = info.after !== null ? 'أقرب فصل منزّل بعده: ' + info.after : 'أقرب فصل منزّل قبله: ' + info.before;
+    return offlineShell(
+      'الفصل ' + num + ' مش منزّل',
+      'إنت أوفلاين. ' + label + '.',
+      { href: '/novel/' + slug + '/' + target + '/', label: 'افتح الفصل ' + target }
+    );
+  });
 }
 
 // الفصل المنزّل: مفتاحه <slug>#<رقم مخزَّن> في IndexedDB
@@ -119,7 +191,7 @@ self.addEventListener('fetch', function (event) {
         if (stored) return stored;
         const cached = await caches.match(req);
         if (cached) return cached;
-        return offlinePage();
+        return await offlinePage(url.pathname);
       }
     })());
     return;

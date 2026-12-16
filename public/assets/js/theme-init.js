@@ -1,11 +1,14 @@
-// بيتنفذ قبل الرسم: بيحدد الوضع (نهاري/ليلي) عشان الصفحة ما ترمشش
+// بيتنفذ قبل الرسم: بيحدد وضع القراءة (أبيض/خشبي/دافئ/داكن) عشان الصفحة ما ترمشش
 (function () {
+  var ALLOWED = ['white', 'wood', 'warm', 'dark'];
+  // قيم النسخة القديمة تتحوّل للجديدة
+  var LEGACY = { light: 'wood', sepia: 'warm' };
   try {
     var stored = localStorage.getItem('abdonovel.theme');
-    var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    var allowed = ['dark', 'light', 'sepia'];
-    document.documentElement.dataset.theme = allowed.indexOf(stored) >= 0 ? stored : system;
+    if (LEGACY[stored]) stored = LEGACY[stored];
+    var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'wood';
+    document.documentElement.dataset.theme = ALLOWED.indexOf(stored) >= 0 ? stored : system;
   } catch (error) {
-    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.theme = 'wood';
   }
 })();
