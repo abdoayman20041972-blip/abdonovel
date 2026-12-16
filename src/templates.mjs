@@ -490,8 +490,8 @@ function statusControl() {
       <h2 class="genres__title">الحالة</h2>
       <div class="chip-row" id="status-filters" role="group" aria-label="فلترة بالحالة">
         <button class="chip" type="button" data-status="" aria-pressed="true">الكل</button>
-        <button class="chip" type="button" data-status="مستمرة" aria-pressed="false">مستمرة</button>
-        <button class="chip" type="button" data-status="منتهية" aria-pressed="false">منتهية</button>
+        <button class="chip" type="button" data-status="مكتمل" aria-pressed="false">مكتمل</button>
+        <button class="chip" type="button" data-status="مستمر" aria-pressed="false">مستمر</button>
       </div>
     </div>`;
 }
@@ -510,7 +510,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   ${novels.length ? `<div class="toolbar">
     ${tagFilters(novels)}
     <div class="toolbar__row">
-      ${sortControl()}
       ${statusControl()}
       <span class="toolbar__count" id="list-count" hidden></span>
     </div>
