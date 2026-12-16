@@ -184,3 +184,14 @@
 | HakIkJin formation | تشكيل هاكيغجين | اسم تشكيل كوري، يُنقل صوتيًا. |
 | Amsadong Pre-historic Settlement Site | موقع أمجادونغ للاستيطان ما قبل التاريخ | |
 | vanguard / shielder / spearmen / swordsmen / ranged attackers / vice commander / detachment | الطليعة / حاملو الدروع / حاملو الرماح / السيافون / المهاجمون البعيدون / نائب القائد / الفرقة المنفصلة | مصطلحات المعركة. |
+
+## 13. مصطلحات الفصل 27
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| dusk teeth | أسنان الغسق | وحش ظل من الزعماء المتوسطين. |
+| mountain orc | أورك الجبل | منشور في 18. |
+| Karma Blade | نصلة الكارما | التقنية اللي بيصنعها تشوي هيوك بنفسه (مش مهارة). |
+| 1-Person Escape Code | رمز هروب فردي | تمييز عن «رمز الهروب» العام للقوات. |
+| Dragon Hunting Weapon – Vine Cannonball | سلاح صيد التنانين – قذيفة الكروم | اسم عنصر. |
+| Dragon Hunting Weapon – Extraordinary Dragon Cannon | سلاح صيد التنانين – مدفع التنين الاستثنائي | اسم عنصر. |
