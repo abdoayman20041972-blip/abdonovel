@@ -9498,6 +9498,24 @@
           "title": "جبل سوميرو (5)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-592.json"
+        },
+        {
+          "number": 187,
+          "title": "قبيلة الأرض (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-187.json"
+        },
+        {
+          "number": 188,
+          "title": "قبيلة الأرض (8)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-188.json"
+        },
+        {
+          "number": 189,
+          "title": "قبيلة الأرض (9)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-189.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
