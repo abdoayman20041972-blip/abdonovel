@@ -813,6 +813,12 @@ function readerPanel({ novel, chapter, label }) {
     <button class="picon" type="button" id="pico-dark" aria-pressed="false" aria-label="الوضع الليلي">${ICONS.moon}</button>
     ${iconBtn(chapter.prev, 'prev')}
   </div>
+  <div class="panel__preview">
+    <div class="pbox--preview">
+      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
+    </div>
+  </div>
   <div class="panel__body">
     <section class="psec">
       <h3 class="psec__t">حجم الخط</h3>
@@ -823,9 +829,6 @@ function readerPanel({ novel, chapter, label }) {
       </div>
       <input class="pvis" type="range" id="size" min="14" max="40" step="1" value="20" aria-label="حجم الخط">
       <output class="pvis" id="size-out" for="size">20</output>
-      <div class="pbox--preview">
-        <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
-      </div>
       <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
         <button class="pchip" type="button" data-font="kufi">كوفي</button>
