@@ -568,7 +568,8 @@
     var rect = prose.getBoundingClientRect();
     var top = rect.top + window.scrollY;
     var travel = Math.max(1, rect.height - window.innerHeight);
-    var percent = Math.round(((window.scrollY - top) / travel) * 100);
+    // قبل ما الصفحة تترسم بالكامل الارتفاع بيبقى صغير — منحسبش نسبة غلط
+    var percent = travel < 200 ? 0 : Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
     if (pillPct) {
@@ -1079,7 +1080,7 @@
     var docH = document.documentElement.scrollHeight;
     var atEnd = window.innerHeight + window.scrollY >= docH - 2;
     // الانتقال التلقائي للفصل اللي بعده: بعد ما يتحرك فعليًا ويقعد شوية، ومش في فصل قصير
-    var longEnough = docH > window.innerHeight + 200;
+    var longEnough = docH > window.innerHeight + 400;
     if (atEnd && longEnough && lastPercent >= 97 && scroller.moved > 60 && scroller.elapsed > 4000) {
       stopScroll();
       writeAuto(true); // يفضل شغال في الفصل الجديد كمان
