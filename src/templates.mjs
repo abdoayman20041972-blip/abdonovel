@@ -371,7 +371,6 @@ function novelCard({ novel, eager = false }) {
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
         <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
-        <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
         <span class="novel-card__meta">${meta.join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
       </a>
       ${favoriteButton({ novel })}

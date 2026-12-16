@@ -5440,3 +5440,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .novel-card__title + .novel-card__excerpt { margin-top: 0; }
 .novel-card__excerpt + .novel-card__meta { margin-top: 0; }
 .novel-card__cover { margin-bottom: 0; }
+
+/* قسم «روايات مشابهة»: مسافة أقل فوقه */
+.block.block--similar { margin-top: 18px; }
