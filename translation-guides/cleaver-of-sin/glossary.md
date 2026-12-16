@@ -348,3 +348,16 @@
 | Chrono Stasis | الجمود الزمني | |
 | Radiation (ability) | الإشعاع | قدرة أزارون. |
 | Threshold I | العتبة الأولى | سنڤايرا سابقة. |
+
+### إضافات دفعة 1324-1325
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Dreamscape Escape | الهروب من عالم الأحلام | مهارة سارنيث. |
+| The Void sees all | العدم يرى كل شيء | عبارة أزارون. |
+| Plasma | البلازما | |
+| Crushing Presence | الحضور الساحق | |
+| Gravity Manipulation | التلاعب بالجاذبية | |
+| Void Encroachment | تعدي العدم | |
+| Truth Inversion | عكس الحقيقة | قدرة سارنيث الثانية. |
+| Void Energy / Element / Wall | طاقة العدم / عنصر العدم / جدار العدم | |
