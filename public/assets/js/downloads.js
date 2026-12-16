@@ -1,4 +1,4 @@
-/* التنزيل للقراءة أوفلاين — المرحلة ب
+/* التنزيل للقراءة أوفلاين — المرحلتين ب وج
    الفصول المنزّلة بتتخزّن في IndexedDB (صفحة HTML كاملة لكل فصل)،
    والـservice worker بيرجّعها لما النت يقطع. أي فشل هنا ما بيكسرش القراءة العادية. */
 (function () {
@@ -106,10 +106,14 @@
     });
   }
 
+  function currentStamp() {
+    return (document.body && document.body.getAttribute('data-stamp')) || '1';
+  }
+
   function download(slug, nums, onProgress) {
     var queue = nums.slice();
     var state = { done: 0, failed: 0, total: nums.length, cancelled: false };
-    var stamp = (document.body && document.body.getAttribute('data-stamp')) || '1';
+    var stamp = currentStamp();
 
     function tick() { if (onProgress) { try { onProgress(state); } catch (e) { /* تجاهل */ } } }
 
@@ -147,6 +151,42 @@
     return Math.max(1, Math.round(bytes / 1024)) + ' كيلو';
   }
 
+  /* ---------- فلتر «المنزّل بس» في صفحة الفصول ---------- */
+
+  var filterMode = 'all';
+
+  function applyFilter() {
+    var wrap = document.getElementById('chapter-filter');
+    if (!wrap) return;
+    wrap.querySelectorAll('button[data-filter]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === filterMode));
+    });
+    document.body.setAttribute('data-chapter-filter', filterMode);
+    var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
+    var visible = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var shown = filterMode === 'all' || rows[i].getAttribute('data-downloaded') === '1';
+      var holder = rows[i].parentElement;
+      if (holder) holder.hidden = !shown;
+      if (shown) visible++;
+    }
+    var empty = document.getElementById('chapter-filter-empty');
+    if (empty) empty.hidden = !(filterMode === 'dl' && visible === 0);
+  }
+
+  function bindFilter() {
+    var wrap = document.getElementById('chapter-filter');
+    if (!wrap) return;
+    wrap.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-filter]');
+      if (!button) return;
+      filterMode = button.getAttribute('data-filter');
+      applyFilter();
+    });
+  }
+
+  /* ---------- بلوك التنزيل ---------- */
+
   function initBlock(root) {
     var slug = root.getAttribute('data-slug') || '';
     var total = parseInt(root.getAttribute('data-total'), 10) || 0;
@@ -156,10 +196,15 @@
     var bar = root.querySelector('[data-dl-bar]');
     var fill = root.querySelector('[data-dl-fill]');
     var quotaEl = root.querySelector('[data-dl-quota]');
+    var staleEl = root.querySelector('[data-dl-stale]');
+    var customInput = root.querySelector('[data-dl-custom]');
+    var countWrap = root.querySelector('#dl-count-chips');
     var job = null;
     var armed = false;
     var armedTimer = 0;
     var haveSet = {};
+    var staleNums = [];
+    var countMode = '50';
 
     function setMeta(text) { if (metaEl) metaEl.textContent = text; }
 
@@ -169,44 +214,78 @@
         .filter(function (n) { return !isNaN(n); });
     }
 
+    function chosenCount() {
+      var custom = customInput ? parseInt(customInput.value, 10) : NaN;
+      if (!isNaN(custom) && custom > 0) return Math.min(total, custom);
+      if (countMode === 'all') return total;
+      return Math.min(total, parseInt(countMode, 10) || total);
+    }
+
     function markRows() {
       var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         var num = parseInt(row.getAttribute('data-id'), 10);
         var badge = row.querySelector('.chapter-row__dl');
-        if (haveSet[num]) {
-          row.setAttribute('data-downloaded', '1');
-          if (!badge) {
-            badge = document.createElement('span');
-            badge.className = 'chapter-row__dl';
-            badge.textContent = 'منزّل';
-            var main = row.querySelector('.chapter-row__main');
-            (main || row).appendChild(badge);
-          }
-        } else if (badge) {
+        var have = !!haveSet[num];
+        row.setAttribute('data-downloaded', have ? '1' : '0');
+        if (have && !badge) {
+          badge = document.createElement('span');
+          badge.className = 'chapter-row__dl';
+          badge.textContent = 'منزّل';
+          var main = row.querySelector('.chapter-row__main');
+          (main || row).appendChild(badge);
+        } else if (!have && badge) {
           badge.parentNode.removeChild(badge);
-          row.removeAttribute('data-downloaded');
         }
       }
+      applyFilter();
+    }
+
+    function paintStale() {
+      if (!staleEl) return;
+      staleEl.textContent = '';
+      if (!staleNums.length) { staleEl.hidden = true; return; }
+      staleEl.hidden = false;
+      var text = document.createElement('span');
+      text.textContent = 'فيه ' + staleNums.length + ' فصل منزّل من نسخة أقدم من النشر الحالي.';
+      staleEl.appendChild(text);
+      var update = document.createElement('button');
+      update.type = 'button';
+      update.className = 'btn btn--ghost btn--sm';
+      update.textContent = 'حدّث المنزّل';
+      update.addEventListener('click', function () {
+        if (job) return;
+        run(staleNums.slice());
+      });
+      staleEl.appendChild(update);
     }
 
     function refresh() {
       return listMeta(slug).then(function (rows) {
         haveSet = {};
+        staleNums = [];
         var bytes = 0;
-        rows.forEach(function (row) { haveSet[row.num] = true; bytes += row.bytes || 0; });
+        var stamp = currentStamp();
+        rows.forEach(function (row) {
+          haveSet[row.num] = true;
+          bytes += row.bytes || 0;
+          if (row.stamp && row.stamp !== stamp) staleNums.push(row.num);
+        });
         var count = rows.length;
-        var pct = total ? Math.round((count / total) * 100) : 0;
+        var percent = total ? Math.round((count / total) * 100) : 0;
         if (!count) setMeta('لسه مفيش فصول منزّلة على الجهاز.');
         else if (count >= total) setMeta('كل الفصول منزّلة — ' + total + ' فصل · ' + fmtSize(bytes) + '.');
-        else setMeta('منزّل ' + count + ' من ' + total + ' فصل (' + pct + '% · ' + fmtSize(bytes) + ').');
+        else setMeta('منزّل ' + count + ' من ' + total + ' فصل (' + percent + '% · ' + fmtSize(bytes) + ').');
         if (clearBtn) clearBtn.hidden = count === 0;
         if (startBtn) {
+          var missing = allNums().filter(function (num) { return !haveSet[num]; }).length;
+          var want = Math.min(chosenCount(), missing);
           startBtn.textContent = !count
-            ? 'تنزيل الفصول (' + total + ')'
-            : (count >= total ? 'إعادة التنزيل' : 'تنزيل الباقي (' + (total - count) + ')');
+            ? 'تنزيل ' + want + ' فصل'
+            : (missing === 0 ? 'إعادة التنزيل' : 'تنزيل ' + want + ' فصل');
         }
+        paintStale();
         markRows();
       }).catch(function () {
         if (startBtn) startBtn.hidden = true;
@@ -215,31 +294,59 @@
       });
     }
 
+    function run(nums) {
+      if (!nums.length) return;
+      startBtn.disabled = true;
+      if (bar) bar.hidden = false;
+      if (fill) fill.style.width = '0%';
+      job = download(slug, nums, function (state) {
+        var finished = state.done + state.failed;
+        var percent = state.total ? Math.round((finished / state.total) * 100) : 0;
+        if (fill) fill.style.width = percent + '%';
+        setMeta('جاري التنزيل… ' + finished + ' من ' + state.total + ' (' + percent + '%)');
+      });
+      job.promise.then(function (state) {
+        job = null;
+        startBtn.disabled = false;
+        if (bar) bar.hidden = true;
+        if (fill) fill.style.width = '0%';
+        return refresh().then(function () {
+          if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
+          else setMeta('تم تنزيل ' + state.done + ' فصل — هيفتحوا من غير نت.');
+        });
+      });
+    }
+
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         if (job) return;
-        var nums = allNums().filter(function (num) { return !haveSet[num]; });
-        if (!nums.length) nums = allNums();
-        if (!nums.length) return;
-        startBtn.disabled = true;
-        if (bar) bar.hidden = false;
-        if (fill) fill.style.width = '0%';
-        job = download(slug, nums, function (state) {
-          var finished = state.done + state.failed;
-          var pct = state.total ? Math.round((finished / state.total) * 100) : 0;
-          if (fill) fill.style.width = pct + '%';
-          setMeta('جاري التنزيل… ' + finished + ' من ' + state.total + ' (' + pct + '%)');
+        var missing = allNums().filter(function (num) { return !haveSet[num]; });
+        if (!missing.length) missing = allNums();
+        // الأقدم المنزّل من نسخة قديمة بيتحدّث الأول، وبعده الفصول الناقصة
+        var queue = staleNums.filter(function (num) { return missing.indexOf(num) < 0; }).concat(missing);
+        run(queue.slice(0, chosenCount()));
+      });
+    }
+
+    if (countWrap) {
+      countWrap.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-dl-count]');
+        if (!button) return;
+        countMode = button.getAttribute('data-dl-count');
+        if (customInput) customInput.value = '';
+        countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === button));
         });
-        job.promise.then(function (state) {
-          job = null;
-          startBtn.disabled = false;
-          if (bar) bar.hidden = true;
-          if (fill) fill.style.width = '0%';
-          return refresh().then(function () {
-            if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
-            else setMeta('تم تنزيل ' + state.done + ' فصل — هيفتحوا من غير نت.');
-          });
+        refresh();
+      });
+    }
+
+    if (customInput) {
+      customInput.addEventListener('input', function () {
+        countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
+          other.setAttribute('aria-pressed', 'false');
         });
+        refresh();
       });
     }
 
@@ -282,6 +389,7 @@
   }
 
   function init() {
+    bindFilter();
     var blocks = document.querySelectorAll('[data-dl-block]');
     for (var i = 0; i < blocks.length; i++) initBlock(blocks[i]);
   }
