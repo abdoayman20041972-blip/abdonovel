@@ -699,15 +699,6 @@ function readerPanel({ prev, next }) {
   </div>
   <div class="panel__body">
     <div class="pbox">
-      <div class="picons">
-        ${pico(next, 'next', ICONS.prev, 'التالي', ' rel="next" id="pico-next"')}
-        <a class="pico" href="/">${ICONS.home}<span>الرئيسية</span></a>
-        <button class="pico" type="button" id="pico-chapters" aria-controls="sheet">${ICONS.list}<span>الفصول</span></button>
-        <button class="pico" type="button" id="pico-dark" aria-pressed="false">${ICONS.moon}<span>داكن</span></button>
-        ${pico(prev, 'prev', ICONS.next, 'السابق', ' rel="prev" id="pico-prev"')}
-      </div>
-    </div>
-    <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
       <div class="psize">
         <button class="pstep" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
@@ -864,7 +855,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
   const navRow = `<div class="rbar__nav">
     ${barNav(next, 'next')}
-    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
+    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span><span class="rbar__pill-pct" id="pill-pct" dir="ltr">0%</span></button>
     ${barNav(prev, 'prev')}
   </div>`;
 
