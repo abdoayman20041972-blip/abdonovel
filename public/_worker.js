@@ -93,6 +93,45 @@ function safeNext(raw) {
   return raw;
 }
 
+/* ---------- حدّ محاولات الدخول ---------- */
+// كلمة السر واحدة للموقع كله، فالتخمين الآلي هو أخطر باب. العدّاد هنا في ذاكرة الـisolate:
+// بيوقف الهجوم من نفس الـIP فورًا، ومش ضمانة مطلقة (Cloudflare ممكن تشغّل أكتر من isolate)
+// بس بيقلل المحاولات من آلاف لـ10 كل 10 دقايق. المفتاح بصمة IP (مش الـIP نفسه).
+const LOGIN_WINDOW_MS = 10 * 60 * 1000;
+const LOGIN_MAX_FAILS = 10;
+const LOGIN_MAX_TRACKED = 2000;
+const loginFails = new Map();
+
+async function attemptKey(request, secret) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${secret}:${ip}`));
+  return toBase64Url(new Uint8Array(digest)).slice(0, 24);
+}
+
+function loginBlocked(key) {
+  const entry = loginFails.get(key);
+  if (!entry) return 0;
+  const now = Date.now();
+  if (entry.until && entry.until > now) return Math.ceil((entry.until - now) / 1000);
+  if (now - entry.first > LOGIN_WINDOW_MS) loginFails.delete(key);
+  return 0;
+}
+
+function noteLoginFail(key) {
+  const now = Date.now();
+  const entry = loginFails.get(key) || { count: 0, first: now, until: 0 };
+  if (now - entry.first > LOGIN_WINDOW_MS) { entry.count = 0; entry.first = now; entry.until = 0; }
+  entry.count += 1;
+  if (entry.count >= LOGIN_MAX_FAILS) entry.until = now + LOGIN_WINDOW_MS;
+  loginFails.set(key, entry);
+  if (loginFails.size > LOGIN_MAX_TRACKED) {
+    for (const [staleKey, stale] of loginFails) {
+      if (now - stale.first > LOGIN_WINDOW_MS) loginFails.delete(staleKey);
+      if (loginFails.size <= LOGIN_MAX_TRACKED) break;
+    }
+  }
+}
+
 /* ---------- الخطوط (بتتقرأ من ملفات الموقع نفسها، ومش متاحة من غير دخول) ---------- */
 
 const fontCache = new Map();
@@ -130,7 +169,7 @@ button:active{transform:translateY(1px)}
 `.trim();
 }
 
-async function loginPage(env, { error = '', next = '/' } = {}) {
+async function loginPage(env, { error = '', next = '/', status = 200, retryAfter = 0 } = {}) {
   const [kufi, latin] = await Promise.all([
     fontDataUri(env, '/assets/fonts/kufi-regular.woff2'),
     fontDataUri(env, '/assets/fonts/latin.woff2'),
@@ -168,10 +207,11 @@ async function loginPage(env, { error = '', next = '/' } = {}) {
 </html>`;
 
   return new Response(html, {
-    status: 200,
+    status,
     headers: withSecurity({
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
+      ...(retryAfter ? { 'retry-after': String(retryAfter) } : {}),
       'content-security-policy': `default-src 'none'; style-src ${hash}; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
     }),
   });
@@ -281,7 +321,19 @@ export default {
         const given = String(form.get('password') || '');
         const next = safeNext(String(form.get('next') || '/'));
 
+        const attemptKeyValue = await attemptKey(request, password);
+        const blockedFor = loginBlocked(attemptKeyValue);
+        if (blockedFor) {
+          return loginPage(env, {
+            error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
+            next,
+            status: 429,
+            retryAfter: blockedFor,
+          });
+        }
+
         if (timingSafeEqual(given, password)) {
+          loginFails.delete(attemptKeyValue);
           const exp = Date.now() + SESSION_SECONDS * 1000;
           const token = `${exp}.${await sign(password, String(exp))}`;
           return new Response(null, {
@@ -293,6 +345,7 @@ export default {
             }),
           });
         }
+        noteLoginFail(attemptKeyValue);
         return loginPage(env, { error: 'كلمة السر غلط. جرّب تاني.', next });
       }
 
