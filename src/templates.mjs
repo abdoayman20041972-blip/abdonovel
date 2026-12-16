@@ -309,9 +309,9 @@ function chapterRow(chapter) {
     </li>`;
 }
 
-// التنزيل للقراءة أوفلاين — الأرقام المخزّنة كلها بتيجي في data-nums عشان التنزيل يبقى للرواية كلها
+// التنزيل للقراءة أوفلاين — الأرقام المعروضة (نفس أرقام الروابط) عشان التنزيل يطابق صفحات الفصول
 function downloadBlock({ novel }) {
-  const nums = novel.chapters.map((chapter) => chapter.number).join(',');
+  const nums = novel.chapters.map((chapter) => chapterDisplay(chapter)).join(',');
   return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}">
     <div class="dl__head">
       <div class="dl__text">

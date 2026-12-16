@@ -108,7 +108,8 @@ self.addEventListener('fetch', function (event) {
     event.respondWith((async function () {
       try {
         const res = await fetch(req);
-        if (res && res.ok) {
+        // صفحات الدخول (بعد تحويل) مش بتتخزّن، عشان مايحصلش إن فصل يفتح على صفحة الدخول أوفلاين
+        if (res && res.ok && !res.redirected) {
           try { const c = await caches.open(PAGES); await c.put(req, res.clone()); } catch (e) {}
         }
         return res;
