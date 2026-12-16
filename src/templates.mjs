@@ -810,7 +810,6 @@ function readerPanel({ novel, chapter, label }) {
     <a class="picon" href="/" aria-label="الرئيسية">${ICONS.home}</a>
     <button class="picon" type="button" id="pico-chapters" aria-label="فهرس الفصول" aria-controls="sheet" aria-expanded="false">${ICONS.list}</button>
     <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
-    <button class="picon" type="button" id="pico-dark" aria-pressed="false" aria-label="الوضع الليلي">${ICONS.moon}</button>
     ${iconBtn(chapter.prev, 'prev')}
   </div>
   <div class="panel__preview">
