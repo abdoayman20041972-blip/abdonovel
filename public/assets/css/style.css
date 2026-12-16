@@ -4880,3 +4880,10 @@ html, body { overflow-x: hidden; }
   font-family: var(--font-ui); font-size: 0.95rem; cursor: pointer;
 }
 .head-menu__list .head-menu__search:hover { background: var(--paper-2); }
+
+/* «تسجيل دخول» في الترويسة: سطر واحد، مش مقطوع بالطول */
+.site-head .account { white-space: nowrap; flex: 0 0 auto; }
+.site-head .account > * { white-space: nowrap; }
+@media (max-width: 420px) {
+  .site-head .account { font-size: 0.72rem; }
+}
