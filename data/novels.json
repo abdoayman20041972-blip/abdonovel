@@ -8334,6 +8334,18 @@
           "title": "حياة (2)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-027.json"
+        },
+        {
+          "number": 581,
+          "title": "اصطياد ضوء الشمس (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-581.json"
+        },
+        {
+          "number": 582,
+          "title": "اصطياد ضوء الشمس (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-582.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
