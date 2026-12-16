@@ -5443,3 +5443,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* قسم «روايات مشابهة»: مسافة أقل فوقه */
 .block.block--similar { margin-top: 18px; }
+
+/* كارد المكتبة: أقل مسافة ممكنة بين اسم الرواية وسطر التفصيل */
+.novel-card__title + .novel-card__meta { margin-top: -0.15rem; }
