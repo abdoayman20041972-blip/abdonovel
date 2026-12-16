@@ -466,8 +466,8 @@ input[type=password]:focus-visible{outline:2px solid var(--accent);outline-offse
 button{width:100%;min-height:48px;margin-top:.9rem;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 button:active{transform:translateY(1px)}
 .hint{margin:1.15rem 0 0;color:var(--ink-3);font-size:.76rem;line-height:1.7}
-.wm{position:fixed;inset:0;pointer-events:none;z-index:0;background:url("${logo}") center/86% no-repeat;opacity:.12}
-@media (prefers-color-scheme:dark){.wm{opacity:.18}}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;background:url("${logo}") center/60% no-repeat;opacity:.2}
+@media (prefers-color-scheme:dark){.wm{opacity:.26}}
 .card{position:relative;z-index:1}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
 .gbtn:active{transform:translateY(1px)}
