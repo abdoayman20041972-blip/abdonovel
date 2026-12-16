@@ -4863,3 +4863,20 @@ html, body { overflow-x: hidden; }
 /* ليبل السويتش في سطر واحد */
 .ptog { flex-wrap: nowrap; }
 .ptog > span:last-child { white-space: nowrap; font-size: 0.85rem; min-width: 0; }
+
+/* شرائح اللوحة: شبكة 3 أعمدة ثابتة (في قاعدة أحدث بتعمل display:flex) */
+.panel .pchips {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.panel .pchips > .pchip { width: 100%; flex: none; }
+
+/* الشريط السفلي 4 عناصر + زر البحث في قايمة التلات خطوط */
+.bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.head-menu__list .head-menu__search {
+  padding: 10px 12px; border: 0; border-radius: 10px; text-align: start;
+  background: transparent; color: var(--ink);
+  font-family: var(--font-ui); font-size: 0.95rem; cursor: pointer;
+}
+.head-menu__list .head-menu__search:hover { background: var(--paper-2); }
