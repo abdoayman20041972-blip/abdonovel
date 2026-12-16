@@ -3179,3 +3179,38 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
   border-color: var(--line);
 }
 .pmodes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* ===== دورة 7 (الأخيرة) ===== */
+/* هوامش أوسع شوية كافتراضي على الموبايل */
+.prose { padding-inline: clamp(1.25rem, 6vw, 1.85rem); }
+.prose[data-pad="tight"] { padding-inline: clamp(0.8rem, 3vw, 1.1rem); }
+.prose[data-pad="wide"] { padding-inline: clamp(1.7rem, 8vw, 2.8rem); }
+/* «التالي» المعطّل: حالة مقصودة وواضحة مش عطل */
+.rbar__btn.is-disabled {
+  opacity: 0.45;
+  border-style: dashed;
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.rbar__btn.is-disabled .rbar__btn-label { color: var(--ink-3); }
+/* مسار التقدم الفاضي يبان على الموبايل كمان */
+.reader-bar__progress { height: 4px; background: color-mix(in srgb, var(--ink) 24%, transparent); }
+/* المعاينة: نقطة لون الأزرار بدل زرين ممكن يتلخبطوا مع تنقل حقيقي */
+.ppreview-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+.ppreview-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--reader-accent, var(--accent));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+/* آخر إعداد ما يختفيش ورا الفوتر */
+.panel__body { padding-bottom: 96px; }
