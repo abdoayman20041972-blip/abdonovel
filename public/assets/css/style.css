@@ -5538,3 +5538,20 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .filter-group { display: grid; gap: 0.35rem; margin-bottom: 0.7rem; }
 .filter-group .genres__title { margin: 0; }
 .toolbar__row { display: grid; gap: 0.6rem; }
+
+/* وردمارك Fox|Novel: فاصل رفيع بين الكلمتين */
+.wm-sep {
+  display: inline-block;
+  width: 2px;
+  height: 0.86em;
+  margin: 0 0.14em;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f28c28 0%, #4a72c4 100%);
+  -webkit-text-fill-color: initial;
+}
+
+/* التطبيق المثبّت: قفل السحب-للتحديث (في المتصفح العادي السكرول حر زي ما هو) */
+@media (display-mode: standalone) {
+  html, body { overscroll-behavior-y: contain; }
+}

@@ -65,7 +65,7 @@ function searchOverlay(siteName) {
   const drawer = `<div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="قايمة الموقع" hidden>
   <div class="drawer__top">
-    <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">${esc(siteName || 'FoxNovel')}</span></span>
+    <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">Fox${WM_SEP}Novel</span></span>
     <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة">${ICONS.close}</button>
   </div>
   <div class="drawer__user">
@@ -162,6 +162,8 @@ ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).j
 `;
 }
 
+const WM_SEP = '<i class="wm-sep" aria-hidden="true"></i>';
+
 function themeButton() {
   return `<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="الوضع الليلي">
   <span class="theme-toggle__moon">${ICONS.moon}</span>
@@ -174,7 +176,7 @@ function siteHead({ site, active, burger = false, headSearch = false }) {
   return `<header class="site-head">
   <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
   <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
-  <a class="brand__name-link" href="/"><span class="brand__name">${esc(site)}</span></a>
+  <a class="brand__name-link" href="/"><span class="brand__name">Fox${WM_SEP}Novel</span></a>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
     ${themeButton()}
@@ -1074,7 +1076,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
-      <span class="rhead__brandname">FoxNovel</span>
+      <span class="rhead__brandname">Fox${WM_SEP}Novel</span>
     </a>
     <button class="rhead__menubtn" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
     <div class="rhead__theme">${themeButton()}</div>
