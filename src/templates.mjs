@@ -470,7 +470,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
-  const main = `${siteHead({ site, active: 'library' })}
+  const main = `${siteHead({ site, active: 'library', burger: true })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>

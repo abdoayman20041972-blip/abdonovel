@@ -4852,3 +4852,14 @@ html, body { overflow-x: hidden; }
 /* شبكة الشرائح: 3 أعمدة لكل الصفوف */
 .pchips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .pchips > * { width: 100%; }
+
+/* اللوجو في ترويسة القارئ: ظاهر بمقاس أكبر من غير قص */
+.rhead .rhead__brand { overflow: visible; }
+.rhead .rhead__mark {
+  width: 60px; height: 60px; min-width: 60px; min-height: 60px;
+  display: block; flex: 0 0 auto; object-fit: contain; overflow: visible;
+}
+
+/* ليبل السويتش في سطر واحد */
+.ptog { flex-wrap: nowrap; }
+.ptog > span:last-child { white-space: nowrap; font-size: 0.85rem; min-width: 0; }
