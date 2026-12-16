@@ -7,7 +7,9 @@
     var stored = localStorage.getItem('abdonovel.theme');
     if (LEGACY[stored]) stored = LEGACY[stored];
     var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'wood';
+    // «النظام» = نتبع إعداد الجهاز، وأي قيمة مش معروفة بترجع للنظام كمان
     document.documentElement.dataset.theme = ALLOWED.indexOf(stored) >= 0 ? stored : system;
+    document.documentElement.dataset.themeChoice = stored === 'system' ? 'system' : (ALLOWED.indexOf(stored) >= 0 ? stored : 'system');
   } catch (error) {
     document.documentElement.dataset.theme = 'wood';
   }

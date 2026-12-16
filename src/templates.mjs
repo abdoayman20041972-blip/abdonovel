@@ -741,6 +741,7 @@ function readerPanel({ prev, next }) {
         <button class="pmode" type="button" data-theme="wood" aria-pressed="false"><span class="psw psw--wood" aria-hidden="true"></span><span>خشبي</span></button>
         <button class="pmode" type="button" data-theme="warm" aria-pressed="false"><span class="psw psw--warm" aria-hidden="true"></span><span>دافئ</span></button>
         <button class="pmode" type="button" data-theme="dark" aria-pressed="false"><span class="psw psw--dark" aria-hidden="true"></span><span>داكن</span></button>
+        <button class="pmode" type="button" data-theme="system" aria-pressed="false"><span class="psw psw--system" aria-hidden="true"></span><span>النظام</span></button>
       </div>
     </div>
     <details class="pbox pbox--more pbox--colors-more">
