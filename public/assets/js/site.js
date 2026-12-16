@@ -443,3 +443,103 @@
   }
 
 })();
+
+/* المفضلة — محفوظة على الجهاز (localStorage)، بتشتغل أوفلاين */
+(function () {
+  'use strict';
+
+  var KEY = 'abdonovel.fav';
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (error) { return []; }
+  }
+
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function slugOf(href) {
+    return String(href || '').replace(/^\/novel\//, '').replace(/\/$/, '');
+  }
+
+  function paint() {
+    var list = read();
+    var nodes = document.querySelectorAll('[data-fav]');
+    for (var i = 0; i < nodes.length; i++) {
+      var button = nodes[i];
+      var on = list.indexOf(button.getAttribute('data-fav')) >= 0;
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      button.classList.toggle('is-on', on);
+      var text = button.querySelector('.fav-btn__text');
+      if (text) text.textContent = on ? 'محفوظة' : 'حفظ';
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-fav]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var slug = button.getAttribute('data-fav');
+    var list = read();
+    var at = list.indexOf(slug);
+    if (at >= 0) list.splice(at, 1); else list.push(slug);
+    write(list);
+    paint();
+    if (document.body.classList.contains('page-favorites')) render();
+  }, true);
+
+  function index() {
+    var node = document.getElementById('search-index');
+    if (!node) return [];
+    try { return JSON.parse(node.textContent) || []; } catch (error) { return []; }
+  }
+
+  function thumb(path) {
+    return path ? String(path).replace('/covers/', '/covers/thumbs/') : '';
+  }
+
+  function esc(text) {
+    return String(text || '').replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function card(row) {
+    var slug = slugOf(row.h);
+    var cover = thumb(row.v);
+    return `<li class="novel-grid__item">
+      <a class="novel-card" href="${esc(row.h)}">
+        <span class="novel-card__cover">${cover ? `<img class="fav-cover" src="${esc(cover)}" alt="" loading="lazy">` : ''}</span>
+        <span class="novel-card__title" title="${esc(row.t)}">${esc(row.t)}</span>
+        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span></span>
+      </a>
+      <button class="fav-btn is-on" type="button" data-fav="${esc(slug)}" aria-pressed="true" aria-label="شيل من المفضلة">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>
+        <span class="fav-btn__text">محفوظة</span>
+      </button>
+    </li>`;
+  }
+
+  function render() {
+    var grid = document.getElementById('fav-list');
+    if (!grid) return;
+    var list = read();
+    var rows = index().filter(function (row) { return list.indexOf(slugOf(row.h)) >= 0; });
+    rows.sort(function (a, b) { return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h)); });
+    grid.innerHTML = rows.map(card).join('');
+    var empty = document.getElementById('fav-empty');
+    if (empty) empty.hidden = rows.length > 0;
+    paint();
+  }
+
+  function start() {
+    paint();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.addEventListener('storage', function (event) { if (event.key === KEY) start(); });
+})();

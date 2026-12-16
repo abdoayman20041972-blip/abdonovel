@@ -28,6 +28,8 @@ const ICONS = {
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
   updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
   caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
+  bookmarkFill: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>',
   scroll: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>',
   eraser: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 6-6 7 7-3 3H8z"/><path d="M13 6l5 5"/><path d="M4 21h16"/></svg>',
@@ -44,6 +46,7 @@ function searchIndex(novels) {
     g: (novel.tags || []).join(' '),
     c: novel.chapters.length,
     k: novel.coverTheme ? `cover--${novel.coverTheme}` : '',
+    v: novel.cover || '',
   }));
   return `<script type="application/json" id="search-index">${JSON.stringify(rows).replace(/</g, '\\u003c')}</script>`;
 }
@@ -129,6 +132,7 @@ function bottomNav({ active }) {
   };
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
   ${item('/', 'الروايات', ICONS.home, 'library')}
+  ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
   ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
   ${item('', 'بحث', ICONS.search, 'search', true)}
 </nav>`;
@@ -275,6 +279,11 @@ function cardExcerpt(novel) {
     .trim();
 }
 
+// زر الحفظ في المفضلة — بيشتغل محليًا على الجهاز (localStorage)، مفيش حسابات
+function favoriteButton({ novel }) {
+  return `<button class="fav-btn" type="button" data-fav="${esc(novel.slug)}" aria-pressed="false" aria-label="حفظ «${esc(novel.title)}» في المفضلة" title="حفظ في المفضلة">${ICONS.bookmark}<span class="fav-btn__text">حفظ</span></button>`;
+}
+
 function novelCard({ novel }) {
   const meta = [chapterCount(novel.chapters.length)];
   if (novel.status) meta.push(novel.status);
@@ -286,6 +295,7 @@ function novelCard({ novel }) {
         <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
         <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
       </a>
+      ${favoriteButton({ novel })}
     </li>`;
 }
 
@@ -527,6 +537,7 @@ export function novelPage({ site, novels, novel, stamp }) {
         ${first ? `<a class="btn btn--primary" id="start-read" href="${first.href}">ابدأ القراءة</a>` : ''}
         <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>أكمل</a>
         <button class="btn btn--share" type="button" data-share aria-label="مشاركة الرواية">${ICONS.share}<span data-share-label>مشاركة</span></button>
+        ${favoriteButton({ novel })}
       </div>
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} — <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
@@ -584,6 +595,27 @@ ${bottomNav({ active: '' })}`;
 function sortButton({ compact = false } = {}) {
   const cls = compact ? 'sort-btn sheet__sort' : 'sort-btn btn btn--ghost btn--sm';
   return `<button class="${cls}" type="button" data-chapter-sort data-order="asc" aria-label="ترتيب الفصول: الأقدم أولًا"><span class="sort-btn__icon" aria-hidden="true">${ICONS.sort}</span><span class="sort-btn__label">الأقدم أولًا</span></button>`;
+}
+
+// صفحة المفضلة: هيكل ثابت، والكروت بتترسم على الجهاز من localStorage
+export function favoritesPage({ site, novels, stamp }) {
+  const main = `${siteHead({ site, active: 'favorites' })}
+<main class="wrap">
+  <header class="page-head">
+    <h1>المفضلة</h1>
+    <p class="page-head__sub">الروايات اللي حفظتها على الجهاز ده.</p>
+  </header>
+  <ul class="novel-grid" id="fav-list"></ul>
+  <p class="fav-empty" id="fav-empty" hidden>لسه مفيش روايات في المفضلة. دوس أيقونة الحفظ على أي رواية، وهتلاقيها هنا حتى من غير نت.</p>
+</main>
+${siteFoot({ site })}
+${bottomNav({ active: 'favorites' })}`;
+
+  return shell({
+    title: `المفضلة — ${site}`,
+    description: 'الروايات المحفوظة على جهازك.',
+    bodyClass: 'page-favorites', main, scripts: ['site.js'], stamp, novels,
+  });
 }
 
 export function chaptersPage({ site, novels, novel, stamp }) {

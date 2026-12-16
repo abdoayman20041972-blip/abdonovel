@@ -10,6 +10,7 @@ const SHELL_URLS = [
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
   '/assets/js/theme-init.js',
+  '/favorites/',
 ];
 
 self.addEventListener('install', function (event) {

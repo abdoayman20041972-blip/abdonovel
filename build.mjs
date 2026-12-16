@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -180,6 +180,7 @@ async function main() {
 
   written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
   written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
+  written.push(await writePage('favorites/index.html', favoritesPage({ ...model, stamp })));
   written.push(await writePage('404.html', notFoundPage({ ...model, stamp })));
 
   for (const novel of novels) {
