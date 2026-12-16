@@ -143,3 +143,14 @@
 | colorless (無色) | بلا لون (無色) | لون الحياة = اللون السابع |
 | Yu Step Method (禹步法) | طريقة خط يو (禹步法) | |
 | Mount Tai (泰山) | جبل تاي (泰山) | |
+
+## إضافات الفصل 35
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Stepping in the Void (踏虛) | الخطو في الفراغ (踏虛) | |
+| Dragon Vein Qi Method | طريقة تشي عرق التنين | |
+| Spiritual Energy of Heaven and Earth | الطاقة الروحية للسماء والأرض | |
+| divine consciousness | الوعي الإلهي | |
+| Jeon Myeong-hoon / Oh Hyun-seok / Kang Min-hee / Oh Hye-seo / Kim Yeon | جيون ميونغ-هون / أو هيون-سوك / كانغ مين-هي / أو هاي-سو / كيم يون | زملاء الشركة الخمسة |
+| Deputy Manager Seo | نائب المدير سيو | لقب الراوي في الشركة (منشور) |
