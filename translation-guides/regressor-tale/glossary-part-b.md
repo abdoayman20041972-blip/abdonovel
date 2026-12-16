@@ -162,3 +162,40 @@
 - **الهانجا في أسماء الفنون بتتساب بين قوسين** في أول ذكر، وبعدها الاسم العربي فقط.
 - **ملاحظات المترجم الإنجليزي** في آخر الفصل أو في وسطه بتتشال (مش نص الرواية)، والواقعة بتتسجل في `review-log.md`.
 - **الفقرات واحد لواحد** مع الأصل بعد شيل زوائد السايت (سطر الـDiscord، سطر العنوان، سطر المحررين، علامة الموقع المائية).
+
+## 7. إضافات الفصول 310–313
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Chaos Realm (亂界) / Stable Realm (安界) | عالم الفوضى (亂界) / العالم المستقر (安界) | تقسيم العالم البارد المشرق |
+| Dead Earth Domain (死土域) | نطاق الأرض الميتة (死土域) | |
+| Hyeon Gwi / Hyeon Eum | هيون غوي / هيون إيم | هيون إيم سيد الطائفة |
+| Four Symbols Nascent Soul | الروح الوليدة للرموز الأربعة | أسلوب طائفة السمكة |
+| Flood Dragon | تنين طوفاني | |
+| Human Offering Altar / Sea Offering Altar | مذبح القرابين البشرية / مذبح قرابين البحر | |
+| Dao Departure Layer / Care Layer / Water Flow Layer / Xiezhi Worship Layer | طبقة مغادرة الداو / طبقة الرعاية / طبقة تدفق الماء / طبقة عبادة الشيه جي | طبقات عالم التنين السامي |
+| Fire Corpse (火尸) | جثة نار (火尸) | |
+| Turbid Devil Liquid | سائل الشيطان العكر | |
+| Calamity Flame (災炎) | لهب الكارثة (災炎) | |
+| Sea Orchid Fruit | ثمرة الأوركيد البحرية | |
+| White Orchid Blessing Incantation | تعويذة بركة الأوركيد البيضاء | |
+| Clear Scale Armor | درع الحراشف الصافية | |
+| Ritual Worship Scripture of Wealth Virtue | كتاب طقوس عبادة فضيلة الثروة | |
+| Blessing of Wealth / Five Blessings | بركة الثروة / البركات الخمس | |
+| Mysterious Bizarre Gu | غو العجيب الغريب | |
+| Interdimensional Void / Nether Crossing River | الفراغ بين الأبعاد / نهر عبور العالم السفلي | |
+| Ghostly Yin Transformation Immortal Root | الجذر الخالد لتحول الين الشبحي | |
+| Tall Tree Race (丈木族) / Paired Wings Race (比翼族) / Fighting Ghost Race (鬪鬼族) / Rotting Owl Race (腐鵂族) / Fungal Bone Race (菌骸族) | عرق الشجرة الطويلة / عرق الجناحين المقترنين / عرق الأشباح المقاتلة / عرق البومة العفنة / عرق العظم الفطري | الأعراق الستة الكبرى في قبيلة السماء |
+| Leaf Race / Spirit Scale Race / Cold Spirit Race | عرق الورق / عرق الحراشف الروحية / عرق الروح الباردة | |
+| Blood Shark Race | عرق القرش الدموي | |
+| Two Heads / Two Difficulties / Two Evils | الرأسان / الصعوبتان / الشرّان | تقسيم أعراق قبيلة السماء |
+| Asura Race (修羅族) | عرق الأسورا (修羅族) | لقب عرق الأشباح المقاتلة + البشر |
+| Gyo Yeom / Nok Ju / Baek Wi-ik / Nok Gab | غيو يوم / نوك جو / بايك وي-إيك / نوك غاب | |
+| Black Night (暗夜) / New Moon (朔月) | الليلة السوداء (暗夜) / القمر الجديد (朔月) | |
+| Immortal Arts (仙術) | الفنون الخالدة (仙術) | |
+| Heterodox Axis Foundation | أساس المحور غير الأرثوذكسي | مقابل أساس المحور الأرثوذكسي |
+| recognising sin Taenghwa (識罪幀畫圖) | لوحة تاينغهوا لتقدير الذنب (識罪幀畫圖) | |
+| Quasi-Immortal / Great Net Divine Immortal | شبه خالد / خالد إلهي عظيم الشبكة | |
+| Yang Su-jin | يانغ سو-جين | |
+| Hong Su-ryeong | هونغ سو-رييونغ | |
+| Seo Ran | سيو ران | |
