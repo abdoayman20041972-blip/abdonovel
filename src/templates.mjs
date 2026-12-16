@@ -972,7 +972,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
       <span class="rhead__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19 12l-7 9.4L5 12z"/><path d="M8.4 19.8h7.2" stroke-linecap="round" opacity=".65"/></svg></span>
-      <span class="rhead__brandname">Abdo Novel</span>
+      <span class="rhead__brandname">FoxNov</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
     <div class="rhead__menu" id="rhead-menu" hidden>
