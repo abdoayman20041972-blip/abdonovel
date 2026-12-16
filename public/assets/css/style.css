@@ -4962,3 +4962,21 @@ html, body { overflow-x: hidden; }
   writing-mode: horizontal-tb !important;
 }
 .site-head .account { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ترويسة: الاسم يبعد عن الثعلب ويقرب من الأفاتار، خط أنضف، وكل العناصر على خط واحد */
+.site-head { align-items: center; }
+.site-head .brand__name-link {
+  margin-inline-start: auto;
+  margin-inline-end: 6px;
+  text-align: start;
+}
+.site-head .brand__name {
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 44px;
+  color: var(--accent);
+}
+.site-head .head-menu, .site-head .theme-toggle, .site-head .account,
+.site-head .brand__logo-link { height: 44px; line-height: 44px; }
