@@ -3688,29 +3688,32 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mitem:hover { background: var(--paper-2); }
 .rhead__novel {
   display: block;
-  margin-block: 6px 0;
+  /* اسم الرواية هو العنوان الأكبر في البلوك، وبعده مسافة واضحة عن اللوجو */
+  margin-block: 12px 0;
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--accent);
   text-align: start;
   text-decoration: none;
 }
 .rhead__title {
-  margin-block: 1px 0;
+  /* سطر الفصل تابع لاسم الرواية: أصغر منه بدرجة، وبعده مسافة باينة */
+  margin-block: 8px 0;
   font-family: var(--font-ui);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--ink);
   text-align: start;
 }
 .rhead__label {
+  /* رقم الفصل وعنوانه بنفس الحجم ونفس الوزن — التمييز باللون بس */
   margin-inline-end: 6px;
   color: var(--ink-3);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: inherit;
+  font-weight: inherit;
 }
 .rhead__meta {
   display: flex;
@@ -3719,7 +3722,7 @@ body.resume-pill-open .to-top { display: none; }
   gap: 6px;
   margin-block: 2px 0;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -3730,9 +3733,10 @@ body.resume-pill-open .to-top { display: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   max-width: var(--reading-width);
-  margin: 10px auto;
+  /* مسافة واضحة بين سطر عدد الكلمات وصف الأزرار (المرجع: 20px) */
+  margin: 20px auto 12px;
 }
 .rhead__btn {
   display: inline-flex;
@@ -3742,11 +3746,12 @@ body.resume-pill-open .to-top { display: none; }
   min-height: 44px;
   padding: 0;
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  /* مستطيل بحواف مدورة قليلة زي المرجع، مش دائرة */
+  border-radius: 6px;
   background: var(--accent);
   color: #fff;
   font-family: var(--font-ui);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
@@ -3758,15 +3763,15 @@ body.resume-pill-open .to-top { display: none; }
 }
 .rhead__btn--all {
   flex: 0 0 auto;
-  width: 150px;
+  width: 170px;
   padding: 0 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 @media (min-width: 720px) {
   .rhead__btn--all { width: 200px; }
 }
-.rhead__btn--arw { flex: 0 0 44px; width: 44px; }
+.rhead__btn--arw { flex: 0 0 48px; width: 48px; }
 .rhead__btn--arw svg { display: block; }
 .rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .rhead__btn.is-off {
