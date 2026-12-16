@@ -266,6 +266,35 @@
         });
       });
       foot.appendChild(report);
+
+      // تعليقي أنا: زرار حذف بتأكيد (ضغطة تانية)
+      if (item.mine) {
+        var del = make('button', 'clink clink--danger', 'حذف');
+        del.type = 'button';
+        var armed = false;
+        del.addEventListener('click', function () {
+          if (!armed) {
+            armed = true;
+            del.textContent = 'متأكد؟ احذف';
+            window.setTimeout(function () {
+              if (!del.isConnected) return;
+              armed = false;
+              del.textContent = 'حذف';
+            }, 4000);
+            return;
+          }
+          del.disabled = true;
+          api(API, { method: 'DELETE', body: { id: item.id } }).then(function (result) {
+            if (result.ok) { load(); return; }
+            del.disabled = false;
+            del.textContent = 'حذف';
+            armed = false;
+            setHint(result.message || 'الحذف فشل.', 'error');
+          });
+        });
+        foot.appendChild(del);
+      }
+
       li.appendChild(foot);
       return li;
     }

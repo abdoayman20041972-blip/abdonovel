@@ -480,7 +480,7 @@
       tapStart = { x: event.clientX, y: event.clientY };
     });
     readerMain.addEventListener('click', function (event) {
-      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note')) return;
+      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note, #comments, [data-comments], .comments, .cform, .sw-update')) return;
       var start = tapStart;
       tapStart = null;
       var selection = window.getSelection();

@@ -5507,3 +5507,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .cform__asname[hidden] { display: none; }
 .cform__asname b { color: var(--ink); font-weight: 700; }
 .cform__nameedit { border: 0; background: transparent; color: var(--accent); font-family: var(--font-ui); font-size: 0.84rem; cursor: pointer; padding: 0 4px; text-decoration: underline; }
+
+/* توست التحديث ما ياخدش أي ضغطة */
+.sw-update { pointer-events: none; }
+
+/* حذف التعليق: أحمر */
+.clink--danger { color: #b3261e; }
+.clink--danger:hover { color: #8f1e18; }
