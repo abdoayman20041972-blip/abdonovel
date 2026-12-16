@@ -189,6 +189,16 @@ function coverSrc(cover, small) {
   return small ? cover.replace(/^\/covers\//, '/covers/thumbs/') : cover;
 }
 
+// <picture>: AVIF ثم WebP ثم JPG — المتصفح بينزل صيغة واحدة بس، والأقدم بياخد JPG
+function coverPicture({ src, loading }) {
+  const avif = src.replace(/\.jpe?g$/i, '.avif');
+  const webp = src.replace(/\.jpe?g$/i, '.webp');
+  const sources = /\.jpe?g$/i.test(src)
+    ? `<source type="image/avif" srcset="${esc(avif)}"><source type="image/webp" srcset="${esc(webp)}">`
+    : '';
+  return `<picture>${sources}<img class="cover__img" src="${esc(src)}" alt="" width="212" height="318" ${loading}></picture>`;
+}
+
 function coverMarkup({ novel, thumb = false, card = false, mini = false, eager = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
   const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
@@ -198,7 +208,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
     ? 'loading="eager" fetchpriority="high" decoding="async"'
     : 'loading="lazy" decoding="async"';
   const image = novel.cover
-    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" ${loading}>`
+    ? coverPicture({ src: coverSrc(novel.cover, small), loading })
     : '';
   const imageClass = novel.cover ? ' cover--image' : '';
   if (card) {
@@ -440,7 +450,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
-    ${novels.map((novel, index) => novelCard({ novel, eager: index < 3 })).join('\n    ')}
+    ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>لا توجد روايات هنا بعد.</p></div>';
   const count = novels.length
