@@ -28,6 +28,9 @@ const ICONS = {
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
   updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
   caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>',
+  scroll: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>',
+  eraser: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 6-6 7 7-3 3H8z"/><path d="M13 6l5 5"/><path d="M4 21h16"/></svg>',
   sort: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6M8 6 5 9M8 6l3 3"/><path d="M16 4v14M16 18l-3-3M16 18l3-3"/></svg>',
 };
 
@@ -637,11 +640,9 @@ const PHOENIX_COLORS = [
 // كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
 function colorDots({ id, attr, label, pressed }) {
   const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
-  const auto = `<button class="pdot pdot--auto" type="button" ${attr}="auto" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}"></button>`;
   return `<div class="pbox">
     <div class="pbox__t">${label}</div>
     <div class="pdots" id="${id}" role="group" aria-label="${label}">
-      ${auto}
       ${dots.join('\n      ')}
     </div>
   </div>`;
@@ -754,10 +755,28 @@ function readerPanel({ prev, next }) {
         </div>
       </div>
     </details>
-    <div class="pfoot">
-      <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
-      <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
+    <div class="pbox">
+      <div class="pbox__t">أدوات</div>
+      <div class="picons">
+        <button class="pico" type="button" id="copy-text">${ICONS.copy}<span>نسخ النص</span></button>
+        <button class="pico" type="button" id="auto-scroll" aria-pressed="false">${ICONS.scroll}<span>تمرير تلقائي</span></button>
+        <button class="pico" type="button" id="hl-clear">${ICONS.eraser}<span>امسح التمييز</span></button>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>سرعة التمرير</span><output id="scroll-out" for="scroll-speed">1.0</output></div>
+        <input type="range" id="scroll-speed" min="0.3" max="3" step="0.1" value="1" aria-label="سرعة التمرير التلقائي">
+      </div>
     </div>
+    <div class="pbox">
+      <div class="pbox__t">لون التمييز — اختار لون وبعدين علّم على أي كلام</div>
+      <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
+        ${PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+  <div class="pfoot">
+    <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
+    <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
   </div>
 </aside>`;
 }

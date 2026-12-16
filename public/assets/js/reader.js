@@ -13,7 +13,7 @@
   var DEFAULTS = {
     size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
     font: 'naskh', width: 'normal', align: 'start', progress: 'pct', auto: 'off',
-    btn: 'auto', text: 'auto'
+    btn: '', text: ''
   };
 
   var root = document.documentElement;
@@ -63,8 +63,8 @@
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
     var merged = Object.assign({}, DEFAULTS, saved);
     // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
-    if (['default', 'gold', 'green', 'blue'].indexOf(merged.btn) >= 0) merged.btn = 'auto';
-    if (['default', 'gold', 'green', 'blue'].indexOf(merged.text) >= 0) merged.text = 'auto';
+    if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
+    if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
     if (!(Number(merged.indent) >= 0)) merged.indent = DEFAULTS.indent;
     return merged;
   }
@@ -96,9 +96,9 @@
     root.style.setProperty('--reading-indent', String(next.indent) + 'em');
     root.style.setProperty('--reading-brightness', String(next.bright));
     // لون الأزرار: «افتراضي» = لون الموقع، وغيره من ألوان فونيكس الـ12
-    root.style.setProperty('--reader-accent', next.btn === 'auto' ? 'var(--accent)' : next.btn);
+    root.style.setProperty('--reader-accent', next.btn ? next.btn : 'var(--accent)');
     // لون النص: نفس الـ12 لون، وسطوع النص بيدخل في الخلط مع الورق
-    var textBase = next.text === 'auto' ? 'var(--ink)' : next.text;
+    var textBase = next.text ? next.text : 'var(--ink)';
     root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
 
     prose.dataset.width = next.width;
@@ -559,6 +559,228 @@
   window.addEventListener('online', function () { applyOfflineNav(); markOfflineChip(); });
   window.addEventListener('offline', function () { applyOfflineNav(); markOfflineChip(); });
   loadDownloaded();
+
+
+  /* ---------- المرحلة ج: نسخ النص، التمييز، التمرير التلقائي ---------- */
+
+  var HL_KEY = 'abdonovel.highlights';
+  var SPEED_KEY = 'abdonovel.scrollspeed';
+  var hlColor = -1;
+  var lastSelection = null;
+  var scroller = { on: false, raf: 0, speed: 1 };
+
+  function toast(text) {
+    var el = document.getElementById('reader-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'reader-toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('is-on');
+    window.clearTimeout(el._timer);
+    el._timer = window.setTimeout(function () { el.classList.remove('is-on'); }, 1900);
+  }
+
+  function proseNodes() {
+    var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('.chapter-head, .statpanel, .scene-break')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function offsetsOf(range) {
+    var nodes = proseNodes();
+    var pos = 0;
+    var start = -1;
+    var end = -1;
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var len = node.nodeValue.length;
+      if (node === range.startContainer) start = pos + range.startOffset;
+      if (node === range.endContainer) end = pos + range.endOffset;
+      pos += len;
+    }
+    if (start < 0 || end < 0 || end <= start) return null;
+    return { start: start, end: end };
+  }
+
+  function wrapRange(start, end, colorIndex) {
+    var nodes = proseNodes();
+    var pos = 0;
+    var tasks = [];
+    nodes.forEach(function (node) {
+      var len = node.nodeValue.length;
+      var from = Math.max(0, start - pos);
+      var to = Math.min(len, end - pos);
+      if (to > from) tasks.push({ node: node, from: from, to: to });
+      pos += len;
+    });
+    tasks.forEach(function (task) {
+      var node = task.node;
+      if (task.to < node.nodeValue.length) node.splitText(task.to);
+      var target = task.from > 0 ? node.splitText(task.from) : node;
+      var mark = document.createElement('mark');
+      mark.className = 'hl hl--c' + colorIndex;
+      target.parentNode.insertBefore(mark, target);
+      mark.appendChild(target);
+    });
+  }
+
+  function readHighlights() {
+    try { return JSON.parse(localStorage.getItem(HL_KEY) || '{}') || {}; } catch (error) { return {}; }
+  }
+
+  function writeHighlights(all) {
+    try { localStorage.setItem(HL_KEY, JSON.stringify(all)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function chapterKey() { return slug + '#' + chapter; }
+
+  function applyStoredHighlights() {
+    var all = readHighlights();
+    var list = all[chapterKey()] || [];
+    list.forEach(function (item) { wrapRange(item.start, item.end, item.color); });
+  }
+
+  function rememberSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    var range = sel.getRangeAt(0);
+    if (!prose.contains(range.commonAncestorContainer)) return;
+    lastSelection = offsetsOf(range);
+  }
+
+  function highlightSelection(index) {
+    if (!lastSelection) { toast('علّم على كلام من الفصل الأول'); return; }
+    wrapRange(lastSelection.start, lastSelection.end, index);
+    var all = readHighlights();
+    var key = chapterKey();
+    all[key] = (all[key] || []).concat([{ start: lastSelection.start, end: lastSelection.end, color: index }]);
+    writeHighlights(all);
+    lastSelection = null;
+    var sel = window.getSelection();
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    toast('اتعلّم');
+  }
+
+  function clearHighlights() {
+    var marks = prose.querySelectorAll('mark.hl');
+    for (var i = 0; i < marks.length; i++) {
+      var mark = marks[i];
+      mark.parentNode.replaceChild(document.createTextNode(mark.textContent), mark);
+    }
+    prose.normalize();
+    var all = readHighlights();
+    delete all[chapterKey()];
+    writeHighlights(all);
+    toast(marks.length ? 'اتمسح التمييز' : 'مفيش تمييز في الفصل ده');
+  }
+
+  var hlWrap = document.getElementById('hl-chips');
+  if (hlWrap) {
+    hlWrap.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-hl]');
+      if (!button) return;
+      hlColor = Number(button.getAttribute('data-hl'));
+      hlWrap.querySelectorAll('button[data-hl]').forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+      highlightSelection(hlColor);
+    });
+  }
+
+  document.addEventListener('selectionchange', rememberSelection);
+  document.addEventListener('mouseup', rememberSelection);
+  document.addEventListener('touchend', rememberSelection);
+
+  var hlClear = document.getElementById('hl-clear');
+  if (hlClear) hlClear.addEventListener('click', clearHighlights);
+
+  var copyBtn = document.getElementById('copy-text');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = (prose.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+      function fallback() {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+        document.body.removeChild(area);
+        toast(ok ? 'اتنسخ نص الفصل' : 'النسخ مش متاح');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast('اتنسخ نص الفصل'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  var scrollBtn = document.getElementById('auto-scroll');
+  var speedInput = document.getElementById('scroll-speed');
+  var speedOut = document.getElementById('scroll-out');
+
+  function stopScroll() {
+    scroller.on = false;
+    if (scroller.raf) window.cancelAnimationFrame(scroller.raf);
+    scroller.raf = 0;
+    if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  function tickScroll() {
+    if (!scroller.on) return;
+    window.scrollBy(0, scroller.speed);
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) { stopScroll(); toast('خلص الفصل'); return; }
+    scroller.raf = window.requestAnimationFrame(tickScroll);
+  }
+
+  if (speedInput) {
+    var savedSpeed = parseFloat(localStorage.getItem(SPEED_KEY) || '1');
+    if (savedSpeed >= 0.3 && savedSpeed <= 3) scroller.speed = savedSpeed;
+    speedInput.value = String(scroller.speed);
+    if (speedOut) speedOut.textContent = Number(scroller.speed).toFixed(1);
+    paintFill(speedInput);
+    speedInput.addEventListener('input', function () {
+      scroller.speed = Math.round(Number(speedInput.value) * 10) / 10;
+      if (speedOut) speedOut.textContent = scroller.speed.toFixed(1);
+      paintFill(speedInput);
+      try { localStorage.setItem(SPEED_KEY, String(scroller.speed)); } catch (error) { /* التخزين مقفول */ }
+    });
+  }
+
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', function () {
+      if (scroller.on) { stopScroll(); return; }
+      scroller.on = true;
+      scrollBtn.setAttribute('aria-pressed', 'true');
+      if (body.classList.contains('panel-open')) closePanel();
+      scroller.raf = window.requestAnimationFrame(tickScroll);
+    });
+  }
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (name) {
+    window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
+  });
+
+  applyStoredHighlights();
 
   /* ---------- الكيبورد ---------- */
 

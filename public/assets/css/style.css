@@ -2774,3 +2774,61 @@ button, input, select, textarea, a { font: inherit; }
 .pdot--c9 { --dot: #9a3c3c; }
 .pdot--c10 { --dot: #c47813; }
 .pdot--c11 { --dot: #9747a0; }
+
+/* صفوف الألوان: 12 مربع بالظبط (6 + 6) من غير أي عنصر نصي */
+.pdots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pdot--auto { display: none; }
+
+/* الشريط السفلي بره منطقة السكرول: مابيغطيش آخر صف في اللوحة */
+.panel__body { flex: 1 1 auto; min-height: 0; padding-bottom: 0.55rem; }
+.pfoot {
+  position: static;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 0.55rem calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+/* التمييز: نفس درجات فونيكس بس بشفافية عشان النص يفضل مقروء */
+.prose mark.hl {
+  padding: 0 1px;
+  border-radius: 3px;
+  color: inherit;
+  background: transparent;
+}
+.prose mark.hl--c0 { background: color-mix(in srgb, #727272 26%, transparent); }
+.prose mark.hl--c1 { background: color-mix(in srgb, #1c7cbc 26%, transparent); }
+.prose mark.hl--c2 { background: color-mix(in srgb, #574dbb 26%, transparent); }
+.prose mark.hl--c3 { background: color-mix(in srgb, #405189 26%, transparent); }
+.prose mark.hl--c4 { background: color-mix(in srgb, #3c59bc 26%, transparent); }
+.prose mark.hl--c5 { background: color-mix(in srgb, #2b6f93 26%, transparent); }
+.prose mark.hl--c6 { background: color-mix(in srgb, #3a7c45 26%, transparent); }
+.prose mark.hl--c7 { background: color-mix(in srgb, #496614 26%, transparent); }
+.prose mark.hl--c8 { background: color-mix(in srgb, #9d9129 26%, transparent); }
+.prose mark.hl--c9 { background: color-mix(in srgb, #9a3c3c 26%, transparent); }
+.prose mark.hl--c10 { background: color-mix(in srgb, #c47813 26%, transparent); }
+.prose mark.hl--c11 { background: color-mix(in srgb, #9747a0 26%, transparent); }
+
+/* رسالة قصيرة (نسخ / تمييز) */
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 120;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin-inline: auto;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+.toast.is-on { opacity: 1; transform: none; }
