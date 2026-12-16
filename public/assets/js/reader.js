@@ -23,7 +23,6 @@
   var readerBar = document.getElementById('reader-bar');
   var pillPct = document.getElementById('pill-pct');
   var ppreview = document.getElementById('ppreview');
-  var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
   var panel = document.getElementById('panel');
@@ -812,7 +811,6 @@
   }
 
   var scrollBtn = document.getElementById('auto-scroll');
-  var speedInput = document.getElementById('scroll-speed');
   var speedOut = document.getElementById('scroll-out');
 
   function stopScroll() {
