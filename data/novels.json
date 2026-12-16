@@ -8945,6 +8945,18 @@
           "title": "مهارة الصنعة الفنية",
           "date": "2026-12-16",
           "file": "primordial-wars/ch-029.json"
+        },
+        {
+          "number": 30,
+          "title": "هدية كيه",
+          "date": "2026-12-16",
+          "file": "primordial-wars/ch-030.json"
+        },
+        {
+          "number": 31,
+          "title": "بسيط وخشن",
+          "date": "2026-12-16",
+          "file": "primordial-wars/ch-031.json"
         }
       ]
     }
