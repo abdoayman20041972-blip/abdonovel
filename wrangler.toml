@@ -1,0 +1,11 @@
+# إعدادات مشروع Pages — الربط هنا بيتطبق مع كل `wrangler pages deploy`.
+# (الربط من الداشبورد كان ناقص، فالدخول بجوجل كان بيرد google_off لأن env.DB مش موجود.)
+name = "abdonovel"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# نفس قاعدة التعليقات — المستخدمين والمفضلة والتعليقات في D1 واحدة.
+[[d1_databases]]
+binding = "DB"
+database_name = "abdonovel-comments"
+database_id = "55c4fdcc-cd13-484b-99c9-81d4cab502eb"
