@@ -1418,8 +1418,15 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink-3);
 }
 .novel-card__dot { color: var(--line); }
+/* الدورة 5 — ملاحظة 1: عنوان الكارت بياخد 3 سطور على الديسكتوب بدل 2،
+   وبخط أصغر شوية، عشان أطول عنوان في المكتبة يبان كامل من غير «…».
+   الـ min-height محسوب على 3 سطور لكل الكروت، فالشبكة تفضل مستوية. */
 @media (min-width: 1024px) {
-  .novel-card__title { font-size: 0.95rem; }
+  .novel-card__title {
+    font-size: 0.92rem;
+    -webkit-line-clamp: 3;
+    min-height: calc(3 * 1.4em);
+  }
 }
 
 /* غلاف مصغّر لكارت الرواية: العنوان والزخرفة بس */
