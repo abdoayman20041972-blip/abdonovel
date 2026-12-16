@@ -296,6 +296,23 @@
     if (root.dataset.themeChoice === 'system') setTheme('system');
   });
 
+  // زرار الوضع الليلي في هيدر القارئ: site.js مش متحمّل هنا، فبنربطه بنفس منطق الموقع
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var LAST_LIGHT = 'abdonovel.theme.lastlight';
+      if (root.dataset.theme === 'dark') {
+        var keep = '';
+        try { keep = localStorage.getItem(LAST_LIGHT) || ''; } catch (error) { keep = ''; }
+        if (THEMES.indexOf(keep) < 0 || keep === 'dark') keep = 'wood';
+        setTheme(keep);
+        return;
+      }
+      var choice = root.dataset.themeChoice || root.dataset.theme || 'wood';
+      try { localStorage.setItem(LAST_LIGHT, choice === 'dark' ? 'wood' : choice); } catch (error) { /* مقفول */ }
+      setTheme('dark');
+    });
+  });
+
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
     themeChips.addEventListener('click', function (event) {

@@ -5523,3 +5523,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* صفحة الحساب: محرر الاسم */
 .set__namerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .set__namerow .cform__name { flex: 1 1 10rem; min-height: 44px; }
+
+/* صفحة الرواية: اللوجو + (الحساب والوضع الليلي) على سطر واحد */
+.page-novel .site-head--novel .site-head__end { display: flex; align-items: center; gap: 4px; }
