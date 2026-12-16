@@ -20,6 +20,7 @@ export function put(slug, num, src, d, data, pad = 3) {
   const novel = data.novels.find((x) => x.slug === slug);
   fs.writeFileSync('data/novels/' + slug + '/ch-' + n + '.json', JSON.stringify(ch, null, 2) + '\n', 'utf8');
   const row = { number: ch.number, title: t, date: new Date().toISOString().slice(0,10), file: slug + '/ch-' + n + '.json' };
+  novel.updated = new Date().toISOString().slice(0, 10);
   const i = novel.chapters.findIndex((c) => c.number === ch.number);
   if (i >= 0) novel.chapters[i] = row; else novel.chapters.push(row);
   console.log(slug, n, '|', t, '|', ch.paragraphs.length, 'فقرة');
