@@ -77,6 +77,7 @@ function searchOverlay(siteName) {
     <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
     <a class="drawer__link" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
     <a class="drawer__link" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
+    <a class="drawer__link" href="/settings/">${ICONS.gear}<span>الإعدادات</span></a>
     <button class="drawer__link drawer__searchbtn" type="button" data-search-open aria-controls="search" aria-expanded="false">${ICONS.search}<span>بحث</span></button>
   </nav>
 </div>`;
@@ -197,7 +198,6 @@ function bottomNav({ active }) {
   ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
   ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
   ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
-  ${item('/settings/', 'الإعدادات', ICONS.gear, 'settings')}
 </nav>`;
 }
 
