@@ -141,10 +141,22 @@ function themeButton() {
 </button>`;
 }
 
-function siteHead({ site, active }) {
+function siteHead({ site, active, burger = false }) {
   const link = (href, label, key) =>
     `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
+  const burgerBtn = burger
+    ? `<button class="head-menu" type="button" id="head-menu-btn" aria-controls="head-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>`
+    : '';
+  const burgerMenu = burger
+    ? `<div class="head-menu__list" id="head-menu" hidden>
+    <a href="/">الروايات</a>
+    <a href="/downloads/">التنزيلات</a>
+    <a href="/favorites/">المفضلة</a>
+    <a href="/updates/">التحديثات</a>
+  </div>`
+    : '';
   return `<header class="site-head">
+  ${burgerBtn}
   <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"><span class="brand__name">${esc(site)}</span></a>
   <nav class="site-nav" aria-label="تنقل">
     ${link('/', 'الروايات', 'library')}
@@ -157,6 +169,7 @@ function siteHead({ site, active }) {
     </button>
     ${themeButton()}
   </div>
+  ${burgerMenu}
 </header>`;
 }
 
@@ -673,7 +686,7 @@ ${bottomNav({ active: 'favorites' })}`;
 // صفحة التنزيلات: بترسم من IndexedDB — الروايات اللي فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس.
 // فاضية لو مفيش حاجة منزّلة (مفيش أي كلام شرح).
 export function downloadsPage({ site, novels, stamp }) {
-  const main = `${siteHead({ site, active: 'downloads' })}
+  const main = `${siteHead({ site, active: 'downloads', burger: true })}
 <main class="wrap wrap--narrow">
   <h1 class="pvis">التنزيلات</h1>
   <div class="dlpage" id="dlpage"></div>

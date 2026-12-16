@@ -734,3 +734,26 @@
 
   window.addEventListener('storage', function (event) { if (event.key === KEY) start(); });
 })();
+
+/* أيقونة التلات خطوط في صفحة التنزيلات */
+(function () {
+  var btn = document.getElementById('head-menu-btn');
+  var menu = document.getElementById('head-menu');
+  if (!btn || !menu) return;
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function (event) {
+    event.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  document.addEventListener('click', function (event) {
+    if (menu.hidden) return;
+    if (menu.contains(event.target) || btn.contains(event.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+})();
