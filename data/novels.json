@@ -9798,6 +9798,24 @@
           "title": "فراش الموت (4)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-86.json"
+        },
+        {
+          "number": 237,
+          "title": "ما هو الإنسان (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-237.json"
+        },
+        {
+          "number": 238,
+          "title": "ما هو الإنسان (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-238.json"
+        },
+        {
+          "number": 239,
+          "title": "ما هو الإنسان (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-239.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
