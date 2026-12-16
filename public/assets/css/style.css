@@ -1391,9 +1391,11 @@ input[type="range"]::-moz-range-thumb {
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.4;
-  min-height: calc(2 * 1.4em);
+  /* الدورة 5 — ملاحظة 1 (تكملة): 3 سطور على الموبايل كمان، لأن 4 عناوين من 12
+     كانوا بيتقصوا على 390. الـ min-height على 3 سطور لكل الكروت فالشبكة مستوية. */
+  min-height: calc(3 * 1.4em);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1418,8 +1420,18 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink-3);
 }
 .novel-card__dot { color: var(--line); }
+/* الدورة 5 — ملاحظة 1: عنوان الكارت بياخد 3 سطور على الديسكتوب بدل 2،
+   وبخط أصغر شوية، عشان أطول عنوان في المكتبة يبان كامل من غير «…».
+   الـ min-height محسوب على 3 سطور لكل الكروت، فالشبكة تفضل مستوية. */
 @media (min-width: 1024px) {
-  .novel-card__title { font-size: 0.95rem; }
+  .novel-card__title {
+    font-size: 0.92rem;
+    -webkit-line-clamp: 3;
+    min-height: calc(3 * 1.4em);
+  }
+  /* الدورة 5 — ملاحظة 2: وصف الكارت وبيانات الفصل أكبر وأوضح على الديسكتوب */
+  .novel-card__excerpt { font-size: 0.86rem; color: var(--ink); }
+  .novel-card__meta { font-size: 0.78rem; color: var(--ink-2); }
 }
 
 /* غلاف مصغّر لكارت الرواية: العنوان والزخرفة بس */
