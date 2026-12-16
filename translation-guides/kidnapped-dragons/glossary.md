@@ -118,3 +118,12 @@
 | catastrophe (lords of demons) | «الكوارث» / أسياد الشياطين | 23 | تصنيف قوة |
 | full plate armour | معطف حديدي كامل | 23 | دروع الزوار |
 | commander of a hundred men | قائد مئة | 22–23 | |
+| protector / protectors | الحامي / الحُماة | 23–24 | كائنات الدروع الفولاذية اللي بتحمي التنانين |
+| Magic of Servitude | سحر العبودية | 24 | |
+| Black Gaze | «النظرة السوداء» | 24 | حاجز بعدي للتنانين |
+| Lakshatium | لاكساتيوم | 24 | معدن من عالم الشياطين |
+| Sword of a Servant / Sword of All Ends | [سيف خادم] / [سيف كل النهايات] | 24 | سلطة الحامي، والشكل النهائي |
+| Maditarria Henge | [ماديتاريا هينج] | 24 | سحر استحضار |
+| Summon Death Knight / Summon Dragontooth Warrior | [استدعاء فارس الموت] / [استدعاء محارب سنّ التنين] | 24 | |
+| necromancy | استحضار الموتى | 24 | |
+| Death Knight / Dragontooth Warrior | فارس الموت / محارب سنّ التنين | 24 | |
