@@ -728,8 +728,11 @@ function readerPanel({ prev, next }) {
         <button class="pmode" type="button" data-theme="dark" aria-pressed="false"><span class="psw psw--dark" aria-hidden="true"></span><span>داكن</span></button>
       </div>
     </div>
-    ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
-    ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+    <details class="pbox pbox--more pbox--colors-more">
+      <summary class="pbox__t">ألوان الأزرار والنص</summary>
+      ${colorDots({ id: 'btn-chips', attr: 'data-btn', label: 'لون الأزرار', pressed: 'auto' })}
+      ${colorDots({ id: 'text-chips', attr: 'data-text', label: 'لون النص', pressed: 'auto' })}
+    </details>
     <div class="pbox">
       <div class="pbox__t">النص</div>
       <div class="pfield">
@@ -890,7 +893,10 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 <nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
   ${navRow}
 </nav>
-<button class="restore" type="button" id="restore" hidden>أكمل من حيث توقفت</button>
+<div class="restore-wrap" id="restore-wrap" hidden>
+  <button class="restore" type="button" id="restore">أكمل من حيث توقفت</button>
+  <button class="restore__x" type="button" id="restore-close" aria-label="إغلاق التنبيه">✕</button>
+</div>
 ${chapterSheet({ novel, chapter })}
 ${readerPanel({ prev, next })}`;
 
