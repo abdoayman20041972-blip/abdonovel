@@ -673,7 +673,7 @@ const PHOENIX_COLORS = [
 // كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
 function colorDots({ id, attr, label, pressed }) {
   const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
-  return `<div class="pbox">
+  return `<div class="pbox pbox--colors">
     <div class="pbox__t">${label}</div>
     <div class="pdots" id="${id}" role="group" aria-label="${label}">
       ${dots.join('\n      ')}
@@ -698,6 +698,10 @@ function readerPanel({ prev, next }) {
     <button class="icon-btn" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
   <div class="panel__body">
+    <div class="pbox pbox--preview">
+      <div class="pbox__t">معاينة</div>
+      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+    </div>
     <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
       <div class="psize">
@@ -864,8 +868,6 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
     <span>${chapter.words} كلمة</span>
-    <span class="rbar__dot" aria-hidden="true">·</span>
-    <span class="rbar__pct" id="pct" dir="ltr">0%</span>
   </div>
   ${navRow}
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
