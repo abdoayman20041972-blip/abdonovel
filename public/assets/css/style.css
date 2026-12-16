@@ -5354,7 +5354,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .account__menu a { display: flex; align-items: center; }
 
 /* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
-.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 32px); }
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
 
 /* صفحة إعدادات الموقع */
 .set__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0; }
@@ -5379,3 +5379,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .chapter-act__btn { min-width: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: #b3261e; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .chapter-act__del[data-armed="1"] { font-size: 0.72rem; font-family: var(--font-ui); padding: 0 6px; }
 .chapter-act .chapter-row__dl { margin: 0; }
+
+/* صفحة الرواية: مفيش هيدر كامل — اللوجو لوحده على الشمال */
+.site-head--novel { justify-content: flex-end; border-bottom: 0; }

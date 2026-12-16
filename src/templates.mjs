@@ -596,7 +596,9 @@ export function novelPage({ site, novels, novel, stamp }) {
   const shown = novel.chapters.slice(0, 5);
   const more = novel.chapters.length > shown.length;
 
-  const main = `${siteHead({ site, active: 'library' })}
+  const main = `<header class="site-head site-head--novel">
+  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+</header>
 <main class="wrap">
   <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
 
