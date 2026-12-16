@@ -38,6 +38,7 @@
   var indentInput = document.getElementById('indent');
   var indentOut = document.getElementById('indent-out');
   var brightInput = document.getElementById('bright');
+  var speedInput = document.getElementById('scroll-speed');
   var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
@@ -132,7 +133,7 @@
     if (indentOut) indentOut.textContent = Number(next.indent).toFixed(1);
     if (brightInput) brightInput.value = String(next.bright);
     if (brightOut) brightOut.textContent = String(next.bright);
-    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput);
+    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput); paintFill(speedInput);
 
     pressOnly('width-chips', 'data-width', next.width);
     pressOnly('pad-chips', 'data-pad', next.pad || 'normal');
