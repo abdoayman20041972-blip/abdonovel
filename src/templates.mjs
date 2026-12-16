@@ -169,12 +169,16 @@ function coverSrc(cover, small) {
   return small ? cover.replace(/^\/covers\//, '/covers/thumbs/') : cover;
 }
 
-function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
+function coverMarkup({ novel, thumb = false, card = false, mini = false, eager = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
   const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
   const small = card || mini;
+  // (قبل النشر) أغلفة فوق الطية بتحمّل eager عشان متتأخرش كـLCP، والباقي lazy
+  const loading = eager
+    ? 'loading="eager" fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
   const image = novel.cover
-    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" loading="lazy" decoding="async">`
+    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" ${loading}>`
     : '';
   const imageClass = novel.cover ? ' cover--image' : '';
   if (card) {
@@ -187,7 +191,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false }) {
   }
   if (mini) {
     if (novel.cover) {
-      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(coverSrc(novel.cover, true))}" alt="" width="212" height="318" loading="lazy" decoding="async"></span>`;
+      return `<span class="mini-badge mini-badge--image${theme}" aria-hidden="true"><img class="mini-badge__img" src="${esc(coverSrc(novel.cover, true))}" alt="" width="212" height="318" ${loading}></span>`;
     }
     const initial = badgeInitial(novel.coverTitle || novel.title);
     return `<span class="mini-badge${theme}" aria-hidden="true"><b>${esc(initial)}</b></span>`;
@@ -289,13 +293,13 @@ function favoriteButton({ novel }) {
   return `<button class="fav-btn" type="button" data-fav="${esc(novel.slug)}" aria-pressed="false" aria-label="حفظ «${esc(novel.title)}» في المفضلة" title="حفظ في المفضلة">${ICONS.bookmark}<span class="fav-btn__text">حفظ</span></button>`;
 }
 
-function novelCard({ novel }) {
+function novelCard({ novel, eager = false }) {
   const meta = [chapterCount(novel.chapters.length)];
   if (novel.status) meta.push(novel.status);
   const tags = (novel.tags || []).join(' ');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
-        <span class="novel-card__cover">${coverMarkup({ novel, card: true })}</span>
+        <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
         <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
         <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
         <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
@@ -400,7 +404,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
-    ${novels.map((novel) => novelCard({ novel })).join('\n    ')}
+    ${novels.map((novel, index) => novelCard({ novel, eager: index < 3 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>لا توجد روايات هنا بعد.</p></div>';
   const count = novels.length
@@ -533,7 +537,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
 
   <section class="hero">
-    <div class="hero__cover">${coverMarkup({ novel })}</div>
+    <div class="hero__cover">${coverMarkup({ novel, eager: true })}</div>
     <div class="hero__body">
       <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
