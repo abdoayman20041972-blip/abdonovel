@@ -5168,9 +5168,9 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .rhead__novel { margin-block: 2px 0; }
 .rhead__title { margin-block: 3px 0; }
 
-/* اللوحة تمتد لحد الحافة السفلية بالكامل: مفيش فراغ تحت */
+/* اللوحة: نفس ارتفاعها وموضعها من فوق، والحافة السفلية بس ملزوقة في آخر الشاشة */
 @media (max-width: 719px) {
-  .panel { inset-block-end: 0; margin-bottom: 0; border-radius: 18px 18px 0 0; max-height: 100dvh; height: 100dvh; }
+  .panel { inset-block-start: auto; inset-block-end: 0; height: auto; max-height: 84dvh; margin-bottom: 0; border-radius: 18px 18px 0 0; }
   .panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 }
 .panel { margin-bottom: 0; }
