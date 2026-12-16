@@ -238,6 +238,69 @@ async function proxyComments(request, env) {
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }
 
+/* ---------- فحص جاهزية مفتاح GitHub (مسار إداري، بيتطلب جلسة زي أي /api) ---------- */
+// بيرد بحالة بس: ok / missing / denied / unreachable — مفيش أي قيمة سرية في الرد.
+
+function healthJson(payload) {
+  return new Response(JSON.stringify(payload), {
+    status: 200,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex, nofollow',
+    },
+  });
+}
+
+async function githubHealth(env) {
+  const token = String(env.GITHUB_TOKEN || '');
+  const repo = String(env.GITHUB_REPO || '');
+  const branch = String(env.GITHUB_BRANCH || '');
+  const out = {
+    ok: true,
+    github: 'missing',
+    token: token ? 'set' : 'missing',
+    repo: repo || null,
+    branch: branch || null,
+  };
+
+  if (!token || !repo) return healthJson(out);
+
+  const headers = {
+    authorization: `Bearer ${token}`,
+    accept: 'application/vnd.github+json',
+    'user-agent': 'abdonovel-health',
+  };
+
+  let repoRes;
+  try {
+    repoRes = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+  } catch (error) {
+    out.github = 'unreachable';
+    return healthJson(out);
+  }
+
+  if (repoRes.status !== 200) {
+    out.github = 'denied';
+    out.status = repoRes.status;
+    return healthJson(out);
+  }
+
+  out.github = 'ok';
+
+  if (branch) {
+    try {
+      const branchRes = await fetch(`https://api.github.com/repos/${repo}/branches/${encodeURIComponent(branch)}`, { headers });
+      out.branch_ok = branchRes.status === 200;
+    } catch (error) {
+      out.branch_ok = false;
+    }
+  }
+
+  return healthJson(out);
+}
+
 /* ---------- المسار الرئيسي ---------- */
 
 export default {
@@ -300,6 +363,11 @@ export default {
         status: 302,
         headers: { Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' },
       });
+    }
+
+    // فحص جاهزية مفتاح GitHub: بيرد بحالة بس (ok / missing / denied) من غير أي قيمة سرية
+    if (path === '/api/admin/github') {
+      return await githubHealth(env);
     }
 
     // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
