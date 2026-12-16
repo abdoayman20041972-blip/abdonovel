@@ -59,3 +59,20 @@
 - ملاحظات المترجم في نهاية الفصل تُحذف من المصدر قبل البناء (فصل 100: سطر «The ancient inscription…»؛ فصل 94: قائمة تغيير الأسماء).
 - علامات مائية مدسوسة داخل نص المصدر تُحذف (فصل 99: «frёeweɓηovel.coɱ» بعد «Really?»؛ فصل 102: «ƒreeωebnovel.ƈom» في سطر عن الترحال).
 - سطور فارغة داخل المصدر (فصل 100 سطر 114، 312؛ فصل 101 أسطر 2/4/77/79) ليست فقرات.
+
+## جولة ج: الفصول 103–107 (اللوتس 11–15)
+
+### مصطلحات جديدة
+- Twin Immortals Dance = رقصة الخالدين · Great Stone Ceremony = طقس الحجر العظيم · Recounting Celebration Ceremony = طقس سرد الاحتفال
+- Yin Soul Ghost Incantation = تعويذة شبح الروح الين · cursed doll = الدمية الملعونة · One Emotion Method = طريقة العاطفة الواحدة
+- Five Elements Blood Curse Banner = راية لعنة الدم الأربعة/الخمسة — استُخدمت: راية لعنة الدم للعناصر الخمسة
+- The Ender's Tale = «حكاية المُنهي» · Ender(s) = المُنهي/المُنهون · Astral Realm = عالم النجوم · World Shield Force = قوة درع العالم
+- Jo Clan = قبيلة جو · Jo Yeon = جو يون · Buk Joong-ho's wife = يون (اللوتس) · magnolia = ماغنوليا · quince = سفرجل
+- Surpassing Radiant Saber = سيف الشعاع المتجاوز · Mountain Wind = ريح الجبل · Stepping on Snow Without a Trace = الخطو على الثلج بلا أثر
+- Seven Emotions = العواطف السبعة · Beyond the Path to Heaven = ما وراء درب السماء · Ultimate Pinnacle = قمة القمة القصوى
+- Seoak = سيوآك · Seo Eun-hyun = سيو إيون-هيون · Kim Young-hoon = كيم يونغ-هون
+
+### ملاحظات
+- المصدر يكتب حوارات التحقيق الذهني بلا علامات تنصيص؛ وُضعت بين "..." في العربية.
+- ملاحظة المؤلف/المترجم في نهاية الفصل تُحذف من المصدر قبل البناء (فصل 106 سطر 370، فصل 107 سطر 224)، والسطر الفارغ بعدها أيضًا.
+- فصل 106: أُزيل سطر «The Martial Art scene was a bait kek…» قبل البناء.
