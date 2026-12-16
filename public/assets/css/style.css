@@ -4491,6 +4491,8 @@ html, body { overflow-x: hidden; }
   font-variant-numeric: tabular-nums;
 }
 .page-downloads .chapter-list { gap: 0.45rem; }
+/* صف التنزيلات نصه «الفصل 413» من غير شارة رقم، فالشبكة عمودين مش تلاتة */
+.dlgroup .chapter-row { grid-template-columns: minmax(0, 1fr) auto; }
 
 /* اللوجو فوق اسم الموقع وأكبر (الترويسة والقارئ) */
 .brand { flex-direction: column; gap: 0.1rem; height: auto; }

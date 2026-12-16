@@ -431,15 +431,6 @@
     return row.label || ('الفصل ' + row.num);
   }
 
-  // العنوان بيتكتب بس لو فيه عنوان حقيقي. لو النص هو رقم الفصل نفسه (زي «الفصل 413»)
-  // بنسيبه فاضي عشان الرقم ما يتكررش جنب الشارة.
-  function chapterTitle(row) {
-    var label = String(chapterLabel(row) || '').trim();
-    if (!label) return '';
-    if (/^الفصل\s*[0-9٠-٩]+$/.test(label)) return '';
-    return label;
-  }
-
   // الروايات اللي فيها فصول منزّلة، وتحت كل رواية الفصول المنزّلة بس. مفيش حاجة منزّلة = صفحة فاضية.
   function renderPage() {
     var host = document.getElementById('dlpage');
@@ -470,10 +461,8 @@
           + '</a>'
           + '<ol class="chapter-list">'
           + chapters.map(function (row) {
-            var title = chapterTitle(row);
             return '<li><a class="chapter-row" href="/novel/' + escText(group.slug) + '/' + row.num + '/">'
-              + '<span class="chapter-row__num">' + row.num + '</span>'
-              + (title ? '<span class="chapter-row__main"><span class="chapter-row__title">' + escText(title) + '</span></span>' : '')
+              + '<span class="chapter-row__main"><span class="chapter-row__title">' + escText(chapterLabel(row)) + '</span></span>'
               + '<span class="chapter-row__arrow" aria-hidden="true">' + ARROW + '</span>'
               + '</a></li>';
           }).join('')
