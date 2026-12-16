@@ -6,14 +6,17 @@
   Permissions-Policy: geolocation=(), camera=(), microphone=()
   Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
-  Cache-Control: public, max-age=0, must-revalidate
+
+# ملاحظة: الكاش مبيتحددشش هنا للـHTML — الـWorker (public/_worker.js) بيدّي كل صفحة
+# private, no-store. لو حطيناها هنا كمان، قاعدة /* وقاعدة /assets/* بيتراكموا مع بعض
+# وCloudflare بيبعت قيمتين متعارضتين في نفس الهيدر (max-age=0 مع max-age=31536000).
 
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
 
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
 
 /assets/js/sw-reg.js
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
