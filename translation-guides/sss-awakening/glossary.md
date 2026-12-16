@@ -192,3 +192,18 @@
 | Will | الإرادة | |
 
 **ملاحظة عناوين:** لو الـslug فيه لاحقة من الموقع زي `golden-ticket-bonus`، بتتشال من العنوان ويتكتب «(فصل إضافي)» بدالها. مثال: 420 ← «تيراكوتا الجبل الجالس (فصل إضافي)».
+
+## مصطلحات 419 (شاشة الحالة وتعاويذ الروح)
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Status Screen | شاشة الحالة | |
+| Spell Slot | خانة تعاويذ (ج. خانات تعاويذ) | |
+| Soul Guard Spell | تعويذة حماية الروح | |
+| Soul Piercing Spell | تعويذة اختراق الروح | |
+| Mana Heart Reinforcement Spell | تعويذة تقوية قلب المانا | |
+| Pseudo Demonic Physique Spell | تعويذة الجسد الشيطاني الزائف | |
+| Ten Thousand Traps Terracotta Maze | متاهة التيراكوتا ذات العشرة آلاف فخ | اسم علم للمتاهة. |
+| samurai | الساموراي | |
+| agreement (with the guardians) | الاتفاق | |
+| Will leaking from the body | الإرادة المتسربة من الجسد | |
