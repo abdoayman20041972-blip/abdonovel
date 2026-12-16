@@ -5355,3 +5355,9 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
 .site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 32px); }
+
+/* صفحة إعدادات الموقع */
+.set__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0; }
+.set__lab { color: var(--ink-2); font-size: 0.85rem; }
+.set__val { color: var(--ink); font-size: 0.92rem; word-break: break-all; }
+.set__back { padding-block: 1.4rem 2rem; }

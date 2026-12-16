@@ -676,34 +676,26 @@ export function settingsPage({ site, novels, stamp }) {
   const main = `${siteHead({ site, active: '' })}
 <main class="wrap">
   <header class="page-head">
-    <h1>الإعدادات</h1>
+    <h1>إعدادات الموقع</h1>
   </header>
   <section class="set">
     <h2>الحساب</h2>
-    <p class="set__mail" id="set-email" dir="ltr">—</p>
-    <a class="btn" href="/logout">تسجيل خروج</a>
-  </section>
-  <section class="set">
-    <h2>المظهر</h2>
-    <div class="set__themes" id="set-themes">
-      <button type="button" data-set-theme="white" aria-pressed="false">أبيض</button>
-      <button type="button" data-set-theme="wood" aria-pressed="false">خشبي</button>
-      <button type="button" data-set-theme="warm" aria-pressed="false">دافئ</button>
-      <button type="button" data-set-theme="dark" aria-pressed="false">داكن</button>
-      <button type="button" data-set-theme="system" aria-pressed="false">النظام</button>
-    </div>
+    <p class="set__row"><span class="set__lab">الحساب</span><span class="set__val" id="set-email" dir="ltr">—</span></p>
   </section>
   <section class="set" id="set-admin" hidden>
     <h2>الأدمن</h2>
-    <a class="btn" href="/admin/">إعدادات الموقع</a>
+    <a class="btn btn--ghost" href="/admin/">إعدادات الأدمن (لوحة الإشراف)</a>
   </section>
+  <div class="set__back">
+    <a class="btn btn--primary" href="/">رجوع للموقع</a>
+  </div>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: '' })}`;
 
   return shell({
-    title: `الإعدادات — ${site}`,
-    description: 'إعدادات الحساب والمظهر.',
+    title: `إعدادات الموقع — ${site}`,
+    description: 'إعدادات حسابك في الموقع.',
     bodyClass: 'page-settings', main, scripts: ['site.js', 'settings.js'], stamp, novels,
     siteName: site, url: '/settings/',
   });

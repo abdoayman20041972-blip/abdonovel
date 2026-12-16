@@ -64,24 +64,17 @@
       mail.appendChild(mailValue);
       menu.appendChild(mail);
 
-      // الترتيب: تسجيل الخروج، إعدادات الأدمن، الإعدادات
+      // إعدادات الموقع وبعدها تسجيل الخروج (الخروج آخر حاجة عشان الضغط بالغلط)
+      var settings = document.createElement('a');
+      settings.href = '/settings/';
+      settings.textContent = 'إعدادات الموقع';
+      menu.appendChild(settings);
+
       var out = document.createElement('a');
       out.href = '/logout';
       out.className = 'account__menu-out';
       out.textContent = 'تسجيل الخروج';
       menu.appendChild(out);
-
-      if (data.role === 'admin') {
-        var admin = document.createElement('a');
-        admin.href = '/admin/';
-        admin.textContent = 'إعدادات الأدمن';
-        menu.appendChild(admin);
-      }
-
-      var settings = document.createElement('a');
-      settings.href = '/settings/';
-      settings.textContent = 'الإعدادات';
-      menu.appendChild(settings);
 
       button.addEventListener('click', function (event) {
         event.stopPropagation();
