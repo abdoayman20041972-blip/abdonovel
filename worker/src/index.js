@@ -228,24 +228,20 @@ async function createComment(request, env) {
 
   const ipHash = await fingerprint(request, env);
 
-  const last = await env.DB.prepare(
-    `SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1`,
-  ).bind(ipHash).first();
-  if (last && Date.parse(last.created_at) > Date.now() - LIMITS.gapSeconds * 1000) {
+  // الفحوصات التلاتة في استعلام واحد: رحلة شبكة واحدة للـD1 بدل تلات
+  const limits = await env.DB.prepare(
+    `SELECT
+       (SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1) AS last_at,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?2) AS hour_n,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?3) AS day_n`,
+  ).bind(ipHash, secondsAgoIso(3600), secondsAgoIso(86400)).first();
+  if (limits?.last_at && Date.parse(limits.last_at) > Date.now() - LIMITS.gapSeconds * 1000) {
     return fail(429, 'too_fast', `استنى ${LIMITS.gapSeconds} ثانية بين تعليق وتعليق.`);
   }
-
-  const hour = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(3600)).first();
-  if (Number(hour?.n || 0) >= LIMITS.perHour) {
+  if (Number(limits?.hour_n || 0) >= LIMITS.perHour) {
     return fail(429, 'rate_hour', 'عدد تعليقاتك في الساعة الأخيرة وصل الحد. جرّب بعد شوية.');
   }
-
-  const day = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(86400)).first();
-  if (Number(day?.n || 0) >= LIMITS.perDay) {
+  if (Number(limits?.day_n || 0) >= LIMITS.perDay) {
     return fail(429, 'rate_day', 'عدد تعليقاتك في اليوم وصل الحد. جرّب بكرة.');
   }
 
@@ -302,13 +298,14 @@ async function reportComment(request, env) {
     return fail(429, 'rate_hour', 'عدد الإبلاغات كتير. جرّب بعد شوية.');
   }
 
-  // نفس الجهاز مبيبلّغش عن نفس التعليق مرتين
-  await env.DB.prepare(
-    `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
-  ).bind(id, ipHash, nowIso()).run();
-  const counted = await env.DB.prepare(
-    `UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`,
-  ).bind(id).first();
+  // الإدخال والتحديث في دفعة واحدة (رحلة واحدة)، وRETURNING بيرجّع العدّاد الجديد للإخفاء التلقائي
+  const results = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
+    ).bind(id, ipHash, nowIso()),
+    env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`).bind(id),
+  ]);
+  const counted = (results && results[1] && results[1].results && results[1].results[0]) || null;
 
   // الإخفاء التلقائي: بيتشال من العرض العام (status) لكنه بيفضل في الداتابيز للرجوع
   let hidden = false;

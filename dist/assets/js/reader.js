@@ -437,8 +437,35 @@
 
   /* ---------- فهرس الفصول ---------- */
 
+  // صفوف الفهرس بتتبني من JSON مرة واحدة عند أول فتح — مش في HTML كل فصل
+  var sheetIndex = null;
+  function buildSheetRows() {
+    if (!sheetList || sheetList.children.length) return;
+    if (sheetIndex === null) {
+      var node = document.getElementById('sheet-index');
+      try { sheetIndex = node ? JSON.parse(node.textContent) : []; } catch (error) { sheetIndex = []; }
+    }
+    sheetIndex.forEach(function (row) {
+      var link = document.createElement('a');
+      link.className = 'sheet__row';
+      link.href = row[1];
+      link.setAttribute('data-num', String(row[0]));
+      if (row[3]) link.setAttribute('aria-current', 'page');
+      var num = document.createElement('span');
+      num.className = 'sheet__num';
+      num.textContent = String(row[0]);
+      var title = document.createElement('span');
+      title.className = 'sheet__title';
+      title.textContent = row[2];
+      link.appendChild(num);
+      link.appendChild(title);
+      sheetList.appendChild(link);
+    });
+  }
+
   function openSheet() {
     if (!sheet || !sheetPanel) return;
+    buildSheetRows();
     if (body.classList.contains('panel-open')) closePanel();
     sheet.hidden = false;
     sheetPanel.setAttribute('aria-hidden', 'false');

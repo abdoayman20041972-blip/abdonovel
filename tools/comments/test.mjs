@@ -34,7 +34,7 @@ class Statement {
 
 const raw = new DatabaseSync(':memory:');
 raw.exec(fs.readFileSync(path.join(root, 'worker', 'schema.sql'), 'utf8'));
-const db = { raw, prepare: (sql) => new Statement(raw, sql) };
+const db = { raw, prepare: (sql) => new Statement(raw, sql), batch: async (statements) => Promise.all(statements.map((st) => (/returning/i.test(st.sql) ? st.all() : st.run().then(() => ({ results: [] }))))) };
 
 const KEY = 'test-site-key';
 // شرط IP_SALT في العامل: 16 حرف على الأقل و8 حروف مختلفة على الأقل، وإلا كل طلب بيرد 500 not_configured

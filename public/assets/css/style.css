@@ -41,12 +41,14 @@
   font-family: "Naskh";
   src: url("../fonts/punct.woff2") format("woff2");
   font-weight: 400 700;
+  font-display: swap;
   unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
 }
 @font-face {
   font-family: "Kufi";
   src: url("../fonts/punct.woff2") format("woff2");
   font-weight: 400 700;
+  font-display: swap;
   unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
 }
 
