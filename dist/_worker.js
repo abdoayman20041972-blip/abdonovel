@@ -505,14 +505,14 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>دخول — FoxNov</title>
+<title>دخول — FoxNovel</title>
 <link rel="icon" href="${icon}">
 <style>${css}</style>
 </head>
 <body>
 <main class="card">
   <img class="hero-logo" src="${logo}" alt="" width="96" height="96">
-  <a class="brand" href="/login"><span class="brand__name">FoxNov</span></a>
+  <a class="brand" href="/login"><span class="brand__name">FoxNovel</span></a>
   <h1>تسجيل دخول</h1>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
   ${google ? `<a class="gbtn" href="/auth/google/start?next=${encodeURIComponent(next)}">
@@ -554,11 +554,11 @@ async function adminUnlockPage(env, { error = '', next = '/', status = 200 } = {
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>خطوة الأدمن — FoxNov</title>
+<meta name="robots" content="noindex, nofollow"><title>خطوة الأدمن — FoxNovel</title>
 <style>${css}</style></head>
 <body><div class="wm" aria-hidden="true"></div>
 <main class="card">
-  <a class="brand" href="/">FoxNov</a>
+  <a class="brand" href="/">FoxNovel</a>
   <h1>خطوة الأدمن</h1>
   <p class="sub">انت داخل بحساب صاحب الموقع. اكتب كلمة السر عشان تبقى أدمن.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
@@ -945,7 +945,7 @@ function privacyPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>سياسة الخصوصية — FoxNov</title>
+<title>سياسة الخصوصية — FoxNovel</title>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="page-privacy">
@@ -1027,7 +1027,7 @@ function adminPage(user, active = 'comments') {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>الإشراف — FoxNov</title>
+<title>الإشراف — FoxNovel</title>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="page-admin">

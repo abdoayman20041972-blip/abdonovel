@@ -115,9 +115,9 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<meta name="application-name" content="FoxNov">
+<meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FoxNov">
+<meta name="apple-mobile-web-app-title" content="FoxNovel">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
@@ -249,7 +249,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
         <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>
-      <span class="cover__mark" aria-hidden="true">FoxNov</span>
+      <span class="cover__mark" aria-hidden="true">FoxNovel</span>
     </div>`;
 }
 
@@ -457,15 +457,10 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
-  const count = novels.length
-    ? `${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}`
-    : '';
-
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
-    ${count ? `<p class="library-count">${count}</p>` : ''}
   </section>
 
   ${resumeCard({ scope: '' })}
@@ -539,7 +534,6 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
 </main>
@@ -774,7 +768,6 @@ function colorDots({ id, attr, label, pressed, black = false }) {
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
 function readerPanel({ novel, chapter, label }) {
-  const sizeMarks = Array.from({ length: 9 }, (_, i) => 14 + i * 2).map((n) => `<span>${n}</span>`).join('');
   const slider = (id, out, min, max, step, value, text, label) => `<div class="prow">
         <span class="prow__t">${label}</span>
         <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
@@ -822,7 +815,6 @@ function readerPanel({ novel, chapter, label }) {
         <button class="psize__step" type="button" id="size-down" aria-label="تصغير الخط">أ−</button>
         <div class="psize__mid">
           <input class="psize__range" type="range" id="size" min="14" max="30" step="1" value="18" aria-label="حجم الخط">
-          <div class="psize__marks" aria-hidden="true">${sizeMarks}</div>
         </div>
         <button class="psize__step" type="button" id="size-up" aria-label="تكبير الخط">أ+</button>
         <output class="pvis" id="size-out" for="size">18</output>
@@ -1002,7 +994,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
-      <span class="rhead__brandname">FoxNov</span>
+      <span class="rhead__brandname">FoxNovel</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
     <div class="rhead__menu" id="rhead-menu" hidden>
