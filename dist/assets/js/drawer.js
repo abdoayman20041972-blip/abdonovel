@@ -45,6 +45,7 @@
   var overlay = document.getElementById('search');
   var drawerEl = document.getElementById('drawer');
   var backdrop = document.getElementById('drawer-backdrop');
+  var searchBackdrop = document.getElementById('search-backdrop');
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
   var emptyNote = document.getElementById('search-empty');
@@ -123,6 +124,7 @@
     if (!overlay) return;
     lastFocus = document.activeElement;
     overlay.hidden = false;
+    if (searchBackdrop) searchBackdrop.hidden = false;
     setOpeners(true);
     document.body.classList.add('search-open');
     if (input) input.value = '';
@@ -140,6 +142,7 @@
   function closeSearch(fromPop) {
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
+    if (searchBackdrop) searchBackdrop.hidden = true;
     setOpeners(false);
     document.body.classList.remove('search-open');
     if (!fromPop) {

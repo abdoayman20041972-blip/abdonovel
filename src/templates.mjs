@@ -76,7 +76,9 @@ function searchOverlay(siteName) {
     <button class="drawer__link drawer__searchbtn" type="button" data-search-open aria-controls="search" aria-expanded="false">${ICONS.search}<span>بحث</span></button>
   </nav>
 </div>`;
-  const search = `<div class="search searchview" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
+  const search = `<div class="drawer-backdrop" id="search-backdrop" data-search-close hidden></div>
+<div class="drawer searchdrawer" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
+  <img class="searchdrawer__logo" src="/assets/favicon.svg" alt="${esc(siteName || 'FoxNovel')}" width="200" height="200" decoding="async">
   <div class="search__field">
     <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
     <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden>${ICONS.close}</button>
