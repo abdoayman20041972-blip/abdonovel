@@ -1058,6 +1058,7 @@
 
   function stopScroll() {
     scroller.on = false;
+    if (typeof pauseTimer !== 'undefined' && pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = 0; }
     if (scroller.raf) window.cancelAnimationFrame(scroller.raf);
     scroller.raf = 0;
     if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'false');
@@ -1121,16 +1122,35 @@
     scroller.raf = window.requestAnimationFrame(tickScroll);
   }
   if (scrollBtn) {
-    scrollBtn.addEventListener('click', function () {
-      if (scroller.on) { stopScroll(); writeAuto(false); return; }
-      startScroll();
-      writeAuto(true);
+    // الزرار هو المصدر الوحيد للحالة: تشغيل/إيقاف + لون
+    scrollBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (scroller.on) {
+        stopScroll();
+        writeAuto(false);
+        scrollBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        startScroll();
+        writeAuto(true);
+        scrollBtn.setAttribute('aria-pressed', 'true');
+      }
     });
   }
 
-  // التمرير اليدوي في أي وقت: بيوقف التلقائي مؤقتًا، والحالة المحفوظة بتفضل شغالة
+  // التمرير اليدوي في أي وقت: يوقف التلقائي مؤقتًا ثانية ونص وبعدها يرجع، من غير ما يغيّر الحالة
+  var pauseTimer = 0;
+  function pauseScroll() {
+    if (!scroller.on) return;
+    if (scroller.raf) { window.cancelAnimationFrame(scroller.raf); scroller.raf = 0; }
+    if (pauseTimer) window.clearTimeout(pauseTimer);
+    pauseTimer = window.setTimeout(function () {
+      pauseTimer = 0;
+      if (scroller.on && !scroller.raf) scroller.raf = window.requestAnimationFrame(tickScroll);
+    }, 1500);
+  }
   ['wheel', 'touchmove', 'keydown'].forEach(function (name) {
-    window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
+    window.addEventListener(name, function () { pauseScroll(); }, { passive: true });
   });
 
   if (readAuto() && scrollBtn) {
