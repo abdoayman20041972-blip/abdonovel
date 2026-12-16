@@ -325,6 +325,21 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('من غير مفاتيح: كلمة السر لسه شغالة', pass.status === 302 && cookieOf(pass, '__Host-abdonovel_session') !== '');
 }
 
+// 7.5) next المشفّر مرتين مبيوديش لموقع برّه
+{
+  const env = makeEnv();
+  const attacks = ['/%2F%2Fevil.com', '/%252F%252Fevil.com', '/\\evil.com', '/%09/evil.com', '//evil.com'];
+  for (const next of attacks) {
+    const res = await call(env, '/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', 'sec-fetch-site': 'same-origin' },
+      body: 'password=test-pass-123&next=' + encodeURIComponent(next),
+    });
+    const location = res.headers.get('location') || '';
+    check(`next=${next} بيرجع لـ/`, res.status === 302 && location === '/', location);
+  }
+}
+
 // 8) كلمة السر = أدمن
 {
   const env = makeEnv();
