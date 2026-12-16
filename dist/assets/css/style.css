@@ -5011,3 +5011,14 @@ html, body { overflow-x: hidden; }
   grid-template-columns: none !important;
 }
 .pdots .pdot { flex: 1 1 34px; min-width: 34px; max-width: none; width: auto; height: 34px; }
+
+/* لون الأكسنت المختار يمشي على كل عناصر صفحة الفصل واللوحة */
+.rhead__novel { color: var(--reader-accent, var(--accent)); }
+.rhead__progress span, .rhead__progress > span { background: var(--reader-accent, var(--accent)); }
+.prose a { color: var(--reader-accent, var(--accent)); }
+.panel { --p-accent: var(--reader-accent-raw, #e6b083); }
+.pfoot .btn, .panel .btn--primary { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
+.panel .picon[aria-pressed="true"], .panel .picon:hover { color: var(--p-accent); }
+.panel .pchip[aria-pressed="true"], .panel .pmode[aria-pressed="true"] { border-color: var(--p-accent); }
+.panel .ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
+.panel .psize__range { accent-color: var(--p-accent); }

@@ -1044,19 +1044,36 @@
     });
   }
 
+  // حالة التمرير التلقائي بتتخزن وتفضل زي ما هي (مش بترجع لأول وضع)
+  var AUTO_KEY = 'foxnov.autoscroll';
+  function readAuto() {
+    try { return localStorage.getItem(AUTO_KEY) === '1'; } catch (error) { return false; }
+  }
+  function writeAuto(on) {
+    try { localStorage.setItem(AUTO_KEY, on ? '1' : '0'); } catch (error) { /* التخزين مقفول */ }
+  }
+  function startScroll() {
+    scroller.on = true;
+    if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'true');
+    if (body.classList.contains('panel-open')) closePanel();
+    scroller.raf = window.requestAnimationFrame(tickScroll);
+  }
   if (scrollBtn) {
     scrollBtn.addEventListener('click', function () {
-      if (scroller.on) { stopScroll(); return; }
-      scroller.on = true;
-      scrollBtn.setAttribute('aria-pressed', 'true');
-      if (body.classList.contains('panel-open')) closePanel();
-      scroller.raf = window.requestAnimationFrame(tickScroll);
+      if (scroller.on) { stopScroll(); writeAuto(false); return; }
+      startScroll();
+      writeAuto(true);
     });
   }
 
   ['wheel', 'touchstart', 'keydown'].forEach(function (name) {
     window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
   });
+
+  if (readAuto() && scrollBtn) {
+    // بنستأنف بعد ما الصفحة تترسم
+    window.requestAnimationFrame(function () { startScroll(); });
+  }
 
   applyStoredHighlights();
 
