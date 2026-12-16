@@ -1,0 +1,163 @@
+{
+ "novel": "worlds-end-keyword",
+ "note": "قاموس «نهاية العالم: كلمتي المفتاحية أكثر بواحدة». اتعمل بعد مراجعة الفصول 1-35 مقابل نص novelphoenix الإنجليزي. الأصل الإنجليزي نفسه بيخلط terms (Spiritual/Mental power، protection/maintenance، Elite Academy/Elite School) فالقرار هنا هو الحاكم. أي فصل جديد يلتزم بالعمود العربي.",
+ "terms": [
+  {
+   "en": "World's End: My Keyword is One More Than Others",
+   "ar": "نهاية العالم: كلمتي المفتاحية أكثر بواحدة"
+  },
+  {
+   "en": "Du Ge",
+   "ar": "دو قه"
+  },
+  {
+   "en": "keyword",
+   "ar": "الكلمة المفتاحية",
+   "note": "الجمع: الكلمات المفتاحية. ممنوع «كلمة السر» أو «الكلمة الدلالية»."
+  },
+  {
+   "en": "Maintenance",
+   "ar": "الصيانة",
+   "note": "كلمة دو قه المفتاحية. الأصل الإنجليزي بيكتبها protection في بعض المواضع؛ العربي يفضل «الصيانة» كلما قصد الكلمة نفسها."
+  },
+  {
+   "en": "Betrayal / Backstab",
+   "ar": "الخيانة",
+   "note": "الكلمة التانية لدو قه. الفعل: طعن في الظهر."
+  },
+  {
+   "en": "Glutton / Gluttonous",
+   "ar": "الشره",
+   "note": "كلمة فنغ جيو."
+  },
+  {
+   "en": "Deception",
+   "ar": "الخداع"
+  },
+  {
+   "en": "Heavenly Demon",
+   "ar": "الشيطان السماوي",
+   "note": "الجمع: الشياطين السماوية."
+  },
+  {
+   "en": "Demon Realm",
+   "ar": "عالم الشياطين"
+  },
+  {
+   "en": "Simulation Field",
+   "ar": "حقل المحاكاة",
+   "note": "ممنوع «ساحة المحاكاة»."
+  },
+  {
+   "en": "body possession",
+   "ar": "الاستيلاء على الجسد"
+  },
+  {
+   "en": "attribute",
+   "ar": "السمة",
+   "note": "الجمع: السمات."
+  },
+  {
+   "en": "advanced skill",
+   "ar": "المهارة المتقدمة"
+  },
+  {
+   "en": "derived item",
+   "ar": "الأداة المشتقة",
+   "note": "الجمع: الأدوات المشتقة."
+  },
+  {
+   "en": "mental power / spiritual power",
+   "ar": "الطاقة الذهنية",
+   "note": "قرار توحيد: الفصول 9 و33 استخدمت «الذهنية»، والفصل 1 كان «الروحية» واتوحّد. الأصل الإنجليزي بيخلط Spiritual power و Mental power لنفس الرقم في اللوحة."
+  },
+  {
+   "en": "internal energy",
+   "ar": "الطاقة الداخلية"
+  },
+  {
+   "en": "dantian",
+   "ar": "الدانتيان"
+  },
+  {
+   "en": "golden finger",
+   "ar": "الإصبع الذهبي"
+  },
+  {
+   "en": "martial world",
+   "ar": "عالم الفنون القتالية"
+  },
+  {
+   "en": "wuxia",
+   "ar": "ووشيا",
+   "note": "«عالم الووشيا»."
+  },
+  {
+   "en": "Martial Arts Tournament",
+   "ar": "بطولة الفنون القتالية"
+  },
+  {
+   "en": "Holy Land",
+   "ar": "الأرض المقدسة"
+  },
+  {
+   "en": "Martial Saint",
+   "ar": "القديس القتالي"
+  },
+  {
+   "en": "elite academy / elite school",
+   "ar": "مدرسة النخبة",
+   "note": "قرار توحيد: «أكاديمية» اتشالت (5 مواضع)."
+  },
+  {
+   "en": "commoner academy / common school",
+   "ar": "مدرسة العامة"
+  },
+  {
+   "en": "training partner",
+   "ar": "شريك تدريب"
+  },
+  {
+   "en": "Iron Palm Gang",
+   "ar": "عصابة الكف الحديدي"
+  },
+  {
+   "en": "Peacekeeping Gang",
+   "ar": "عصابة حفظ السلام"
+  },
+  {
+   "en": "Peacekeeping Vanguard",
+   "ar": "طليعة حفظ السلام"
+  },
+  {
+   "en": "Five Sects, Three Gates, Two Gangs, One Aristocratic Family",
+   "ar": "الطوائف الخمس، والبوابات الثلاث، والعصابتان، والعائلة الأرستقراطية الواحدة"
+  },
+  {
+   "en": "ranking",
+   "ar": "الترتيب"
+  },
+  {
+   "en": "NPC",
+   "ar": "الشخصيات غير القابلة للعب"
+  },
+  {
+   "en": "Brother Seven / Brother Qi",
+   "ar": "الأخ تشي",
+   "note": "النداء اللي فنغ جيو بينادي بيه دو قه. ممنوع «الأخ السابع»."
+  },
+  {
+   "en": "Brother Nine / Brother Jiu",
+   "ar": "الأخ جيو"
+  },
+  {
+   "en": "Feng Family",
+   "ar": "عائلة فنغ"
+  },
+  {
+   "en": "Qiao Family",
+   "ar": "عائلة تشياو",
+   "note": "Qiao = تشياو، و Qiu (تشيو) اسم تاني خالص — متخلطهمش."
+  }
+ ]
+}
