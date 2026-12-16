@@ -4642,6 +4642,20 @@ html, body { overflow-x: hidden; }
   .panel__preview { background: #0d0d0f; }
 }
 
+/* اللوحة أسود صلب في الوضع الداكن على أي مقاس */
+[data-theme="dark"] .panel,
+[data-theme="dark"] .panel__body,
+[data-theme="dark"] .panel .pfoot,
+[data-theme="dark"] .panel__head { background: #0d0d0f; }
+
+/* كارت «آخر ما وقفت عنده»: شريط تقدّم + زر أكمل */
+.resume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem 1rem; }
+.resume__text { grid-column: 1; }
+.resume__bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--paper-2, #e8e2d9); overflow: hidden; }
+.resume__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #c2571a); width: 0; transition: width .3s ease; }
+.resume__value { font-weight: 600; }
+#resume-link { grid-column: 2; grid-row: 1; }
+
 /* ترويسة القارئ: اللوجو والأيقونات أكبر ومتناسقة مع الاسم المكبّر */
 .rhead__btn { min-height: 50px; }
 .rhead__btn svg { width: 24px; height: 24px; }
