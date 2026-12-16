@@ -50,17 +50,26 @@
       menu.className = 'account__menu';
       menu.hidden = true;
 
-      // الإيميل كامل كأول عنصر في القايمة
+      // أول سطر: «حساب المالك» على اليمين وجنبها الإيميل
       var mail = document.createElement('div');
       mail.className = 'account__mail';
-      mail.dir = 'ltr';
-      mail.textContent = String(data.email || '').trim() || 'حساب المالك';
+      var mailLabel = document.createElement('span');
+      mailLabel.className = 'account__mail-label';
+      mailLabel.textContent = 'حساب المالك';
+      mail.appendChild(mailLabel);
+      var mailValue = document.createElement('span');
+      mailValue.className = 'account__mail-value';
+      mailValue.dir = 'ltr';
+      mailValue.textContent = String(data.email || '').trim();
+      mail.appendChild(mailValue);
       menu.appendChild(mail);
 
-      var settings = document.createElement('a');
-      settings.href = '/settings/';
-      settings.textContent = 'الإعدادات';
-      menu.appendChild(settings);
+      // الترتيب: تسجيل الخروج، إعدادات الأدمن، الإعدادات
+      var out = document.createElement('a');
+      out.href = '/logout';
+      out.className = 'account__menu-out';
+      out.textContent = 'تسجيل الخروج';
+      menu.appendChild(out);
 
       if (data.role === 'admin') {
         var admin = document.createElement('a');
@@ -69,11 +78,10 @@
         menu.appendChild(admin);
       }
 
-      var out = document.createElement('a');
-      out.href = '/logout';
-      out.className = 'account__menu-out';
-      out.textContent = 'تسجيل الخروج';
-      menu.appendChild(out);
+      var settings = document.createElement('a');
+      settings.href = '/settings/';
+      settings.textContent = 'الإعدادات';
+      menu.appendChild(settings);
 
       button.addEventListener('click', function (event) {
         event.stopPropagation();

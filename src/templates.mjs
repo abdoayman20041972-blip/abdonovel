@@ -130,7 +130,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
 <style>
 /* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
 .site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
 .site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
 .site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

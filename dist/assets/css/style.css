@@ -5262,13 +5262,21 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 }
 .account__menu a { font-size: 0.85rem; white-space: nowrap; }
 .account__mail {
-  padding: 0.5rem 0.7rem 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.6rem;
   margin-bottom: 0.25rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.78rem;
   color: var(--ink-2);
-  word-break: break-all;
+  text-align: start;
 }
+.account__mail-label { color: var(--ink); font-weight: 600; }
+.account__mail-value { color: var(--ink-2); word-break: break-all; }
+.account__mail-value:empty { display: none; }
 .account__menu-out { color: var(--ink-2); }
 
 /* صفحة الإعدادات */
