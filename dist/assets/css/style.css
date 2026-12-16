@@ -5207,10 +5207,13 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .drawer__link { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-decoration: none; }
 .drawer__link svg { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; }
 .drawer__link:hover, .drawer__link[aria-current="page"] { background: var(--paper-2); color: var(--accent); }
-.drawer__search { margin-block-start: auto; display: flex; flex-direction: column; gap: 8px; padding-block-start: 10px; }
+.drawer__search { margin-block-start: auto; display: flex; flex-direction: column; gap: 8px; padding-block-start: 10px; min-height: 38dvh; }
 .search.drawer .search__field { flex: none; width: 100%; }
 .search.drawer .search__body { overflow-y: auto; overscroll-behavior: contain; padding: 0; max-height: 34dvh; min-height: 0; }
 .search.drawer #search-empty { grid-row: auto; grid-column: auto; padding: 12px 0 0; align-self: auto; overflow: visible; }
+.search.drawer #search-empty[hidden] { display: none; }
+.search.drawer .empty__title { font-size: 0.9rem; color: var(--ink-2); }
+.search.drawer { box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
 
 /* فراغ واضح بين شريط الحالة وعناصر الهيدر — كل الشاشات ما عدا شاشة القراءة */
 .site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
