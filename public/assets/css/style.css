@@ -5354,4 +5354,4 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .account__menu a { display: flex; align-items: center; }
 
 /* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
-.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 22px); }
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 32px); }
