@@ -7,6 +7,25 @@ const SESSION_SECONDS = 60 * 60 * 24 * 30; // 30 يوم
 
 const enc = new TextEncoder();
 
+// رؤوس الأمان اللي لازم تكون على كل رد من الـWorker — الصفحات الديناميكية (الدخول/الإشعارات)
+// والتحويلات (302) مش بتعدّي على _headers، فكانت بترجع من غير HSTS ومن غير Permissions-Policy.
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=63072000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'geolocation=(), camera=(), microphone=()',
+  'x-robots-tag': 'noindex, nofollow, noarchive, nosnippet',
+};
+
+function withSecurity(headers) {
+  const out = new Headers(headers || {});
+  Object.keys(SECURITY_HEADERS).forEach((key) => {
+    if (!out.has(key)) out.set(key, SECURITY_HEADERS[key]);
+  });
+  return out;
+}
+
 /* ---------- أدوات ---------- */
 
 function toBase64(bytes) {
@@ -150,15 +169,11 @@ async function loginPage(env, { error = '', next = '/' } = {}) {
 
   return new Response(html, {
     status: 200,
-    headers: {
+    headers: withSecurity({
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow, noarchive',
-      'x-frame-options': 'DENY',
-      'x-content-type-options': 'nosniff',
-      'referrer-policy': 'no-referrer',
       'content-security-policy': `default-src 'none'; style-src ${hash}; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
-    },
+    }),
   });
 }
 
@@ -172,11 +187,10 @@ h1{font-size:1.25rem;margin:0 0 .6rem}p{margin:0;color:#5d5446;font-size:.92rem}
 <body><div><h1>${title}</h1><p>${text}</p></div></body></html>`;
   return new Response(html, {
     status,
-    headers: {
+    headers: withSecurity({
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow',
-    },
+    }),
   });
 }
 
@@ -191,12 +205,10 @@ const API_MAX_BYTES = 4096;
 function apiJson(status, message) {
   return new Response(JSON.stringify({ ok: false, error: 'proxy', message }), {
     status,
-    headers: {
+    headers: withSecurity({
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-      'x-robots-tag': 'noindex, nofollow',
-    },
+    }),
   });
 }
 
@@ -254,7 +266,7 @@ export default {
     if (path === '/logout') {
       return new Response(null, {
         status: 302,
-        headers: { Location: '/login', 'Set-Cookie': cookieHeader('', 0, secure), 'cache-control': 'no-store' },
+        headers: withSecurity({ Location: '/login', 'Set-Cookie': cookieHeader('', 0, secure), 'cache-control': 'no-store' }),
       });
     }
 
@@ -274,18 +286,18 @@ export default {
           const token = `${exp}.${await sign(password, String(exp))}`;
           return new Response(null, {
             status: 302,
-            headers: {
+            headers: withSecurity({
               Location: next,
               'Set-Cookie': cookieHeader(token, SESSION_SECONDS, secure),
               'cache-control': 'no-store',
-            },
+            }),
           });
         }
         return loginPage(env, { error: 'كلمة السر غلط. جرّب تاني.', next });
       }
 
       if (await readSession(request, password)) {
-        return new Response(null, { status: 302, headers: { Location: safeNext(url.searchParams.get('next')), 'cache-control': 'no-store' } });
+        return new Response(null, { status: 302, headers: withSecurity({ Location: safeNext(url.searchParams.get('next')), 'cache-control': 'no-store' }) });
       }
       return loginPage(env, { next: safeNext(url.searchParams.get('next')) });
     }
@@ -298,7 +310,7 @@ export default {
       const target = path + url.search;
       return new Response(null, {
         status: 302,
-        headers: { Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' },
+        headers: withSecurity({ Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' }),
       });
     }
 
