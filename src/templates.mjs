@@ -670,6 +670,43 @@ function sortButton({ compact = false } = {}) {
 }
 
 // صفحة المفضلة: هيكل ثابت، والكروت بتترسم على الجهاز من localStorage
+export function settingsPage({ site, novels, stamp }) {
+  const main = `${siteHead({ site, active: '' })}
+<main class="wrap">
+  <header class="page-head">
+    <h1>الإعدادات</h1>
+  </header>
+  <section class="set">
+    <h2>الحساب</h2>
+    <p class="set__mail" id="set-email" dir="ltr">—</p>
+    <a class="btn" href="/logout">تسجيل خروج</a>
+  </section>
+  <section class="set">
+    <h2>المظهر</h2>
+    <div class="set__themes" id="set-themes">
+      <button type="button" data-set-theme="white" aria-pressed="false">أبيض</button>
+      <button type="button" data-set-theme="wood" aria-pressed="false">خشبي</button>
+      <button type="button" data-set-theme="warm" aria-pressed="false">دافئ</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">داكن</button>
+      <button type="button" data-set-theme="system" aria-pressed="false">النظام</button>
+    </div>
+  </section>
+  <section class="set" id="set-admin" hidden>
+    <h2>الأدمن</h2>
+    <a class="btn" href="/admin/">إعدادات الموقع</a>
+  </section>
+</main>
+${siteFoot({ site })}
+${bottomNav({ active: '' })}`;
+
+  return shell({
+    title: `الإعدادات — ${site}`,
+    description: 'إعدادات الحساب والمظهر.',
+    bodyClass: 'page-settings', main, scripts: ['site.js', 'settings.js'], stamp, novels,
+    siteName: site, url: '/settings/',
+  });
+}
+
 export function favoritesPage({ site, novels, stamp }) {
   const main = `${siteHead({ site, active: 'favorites' })}
 <main class="wrap">

@@ -50,17 +50,30 @@
       menu.className = 'account__menu';
       menu.hidden = true;
 
-      var out = document.createElement('a');
-      out.href = '/logout';
-      out.textContent = 'تسجيل خروج';
-      menu.appendChild(out);
+      // الإيميل كامل كأول عنصر في القايمة
+      var mail = document.createElement('div');
+      mail.className = 'account__mail';
+      mail.dir = 'ltr';
+      mail.textContent = String(data.email || '').trim() || 'حساب المالك';
+      menu.appendChild(mail);
+
+      var settings = document.createElement('a');
+      settings.href = '/settings/';
+      settings.textContent = 'الإعدادات';
+      menu.appendChild(settings);
 
       if (data.role === 'admin') {
         var admin = document.createElement('a');
         admin.href = '/admin/';
-        admin.textContent = 'إعدادات الموقع';
+        admin.textContent = 'إعدادات الأدمن';
         menu.appendChild(admin);
       }
+
+      var out = document.createElement('a');
+      out.href = '/logout';
+      out.className = 'account__menu-out';
+      out.textContent = 'تسجيل الخروج';
+      menu.appendChild(out);
 
       button.addEventListener('click', function (event) {
         event.stopPropagation();
@@ -69,7 +82,9 @@
         button.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
 
-      document.addEventListener('click', function () {
+      document.addEventListener('click', function (event) {
+        if (menu.hidden) return;
+        if (event.target && event.target.closest && event.target.closest('.account__menu')) return;
         menu.hidden = true;
         button.setAttribute('aria-expanded', 'false');
       });

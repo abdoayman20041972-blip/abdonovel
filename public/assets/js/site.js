@@ -52,6 +52,11 @@
     meta.setAttribute('content', color);
   }
 
+  // صفحة الإعدادات بتغيّر الوضع من برّه
+  document.addEventListener('fox:set-theme', function (event) {
+    if (event && event.detail) setTheme(String(event.detail));
+  });
+
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
       if (root.dataset.theme === 'dark') { setTheme(lastLight()); return; }

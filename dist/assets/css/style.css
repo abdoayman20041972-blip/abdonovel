@@ -5254,3 +5254,42 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .site-head__end { display: flex; align-items: center; gap: 2px; justify-self: end; margin-inline-start: 0; }
 .site-head__brand .brand__logo { width: 34px; height: 34px; }
 .site-head__brand .brand__name { font-size: 1.45rem; }
+
+/* قايمة الأفاتار: من حافة الشمال، بعرض المحتوى، وما تتقصّش من الهيدر */
+.site-head { overflow: visible; }
+.account__menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-width: 0;
+  width: max-content;
+  max-width: min(22rem, 92vw);
+  z-index: 90;
+}
+.account__menu a { font-size: 0.85rem; white-space: nowrap; }
+.account__mail {
+  padding: 0.5rem 0.7rem 0.55rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  word-break: break-all;
+}
+.account__menu-out { color: var(--ink-2); }
+
+/* صفحة الإعدادات */
+.set { display: grid; gap: 0.6rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.set h2 { font-size: 1rem; margin: 0; }
+.set__mail { margin: 0; font-size: 0.9rem; color: var(--ink-2); word-break: break-all; }
+.set__themes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.set__themes button {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.set__themes button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
