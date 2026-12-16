@@ -34,7 +34,21 @@ class Statement {
 
 const raw = new DatabaseSync(':memory:');
 raw.exec(fs.readFileSync(path.join(root, 'worker', 'schema.sql'), 'utf8'));
-const db = { raw, prepare: (sql) => new Statement(raw, sql) };
+// عدّاد رحلات القاعدة: بنقيس بيه الأداء (كل prepare + كل batch = رحلة)
+const dbStats = { prepares: 0, batches: 0 };
+function resetDbStats() { dbStats.prepares = 0; dbStats.batches = 0; }
+
+// غلاف D1: batch بيرجّع مصفوفة نتايج، والـRETURNING بيرجّع صفوفه في results (زي D1 الحقيقي)
+const db = {
+  raw,
+  prepare: (sql) => { dbStats.prepares += 1; return new Statement(raw, sql); },
+  batch: async (statements) => {
+    dbStats.batches += 1;
+    return Promise.all(statements.map((st) => (/returning/i.test(st.sql)
+      ? st.all()
+      : st.run().then(() => ({ results: [] })))));
+  },
+};
 
 const KEY = 'test-site-key';
 // الملح لازم 16 حرف وفيه تنوّع (شرط فرعه الأمان) — 'test-salt' القديم بقى مرفوض والـWorker بيرد 500
@@ -224,6 +238,13 @@ check('JSON غلط = 400', (await post('not json', '10.0.3.6')).status === 400);
   check('رواية تانية مستقلة', (await call('/api/progress?novel=other', { user: A })).data.progress === null);
   check('تقدم من غير رواية = 400', (await call('/api/progress', { user: A })).status === 400);
   check('حفظ من غير فصل = 400', (await call('/api/progress', { method: 'POST', body: { novel: 'demo' }, user: A })).status === 400);
+}
+
+// 11.5) رحلات القاعدة: حدود التعليق في استعلام واحد
+{
+  resetDbStats();
+  const created = await post({ novel: 'perf', chapter: 1, name: 'قارئ', body: 'قياس' }, '10.0.9.1');
+  check('تعليق واحد = استعلامين بس (حدود + إدراج)', created.status === 201 && dbStats.prepares === 2, dbStats);
 }
 
 // 12) مسارات غلط

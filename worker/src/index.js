@@ -278,24 +278,21 @@ async function createComment(request, env) {
 
   const ipHash = await fingerprint(request, env);
 
-  const last = await env.DB.prepare(
-    `SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1`,
-  ).bind(ipHash).first();
-  if (last && Date.parse(last.created_at) > Date.now() - LIMITS.gapSeconds * 1000) {
+  // الثلاثة في استعلام واحد: آخر تعليق + عدّاد الساعة + عدّاد اليوم.
+  // قبل كده كانوا 3 رحلات للقاعدة في كل تعليق، وده كان بيكلّف زمن رد محسوس.
+  const limits = await env.DB.prepare(
+    `SELECT
+       (SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1) AS last_at,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?2) AS hour_n,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?3) AS day_n`,
+  ).bind(ipHash, secondsAgoIso(3600), secondsAgoIso(86400)).first();
+  if (limits?.last_at && Date.parse(limits.last_at) > Date.now() - LIMITS.gapSeconds * 1000) {
     return fail(429, 'too_fast', `استنى ${LIMITS.gapSeconds} ثانية بين تعليق وتعليق.`);
   }
-
-  const hour = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(3600)).first();
-  if (Number(hour?.n || 0) >= LIMITS.perHour) {
+  if (Number(limits?.hour_n || 0) >= LIMITS.perHour) {
     return fail(429, 'rate_hour', 'عدد تعليقاتك في الساعة الأخيرة وصل الحد. جرّب بعد شوية.');
   }
-
-  const day = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(86400)).first();
-  if (Number(day?.n || 0) >= LIMITS.perDay) {
+  if (Number(limits?.day_n || 0) >= LIMITS.perDay) {
     return fail(429, 'rate_day', 'عدد تعليقاتك في اليوم وصل الحد. جرّب بكرة.');
   }
 
