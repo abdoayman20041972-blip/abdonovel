@@ -224,3 +224,24 @@
 | maze | المتاهة | |
 | earthen walls | الجدران الترابية | |
 | High Rank Species | نوع من الرتبة العليا | |
+
+## مصطلحات 414-415 (التطور وتعاويذ الشفاء)
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Minor Heal Spell | تعويذة الشفاء الصغيرة | |
+| Heal Spell | تعويذة الشفاء | |
+| Minor Rapid Heal Spell | تعويذة الشفاء السريع الصغيرة | |
+| Minor Delayed Heal Spell | تعويذة الشفاء المؤجل الصغيرة | |
+| Minor Blood Recovery Spell | تعويذة استعادة الدم الصغيرة | |
+| Minor Fatigue Recovery Spell | تعويذة استعادة النشاط الصغيرة | «استعادة التعب» ملهاش معنى في العربي؛ النشاط هو المقصود. |
+| Minor Scar Recovery Spell | تعويذة علاج الندبات الصغيرة | |
+| Life Mana | مانا الحياة | |
+| Life Mana Storage Spell | تعويذة تخزين مانا الحياة | |
+| Growth Control Spell | تعويذة التحكم في النمو | |
+| Cell Division Spell | تعويذة انقسام الخلايا | |
+| Supreme Body Reinforcement Spell | تعويذة تقوية الجسد القصوى | |
+| Pseudo Demonic Physique Spell | تعويذة الجسد الشيطاني الزائف | |
+| Advanced Blood Vitalization Spell | تعويذة إنعاش الدم المتقدمة | |
+| E Rank / F Rank | الرتبة E / الرتبة F | الحرف لاتيني زي الأصل، والأرقام غربية. |
+| Mana Arm | ذراع مانا | |
