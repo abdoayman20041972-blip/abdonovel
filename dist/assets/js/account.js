@@ -1,4 +1,4 @@
-/* حالة الحساب في الهيدر — بتسأل /api/me وترسم «دخول» أو الاسم + خروج.
+/* حالة الحساب في الهيدر — بتسأل /api/me وترسم «تسجيل دخول» أو الاسم + خروج.
    مفيش أي حاجة هنا بتكسر الصفحة لو الـJS اتأخر أو الطلب فشل: الخانة بتفضل مخفية. */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
       var login = document.createElement('a');
       login.className = 'account__link';
       login.href = '/login?next=' + nextPath();
-      login.textContent = 'دخول';
+      login.textContent = 'تسجيل دخول';
       slot.appendChild(login);
     } else {
       // دايرة أول حرف بس — الاسم الكامل ما يظهرش
