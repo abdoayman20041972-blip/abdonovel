@@ -1,5 +1,5 @@
 /* ============================================================
-   Abdo Novel — ستايل الموقع
+   FoxNov — ستايل الموقع
    1) الخطوط   2) الألوان   3) الأساس   4) عناصر مشتركة
    5) الهيدر والفوتر   6) الرئيسية   7) قايمة الفصول
    8) صفحة القارئ   9) لوحة الإعدادات   10) الموبايل
@@ -41,12 +41,14 @@
   font-family: "Naskh";
   src: url("../fonts/punct.woff2") format("woff2");
   font-weight: 400 700;
+  font-display: swap;
   unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
 }
 @font-face {
   font-family: "Kufi";
   src: url("../fonts/punct.woff2") format("woff2");
   font-weight: 400 700;
+  font-display: swap;
   unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
 }
 
@@ -274,9 +276,8 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
 
 /* 5) الهيدر والفوتر */
 .site-head {
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  /* جزء من جسم الصفحة: بيطلع بره الشاشة مع النزول، مفيش تثبيت ولا طفو */
+  position: static;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -285,8 +286,6 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
   padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(12px);
 }
 .brand {
   font-family: "Brand", "Kufi", ui-sans-serif, system-ui, sans-serif;
@@ -512,6 +511,7 @@ body > main { flex: 1 0 auto; }
 }
 /* كعب الكتاب على اليمين (RTL) */
 /* غلاف بصورة فنية: الصورة تملأ 2:3، والعنوان بيفضل نص فوقها بظل يضمن القراية */
+.cover picture { display: contents; }
 .cover__img {
   position: absolute;
   inset: 0;
@@ -1084,6 +1084,8 @@ body > main { flex: 1 0 auto; }
 .panel {
   position: fixed;
   inset-block: 0;
+  /* مع interactive-widget=resizes-content الهيدر بيتقصر مع الكيبورد، واللوحة تفضل جوه الشاشة */
+  max-height: 100dvh;
   inset-inline-start: 0;
   z-index: 60;
   display: flex;
@@ -3591,11 +3593,9 @@ body.resume-pill-open .to-top { display: none; }
 .rhead {
   /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
   --brand-fixed: #a8623c;
-  /* ملزوق فوق: بيفضل ظاهر وانت بتنزل في نص الفصل.
-     sticky مش fixed، فمكانه في التخطيط محجوز — مفيش قفزة أول ما يثبت. */
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  /* جزء من الصفحة: فوق نص الفصل مباشرة، وبيطلع بره الشاشة مع النزول.
+     مفيش تثبيت ولا إخفاء ولا تصغير أثناء التمرير. */
+  position: static;
   /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
      جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
   width: 100%;
@@ -3603,10 +3603,7 @@ body.resume-pill-open .to-top { display: none; }
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
-  /* بيختفي وانت بتنزل ويرجع لما تطلع — transform بس، فالتخطيط مايتغيّرش */
-  transition: transform 0.18s ease;
 }
-.rhead.is-hidden { transform: translateY(-100%); }
 .rhead__brandrow {
   position: relative;
   display: flex;
@@ -3745,10 +3742,11 @@ body.resume-pill-open .to-top { display: none; }
   min-width: 0;
   min-height: 44px;
   padding: 0;
-  border: 1px solid var(--accent);
+  /* لون أزرار التنقل بيتبع «لون الأزرار» من الإعدادات (كان --accent ثابت) */
+  border: 1px solid var(--reader-accent, var(--accent));
   /* مستطيل بحواف مدورة قليلة زي المرجع، مش دائرة */
   border-radius: 6px;
-  background: var(--accent);
+  background: var(--reader-accent, var(--accent));
   color: #fff;
   font-family: var(--font-ui);
   font-size: 12.5px;
@@ -3773,7 +3771,7 @@ body.resume-pill-open .to-top { display: none; }
 }
 .rhead__btn--arw { flex: 0 0 48px; width: 48px; }
 .rhead__btn--arw svg { display: block; }
-.rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.rhead__btn:hover { background: var(--reader-accent, var(--accent-2)); border-color: var(--reader-accent, var(--accent-2)); filter: brightness(1.06); }
 .rhead__btn.is-off {
   border-color: var(--line);
   background: var(--paper-2);
@@ -3804,24 +3802,6 @@ body.resume-pill-open .to-top { display: none; }
   color: var(--accent);
   font-size: 10px;
   line-height: 1.7;
-}
-/* على الموبايل الهيدر طويل، فلما يثبت بيتقلّص: عنوان الفصل وعدد الكلمات بيسيبوا المكان
-   واللوجو واسم الرواية وصف الأزرار بيفضلوا. الانتقال على max-height عشان مفيش قفزة. */
-@media (max-width: 719px) {
-  .rhead__title,
-  .rhead__meta {
-    max-height: 120px;
-    overflow: hidden;
-    transition: max-height 0.22s ease, opacity 0.18s ease;
-  }
-  .rhead__meta { max-height: 48px; }
-  .rhead.is-stuck .rhead__title,
-  .rhead.is-stuck .rhead__meta {
-    max-height: 0;
-    opacity: 0;
-  }
-  /* بنعوّض الجزء اللي اتشال بهامش سفلي، فالمقال مايتحركش ولا سطر لما الهيدر يتقلّص */
-  .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rhead, .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
@@ -4329,3 +4309,26 @@ body.resume-pill-open .to-top { display: none; }
   .admin__tab { font-size: 0.75rem; padding: 0.4rem 0.65rem; }
   .admin__soon { display: none; }
 }
+/* أهداف اللمس: 44×44 كحد أدنى (بُعد الأجهزة — دورة 1) */
+.brand, .rhead__novel { min-height: 44px; display: inline-flex; align-items: center; }
+.icon-btn, .theme-toggle, .fav-btn { min-width: 44px; min-height: 44px; }
+.pchip, .btn--sm, .sort-btn, .sort__select, .chapter-jump__input { min-height: 44px; }
+
+/* دورة 2: ارتفاع صريح بدل min-height (قواعد سابقة كانت بتثبّت الارتفاع) */
+.fav-btn { height: 44px; }
+.pchip { height: 44px; }
+.chapter-jump__input { width: 44px; }
+.chapter-jump__input, .download-count, input[type="number"] { min-width: 44px; width: auto; }
+.btn--primary.btn--sm, .btn--sm { height: 44px; }
+input[type="number"] { height: 44px; min-height: 44px; }
+
+/* الكيبورد على الموبايل: خانة التعليق متفضلش تحت الشريط السفلي */
+#cform-body, [data-comment-form] textarea { scroll-margin-bottom: 96px; }
+
+/* الوضع الغامق: اسم الموقع كان #a8623c على خلفية #131110 = 4.0:1 (تحت 4.5) */
+[data-theme="dark"] .rhead__brandname { color: var(--accent); }
+
+/* safe-area: مع viewport-fit=cover لازم مساحة فوق للهيدرين الملزوقين ومساحة جانبية للّوحة */
+.site-head { padding-top: env(safe-area-inset-top); }
+.rhead { padding-top: env(safe-area-inset-top); }
+.panel { padding-inline-start: env(safe-area-inset-left); }

@@ -103,6 +103,45 @@ npx wrangler deploy
 - لو وصل ملفين لنفس الفصل بتصحيحات مختلفة: متختارش — بلّغ وحمّل النسخة النهائية.
 - بعد كل دفعة بلّغ: رقم الـcommit، حالة Actions، إجمالي الفصول، وتأكيد لايف لأول وآخر فصل.
 
+## 10) قبل أي إعادة بناء لفرع: جرد إجباري
+
+**القاعدة:** أي إعادة بناء لفرع (يعني بدل ما تدمج، تبدأ فرع جديد من فرع تاني وتنقل عليه تعديلات) **لازم** يسبقها جرد، وإلا شغل أبعاد كاملة بيضيع وهو ساكت. حصل فعلًا في 16 ديسمبر: فرع اتبنى فوق main الجديد ونُقلت عليه تعديلات بعد واحد بس، فضاع منه **12 كوميت أمان + 7 كوميتات أداء**، والفرع كان قريب يتنشر بلا رؤوس حماية ولا CSRF ولا أي تحسين أداء.
+
+### خطوة 1 — `git cherry` على كل الفروع
+
+```bash
+for b in hc2/code hc2/security hc2/performance; do
+  echo "== $b"; git cherry -v HEAD origin/$b | grep '^+'
+done
+```
+
+أي سطر بيبدأ بـ`+` = كوميت مش موجود في الفرع الحالي. **بس متعتمدش على دي لوحدها**: الكوميت اللي بيتطبق يدوي (بحل تعارض) بياخد patch-id مختلف، فبيظهر `+` وهو موجود فعلًا.
+
+### خطوة 2 — جرد العلامات الوظيفية (ده الحكم النهائي)
+
+| العلامة | الأمر | المتوقع |
+|---|---|---|
+| رؤوس الأمان | `grep -c strict-transport-security dist/_worker.js` | 1 |
+| مسح الكاش عند الخروج | `grep -c "pathname === '/logout'" public/sw.js` | 1 |
+| حارس إعادة التوجيه | `grep -c opaqueredirect public/sw.js` | 1 |
+| فهرس الفصول عند الفتح | `grep -c sheetIndexJson src/templates.mjs` | 2 |
+| أغلفة AVIF | `ls public/covers/thumbs/*.avif \| wc -l` | 12 |
+| `picture` للأغلفة | `grep -c coverPicture src/templates.mjs` | 2 |
+| دمج استعلامات D1 | `grep -c 'DB.batch' worker/src/index.js` | 1 |
+| كاش الأصول سنة | `grep -c immutable public/_headers` | 2 |
+| حلقة إشارة الشريحة | `grep -c 'inset 0 0 0 1.5px currentColor' public/assets/css/style.css` | 1 |
+| فحص الأسرار | `grep -rIn -E 'ghp_[A-Za-z0-9]{20,}\|github_pat_\|BEGIN .*PRIVATE KEY' --exclude-dir=node_modules --exclude-dir=.git .` | فاضي |
+
+### خطوة 3 — التحقق بعد الإرجاع
+
+```bash
+node tools/comments/test.mjs   # 37 اختبار
+npm run lint
+node build.mjs
+```
+
+ولو أي علامة صفر: **قف** وارجع الكوميت قبل ما تكمّل.
+
 ## 9) أرقام مرجعية (16 ديسمبر 2026)
 
 - إجمالي الموقع: 1371 فصل · 12 رواية. جمرات الأعماق: 770 فصل (1–770 بدون فراغات).

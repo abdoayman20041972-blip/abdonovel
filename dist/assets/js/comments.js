@@ -226,7 +226,7 @@
         report.textContent = 'بنبلّغ…';
         api(API + '/report', { method: 'POST', body: { id: item.id } }).then(function (result) {
           if (result.ok) {
-            report.textContent = 'تم الإبلاغ';
+            report.textContent = 'بلّغت عنه';
             report.className = 'clink clink--done';
           } else {
             report.disabled = false;

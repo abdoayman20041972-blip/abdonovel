@@ -452,6 +452,55 @@ export default {
       if (path === '/api/comments/report' && request.method === 'POST') return await reportComment(request, env);
       if (path === '/api/admin/comments' && request.method === 'GET') return await adminList(request, env, url);
       if (path === '/api/admin/comments' && request.method === 'POST') return await adminAction(request, env);
+      if (path === '/api/progress' && request.method === 'GET') return await readProgress(request, env, url);
+      if (path === '/api/progress' && request.method === 'POST') return await saveProgress(request, env);
+
+/* ---------- آخر فصل مقروء (مربوط بالحساب) ---------- */
+
+// المفتاح هو معرّف الحساب اللي جاي موقّع من بروكسي الموقع: 'pw' لصاحب كلمة السر،
+// أو رقم صف الحساب في جدول users. الزائر مالوش صف على السيرفر خالص.
+function progressOwner(request) {
+  const uid = String(request.headers.get('X-User-Id') || '');
+  return /^(pw|[0-9]{1,12})$/.test(uid) ? uid : null;
+}
+
+async function readProgress(request, env, url) {
+  if (!(await verifyUser(request, env))) return fail(401, 'no_identity', 'محتاجين تسجيل دخول.');
+  const owner = progressOwner(request);
+  if (!owner) return fail(401, 'no_identity', 'محتاجين تسجيل دخول.');
+  const novel = normalizeSlug(url.searchParams.get('novel'));
+  if (!novel) return fail(400, 'bad_query', 'محتاجين اسم الرواية.');
+  try {
+    const row = await env.DB.prepare(
+      `SELECT chapter_slug, updated_at FROM reading_progress WHERE user_id = ?1 AND novel_slug = ?2`,
+    ).bind(owner, novel).first();
+    return json({ ok: true, progress: row ? { chapter: row.chapter_slug, updated_at: row.updated_at } : null });
+  } catch (error) {
+    // الجدول لسه مااتعملش على القاعدة: بنرجع «مفيش تقدم» بدل ما نكسر الصفحة
+    return json({ ok: true, progress: null });
+  }
+}
+
+async function saveProgress(request, env) {
+  if (!(await verifyUser(request, env))) return fail(401, 'no_identity', 'محتاجين تسجيل دخول.');
+  const owner = progressOwner(request);
+  if (!owner) return fail(401, 'no_identity', 'محتاجين تسجيل دخول.');
+  const body = await readJsonBody(request);
+  if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
+  const novel = normalizeSlug(body.data.novel);
+  const chapter = normalizeSlug(body.data.chapter);
+  if (!novel || !chapter) return fail(400, 'bad_query', 'محتاجين اسم الرواية ورقم الفصل.');
+  try {
+    await env.DB.prepare(
+      `INSERT INTO reading_progress (user_id, novel_slug, chapter_slug, updated_at) VALUES (?1, ?2, ?3, ?4)
+       ON CONFLICT(user_id, novel_slug) DO UPDATE SET chapter_slug = ?3, updated_at = ?4`,
+    ).bind(owner, novel, chapter, nowIso()).run();
+    return json({ ok: true });
+  } catch (error) {
+    return json({ ok: false, stored: false });
+  }
+}
+
       if (path === '/api/health' && request.method === 'GET') return json({ ok: true });
       return fail(404, 'not_found', 'المسار مش موجود.');
     } catch (error) {

@@ -202,6 +202,30 @@ check('JSON غلط = 400', (await post('not json', '10.0.3.6')).status === 400);
   check('محارف التحكم اتشالت', created.data.comment.body === 'سطر\n\nسطر تاني', created.data.comment);
 }
 
+// 13) آخر فصل مقروء — مربوط بالحساب
+{
+  const A = identity({ id: 41, name: 'قارئ أ' });
+  const B = identity({ id: 42, name: 'قارئ ب' });
+  const empty = await call('/api/progress?novel=demo', { user: A });
+  check('تقدم فاضي في الأول', empty.status === 200 && empty.data.progress === null, empty.data);
+  check('زائر (من غير هوية) = 401', (await call('/api/progress?novel=demo', { user: null })).status === 401);
+  check('حفظ زائر = 401', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 }, user: null })).status === 401);
+  check('هوية بتوقيع غلط = 401', (await call('/api/progress?novel=demo', { user: identity({ id: 41, sig: 'x'.repeat(43) }) })).status === 401);
+  check('حفظ تقدم = 200', (await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 5 }, user: A })).status === 200);
+  const after = await call('/api/progress?novel=demo', { user: A });
+  check('التقدم اتحفظ للحساب', after.data.progress && after.data.progress.chapter === '5', after.data);
+  await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 9 }, user: A });
+  const updated = await call('/api/progress?novel=demo', { user: A });
+  check('التقدم بيتحدّث مش بيتكرر', updated.data.progress.chapter === '9', updated.data);
+  check('صف واحد لكل (حساب، رواية)', raw.prepare("SELECT count(*) AS n FROM reading_progress WHERE user_id='41' AND novel_slug='demo'").get().n === 1);
+  check('حساب تاني مش شايف تقدم الأول', (await call('/api/progress?novel=demo', { user: B })).data.progress === null);
+  await call('/api/progress', { method: 'POST', body: { novel: 'demo', chapter: 3 }, user: B });
+  check('الحسابين منفصلين', (await call('/api/progress?novel=demo', { user: A })).data.progress.chapter === '9' && (await call('/api/progress?novel=demo', { user: B })).data.progress.chapter === '3');
+  check('رواية تانية مستقلة', (await call('/api/progress?novel=other', { user: A })).data.progress === null);
+  check('تقدم من غير رواية = 400', (await call('/api/progress', { user: A })).status === 400);
+  check('حفظ من غير فصل = 400', (await call('/api/progress', { method: 'POST', body: { novel: 'demo' }, user: A })).status === 400);
+}
+
 // 12) مسارات غلط
 check('مسار مجهول = 404', (await call('/api/whatever')).status === 404);
 check('DELETE = 404', (await call('/api/comments', { method: 'DELETE' })).status === 404);

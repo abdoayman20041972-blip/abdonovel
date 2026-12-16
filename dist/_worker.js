@@ -931,7 +931,7 @@ export default {
     }
 
     // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
-    if (/^\/api\/(comments|health)/.test(path)) {
+    if (/^\/api\/(comments|health|progress)/.test(path)) {
       if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
         return apiJson(403, 'الطلب ده مش جاي من صفحات الموقع.');
       }

@@ -144,6 +144,8 @@
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
+    // تغيير «نسبة/رقم الفصل» كان مابيبانش غير بعد التمرير — بنعيد القياس فورًا
+    if (typeof measure === 'function') measure();
     pressOnly('auto-chips', 'data-auto', next.auto);
     pressOnly('size-dots', 'data-size', String(next.size));
     if (autoNext) autoNext.setAttribute('aria-pressed', String(next.auto === 'next'));
@@ -301,54 +303,6 @@
     });
   }
 
-  /* ---------- الهيدر الملزوق: حالة «مثبّت» عشان يتقلّص على الموبايل ---------- */
-  if (readerBar) {
-    var headStuck = false;
-    var headTitle = readerBar.querySelector('.rhead__title');
-    var headMeta = readerBar.querySelector('.rhead__meta');
-    // قد إيه بيتشال من الهيدر لما يتقلّص — بنقيسه وهو مفرود، وبنجوّضه بهامش عشان مفيش قفزة
-    function measureHeadCut() {
-      var was = readerBar.classList.contains('is-stuck');
-      if (was) readerBar.classList.remove('is-stuck');
-      var cut = 0;
-      [headTitle, headMeta].forEach(function (el) {
-        if (el) cut += el.getBoundingClientRect().height;
-      });
-      root.style.setProperty('--rhead-cut', Math.round(cut) + 'px');
-      if (was) readerBar.classList.add('is-stuck');
-    }
-    var headHidden = false;
-    var anchorY = window.scrollY;
-    function syncHeadStuck() {
-      var y = window.scrollY;
-      var nextStuck = y > 24;
-      if (nextStuck !== headStuck) {
-        headStuck = nextStuck;
-        readerBar.classList.toggle('is-stuck', headStuck);
-      }
-      // اختفاء/رجوع الهيدر مع اتجاه السكرول. أي حركة أقل من 10px بتتجاهل عشان مايرفرفش.
-      var dy = y - anchorY;
-      if (Math.abs(dy) < 10) return;
-      if (dy > 0) {
-        if (y > 80 && !headHidden) {
-          headHidden = true;
-          readerBar.classList.add('is-hidden');
-        }
-      } else if (headHidden) {
-        headHidden = false;
-        readerBar.classList.remove('is-hidden');
-      }
-      anchorY = y;
-    }
-    window.addEventListener('scroll', syncHeadStuck, { passive: true });
-    window.addEventListener('resize', function () {
-      measureHeadCut();
-      syncHeadStuck();
-    });
-    measureHeadCut();
-    syncHeadStuck();
-  }
-
   /* ---------- درج الفصول: انتقال لرقم فصل + ترتيب ---------- */
 
   var jumpForm = document.getElementById('sheet-jump-form');
@@ -365,7 +319,7 @@
         window.location.href = row.getAttribute('href');
       } else {
         jump.value = '';
-        jump.placeholder = 'هذا الفصل غير موجود';
+        jump.placeholder = 'الفصل ده مش موجود';
       }
     });
   }
@@ -483,8 +437,35 @@
 
   /* ---------- فهرس الفصول ---------- */
 
+  // صفوف الفهرس بتتبني من JSON مرة واحدة عند أول فتح — مش في HTML كل فصل
+  var sheetIndex = null;
+  function buildSheetRows() {
+    if (!sheetList || sheetList.children.length) return;
+    if (sheetIndex === null) {
+      var node = document.getElementById('sheet-index');
+      try { sheetIndex = node ? JSON.parse(node.textContent) : []; } catch (error) { sheetIndex = []; }
+    }
+    sheetIndex.forEach(function (row) {
+      var link = document.createElement('a');
+      link.className = 'sheet__row';
+      link.href = row[1];
+      link.setAttribute('data-num', String(row[0]));
+      if (row[3]) link.setAttribute('aria-current', 'page');
+      var num = document.createElement('span');
+      num.className = 'sheet__num';
+      num.textContent = String(row[0]);
+      var title = document.createElement('span');
+      title.className = 'sheet__title';
+      title.textContent = row[2];
+      link.appendChild(num);
+      link.appendChild(title);
+      sheetList.appendChild(link);
+    });
+  }
+
   function openSheet() {
     if (!sheet || !sheetPanel) return;
+    buildSheetRows();
     if (body.classList.contains('panel-open')) closePanel();
     sheet.hidden = false;
     sheetPanel.setAttribute('aria-hidden', 'false');
@@ -572,6 +553,29 @@
     };
     try { localStorage.setItem(RESUME_KEY, JSON.stringify(payload)); } catch (error) { /* التخزين مقفول */ }
   }
+
+  // آخر فصل مقروء لكل رواية: محليًا دايمًا، وعلى السيرفر لو مسجّل دخول (عشان يتزامن بين الأجهزة)
+  (function trackProgress() {
+    var KEY = 'foxnov.progress';
+    var slug = document.body.getAttribute('data-slug') || '';
+    var chapter = document.body.getAttribute('data-chapter') || '';
+    if (!slug || !chapter) return;
+    var stamp = new Date().toISOString();
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      all[slug] = { chapter: chapter, href: location.pathname, updated: stamp };
+      localStorage.setItem(KEY, JSON.stringify(all));
+    } catch (error) { /* التخزين مقفول */ }
+    // طلب واحد لكل فصل — مش مع كل تمرير
+    try {
+      fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ novel: slug, chapter: chapter }),
+        keepalive: true,
+      }).catch(function () { /* أوفلاين: المحلي اتحفظ خلاص */ });
+    } catch (error) { /* مفيش fetch */ }
+  })();
 
   window.addEventListener('scroll', function () {
     if (ticking) return;

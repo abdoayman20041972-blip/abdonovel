@@ -72,19 +72,19 @@ function searchOverlay() {
   </div>
   <div class="search__body" id="search-results"></div>
   <div class="empty" id="search-empty" hidden>
-    <p class="empty__title">لا توجد نتيجة لـ«<span data-empty-query></span>»</p>
+    <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
     <p class="empty__hint">جرّب اسم الرواية، أو اسم المؤلف، أو كلمة أقصر.</p>
-    <button class="btn btn--sm" type="button" data-search-close>العودة إلى المكتبة</button>
+    <button class="btn btn--sm" type="button" data-search-close>ارجع للمكتبة</button>
   </div>
 </div>`;
 }
 
-function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', ogType = 'website' }) {
+function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', imageW = 1200, imageH = 630, ogType = 'website' }) {
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="${SEO_OPEN ? 'index, follow, max-image-preview:large' : 'noindex, nofollow, noarchive, nosnippet, noimageindex'}">
 <meta name="referrer" content="no-referrer">
 <title>${esc(title)}</title>
@@ -97,19 +97,21 @@ ${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
 <meta property="og:description" content="${esc(description)}">
 ${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
 ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
-<meta property="og:image:width" content="212">
-<meta property="og:image:height" content="318">
+<meta property="og:image:width" content="${imageW}">
+<meta property="og:image:height" content="${imageH}">
 <meta property="og:image:alt" content="${esc(siteName)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<meta name="application-name" content="Abdo Novel">
+<meta name="application-name" content="FoxNov">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Abdo Novel">
+<meta name="apple-mobile-web-app-title" content="FoxNov">
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
@@ -169,7 +171,7 @@ function bottomNav({ active }) {
 
 function siteFoot({ site }) {
   return `<footer class="site-foot">
-  <p><span class="brand-latin">${esc(site)}</span> — لا تحليلات ولا تتبع ولا إعلانات.</p>
+  <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
 </footer>`;
 }
 
@@ -193,6 +195,16 @@ function coverSrc(cover, small) {
   return small ? cover.replace(/^\/covers\//, '/covers/thumbs/') : cover;
 }
 
+// <picture>: AVIF ثم WebP ثم JPG — المتصفح بينزل صيغة واحدة بس، والأقدم بياخد JPG
+function coverPicture({ src, loading }) {
+  const avif = src.replace(/\.jpe?g$/i, '.avif');
+  const webp = src.replace(/\.jpe?g$/i, '.webp');
+  const sources = /\.jpe?g$/i.test(src)
+    ? `<source type="image/avif" srcset="${esc(avif)}"><source type="image/webp" srcset="${esc(webp)}">`
+    : '';
+  return `<picture>${sources}<img class="cover__img" src="${esc(src)}" alt="" width="212" height="318" ${loading}></picture>`;
+}
+
 function coverMarkup({ novel, thumb = false, card = false, mini = false, eager = false }) {
   const theme = novel.coverTheme ? ` cover--${novel.coverTheme}` : '';
   const variant = card ? ' cover--card' : (thumb ? ' cover--thumb' : '');
@@ -202,7 +214,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
     ? 'loading="eager" fetchpriority="high" decoding="async"'
     : 'loading="lazy" decoding="async"';
   const image = novel.cover
-    ? `<img class="cover__img" src="${esc(coverSrc(novel.cover, small))}" alt="" width="212" height="318" ${loading}>`
+    ? coverPicture({ src: coverSrc(novel.cover, small), loading })
     : '';
   const imageClass = novel.cover ? ' cover--image' : '';
   if (card) {
@@ -230,7 +242,7 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
         <span class="cover__orn" aria-hidden="true"><i></i></span>
         <span class="cover__tagline">${esc(novel.tagline)}</span>
       </div>
-      <span class="cover__mark" aria-hidden="true">Abdo Novel</span>
+      <span class="cover__mark" aria-hidden="true">FoxNov</span>
     </div>`;
 }
 
@@ -444,9 +456,9 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
-    ${novels.map((novel, index) => novelCard({ novel, eager: index < 3 })).join('\n    ')}
+    ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
-    : '<div class="empty"><p>لا توجد روايات هنا بعد.</p></div>';
+    : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
   const count = novels.length
     ? `${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}`
     : '';
@@ -471,8 +483,8 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 
   ${list}
   <div class="empty" id="list-empty" hidden>
-    <p class="empty__title">لا توجد روايات في هذا النوع بعد</p>
-    <p class="empty__hint">هذا النوع فارغ حتى الآن. جرّب نوعًا آخر، أو تصفّح المكتبة كلها.</p>
+    <p class="empty__title">مفيش روايات في النوع ده لسه</p>
+    <p class="empty__hint">النوع ده فاضي لسه. جرّب نوع تاني، أو اتفرج على المكتبة كلها.</p>
     <button class="btn btn--sm" type="button" id="list-empty-reset">تصفّح كل الروايات</button>
   </div>
 </main>
@@ -483,7 +495,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${site} — ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
-    siteName: site, url: '/', image: novels[0] && novels[0].cover ? novels[0].cover : '',
+    siteName: site, url: '/', image: '/assets/og/default.png',
   });
 }
 
@@ -532,10 +544,10 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-lede">آخر الفصول المنشورة، الأحدث أولًا.</p>
+    <p class="library-lede">آخر الفصول اللي نزلت، الأحدث الأول.</p>
     <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
-  ${rows.length ? body : '<div class="empty"><p>لم تُنشر فصول بعد.</p></div>'}
+  ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'updates' })}`;
@@ -618,7 +630,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${novel.title} — ${novel.tagline} · ${site}`,
     description: novel.excerpt,
     bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
-    siteName: site, url: novel.href, image: novel.cover || '', ogType: 'book',
+    siteName: site, url: novel.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'book',
   });
 }
 
@@ -626,8 +638,8 @@ export function notFoundPage({ site, novels = [], stamp }) {
   const main = `${siteHead({ site, active: '' })}
 <main class="wrap wrap--narrow">
   <header class="page-head">
-    <h1>هذه الصفحة غير موجودة</h1>
-    <p class="page-note">قد يكون الرابط قديمًا، أو فيه خطأ مطبعي.</p>
+    <h1>الصفحة دي مش موجودة</h1>
+    <p class="page-note">يمكن الرابط قديم، أو فيه غلطة في الكتابة.</p>
   </header>
   <div class="actions">
     <a class="btn btn--primary" href="/">كل الروايات</a>
@@ -638,7 +650,7 @@ ${bottomNav({ active: '' })}`;
 
   return shell({
     title: `غير موجودة — ${site}`,
-    description: 'هذه الصفحة غير موجودة.',
+    description: 'الصفحة دي مش موجودة.',
     bodyClass: 'page-404', main, stamp, novels,
     siteName: site,
   });
@@ -703,8 +715,8 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   </ol>
   ${similarBlock({ novel, novels })}
   <p class="page-note">${novel.plannedChapters
-    ? `من ${novel.plannedChapters}. الباقي يُنشر هنا عند اكتماله.`
-    : 'الباقي يُنشر هنا عند اكتماله.'}</p>
+    ? `من ${novel.plannedChapters}. الباقي هينزل هنا أول ما يخلص.`
+    : 'الباقي هينزل هنا أول ما يخلص.'}</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
@@ -886,7 +898,7 @@ function readerPanel({ novel, chapter, label }) {
     </section>
 
     <section class="psec psec--reset">
-      <button class="pbtn pfoot__reset" type="button" id="reset">إعادة للافتراضي</button>
+      <button class="pbtn pfoot__reset" type="button" id="reset">رجّع الافتراضي</button>
     </section>
   </div>
   <div class="pfoot">
@@ -913,15 +925,23 @@ function chapterSheet({ novel, chapter }) {
       </form>
       ${sortButton({ compact: true })}
     </div>
-    <div class="sheet__list" id="sheet-list">
-      ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}" data-num="${chapterDisplay(item)}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
-        <span class="sheet__num">${chapterDisplay(item)}</span>
-        <span class="sheet__title">${esc(chapterTitle(item))}</span>
-      </a>`).join('\n      ')}
-    </div>
+    <div class="sheet__list" id="sheet-list"></div>
     <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
   </div>
-</div>`;
+</div>
+${sheetIndexJson({ novel, chapter })}`;
+}
+
+// فهرس الفصول: بيانات خفيفة (رقم + مسار + عنوان) بدل مئات الروابط في HTML كل فصل.
+// reader.js بيبني الصفوف عند أول فتح للفهرس، فالـHTML والـDOM بيصغروا بشكل كبير.
+function sheetIndexJson({ novel, chapter }) {
+  const rows = novel.chapters.map((item) => [
+    chapterDisplay(item),
+    item.href,
+    chapterTitle(item),
+    item.number === chapter.number ? 1 : 0,
+  ]);
+  return `<script type="application/json" id="sheet-index">${JSON.stringify(rows).replace(/</g, '\\u003c')}</script>`;
 }
 
 // صندوق التعليقات تحت الفصل: فورم + قايمة. الهيكل ثابت في الـHTML، والـJS بيرسم التعليقات.
@@ -976,7 +996,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
       <span class="rhead__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19 12l-7 9.4L5 12z"/><path d="M8.4 19.8h7.2" stroke-linecap="round" opacity=".65"/></svg></span>
-      <span class="rhead__brandname">Abdo Novel</span>
+      <span class="rhead__brandname">FoxNov</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
     <div class="rhead__menu" id="rhead-menu" hidden>
@@ -990,9 +1010,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}‏</span>${esc(chapter.title)}` : esc(label)}</h1>
   <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
-    ${navBtn(prev, 'prev')}
-    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
     ${navBtn(next, 'next')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(prev, 'prev')}
   </div>
   <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
@@ -1006,9 +1026,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     }).join('\n    ')}
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
-    ${navBtn(prev, 'prev')}
-    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
     ${navBtn(next, 'next')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(prev, 'prev')}
   </nav>
   ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
@@ -1030,6 +1050,6 @@ ${readerPanel({ novel, chapter: { ...chapter, prev, next }, label })}`;
     scripts: ['downloads.js', 'reader.js', 'comments.js'],
     stamp,
     novels,
-    siteName: site, url: chapter.href, image: novel.cover || '', ogType: 'article',
+    siteName: site, url: chapter.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'article',
   });
 }

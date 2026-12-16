@@ -301,7 +301,7 @@
         var finished = state.done + state.failed;
         var percent = state.total ? Math.round((finished / state.total) * 100) : 0;
         if (fill) fill.style.width = percent + '%';
-        setMeta('جاري التنزيل… ' + finished + ' من ' + state.total + ' (' + percent + '%)');
+        setMeta('بينزّل… ' + finished + ' من ' + state.total + ' (' + percent + '%)');
       });
       job.promise.then(function (state) {
         job = null;
@@ -310,7 +310,7 @@
         if (fill) fill.style.width = '0%';
         return refresh().then(function () {
           if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
-          else setMeta('تم تنزيل ' + state.done + ' فصل — هيفتحوا من غير نت.');
+          else setMeta('نزّلت ' + state.done + ' فصل — هيفتحوا من غير نت.');
         });
       });
     }

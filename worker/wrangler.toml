@@ -1,4 +1,4 @@
-# إعدادات الـWorker — تعليقات Abdo Novel
+# إعدادات الـWorker — تعليقات FoxNov
 # النشر: npx wrangler deploy   (من مجلد worker/)
 # الأسرار (مش في الملف ده):
 #   npx wrangler secret put SITE_KEY    ← نفس القيمة اللي في متغير COMMENTS_KEY في مشروع Pages
