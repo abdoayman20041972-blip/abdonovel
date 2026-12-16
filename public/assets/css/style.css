@@ -4824,3 +4824,31 @@ html, body { overflow-x: hidden; }
 .psec .pchips + .pchips { margin-top: 12px; }
 .pchips { gap: 10px; }
 .psec:last-of-type .pchips { margin-top: 14px; }
+
+/* ===== سويتشات اللوحة: مكوّن واحد موحّد لكل السويتشات ===== */
+.ptog, .panel .ptog {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; width: 100%; min-height: 48px; padding: 0 12px;
+  border: 1px solid var(--p-line); border-radius: 12px;
+  background: var(--p-card); color: var(--p-ink);
+  font-family: var(--font-ui); font-size: 0.9rem;
+}
+.ptog > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptog__sw, .panel .ptog__sw {
+  position: relative; flex: 0 0 44px; width: 44px; height: 24px;
+  border-radius: 12px; background: #3b352c;
+  transition: background .18s ease;
+}
+.ptog__sw::after, .panel .ptog__sw::after {
+  content: ""; position: absolute; top: 2px; right: 2px; left: auto;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #8b8b93; transition: transform .18s ease, background .18s ease;
+}
+.ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
+.ptog[aria-pressed="true"] .ptog__sw::after {
+  transform: translateX(-20px); background: #14120f;
+}
+
+/* شبكة الشرائح: 3 أعمدة لكل الصفوف */
+.pchips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pchips > * { width: 100%; }
