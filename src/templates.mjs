@@ -873,7 +873,6 @@ function readerPanel({ novel, chapter, label }) {
       <h3 class="psec__t">التمرير</h3>
       <div class="ptoggles">
         <button class="ptog" type="button" id="auto-scroll" aria-pressed="false"><span class="ptog__sw" aria-hidden="true"></span><span>تمرير تلقائي</span></button>
-        <button class="ptog" type="button" id="auto-next" aria-pressed="false"><span class="ptog__sw" aria-hidden="true"></span><span>الفصل التالي تلقائي</span></button>
       </div>
       ${slider('scroll-speed', 'scroll-out', '0.3', '3', '0.1', '1', '1.0', 'سرعة التمرير')}
     </section>

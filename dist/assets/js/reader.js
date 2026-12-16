@@ -1067,7 +1067,18 @@
     if (!scroller.on) return;
     window.scrollBy(0, scroller.speed);
     var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd) { stopScroll(); toast('خلص الفصل'); return; }
+    if (atEnd) {
+      stopScroll();
+      // التمرير التلقائي بيكمّل للفصل التالي لوحده
+      var nextLink = document.querySelector('.rhead__nav a[rel="next"]');
+      if (nextLink && nextLink.getAttribute('href')) {
+        toast('الفصل التالي');
+        window.location.href = nextLink.getAttribute('href');
+        return;
+      }
+      toast('خلص الفصل');
+      return;
+    }
     scroller.raf = window.requestAnimationFrame(tickScroll);
   }
 

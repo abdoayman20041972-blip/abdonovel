@@ -5041,3 +5041,31 @@ html, body { overflow-x: hidden; }
 .panel .picon { min-height: 40px; height: 40px; }
 .panel .picon svg { width: 20px; height: 20px; }
 .pfoot[hidden] { display: none; }
+
+/* الأكسنت المختار يوصل لكل عناصر اللوحة: السلايدرات والحدود والزر */
+.panel input[type="range"] { accent-color: var(--p-accent); }
+.panel input[type="range"]::-webkit-slider-thumb { background: var(--p-accent); border-color: var(--p-accent); }
+.panel input[type="range"]::-moz-range-thumb { background: var(--p-accent); border-color: var(--p-accent); }
+.panel input[type="range"]::-webkit-slider-runnable-track { accent-color: var(--p-accent); }
+.panel .pchip[aria-pressed="true"] { border-color: var(--p-accent); color: var(--p-accent); }
+.panel .pwide { border-color: var(--p-line); }
+.panel .pfoot .pbtn--prim { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
+.rhead__progress, .rhead__progress > span { background: var(--reader-accent, var(--accent)); }
+
+/* تصغير إضافي للوحة (خطوتين تلاتة) */
+.panel__body { gap: 0.55rem; padding: 8px 10px 12px; }
+.panel .psec { gap: 0.4rem; }
+.panel .psec__t { font-size: 0.74rem; }
+.panel .pbox__t, .panel .prow__t, .panel .ptog, .panel .pchip,
+.panel .psize__step, .panel .pwide, .panel .phead__novel, .panel .phead__title { font-size: 0.72rem; }
+.panel .psize__step { width: 32px; height: 32px; min-height: 32px; }
+.panel .psize { grid-template-columns: 32px 1fr 32px; gap: 6px; }
+.panel .pchip { height: 30px; min-height: 30px; border-radius: 9px; }
+.panel .ptog { min-height: 34px; padding: 0 8px; }
+.panel .ptog__sw { flex: 0 0 34px; width: 34px; height: 19px; border-radius: 10px; }
+.panel .ptog__sw::after { width: 15px; height: 15px; top: 2px; right: 2px; }
+.panel .ptog[aria-pressed="true"] .ptog__sw::after { transform: translateX(-15px); }
+.panel .pdot { height: 24px; flex: 1 1 24px; min-width: 24px; }
+.panel .picon { min-height: 34px; height: 34px; }
+.panel .picon svg { width: 18px; height: 18px; }
+.panel .pmode { font-size: 0.7rem; }
