@@ -127,3 +127,10 @@
 | Summon Death Knight / Summon Dragontooth Warrior | [استدعاء فارس الموت] / [استدعاء محارب سنّ التنين] | 24 | |
 | necromancy | استحضار الموتى | 24 | |
 | Death Knight / Dragontooth Warrior | فارس الموت / محارب سنّ التنين | 24 | |
+| Dimension Twist | التواء الأبعاد | 25 | |
+| Horizon of Providence | «أفق العناية» | 25 | مكان/حدّ بعدي، مصدر ثغرات الأبعاد |
+| Askalifa | «أسكاليفا» | 25 | عالم التنانين |
+| Styx river | نهر ستيكس | 25 | |
+| hells of shura | جهنم الشورا | 25 | |
+| archduke (of the demon world) | أرشيدوق (عالم الشياطين) | 25 | |
+| living armour | درع حيّ | 24–25 | جنس الحُماة |
