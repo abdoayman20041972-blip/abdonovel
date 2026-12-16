@@ -5474,3 +5474,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
 .page-novel .dl__danger.is-armed { background: #b3261e; color: #ffffff; }
 .page-novel .dl__row--all { gap: 0.9rem; }
+
+/* تحديث الكل: نص أسود على أزرق مملي — مسح الكل: نص أسود على أحمر مملي */
+.page-novel .dl__update { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
