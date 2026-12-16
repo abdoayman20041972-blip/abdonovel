@@ -236,7 +236,18 @@
   bindChips('pad-chips', 'data-pad', 'pad');
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
-  bindChips('progress-chips', 'data-progress', 'progress');
+  (function () {
+    // مؤشر التقدم: واحد بس شغّال — تشغيل واحد يقفل التاني
+    var box = document.getElementById('progress-chips');
+    if (!box) return;
+    box.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-progress]');
+      if (!button) return;
+      var value = button.getAttribute('data-progress');
+      if (value === settings.progress) return; // مش بنقفل الاتنين
+      update({ progress: value });
+    });
+  })();
   bindChips('auto-chips', 'data-auto', 'auto');
   bindChips('btn-chips', 'data-btn', 'btn');
   bindChips('text-chips', 'data-text', 'text');
@@ -540,7 +551,13 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
+    if (pillPct) {
+      // مؤشر واحد بس: إما النسبة أو رقم الفصل
+      var chapterNo = body.getAttribute('data-chapter') || '';
+      pillPct.textContent = settings.progress === 'chapter'
+        ? (chapterNo ? 'فصل ' + chapterNo : '')
+        : lastPercent + '%';
+    }
     if (panelPct) panelPct.textContent = lastPercent + '%';
     if (panelProgress) panelProgress.style.width = lastPercent + '%';
     if (toTop) {
