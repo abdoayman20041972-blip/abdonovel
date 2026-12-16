@@ -207,3 +207,20 @@
 | samurai | الساموراي | |
 | agreement (with the guardians) | الاتفاق | |
 | Will leaking from the body | الإرادة المتسربة من الجسد | |
+
+## مصطلحات 416-417 (المتاهة ولوس أنجلوس)
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Minor Tumor Growth Spell | تعويذة نمو الورم الصغير | |
+| Cell Division Spell | تعويذة انقسام الخلايا | |
+| Kwon | كوون | الطفل الصغير. |
+| Joseph | جوزيف | جندي سابق في قوات النخبة البحرية الأمريكية (Navy SEAL). |
+| Emma | إيما | |
+| Daniel | دانيال | |
+| Matthew | ماثيو | |
+| Fire Bullets | رصاص النار | |
+| Lotus position | وضعية اللوتس | |
+| maze | المتاهة | |
+| earthen walls | الجدران الترابية | |
+| High Rank Species | نوع من الرتبة العليا | |
