@@ -3597,9 +3597,11 @@ body.resume-pill-open .to-top { display: none; }
      مفيش تثبيت ولا إخفاء ولا تصغير أثناء التمرير. */
   position: static;
   /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
-     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
+     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور.
+     العرض بيتبع اختيار القارئ (ضيق/متوسط/واسع) زي المقال بالظبط —
+     الـJS بيحط --reading-col من نفس إعداد العرض. */
   width: 100%;
-  max-width: var(--reading-width);
+  max-width: var(--reading-col, var(--reading-width));
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
@@ -3731,7 +3733,7 @@ body.resume-pill-open .to-top { display: none; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  max-width: var(--reading-width);
+  max-width: var(--reading-col, var(--reading-width));
   /* مسافة واضحة بين سطر عدد الكلمات وصف الأزرار (المرجع: 20px) */
   margin: 20px auto 12px;
 }
@@ -3913,7 +3915,7 @@ body.resume-pill-open .to-top { display: none; }
 /* صف الأيقونات */
 .panel__icons {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--p-line);
@@ -4053,8 +4055,14 @@ body.resume-pill-open .to-top { display: none; }
   border-color: var(--p-accent);
   background: #262626;
   color: var(--p-accent);
-  font-weight: 700;
+  /* الحالة المختارة بتتميز بالإطار والخلفية واللون مش بالوزن: الوزن 700 على
+     شرائح الخط (نسخ/كوفي) بينزّل ملف الخط العريض (naskh-bold 44KB) في كل
+     صفحة فصل علشان 3 حروف بس. */
+  font-weight: 400;
 }
+/* إشارة مش لون بس: حلقة داخلية بلون النص فوق الإطار — بتفضل باينة في الوضع
+   الغامق كمان لأن currentColor بيتبع لون النص في الوضعين. */
+.panel .pchips--font .pchip[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px currentColor; }
 .panel .pmodes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
 .panel .pmode {
   min-height: 60px;
@@ -4071,9 +4079,11 @@ body.resume-pill-open .to-top { display: none; }
 .panel .pdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
 .panel .pdot {
   width: 100%;
-  max-width: none;
-  min-height: 34px;
+  max-width: 44px;
+  /* مساحة لمس 44px: المربع مش أصغر من كده على أي شاشة */
+  min-height: 44px;
   aspect-ratio: 1 / 1;
+  justify-self: center;
   border: 2px solid transparent;
   border-radius: 10px;
 }
