@@ -93,3 +93,23 @@
 - فصل 110: الفصل طويل جدًا (481 فقرة)؛ السطر الأخير في المصدر ليس له فاصل سطر — انتبه لعدّ الفقرات.
 - فصل 112 و113 و114: ملاحظات المترجم/المؤلف في النهاية تُحذف من المصدر (فصل 112: سطران عن Chang-ho؛ فصل 113: سطر عن العنوان الكوري؛ فصل 114: علامة موقع مدسوسة داخل نص).
 - علامات مائية مدسوسة: فصل 110 «freewёbn૦νeɭ.com»، فصل 112 «ƒгeewёbnovel.com»، فصل 114 «freёwebnovel.com».
+
+## جولة هـ: الفصول 115–121
+
+### مصطلحات جديدة
+- Nether Crossing Ship = سفينة العبور · space-breaking bead = خرزة كسر الفضاء · Sea Dragon Palace = قصر تنين البحر · Sea Dragon Tribe = قبيلة تنين البحر
+- World's End = نهاية العالم · Black Wind Sea = بحر الريح السوداء · Sea Dragon King Seo Hweol = ملك تنين البحر سيو هويول
+- Spell of Awakening = تعويذة الإيقاظ · upper dantian = الدانتيان العلوي · Baihui point = نقطة بايهوي · control room = غرفة التحكم
+- Great Boundary True Immortal = خالد حقيقي عظيم الحدود · Mad Lord = السيد المجنون · Beheading Punishment = عقوبة قطع الرأس
+- Byeok Clan = عشيرة بيوك · Byeok Cheon-gi = بيوك تشيون-غي · Byeok Mun-seong = بيوك مون-سونغ · Makli Clan = عشيرة ماكلي · Makli Hwang-cheon = ماكلي هوانغ-تشيون
+- Jinlu Clan = عشيرة جينلو · Jinlu Yeon-cheon = جينلو يون-تشيون (امرأة) · Gongmyo Ryeong = غونغ-ميو رييونغ (رئيسة قبيلة، امرأة)
+- Manli Min-lap = مانلي مين-لاب (سيد الشرق) · Cheongmun Sunwoo = تشيونغ-مون سون-وو (قديس النمر الأزرق) · Shengzi = شنغزي
+- Heaven-Striking Talisman = تعويذة ضرب السماء · Heaven-Sealing Talisman = تعويذة ختم السماء · Crimson Bird Talisman = تعويذة الطائر القرمزي · Transforming Demon Talisman = تعويذة تحويل الشيطان
+- Colorless Glass Sword = السيف الزجاجي عديم اللون · Spirit Path Conference = مؤتمر درب الروح · Orabeoni = أورابيوني · jiangshi = جيانغشي
+- Life Spirit Pill = حبة روح الحياة · Yin Guiding Summoning Wind = تشكيل استدعاء الريح المرشدة لليّن · Yang Blazing Red Flame = تشكيل اللهب الأحمر المتوهج اليانغ
+
+### ملاحظات على المصدر
+- فصول 117 و118 و119: المصدر يفقد علامة الافتتاح للفكرة أو الحوار؛ تُضاف « أو " في العربية ويُعاد التوازن.
+- فصل 117 سطر 321 (ملاحظة مترجم عن مصطلح «Ignant Mortal») تُحذف من المصدر.
+- علامات مائية مدسوسة: فصل 117 «freeweɓnøvel.com» (سطر 145)، فصل 119 «ƒгeewebnovёl.com» (سطر 29)، فصل 121 «ƒrēewebnoѵёl.cσm» (سطر 94).
+- فصل 121: «Rain ()» و«Collide ()» رموز هانجا ناقصة في المصدر؛ نُقلت كما هي مع أقواسها.
