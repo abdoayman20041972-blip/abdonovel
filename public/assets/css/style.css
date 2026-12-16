@@ -4814,3 +4814,13 @@ html, body { overflow-x: hidden; }
 }
 .ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
 .ptog[aria-pressed="true"] .ptog__sw::after { transform: translateX(-21px); background: #14120f; }
+
+/* اللوحة: هامش صغير تحت عن الحافة (صفحة القراءة بس) */
+@media (max-width: 719px) {
+  .panel { inset-block-end: 8px; border-radius: 18px; }
+}
+
+/* شرائح «عرض ومحاذاة»: مسافة أكبر وتنزل تحت */
+.psec .pchips + .pchips { margin-top: 12px; }
+.pchips { gap: 10px; }
+.psec:last-of-type .pchips { margin-top: 14px; }
