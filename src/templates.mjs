@@ -28,6 +28,9 @@ const ICONS = {
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
   updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
   caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>',
+  scroll: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>',
+  eraser: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 6-6 7 7-3 3H8z"/><path d="M13 6l5 5"/><path d="M4 21h16"/></svg>',
   sort: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6M8 6 5 9M8 6l3 3"/><path d="M16 4v14M16 18l-3-3M16 18l3-3"/></svg>',
 };
 
@@ -302,7 +305,6 @@ function chapterRow(chapter) {
         <span class="chapter-row__num">${chapterDisplay(chapter)}</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
-          <span class="chapter-row__sub">${chapter.minutes} دقائق قراءة</span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
@@ -326,6 +328,7 @@ function downloadBlock({ novel }) {
     <div class="dl__range">
       <span class="dl__range-label">عدد الفصول</span>
       <div class="dl__chips" id="dl-count-chips">
+        <button class="pchip" type="button" data-dl-count="1">1</button>
         <button class="pchip" type="button" data-dl-count="10">10</button>
         <button class="pchip" type="button" data-dl-count="50" aria-pressed="true">50</button>
         <button class="pchip" type="button" data-dl-count="100">100</button>
@@ -638,11 +641,9 @@ const PHOENIX_COLORS = [
 // كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
 function colorDots({ id, attr, label, pressed }) {
   const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
-  const auto = `<button class="pdot pdot--auto" type="button" ${attr}="auto" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}"></button>`;
   return `<div class="pbox">
     <div class="pbox__t">${label}</div>
     <div class="pdots" id="${id}" role="group" aria-label="${label}">
-      ${auto}
       ${dots.join('\n      ')}
     </div>
   </div>`;
@@ -755,10 +756,28 @@ function readerPanel({ prev, next }) {
         </div>
       </div>
     </details>
-    <div class="pfoot">
-      <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
-      <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
+    <div class="pbox">
+      <div class="pbox__t">أدوات</div>
+      <div class="picons">
+        <button class="pico" type="button" id="copy-text">${ICONS.copy}<span>نسخ النص</span></button>
+        <button class="pico" type="button" id="auto-scroll" aria-pressed="false">${ICONS.scroll}<span>تمرير تلقائي</span></button>
+        <button class="pico" type="button" id="hl-clear">${ICONS.eraser}<span>امسح التمييز</span></button>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>سرعة التمرير</span><output id="scroll-out" for="scroll-speed">1.0</output></div>
+        <input type="range" id="scroll-speed" min="0.3" max="3" step="0.1" value="1" aria-label="سرعة التمرير التلقائي">
+      </div>
     </div>
+    <div class="pbox">
+      <div class="pbox__t">لون التمييز — اختار لون وبعدين علّم على أي كلام</div>
+      <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
+        ${PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+  <div class="pfoot">
+    <button class="pbtn" type="button" id="reset">إعادة للافتراضي</button>
+    <button class="pbtn pbtn--prim" type="button" id="panel-done">تم</button>
   </div>
 </aside>`;
 }
@@ -785,7 +804,6 @@ function chapterSheet({ novel, chapter }) {
       ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}" data-num="${chapterDisplay(item)}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
         <span class="sheet__num">${chapterDisplay(item)}</span>
         <span class="sheet__title">${esc(chapterTitle(item))}</span>
-        <span class="sheet__min">${item.minutes} دقائق</span>
       </a>`).join('\n      ')}
     </div>
     <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
@@ -799,40 +817,32 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
 
-  // آخر الفصل: زرين نصيين بعرض الشاشة — «السابق» يمين و«التالي» يسار
-  const navBtn = (target, dir) => {
-    const word = dir === 'prev' ? 'السابق' : 'التالي';
-    const empty = dir === 'prev' ? 'هذا أول فصل' : 'لم يُنشر بعد';
-    const cls = `chapter-nav__btn chapter-nav__btn--${dir}`;
-    return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}"><small>${word}</small><strong>${esc(chapterTitle(target))}</strong></a>`
-      : `<span class="${cls} is-disabled" aria-disabled="true"><small>${word}</small><strong>${empty}</strong></span>`;
-  };
-
-  // صف التنقل: سهم السابق يمين، زر كل الفصول في النص، سهم التالي شمال
+  // سهم التنقل: أزرار الأطراف في الشريطين (فوق وتحت)
   const barNav = (target, dir) => {
     const isPrev = dir === 'prev';
     const cls = `rbar__btn${target ? '' : ' is-disabled'}`;
     const text = isPrev ? 'الفصل السابق' : 'الفصل التالي';
-    const icon = isPrev ? ICONS.back : ICONS.next;
+    // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
+    const icon = isPrev ? ICONS.next : ICONS.prev;
     return target
       ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}</a>`
       : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
   };
+
+  // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
+  const navRow = `<div class="rbar__nav">
+    ${barNav(next, 'next')}
+    <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
+    ${barNav(prev, 'prev')}
+  </div>`;
 
   const main = `<header class="reader-bar rbar">
   <div class="rbar__meta">
     <a class="rbar__name" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
     <span class="rbar__dot" aria-hidden="true">·</span>
     <span>${chapter.words} كلمة</span>
-    <span class="rbar__dot" aria-hidden="true">·</span>
-    <span>${chapter.minutes} دقائق</span>
   </div>
-  <div class="rbar__nav">
-    ${barNav(prev, 'prev')}
-    <button class="rbar__btn rbar__btn--list" type="button" id="sheet-open" aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span></button>
-    ${barNav(next, 'next')}
-  </div>
+  ${navRow}
   <div class="reader-bar__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
@@ -841,7 +851,6 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     <header class="chapter-head">
       <p class="chapter-head__kicker">${esc(label)}</p>
       ${chapter.title ? `<h1>${esc(chapter.title)}</h1>` : ''}
-      <p class="chapter-head__meta">${chapter.minutes} دقائق قراءة</p>
     </header>
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
@@ -849,13 +858,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       return `<p>${isolateBrackets(item.text)}</p>`;
     }).join('\n    ')}
   </article>
-  <nav class="chapter-nav" aria-label="تنقل بين الفصول">
-    ${navBtn(prev, 'prev')}
-    ${navBtn(next, 'next')}
-  </nav>
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
-  <a class="chapter-nav__all" href="${novel.chaptersHref}">كل الفصول</a>
 </main>
+<nav class="reader-bar rbar rbar--bottom" aria-label="تنقل بين الفصول">
+  ${navRow}
+</nav>
 <button class="restore" type="button" id="restore" hidden>أكمل من حيث توقفت</button>
 ${chapterSheet({ novel, chapter })}
 ${readerPanel({ prev, next })}`;
