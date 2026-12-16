@@ -349,13 +349,14 @@ async function reportComment(request, env) {
     return fail(429, 'rate_hour', 'عدد الإبلاغات كتير. جرّب بعد شوية.');
   }
 
-  // نفس الجهاز مبيبلّغش عن نفس التعليق مرتين
-  await env.DB.prepare(
-    `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
-  ).bind(id, ipHash, nowIso()).run();
-  const counted = await env.DB.prepare(
-    `UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`,
-  ).bind(id).first();
+  // الإدخال والتحديث في دفعة واحدة (رحلة واحدة)، وRETURNING بيرجّع العدّاد الجديد للإخفاء التلقائي
+  const results = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
+    ).bind(id, ipHash, nowIso()),
+    env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`).bind(id),
+  ]);
+  const counted = (results && results[1] && results[1].results && results[1].results[0]) || null;
 
   // الإخفاء التلقائي: بيتشال من العرض العام (status) لكنه بيفضل في الداتابيز للرجوع
   let hidden = false;

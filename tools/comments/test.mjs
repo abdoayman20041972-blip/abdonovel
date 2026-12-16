@@ -247,6 +247,16 @@ check('JSON غلط = 400', (await post('not json', '10.0.3.6')).status === 400);
   check('تعليق واحد = استعلامين بس (حدود + إدراج)', created.status === 201 && dbStats.prepares === 2, dbStats);
 }
 
+// 11.6) الإبلاغ: إدخال + تحديث العدّاد في دفعة واحدة
+{
+  const created = await post({ novel: 'perf2', chapter: 1, name: 'قارئ', body: 'قياس إبلاغ' }, '10.0.9.2');
+  const id = created.data.comment.id;
+  resetDbStats();
+  const report = await call('/api/comments/report', { method: 'POST', body: { id }, ip: '10.0.9.3' });
+  check('الإبلاغ في دفعة واحدة (batch=1)', report.status === 200 && dbStats.batches === 1, dbStats);
+  check('العدّاد اتزاد في نفس الدفعة', raw.prepare('SELECT reports FROM comments WHERE id = ?').get(id).reports === 1);
+}
+
 // 12) مسارات غلط
 check('مسار مجهول = 404', (await call('/api/whatever')).status === 404);
 check('DELETE = 404', (await call('/api/comments', { method: 'DELETE' })).status === 404);
