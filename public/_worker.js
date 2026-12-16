@@ -361,7 +361,9 @@ export default {
         const next = safeNext(String(form.get('next') || '/'));
 
         const attemptKeyValue = await attemptKey(request, password);
-        const correct = timingSafeEqual(given, password);
+        // مقارنة ببصمة ثابتة الطول: طول كلمة السر الصح مبيتسرّبش من زمن الرد
+        const sha256b64 = async (v) => toBase64(await crypto.subtle.digest('SHA-256', enc.encode(v)));
+        const correct = timingSafeEqual(await sha256b64(given), await sha256b64(password));
 
         // الحجب بيتطبق على المحاولات الغلط بس: صاحب الموقع بكلمة السر الصح بيدخل دايمًا،
         // حتى لو حد تاني كان بيخمّن من نفس الشبكة أو من شبكات كتير (مفيش قفل على الحساب).
