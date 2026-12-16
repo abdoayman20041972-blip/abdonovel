@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""فحص تمريرة «فـ»: بيتأكد إن كل كلمة اتحذفت منها «ف» هي كلمة عربية سليمة.
+
+بيشتغل بمقارنة نسخة الريبو الحالية بأي كوميت قديم (قبل التمريرة)، وبيستخرج
+كل تعديل حصل في أول الجملة، وبعدين يتأكد إن الكلمة الناتجة موجودة في:
+  1) قاموس عربي (hunspell ar.dic — بينزّله تلقائيًا أول مرة)
+  2) معجم مبني من باقي روايات الريبو
+
+الاستخدام:
+  python3 tools/verify-fa.py --base 0a7948d
+  python3 tools/verify-fa.py --base 0a7948d --novel extras-path --dict /tmp/ar.dic
+  python3 tools/verify-fa.py --base HEAD~22 --verbose
+
+النتيجة: عدد التعديلات، عدد الكلمات المشكوك فيها، وقايمة (فصل + الكلمة القديمة
++ الجديدة). أي كلمة مش موجودة في القاموس ولا المعجم = موضع محتاج مراجعة بشرية
+(مش بالضرورة غلط: ممكن تكون كلمة سليمة بس مش في القاموس، زي «أعطتهم»).
+"""
+import argparse
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+
+AR = '\u0621-\u064A'
+WORD = re.compile(r'[%s\u064B-\u0652\u0670\u0640\u0671]+' % AR)
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640]')
+DICT_URL = 'https://raw.githubusercontent.com/LibreOffice/dictionaries/master/ar/ar.dic'
+
+
+def norm(w):
+    return DIACRITICS.sub('', w)
+
+
+def git(*args):
+    return subprocess.run(['git'] + list(args), capture_output=True, text=True, check=True).stdout
+
+
+def load_dictionary(path):
+    if not os.path.exists(path):
+        sys.stderr.write('بنزّل القاموس العربي من LibreOffice ...\n')
+        urllib.request.urlretrieve(DICT_URL, path)
+    words = set()
+    with open(path, encoding='utf-8', errors='replace') as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            w = line.split('/')[0].split('\t')[0].strip()
+            if w:
+                words.add(norm(w))
+    return words
+
+
+SUFFIXES = ['', 'ه', 'ها', 'هم', 'هما', 'هن', 'كم', 'ك', 'نا', 'ني', 'ون', 'ين',
+            'ات', 'وا', 'ت', 'تم', 'تن', 'ي', 'ان', 'تان', 'تين']
+PREFIXES = ['', 'و', 'ف', 'ال', 'ب', 'ل', 'ك', 'س', 'وال', 'بال', 'فال', 'لل']
+
+
+def known(word, dictionary, lexicon):
+    """الكلمة أو أصلها المعقول (بعد شيل حروف الجر/الضمائر) موجودة في القاموس؟"""
+    w = norm(word)
+    if w in dictionary or w in lexicon:
+        return True
+    for pre in PREFIXES:
+        if pre and not w.startswith(pre):
+            continue
+        rest = w[len(pre):]
+        for suf in SUFFIXES:
+            if suf and not rest.endswith(suf):
+                continue
+            stem = rest[:len(rest) - len(suf)]
+            if len(stem) >= 3 and (stem in dictionary or stem in lexicon):
+                return True
+    return False
+
+
+def build_lexicon(root, skip):
+    """معجم من كل الروايات ما عدا الرواية اللي بنفحصها (عشان ما يتلوثش)."""
+    lex = set()
+    base = os.path.join(root, 'data', 'novels')
+    if not os.path.isdir(base):
+        return lex
+    for slug in sorted(os.listdir(base)):
+        if slug == skip:
+            continue
+        d = os.path.join(base, slug)
+        if not os.path.isdir(d):
+            continue
+        for name in os.listdir(d):
+            if not name.endswith('.json'):
+                continue
+            try:
+                with open(os.path.join(d, name), encoding='utf-8') as fh:
+                    data = json.load(fh)
+            except Exception:
+                continue
+            for p in data.get('paragraphs') or []:
+                lines = [p] if isinstance(p, str) else (p.get('panel') or [])
+                for line in lines:
+                    if isinstance(line, str):
+                        lex.update(norm(w) for w in WORD.findall(line))
+    return lex
+
+
+def word_at(text, i):
+    """الكلمة اللي فيها الموضع i، وبداية الكلمة ونهايتها."""
+    start = i
+    while start > 0 and WORD.match(text[start - 1]):
+        start -= 1
+    end = i
+    while end < len(text) and WORD.match(text[end]):
+        end += 1
+    return text[start:end], start, end
+
+
+def diff_edits(old, new):
+    """كل المواضع اللي اتغيّر فيها النص على مستوى الكلمة: (قديمة، جديدة)."""
+    edits = []
+    i = j = 0
+    guard = 0
+    while i < len(old) and j < len(new) and guard < 100000:
+        guard += 1
+        if old[i] == new[j]:
+            i += 1
+            j += 1
+            continue
+        ow, oi, oe = word_at(old, i)
+        nw, nj, ne = word_at(new, j)
+        if not ow and not nw:          # علامات ترقيم/مسافات
+            i += 1
+            j += 1
+            continue
+        edits.append((ow, nw))
+        i = oe if oe > i else i + 1
+        j = ne if ne > j else j + 1
+    return edits
+
+
+def paragraphs(data):
+    for item in data.get('paragraphs') or []:
+        if isinstance(item, str):
+            yield item
+        elif isinstance(item, dict):
+            for line in item.get('panel') or []:
+                if isinstance(line, str):
+                    yield line
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--base', required=True, help='كوميت قبل التمريرة (مثال: 0a7948d)')
+    ap.add_argument('--novel', default='extras-path')
+    ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument('--dict', default=os.path.join('/tmp', 'ar.dic'))
+    ap.add_argument('--verbose', action='store_true')
+    args = ap.parse_args()
+
+    root = os.path.abspath(args.root)
+    rel_dir = os.path.join('data', 'novels', args.novel)
+    files = sorted(
+        (f for f in os.listdir(os.path.join(root, rel_dir)) if re.match(r'ch-.*\.json$', f)),
+        key=lambda f: int(re.findall(r'\d+', f)[0]))
+
+    dictionary = load_dictionary(args.dict)
+    lexicon = build_lexicon(root, args.novel)
+    sys.stderr.write('قاموس: %d كلمة · معجم الريبو: %d كلمة\n' % (len(dictionary), len(lexicon)))
+
+    total = 0
+    suspects = []
+    actions = collections.Counter()
+    for name in files:
+        rel = os.path.join(rel_dir, name).replace(os.sep, '/')
+        old_raw = subprocess.run(['git', '-C', root, 'show', '%s:%s' % (args.base, rel)],
+                                 capture_output=True, text=True)
+        if old_raw.returncode != 0:
+            continue
+        old = json.loads(old_raw.stdout)
+        with open(os.path.join(root, rel), encoding='utf-8') as fh:
+            new = json.load(fh)
+        chapter = int(re.findall(r'\d+', name)[0])
+        for a, b in zip(paragraphs(old), paragraphs(new)):
+            if a == b:
+                continue
+            for ow, nw in diff_edits(a, b):
+                total += 1
+                if nw.startswith('ثم'):
+                    actions['ثم'] += 1
+                elif ow.startswith('ف') and nw == ow[1:]:
+                    actions['حذف فـ'] += 1
+                elif ow.startswith('ف') and nw == 'و' + ow[1:]:
+                    actions['و'] += 1
+                else:
+                    actions['أخرى'] += 1
+                if nw.startswith('ثم'):
+                    candidate = norm(nw[2:])
+                elif ow.startswith('ف') and nw == 'و' + ow[1:]:
+                    candidate = norm(ow[1:])
+                else:
+                    candidate = norm(nw)
+                if candidate and not known(candidate, dictionary, lexicon):
+                    suspects.append((chapter, ow, nw))
+
+    print('التعديلات: %d' % total)
+    for k, v in actions.most_common():
+        print('  %s: %d' % (k, v))
+    print('كلمات مش في القاموس ولا المعجم: %d' % len(suspects))
+    for chapter, ow, nw in suspects:
+        print('  فصل %d: %s ← %s' % (chapter, ow, nw))
+    return 1 if suspects else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
