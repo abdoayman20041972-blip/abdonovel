@@ -1014,6 +1014,11 @@
       var button = event.target.closest('button[data-hl]');
       if (!button) return;
       hlColor = Number(button.getAttribute('data-hl'));
+      // لون التحديد بيتبع لون التمييز المختار
+      try {
+        var bg = getComputedStyle(button).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)') root.style.setProperty('--reader-hl', bg);
+      } catch (error) { /* تجاهل */ }
       hlWrap.querySelectorAll('button[data-hl]').forEach(function (other) {
         other.setAttribute('aria-pressed', String(other === button));
       });

@@ -5127,3 +5127,15 @@ body, .site-head, .rhead, .bottom-nav, .panel, .sheet, .btn, button, a, h1, h2, 
 /* مربعات الألوان: صفوف ممتلئة بالكامل دائمًا */
 .pdots { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
 .pdots .pdot { flex: 1 1 0 !important; min-width: 0 !important; height: 30px; }
+
+/* لون تحديد النص = لون التمييز المختار (أو لون الأزرار) */
+.prose ::selection,
+.prose::selection {
+  background: color-mix(in srgb, var(--reader-hl, var(--reader-accent, var(--accent))) 34%, transparent);
+  color: var(--reader-ink, inherit);
+}
+.prose ::-moz-selection,
+.prose::-moz-selection {
+  background: color-mix(in srgb, var(--reader-hl, var(--reader-accent, var(--accent))) 34%, transparent);
+  color: var(--reader-ink, inherit);
+}
