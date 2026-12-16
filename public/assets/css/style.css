@@ -1391,9 +1391,11 @@ input[type="range"]::-moz-range-thumb {
   font-weight: 700;
   font-size: 0.9rem;
   line-height: 1.4;
-  min-height: calc(2 * 1.4em);
+  /* الدورة 5 — ملاحظة 1 (تكملة): 3 سطور على الموبايل كمان، لأن 4 عناوين من 12
+     كانوا بيتقصوا على 390. الـ min-height على 3 سطور لكل الكروت فالشبكة مستوية. */
+  min-height: calc(3 * 1.4em);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
