@@ -139,6 +139,8 @@ async function computeStamp() {
   for (const file of files) {
     hash.update(await fs.readFile(path.join(publicDir, file)));
   }
+  // القوالب جزء من البصمة: أي تعديل HTML لازم يغيّرها عشان الـSW ما يقدّمش نسخة قديمة
+  hash.update(await fs.readFile(path.join(root, 'src', 'templates.mjs')));
   return hash.digest('hex').slice(0, 8);
 }
 
