@@ -9942,6 +9942,12 @@
           "title": "الابتلاء السماوي (12)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-260.json"
+        },
+        {
+          "number": 261,
+          "title": "سماوات الابتلاء (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-261.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
