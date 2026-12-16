@@ -181,7 +181,19 @@ self.addEventListener('fetch', function (event) {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.pathname === '/login' || url.pathname === '/logout') return;
+  if (url.pathname === '/login') return;
+  // الخروج: امسح الكاش كله قبل ما الطلب يكمّل. الصفحات المخزّنة محتوى الموقع المحمي،
+  // ومش معقول تفضل تتقرا من غير نت بعد ما المستخدم خرج (أو انتهت جلسته).
+  if (url.pathname === '/logout') {
+    event.respondWith((async function () {
+      try {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(function (key) { return caches.delete(key); }));
+      } catch (e) { /* لو الكاش مقفول، الخروج نفسه يكمّل */ }
+      return fetch(req);
+    })());
+    return;
+  }
   // التعليقات بتتقرا من الشبكة على طول — مفيش كاش لطلبات /api
   if (url.pathname.indexOf('/api/') === 0) return;
 
@@ -191,8 +203,13 @@ self.addEventListener('fetch', function (event) {
       try {
         const res = await fetch(req);
         // صفحات الدخول (بعد تحويل) مش بتتخزّن، عشان مايحصلش إن فصل يفتح على صفحة الدخول أوفلاين
-        if (res && res.ok && !res.redirected) {
+        // طلبات التنقّل بتيجي بـ redirect:'manual'، فالسيرفر بيرجّع opaqueredirect مش res.redirected
+        const redirected = !!res && (res.redirected || res.type === 'opaqueredirect');
+        if (res && res.ok && !redirected) {
           try { const c = await caches.open(PAGES); await c.put(req, res.clone()); } catch (e) {}
+        } else if (redirected) {
+          // الجلسة انتهت والطلب اتحوّل لصفحة الدخول: الكاش القديم بيتشال معاه
+          try { await caches.delete(PAGES); } catch (e) {}
         }
         return res;
       } catch (e) {
