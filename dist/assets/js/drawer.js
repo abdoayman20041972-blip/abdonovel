@@ -114,6 +114,27 @@
   var navSearch = document.querySelector('[data-nav-search]');
   var navPrev = null;
 
+  // اسم المستخدم في الدراور: نفس الاسم المحفوظ (اللي بيستخدمه التعليقات)
+  function paintName() {
+    var slot = document.querySelector('[data-drawer-name]');
+    if (!slot) return;
+    var saved = '';
+    try { saved = localStorage.getItem('abdonovel:comment-name') || ''; } catch (error) { saved = ''; }
+    if (saved) { slot.textContent = saved; return; }
+    if (!window.fetch) { slot.textContent = 'زائر'; return; }
+    fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok || !data.signedIn) { slot.textContent = 'زائر'; return; }
+        var fromMail = String(data.email || '').split('@')[0].trim();
+        slot.textContent = fromMail || String(data.name || '').trim() || 'زائر';
+      })
+      .catch(function () { slot.textContent = 'زائر'; });
+  }
+
+  paintName();
+  document.addEventListener('fox:name-changed', paintName);
+
   function setOpeners(expanded) {
     document.querySelectorAll('[data-search-open]').forEach(function (button) {
       button.setAttribute('aria-expanded', expanded ? 'true' : 'false');

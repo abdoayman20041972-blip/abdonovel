@@ -5514,3 +5514,12 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* حذف التعليق: أحمر */
 .clink--danger { color: #b3261e; }
 .clink--danger:hover { color: #8f1e18; }
+
+/* الدراور: صف المستخدم تحت الشعار */
+.drawer__user { display: flex; align-items: center; gap: 10px; padding-block: 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.drawer__usericon { display: inline-flex; color: var(--ink-2); }
+.drawer__username { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; }
+
+/* صفحة الحساب: محرر الاسم */
+.set__namerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.set__namerow .cform__name { flex: 1 1 10rem; min-height: 44px; }

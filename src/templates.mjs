@@ -68,6 +68,10 @@ function searchOverlay(siteName) {
     <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">${esc(siteName || 'FoxNovel')}</span></span>
     <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة">${ICONS.close}</button>
   </div>
+  <div class="drawer__user">
+    <span class="drawer__usericon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5"/></svg></span>
+    <span class="drawer__username" data-drawer-name>—</span>
+  </div>
   <nav class="drawer__nav" aria-label="أقسام الموقع">
     <a class="drawer__link" href="/">${ICONS.home}<span>الروايات</span></a>
     <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
@@ -191,6 +195,7 @@ function bottomNav({ active }) {
   ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
   ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
   ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
+  ${item('/settings/', 'الإعدادات', ICONS.gear, 'settings')}
 </nav>`;
 }
 
@@ -681,6 +686,14 @@ export function settingsPage({ site, novels, stamp }) {
     <h1>حسابي</h1>
   </header>
   <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">—</span></p>
+  <section class="set">
+    <h2>اسم المستخدم</h2>
+    <div class="set__namerow">
+      <input class="cform__name" id="set-name" type="text" maxlength="24" autocomplete="nickname" placeholder="اسمك">
+      <button class="btn btn--primary btn--sm" type="button" id="set-name-save">حفظ</button>
+    </div>
+    <p class="set__note" id="set-name-note" hidden>اتحفظ — نفس الاسم هيظهر في القايمة والتعليقات.</p>
+  </section>
   <section class="set">
     <h2>إعدادات الموقع</h2>
     <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
