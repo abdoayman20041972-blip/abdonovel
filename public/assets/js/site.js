@@ -3,17 +3,46 @@
   'use strict';
 
   var THEME_KEY = 'abdonovel.theme';
+  var LAST_LIGHT_KEY = 'abdonovel.theme.lastlight';
   var RESUME_KEY = 'abdonovel.resume';
+  var THEMES = ['white', 'wood', 'warm', 'dark'];
   var root = document.documentElement;
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+  function systemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'wood';
+  }
+
+  // الوضع اللي كان المستخدم شايفه قبل ما يطفّي النور — عشان زر الوضع الليلي يرجّعه زي ما كان
+  function lastLight() {
+    var saved = '';
+    try { saved = localStorage.getItem(LAST_LIGHT_KEY) || ''; } catch (error) { saved = ''; }
+    if (THEMES.indexOf(saved) >= 0 && saved !== 'dark') return saved;
+    return 'wood';
+  }
+
+  function currentChoice() {
+    var choice = root.dataset.themeChoice || '';
+    if (choice === 'system' || THEMES.indexOf(choice) >= 0) return choice;
+    return root.dataset.theme === 'dark' ? 'dark' : 'wood';
+  }
+
+  // الاختيار بيتخزّن زي ما هو (أبيض/خشبي/دافئ/داكن/النظام) — مش «light» القديمة
+  function setTheme(choice) {
+    var resolved = choice === 'system' ? systemTheme() : choice;
+    if (THEMES.indexOf(resolved) < 0) resolved = 'wood';
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = choice;
+    try { localStorage.setItem(THEME_KEY, choice); } catch (error) { /* التخزين مقفول */ }
   }
 
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      if (root.dataset.theme === 'dark') { setTheme(lastLight()); return; }
+      var keep = currentChoice();
+      // «النظام» وهو غامق أصلًا مش هيبان كفرق، فبنرجّع الخشبي
+      if (keep === 'dark' || (keep === 'system' && systemTheme() === 'dark')) keep = 'wood';
+      try { localStorage.setItem(LAST_LIGHT_KEY, keep); } catch (error) { /* التخزين مقفول */ }
+      setTheme('dark');
     });
   });
 
