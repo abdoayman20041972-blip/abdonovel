@@ -676,16 +676,15 @@ export function settingsPage({ site, novels, stamp }) {
   const main = `${siteHead({ site, active: '' })}
 <main class="wrap">
   <header class="page-head">
-    <h1>إعدادات الموقع</h1>
+    <h1>حسابي</h1>
   </header>
+  <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">—</span></p>
   <section class="set">
-    <h2>الحساب</h2>
-    <p class="set__row"><span class="set__lab">الحساب</span><span class="set__val" id="set-email" dir="ltr">—</span></p>
+    <h2>إعدادات الموقع</h2>
+    <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
+    <p class="set__note">إعدادات القراءة (حجم الخط، الخلفية، لون الأزرار) جوه وضع القراءة من فهرس الفصول.</p>
   </section>
-  <section class="set" id="set-admin" hidden>
-    <h2>الأدمن</h2>
-    <a class="btn btn--ghost" href="/admin/">إعدادات الأدمن (لوحة الإشراف)</a>
-  </section>
+  <a class="set__out" href="/logout">تسجيل الخروج</a>
   <div class="set__back">
     <a class="btn btn--primary" href="/">رجوع للموقع</a>
   </div>
@@ -694,8 +693,8 @@ ${siteFoot({ site })}
 ${bottomNav({ active: '' })}`;
 
   return shell({
-    title: `إعدادات الموقع — ${site}`,
-    description: 'إعدادات حسابك في الموقع.',
+    title: `حسابي — ${site}`,
+    description: 'حسابك وإعدادات الموقع.',
     bodyClass: 'page-settings', main, scripts: ['site.js', 'settings.js'], stamp, novels,
     siteName: site, url: '/settings/',
   });
