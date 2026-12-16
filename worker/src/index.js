@@ -217,24 +217,20 @@ async function createComment(request, env) {
 
   const ipHash = await fingerprint(request, env);
 
-  const last = await env.DB.prepare(
-    `SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1`,
-  ).bind(ipHash).first();
-  if (last && Date.parse(last.created_at) > Date.now() - LIMITS.gapSeconds * 1000) {
+  // الفحوصات التلاتة في استعلام واحد: رحلة شبكة واحدة للـD1 بدل تلات
+  const limits = await env.DB.prepare(
+    `SELECT
+       (SELECT created_at FROM comments WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1) AS last_at,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?2) AS hour_n,
+       (SELECT COUNT(*) FROM comments WHERE ip_hash = ?1 AND created_at >= ?3) AS day_n`,
+  ).bind(ipHash, secondsAgoIso(3600), secondsAgoIso(86400)).first();
+  if (limits?.last_at && Date.parse(limits.last_at) > Date.now() - LIMITS.gapSeconds * 1000) {
     return fail(429, 'too_fast', `استنى ${LIMITS.gapSeconds} ثانية بين تعليق وتعليق.`);
   }
-
-  const hour = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(3600)).first();
-  if (Number(hour?.n || 0) >= LIMITS.perHour) {
+  if (Number(limits?.hour_n || 0) >= LIMITS.perHour) {
     return fail(429, 'rate_hour', 'عدد تعليقاتك في الساعة الأخيرة وصل الحد. جرّب بعد شوية.');
   }
-
-  const day = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(86400)).first();
-  if (Number(day?.n || 0) >= LIMITS.perDay) {
+  if (Number(limits?.day_n || 0) >= LIMITS.perDay) {
     return fail(429, 'rate_day', 'عدد تعليقاتك في اليوم وصل الحد. جرّب بكرة.');
   }
 
@@ -270,30 +266,29 @@ async function reportComment(request, env) {
 
   const ipHash = await fingerprint(request, env);
 
+  // الفحوصات التلاتة في استعلام واحد: رحلة شبكة واحدة للـD1 بدل تلات
+  const limits = await env.DB.prepare(
+    `SELECT
+       (SELECT id FROM comment_reports WHERE comment_id = ?1 AND ip_hash = ?2 LIMIT 1) AS already_id,
+       (SELECT created_at FROM comment_reports WHERE ip_hash = ?2 ORDER BY id DESC LIMIT 1) AS last_at,
+       (SELECT COUNT(*) FROM comment_reports WHERE ip_hash = ?2 AND created_at >= ?3) AS hour_n`,
+  ).bind(id, ipHash, secondsAgoIso(3600)).first();
   // نفس الجهاز مبيبلّغش عن نفس التعليق مرتين — الطلب التاني بيرجع نجاح من غير ما يزود العدّاد
-  const already = await env.DB.prepare(
-    `SELECT id FROM comment_reports WHERE comment_id = ?1 AND ip_hash = ?2 LIMIT 1`,
-  ).bind(id, ipHash).first();
-  if (already) return json({ ok: true, reported: true });
-
-  const last = await env.DB.prepare(
-    `SELECT created_at FROM comment_reports WHERE ip_hash = ?1 ORDER BY id DESC LIMIT 1`,
-  ).bind(ipHash).first();
-  if (last && Date.parse(last.created_at) > Date.now() - LIMITS.reportGapSeconds * 1000) {
+  if (limits?.already_id) return json({ ok: true, reported: true });
+  if (limits?.last_at && Date.parse(limits.last_at) > Date.now() - LIMITS.reportGapSeconds * 1000) {
     return fail(429, 'too_fast', 'استنى لحظة قبل إبلاغ تاني.');
   }
-  const hour = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM comment_reports WHERE ip_hash = ?1 AND created_at >= ?2`,
-  ).bind(ipHash, secondsAgoIso(3600)).first();
-  if (Number(hour?.n || 0) >= LIMITS.reportsPerHour) {
+  if (Number(limits?.hour_n || 0) >= LIMITS.reportsPerHour) {
     return fail(429, 'rate_hour', 'عدد الإبلاغات كتير. جرّب بعد شوية.');
   }
 
-  // نفس الجهاز مبيبلّغش عن نفس التعليق مرتين
-  await env.DB.prepare(
-    `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
-  ).bind(id, ipHash, nowIso()).run();
-  await env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1`).bind(id).run();
+  // الإدخال والتحديث في دفعة واحدة: رحلة واحدة بدل اتنين
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
+    ).bind(id, ipHash, nowIso()),
+    env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1`).bind(id),
+  ]);
 
   return json({ ok: true, reported: true });
 }

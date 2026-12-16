@@ -34,7 +34,7 @@ class Statement {
 
 const raw = new DatabaseSync(':memory:');
 raw.exec(fs.readFileSync(path.join(root, 'worker', 'schema.sql'), 'utf8'));
-const db = { raw, prepare: (sql) => new Statement(raw, sql) };
+const db = { raw, prepare: (sql) => new Statement(raw, sql), batch: async (statements) => Promise.all(statements.map((st) => st.run())) };
 
 const KEY = 'test-site-key';
 const env = { DB: db, SITE_KEY: KEY, IP_SALT: 'test-salt' };
