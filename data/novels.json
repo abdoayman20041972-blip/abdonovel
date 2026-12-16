@@ -8891,6 +8891,24 @@
           "title": "لون البرّية",
           "date": "2026-12-15",
           "file": "primordial-wars/ch-020.json"
+        },
+        {
+          "number": 21,
+          "title": "أنت تحترق",
+          "date": "2026-12-16",
+          "file": "primordial-wars/ch-021.json"
+        },
+        {
+          "number": 22,
+          "title": "اللهب لا يؤذي أحدًا",
+          "date": "2026-12-16",
+          "file": "primordial-wars/ch-022.json"
+        },
+        {
+          "number": 23,
+          "title": "تغيّرات",
+          "date": "2026-12-16",
+          "file": "primordial-wars/ch-023.json"
         }
       ]
     }
