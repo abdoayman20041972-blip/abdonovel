@@ -4601,3 +4601,18 @@ html, body { overflow-x: hidden; }
 .dl__range-label { order: 1; }
 .dl__chips { order: 2; }
 .dl__custom { order: 3; }
+
+.sw-update {
+  position: fixed;
+  inset-inline: 50%;
+  transform: translateX(50%);
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 90;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-md);
+}
