@@ -386,7 +386,9 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('حساب جوجل: الدور reader دايمًا', meBody.role === 'reader', meBody);
 
   const adminPage = await call(env, '/admin/', { headers: { cookie } });
-  check('حساب جوجل: /admin/ بتحويل للدخول', adminPage.status === 302, adminPage.status);
+  check('حساب جوجل: /admin/ 403 مش لفة تحويل', adminPage.status === 403, adminPage.status);
+  const adminPageText = await adminPage.text();
+  check('حساب جوجل: /admin/ بتقول إنها للمسؤول بس', adminPageText.includes('للمسؤول بس'), adminPageText.slice(0, 80));
   const adminApi = await call(env, '/api/admin/comments?filter=all', { headers: { cookie } });
   check('حساب جوجل: /api/admin 403', adminApi.status === 403, adminApi.status);
   const adminPost = await call(env, '/api/admin/comments', {

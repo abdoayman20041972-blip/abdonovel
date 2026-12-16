@@ -1039,6 +1039,16 @@ export default {
 
     if (path === '/admin' || path.indexOf('/admin/') === 0) {
       if (!isAdmin(user)) {
+        // داخل بحساب قارئ؟ لو رحّدناه على /login، صفحة الدخول بترجّعه على /admin/
+        // تاني (لأنه مسجّل دخول) فالنتيجة لفة ERR_TOO_MANY_REDIRECTS. فبنقوله هنا
+        // على طول إن الصفحة للمسؤول بس.
+        if (user) {
+          return noticePage(
+            'الصفحة دي للمسؤول بس',
+            'الحساب اللي داخل مش حساب المسؤول. <a href="/" style="color:#8d4b2c">ارجع للرئيسية</a>',
+            403,
+          );
+        }
         return new Response(null, {
           status: 302,
           headers: withSecurity({ Location: `/login?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),

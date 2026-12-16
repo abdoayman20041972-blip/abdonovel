@@ -11,12 +11,28 @@
 # private, no-store. لو حطيناها هنا كمان، قاعدة /* وقاعدة /assets/* بيتراكموا مع بعض
 # وCloudflare بيبعت قيمتين متعارضتين في نفس الهيدر (max-age=0 مع max-age=31536000).
 
-/assets/*
+# JS وCSS: اسم الملف مش فيه بصمة، فممنوع كاش طويل. max-age=0 مع must-revalidate
+# معناه إن المتصفح بيسأل كل مرة: لو الملف اتغيّر بياخد الجديد، ولو ما اتغيّرش بيرجع 304.
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# الصور والخطوط مش بتتغيّر، فالكاش الطويل آمن فيها.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/og/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/covers/*
   Cache-Control: public, max-age=31536000, immutable
 
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
 
-/assets/js/sw-reg.js
-  Cache-Control: public, max-age=31536000, immutable
