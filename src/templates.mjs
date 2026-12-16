@@ -671,8 +671,22 @@ const PHOENIX_COLORS = [
 ];
 
 // كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
+// درجة أفتح للوضع الغامق: نفس اللون ممزوج بأبيض لحد ما يوصل تباين 4.5:1 على الورق الغامق
+function lightenForDark(hex, ratio) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c) => Math.round(c + (255 - c) * ratio);
+  const r = mix((n >> 16) & 255), g = mix((n >> 8) & 255), b = mix(n & 255);
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function colorDots({ id, attr, label, pressed }) {
-  const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
+  const auto = `<button class="pdot pdot--auto" type="button" ${attr}="" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}">اف</button>`;
+  const dots = PHOENIX_COLORS.map(([hex, name], index) => {
+    const dark = lightenForDark(hex, 0.55);
+    const weak = ['#9d9129', '#c47813'].includes(hex) ? ' pdot--weak-light' : '';
+    return `<button class="pdot pdot--c${index}${weak}" type="button" ${attr}="${hex}" data-dark="${dark}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`;
+  });
+  dots.unshift(auto);
   return `<div class="pbox pbox--colors">
     <div class="pbox__t">${label}</div>
     <div class="pdots" id="${id}" role="group" aria-label="${label}">
@@ -701,6 +715,7 @@ function readerPanel({ prev, next }) {
     <div class="pbox pbox--preview">
       <div class="pbox__t">معاينة</div>
       <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+      <div class="ppreview-btns"><span class="ppreview-btn ppreview-btn--ghost">السابق</span><span class="ppreview-btn">التالي</span></div>
     </div>
     <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
@@ -767,6 +782,14 @@ function readerPanel({ prev, next }) {
           <button class="pchip" type="button" data-width="narrow">ضيق</button>
           <button class="pchip" type="button" data-width="normal">متوسط</button>
           <button class="pchip" type="button" data-width="wide">واسع</button>
+        </div>
+      </div>
+      <div class="pfield">
+        <div class="pfield__head"><span>الهوامش الجانبية</span></div>
+        <div class="pchips" id="pad-chips">
+          <button class="pchip" type="button" data-pad="tight">ضيقة</button>
+          <button class="pchip" type="button" data-pad="normal">عادية</button>
+          <button class="pchip" type="button" data-pad="wide">واسعة</button>
         </div>
       </div>
       <div class="pfield">
@@ -855,14 +878,15 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     // التالي على اليمين فسهمه بيتّجه يمين، والسابق على الشمال فسهمه بيتّجه شمال
     const icon = isPrev ? ICONS.next : ICONS.prev;
     return target
-      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}</a>`
-      : `<span class="${cls}" aria-disabled="true">${icon}</span>`;
+      ? `<a class="${cls}" href="${target.href}" rel="${dir}" aria-label="${text}">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></a>`
+      : `<span class="${cls}" aria-disabled="true">${icon}<span class="rbar__btn-label">${isPrev ? 'السابق' : 'التالي'}</span></span>`;
   };
 
   // صف التنقل: التالي يمين، زر «الفصل N» في النص، السابق شمال — نفسه فوق وتحت
   const navRow = `<div class="rbar__nav">
     ${barNav(next, 'next')}
     <button class="rbar__btn rbar__btn--list" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false" aria-label="فهرس الفصول">${ICONS.list}<span>الفصل ${chapterDisplay(chapter)}</span><span class="rbar__pill-pct" id="pill-pct" dir="ltr">0%</span></button>
+    <button class="rbar__btn rbar__btn--gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
     ${barNav(prev, 'prev')}
   </div>`;
 

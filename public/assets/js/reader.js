@@ -12,7 +12,7 @@
 
   var DEFAULTS = {
     size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
-    font: 'naskh', width: 'normal', align: 'start', progress: 'pct', auto: 'off',
+    font: 'naskh', width: 'normal', pad: 'normal', align: 'start', progress: 'pct', auto: 'off',
     btn: '', text: ''
   };
 
@@ -96,6 +96,12 @@
     input.style.setProperty('--fill', Math.max(0, Math.min(100, percent)) + '%');
   }
 
+  // الدرجة الأفتح لنفس اللون (محسوبة في القالب) — للوضع الغامق
+  function darkVariant(hex) {
+    var dot = document.querySelector('[data-text="' + hex + '"]');
+    return dot && dot.dataset.dark ? dot.dataset.dark : hex;
+  }
+
   function applySettings(next) {
     root.style.setProperty('--reading-size', next.size + 'px');
     root.style.setProperty('--reading-lh', String(next.lh));
@@ -103,12 +109,13 @@
     root.style.setProperty('--reading-indent', String(next.indent) + 'em');
     root.style.setProperty('--reading-brightness', String(next.bright));
     // لون الأزرار: «افتراضي» = لون الموقع، وغيره من ألوان فونيكس الـ12
-    root.style.setProperty('--reader-accent', next.btn ? next.btn : 'var(--accent)');
-    // لون النص: نفس الـ12 لون، وسطوع النص بيدخل في الخلط مع الورق
-    var textBase = next.text ? next.text : 'var(--ink)';
+    root.style.setProperty('--reader-accent-raw', next.btn ? next.btn : 'var(--accent)');
+    // لون النص: في الغامق بنستخدم الدرجة الأفتح من نفس اللون عشان يفضل مقروء
+    var textBase = next.text ? (currentTheme() === 'dark' ? darkVariant(next.text) : next.text) : 'var(--ink)';
     root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
 
     prose.dataset.width = next.width;
+    prose.dataset.pad = next.pad || 'normal';
     // نفس عرض عمود القراءة بيتاح للشريط فوق عشان سطر التنقل يمشي على حرف النص
     root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
@@ -128,6 +135,7 @@
     paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput);
 
     pressOnly('width-chips', 'data-width', next.width);
+    pressOnly('pad-chips', 'data-pad', next.pad || 'normal');
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
@@ -178,6 +186,7 @@
   }
 
   bindChips('width-chips', 'data-width', 'width');
+  bindChips('pad-chips', 'data-pad', 'pad');
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
   bindChips('progress-chips', 'data-progress', 'progress');
@@ -295,6 +304,9 @@
     body.classList.remove('panel-open');
   }
 
+  var barSettings = document.getElementById('bar-settings');
+  if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+
   if (panelClose) panelClose.addEventListener('click', closePanel);
   if (panelDone) panelDone.addEventListener('click', closePanel);
 
@@ -385,7 +397,15 @@
   }
 
   function savePosition() {
+    // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
+    var pIndex = null;
+    var barH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+    var paras = prose.querySelectorAll('p');
+    for (var pi = 0; pi < paras.length; pi++) {
+      if (paras[pi].getBoundingClientRect().top >= barH - 4) { pIndex = pi; break; }
+    }
     var payload = {
+      pIndex: pIndex,
       slug: slug,
       title: novelTitle,
       chapter: chapter,
@@ -426,7 +446,15 @@
     if (worthRestoring) {
       // الرجوع تلقائي لمكان الوقوف، والزر بيبقى تأكيد صغير + طريق سريع للبداية
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      window.scrollTo(0, saved.y);
+      var targetY = saved.y;
+      if (typeof saved.pIndex === 'number') {
+        var targetPara = prose.querySelectorAll('p')[saved.pIndex];
+        if (targetPara) {
+          var barNow = readerBar ? readerBar.getBoundingClientRect().height : 0;
+          targetY = Math.max(0, targetPara.getBoundingClientRect().top + window.scrollY - barNow - 8);
+        }
+      }
+      window.scrollTo(0, targetY);
       restoreButton.textContent = 'رجعت لمكانك · ابدأ من الأول';
       if (restoreWrap) restoreWrap.hidden = false; else restoreButton.hidden = false;
       body.classList.add('resume-pill-open');
