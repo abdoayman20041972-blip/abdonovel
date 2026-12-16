@@ -328,3 +328,23 @@
 | Orc / Titan | أورك / تيتان | |
 | Apollo | أبولو | أخو أشر، «سيد الأرواح». |
 | soul-bound rapier | سيف مبارزة مرتبط بالروح | سلاح أشر. |
+
+### إضافات دفعة 1321-1323
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| World Crosser | عابر العوالم | |
+| Divine Intelligence | الذكاء الإلهي | |
+| Vice Principal | نائب المدير | في أكاديمية النجوم. |
+| True Peace | السلام الحقيقي | |
+| Immortal (Cindralis) | الخالدة | لقب سيندراليس. |
+| Kindlestar Life Rank | رتبة نجم الكيندل الحياتية | رتبة أدنى من نجم التاج الحياتية. |
+| Rank 9 Emovirae | إيموڤيراي من الرتبة 9 | |
+| Void-Class Monsters | وحوش فئة العدم | |
+| Emperor Horace | الإمبراطور هوراس | إمبراطور ڤيلكارين السابق. |
+| Enhanced Speed / Strength / Perception / Reaction / Instincts / Reflexes | سرعة / قوة / إدراك / تفاعل / غرائز / ردود فعل معززة | أسماء تعزيزات في الحوار. |
+| Light Whip | سوط النور | |
+| Erasing Light Beam | شعاع النور الماحي | |
+| Chrono Stasis | الجمود الزمني | |
+| Radiation (ability) | الإشعاع | قدرة أزارون. |
+| Threshold I | العتبة الأولى | سنڤايرا سابقة. |
