@@ -61,6 +61,18 @@ SUFFIXES = ['', 'ه', 'ها', 'هم', 'هما', 'هن', 'كم', 'ك', 'نا', '�
 PREFIXES = ['', 'و', 'ف', 'ال', 'ب', 'ل', 'ك', 'س', 'وال', 'بال', 'فال', 'لل']
 
 
+# لو «فـ» اتشالت من كلمة زي «فكان» الناتج «كان» سليم، ومش محتاج مراجعة.
+# أي كلمة تانية الاتنين فيها سليمين = موضع ملتبس لازم يتشاف بعين.
+PARTICLES = set('''كان كانت كانوا كانا كنت يكون لم لن لا ما من في كل حتى بعد قبل إن أن
+إذا هذا هذه هؤلاء ذلك تلك لكن بينما حين عندما لماذا كيف هل أين متى أي أما بعض حينما
+لقد رغم لحظة بدلًا بدلا على عند مع قد سوف بل غير بين حول خلال ضد نحو دون سوى مثل نفس
+الآن اليوم حينها وقتها مجرد أكثر أقل أول آخر جميع معظم كذلك أيضا أيضًا حينئذ لذلك عادة
+أحيانًا ببطء بالتأكيد طبعًا ربما لو لولا لما مهما كأن ليس لعل هناك هنا هنالك هكذا ثمة
+ماذا أيًّا أيها يا معه معها معهم عليه عليها عليهم إليه إليها إليهم له لها لهم به بها بهم
+فيه فيها عن منه منها منهم بعدها بصراحة ببساطة أخيرًا أولًا ثانيًا حسنًا طيب إذن يومها
+قليلاً قليلًا وحدها وحده جدًا حقًا أبدًا'''.split())
+
+
 def known(word, dictionary, lexicon):
     """الكلمة أو أصلها المعقول (بعد شيل حروف الجر/الضمائر) موجودة في القاموس؟"""
     w = norm(word)
@@ -152,6 +164,11 @@ def main():
     ap.add_argument('--novel', default='extras-path')
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument('--dict', default=os.path.join('/tmp', 'ar.dic'))
+    ap.add_argument('--ambiguous', dest='ambiguous', action='store_true', default=True,
+                    help='يفحص كمان المواضع اللي الكلمة القديمة والجديدة فيها الاتنين سليمتين (افتراضي: شغال)')
+    ap.add_argument('--no-ambiguous', dest='ambiguous', action='store_false')
+    ap.add_argument('--strict', action='store_true',
+                    help='يرجع exit 1 كمان لو فيه مواضع ملتبسة')
     ap.add_argument('--verbose', action='store_true')
     args = ap.parse_args()
 
@@ -167,6 +184,10 @@ def main():
 
     total = 0
     suspects = []
+    vague = []
+    # كلمات بتظهر في نص الجملة (مش في أولها) = كلمات أصلية، مش «فـ» + كلمة
+    mid = collections.Counter()
+    seen = collections.Counter()
     actions = collections.Counter()
     for name in files:
         rel = os.path.join(rel_dir, name).replace(os.sep, '/')
@@ -182,6 +203,15 @@ def main():
         b_paras = list(paragraphs(new))
         if a_paras == b_paras:
             continue
+        for a in a_paras:
+            for m in WORD.finditer(a):
+                w = norm(m.group(0))
+                seen[w] += 1
+                j = m.start() - 1
+                while j >= 0 and a[j].isspace():
+                    j -= 1
+                if j >= 0 and WORD.match(a[j]):
+                    mid[w] += 1
         sm = difflib.SequenceMatcher(None, a_paras, b_paras, autojunk=False)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
             if tag != 'replace':
@@ -207,6 +237,12 @@ def main():
                         candidate = norm(nw)
                     if candidate and not known(candidate, dictionary, lexicon):
                         suspects.append((chapter, ow, nw))
+                    elif (args.ambiguous and ow.startswith('ف')
+                          and nw in (ow[1:], 'و' + ow[1:])
+                          and ow[1:] not in PARTICLES
+                          and mid.get(norm(ow), 0) >= 3
+                          and mid[norm(ow)] / max(seen[norm(ow)], 1) >= 0.3):
+                        vague.append((chapter, ow, nw))
 
     print('التعديلات: %d' % total)
     for k, v in actions.most_common():
@@ -214,7 +250,11 @@ def main():
     print('كلمات مش في القاموس ولا المعجم: %d' % len(suspects))
     for chapter, ow, nw in suspects:
         print('  فصل %d: %s ← %s' % (chapter, ow, nw))
-    return 1 if suspects else 0
+    if args.ambiguous:
+        print('مواضع ملتبسة (الكلمتين سليمتين، محتاجة عين بشر): %d' % len(vague))
+        for chapter, ow, nw in vague:
+            print('  فصل %d: %s ← %s' % (chapter, ow, nw))
+    return 1 if suspects or (args.strict and vague) else 0
 
 
 if __name__ == '__main__':
