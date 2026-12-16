@@ -158,6 +158,52 @@ def paragraphs(data):
                     yield line
 
 
+# ── فحص الالتصاق ────────────────────────────────────────────────────────────
+# تمريرة «فـ» حذفت في بعض المواضع «ف» والمسافة معًا، فطلعت كلمات ملتصقة
+# زي «ثمنظرت» و«ثمظهرت». الفحص ده بيدوّر على أي أداة ملتصقة بكلمة بعدها،
+# في نص الفقرة كله (مش أول الجملة بس).
+
+GLUE_HEADS = ['بينما', 'لكن', 'لأن', 'كأن', 'لكي', 'ثمة', 'ثم', 'حتى']
+GLUE_OK = set('''ثمن ثمنًا ثمنها ثمنه ثمنهم ثمار ثمارها ثماره ثمارك ثمارهم ثمانية ثماني
+ثمانون ثمانين ثمانمئة ثمانمائة ثمود ثمل ثملة ثمين ثمينة ثمة ثمّة ثمر ثمرة ثمرها ثمره
+ثمara ثمرات'''.split())
+GLUE_TAIL_OK = set('ه هم ها هما هن كم ك نا ني ي ة ه،'.split())
+
+
+def glue_scan(root, rel_dir, files, dictionary, lexicon):
+    """يرجع [(فصل، الكلمة الملتصقة، الاقتراح)] من النص الحالي."""
+    out = []
+    for name in files:
+        chapter = int(re.findall(r'\d+', name)[0])
+        try:
+            with open(os.path.join(root, rel_dir, name), encoding='utf-8') as fh:
+                data = json.load(fh)
+        except Exception:
+            continue
+        for para in paragraphs(data):
+            for m in WORD.finditer(para):
+                raw = m.group(0)
+                w = norm(raw)
+                if w in GLUE_OK or len(w) < 5:
+                    continue
+                joined_is_word = known(w, dictionary, lexicon)
+                for head in GLUE_HEADS:
+                    if not w.startswith(head) or len(w) - len(head) < 3:
+                        continue
+                    tail = w[len(head):]
+                    if tail in GLUE_TAIL_OK or tail.startswith('ة'):
+                        continue
+                    if head == 'ثم' and tail[:1] in 'ارة':
+                        continue
+                    if not known(tail, dictionary, lexicon):
+                        continue
+                    if joined_is_word and head != 'ثم':
+                        continue
+                    out.append((chapter, raw, head + ' ' + tail))
+                    break
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', required=True, help='كوميت قبل التمريرة (مثال: 0a7948d)')
@@ -170,6 +216,8 @@ def main():
     ap.add_argument('--strict', action='store_true',
                     help='يرجع exit 1 كمان لو فيه مواضع ملتبسة')
     ap.add_argument('--verbose', action='store_true')
+    ap.add_argument('--no-glue', dest='glue', action='store_false', default=True,
+                    help='يتخطى فحص الالتصاق')
     args = ap.parse_args()
 
     root = os.path.abspath(args.root)
@@ -183,6 +231,7 @@ def main():
     sys.stderr.write('قاموس: %d كلمة · معجم الريبو: %d كلمة\n' % (len(dictionary), len(lexicon)))
 
     total = 0
+    created = []
     suspects = []
     vague = []
     # كلمات بتظهر في نص الجملة (مش في أولها) = كلمات أصلية، مش «فـ» + كلمة
@@ -221,6 +270,8 @@ def main():
                     continue
                 for ow, nw in diff_edits(a, b):
                     total += 1
+                    if ow and nw and len(nw) > len(ow) and nw.startswith(ow):
+                        created.append((chapter, ow, nw))
                     if nw.startswith('ثم'):
                         actions['ثم'] += 1
                     elif ow.startswith('ف') and nw == ow[1:]:
@@ -250,10 +301,23 @@ def main():
     print('كلمات مش في القاموس ولا المعجم: %d' % len(suspects))
     for chapter, ow, nw in suspects:
         print('  فصل %d: %s ← %s' % (chapter, ow, nw))
+    if args.glue:
+        glued = glue_scan(root, rel_dir, files, dictionary, lexicon)
+        print('كلمات ملتصقة (أداة + كلمة من غير مسافة): %d' % len(glued))
+        for chapter, w, fix in glued[:60]:
+            print('  فصل %d: %s ← %s' % (chapter, w, fix))
+        if len(glued) > 60:
+            print('  ... و%d موضعًا كمان' % (len(glued) - 60))
+    if created:
+        print('التصاقات حصلت في الفرق نفسه: %d' % len(created))
+        for chapter, ow, nw in created[:20]:
+            print('  فصل %d: %s ← %s' % (chapter, ow, nw))
     if args.ambiguous:
         print('مواضع ملتبسة (الكلمتين سليمتين، محتاجة عين بشر): %d' % len(vague))
         for chapter, ow, nw in vague:
             print('  فصل %d: %s ← %s' % (chapter, ow, nw))
+    if args.glue and glued:
+        return 1
     return 1 if suspects or (args.strict and vague) else 0
 
 
