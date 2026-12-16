@@ -180,3 +180,5 @@
 | Superhuman Mecha | [سوبرهيومان ميكا] | 36 | موقع أخبار |
 | Hyangdan | هيانغدان | 36 | اسم من مسلسل يذكره التعليقات |
 | People crazy for Yeorum | «مجانين من أجل يوروم» | 36 | اسم كافيه المعجبين |
+| rubik's cube | مكعب روبيك | 37 | |
+| Detroit / Department of Defence | ديترويت / وزارة الدفاع | 37 | |
