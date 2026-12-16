@@ -134,3 +134,6 @@
 | hells of shura | جهنم الشورا | 25 | |
 | archduke (of the demon world) | أرشيدوق (عالم الشياطين) | 25 | |
 | living armour | درع حيّ | 24–25 | جنس الحُماة |
+| Demon Archduke / Demon Count | أرشيدوق الشياطين / كونت الشياطين | 26 | رتب في عالم الشياطين |
+| copy | النسخة | 5, 26 | نسخة يو جيتاي |
+| officetel / Unit 301 | أوفيس تيل / الوحدة 301 | 26 | |
