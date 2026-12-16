@@ -938,6 +938,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const prev = index > 0 ? novel.chapters[index - 1] : null;
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
+  // سطر رقم الفصل في الهيدر: «الفصل 4775:» — النقطتين بعد الرقم عشان مايتقريش جزء من العنوان،
+  // والـRLM بعدهم بيثبّتهم على شمال الرقم في اتجاه القراءة العربي.
+  const headLabel = /\d/.test(label) ? `${label}:` : label;
 
   // زر تنقل: سهم بس من غير كلام — التالي سهمه على الشمال، والسابق سهمه على اليمين.
   // من غير نص، فالسهم لازم يتعلن: aria-label ثابت على الحالتين (شغّال ومعطّل).
@@ -967,7 +970,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     </div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
-  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(label)}</span>${esc(chapter.title)}` : esc(label)}</h1>
+  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}‏</span>${esc(chapter.title)}` : esc(label)}</h1>
   <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     ${navBtn(prev, 'prev')}

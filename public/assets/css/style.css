@@ -3557,16 +3557,13 @@ body.resume-pill-open .to-top { display: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 8px 14px 0;
-  /* خلفية شبه معتمة + بلور خفيف عشان النص اللي تحته مايتلخبطش */
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  backdrop-filter: blur(14px) saturate(1.15);
-  border-bottom: 1px solid var(--line);
-}
-/* لو المتصفح مش بيدعم البلور: خلفية مصمتة بدل الشفافية */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .rhead { background: var(--paper); }
+  /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
+     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
+  background: var(--paper);
 }
 .rhead__brandrow {
   position: relative;
@@ -3594,22 +3591,6 @@ body.resume-pill-open .to-top { display: none; }
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.2px;
-}
-/* على الديسكتوب الهيدر بيمشي على عرض عمود القراءة، فزرار القايمة يبقى على حرفه */
-@media (min-width: 720px) {
-  .rhead__brandrow,
-  .rhead__novel,
-  .rhead__title,
-  .rhead__meta {
-    max-width: var(--reading-width);
-    margin-inline: auto;
-  }
-  /* نفس حافة عمود القراءة بالظبط على الديسكتوب */
-  .rhead .rhead__novel,
-  .rhead .rhead__title,
-  .rhead .rhead__meta {
-    padding-inline: clamp(1.25rem, 6vw, 1.85rem);
-  }
 }
 /* زرار القايمة: في الهيدر على حرف الصفحة، مش في صف التنقل */
 .rhead__menubtn {
@@ -3665,8 +3646,6 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mitem:hover { background: var(--paper-2); }
 .rhead__novel {
   display: block;
-  /* نفس حافة أول حرف في عمود القراءة (padding.prose ناقص padding الهيدر) */
-  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
   margin-block: 6px 0;
   font-family: var(--font-ui);
   font-size: 13px;
@@ -3677,7 +3656,6 @@ body.resume-pill-open .to-top { display: none; }
   text-decoration: none;
 }
 .rhead__title {
-  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
   margin-block: 1px 0;
   font-family: var(--font-ui);
   font-size: 17px;
@@ -3697,7 +3675,6 @@ body.resume-pill-open .to-top { display: none; }
   align-items: center;
   justify-content: flex-start;
   gap: 6px;
-  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
   margin-block: 2px 0;
   font-family: var(--font-ui);
   font-size: 11px;
@@ -3761,8 +3738,9 @@ body.resume-pill-open .to-top { display: none; }
 [data-theme="dark"] .rhead__btn.is-off { color: var(--ink-3); }
 .rhead__progress {
   height: 3px;
-  margin: 0 -14px;
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  margin: 0 calc(-1 * clamp(1.25rem, 6vw, 1.85rem));
+  /* المسار شفاف: مفيش خط فاصل تحت الهيدر، بس الجزء المقروء هو اللي بيبان */
+  background: transparent;
 }
 .rhead__progress span {
   display: block;
