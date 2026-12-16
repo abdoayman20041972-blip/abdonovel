@@ -227,10 +227,12 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // الملفات الثابتة: كاش أولًا (من غير ما نعلّق على ?v= النسخة، عشان
-  // فصل منزّل قبل نشر جديد يفضل شكله سليم أوفلاين)
+  // الملفات الثابتة: كاش أولًا. لكن لو الطلب جاي بـ?v=<بصمة النشر> فالكاش بيتطابق
+  // بالرابط كامل — عشان نشر جديد برقم بصمة جديد يبقى طلب جديد وياخد الملف الجديد
+  // من الشبكة. من غير كده الـignoreSearch كان بيرجّع نسخة قديمة للأبد حتى بعد النشر.
   event.respondWith((async function () {
-    const cached = await caches.match(req, { ignoreSearch: true });
+    const versioned = url.searchParams.has('v');
+    const cached = await caches.match(req, { ignoreSearch: !versioned });
     if (cached) return cached;
     try {
       const res = await fetch(req);
