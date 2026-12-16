@@ -33,8 +33,23 @@
     root.dataset.theme = resolved;
     root.dataset.themeChoice = choice;
     try { localStorage.setItem(THEME_KEY, choice); } catch (error) { /* التخزين مقفول */ }
+    // شريط الحالة في التطبيق المثبّت ياخد لون خلفية الوضع الحالي
+    paintThemeColor(resolved);
     // الوضع بيتحفظ على الحساب كمان (لو فيه تسجيل دخول)
     if (!fromAccount && window.FoxPrefs) window.FoxPrefs.save({ theme: choice });
+  }
+
+  var THEME_BG = { white: '#ffffff', wood: '#f7f1e6', warm: '#f6e7c8', dark: '#131110' };
+
+  function paintThemeColor(theme) {
+    var color = THEME_BG[theme] || THEME_BG.wood;
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', color);
   }
 
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
