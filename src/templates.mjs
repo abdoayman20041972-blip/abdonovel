@@ -838,7 +838,6 @@ function readerPanel({ novel, chapter, label }) {
       <h3 class="psec__t">ارتفاع السطر</h3>
       ${slider('lh', 'lh-out', '1.6', '2.4', '0.05', '1.95', '1.95', 'ارتفاع السطر')}
       ${slider('gap', 'gap-out', '0.2', '2.4', '0.1', '1', '1.0', 'تباعد الفقرات')}
-      ${slider('indent', 'indent-out', '0', '2', '0.1', '0', '0', 'إزاحة الفقرة')}
       ${slider('bright', 'bright-out', '55', '100', '1', '100', '100', 'سطوع النص')}
     </section>
 
@@ -1024,6 +1023,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
 <main class="reader-main">
+  <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose" data-align="start">
     ${chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';

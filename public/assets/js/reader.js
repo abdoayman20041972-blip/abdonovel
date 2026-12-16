@@ -11,7 +11,7 @@
   var LEGACY_THEMES = { light: 'wood', sepia: 'warm' };
 
   var DEFAULTS = {
-    size: 18, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
+    size: 18, lh: 1.9, gap: 1, indent: 0, bright: 100,
     font: 'naskh', width: 'normal', pad: 'normal', align: 'start', progress: 'pct', auto: 'off',
     btn: '', text: ''
   };

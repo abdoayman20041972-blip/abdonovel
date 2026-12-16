@@ -974,7 +974,7 @@ body > main { flex: 1 0 auto; }
 .to-top:hover { transform: translateY(-2px); }
 .to-top[hidden] { display: none; }
 /* مساحة تحت النص عشان الزر ما يغطي آخر سطر */
-.prose { padding-bottom: 72px; }
+.prose { padding-bottom: 104px; }
 .prose[data-font="kufi"] {
   font-family: var(--font-ui);
   font-size: calc(var(--reading-size) - 1px);
@@ -2559,7 +2559,8 @@ button, input, select, textarea, a { font: inherit; }
 
 /* لون النص المختار + إزاحة الفقرة */
 .prose { color: var(--reader-ink, var(--ink)); }
-.prose p { text-indent: var(--reading-indent, 0); }
+/* إزاحة أول سطر = صفر دايمًا، زي المرجع */
+.prose p { text-indent: 0; }
 
 /* ============================================================
    13) لوحة إعدادات القراءة — المرحلة أ (شكل Novel Phoenix):
