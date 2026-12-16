@@ -9234,6 +9234,18 @@
           "title": "تنقية التشي (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-41.json"
+        },
+        {
+          "number": 42,
+          "title": "تنقية التشي (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-42.json"
+        },
+        {
+          "number": 43,
+          "title": "تنقية التشي (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-43.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
