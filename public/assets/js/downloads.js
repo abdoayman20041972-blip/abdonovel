@@ -33,6 +33,16 @@
 
   function keyOf(slug, num) { return slug + '#' + num; }
 
+  function decode(value) {
+    return String(value || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
+
+  // اسم الفصل واسم الرواية بيتقروا من صفحة الفصل نفسها وقت التنزيل، عشان صفحة التنزيلات تعرضهم من غير نت
+  function bodyAttr(html, name) {
+    var match = new RegExp('<body[^>]*data-' + name + '="([^"]*)"').exec(String(html || ''));
+    return match ? decode(match[1]) : '';
+  }
+
   function read(fn) {
     return openDb().then(function (db) {
       return new Promise(function (resolve, reject) {
@@ -69,7 +79,7 @@
     return write(function (chapters, meta) {
       var key = keyOf(slug, num);
       chapters.put({ key: key, slug: slug, num: num, html: html, ts: now });
-      meta.put({ key: key, slug: slug, num: num, bytes: bytes, stamp: stamp, ts: now });
+      meta.put({ key: key, slug: slug, num: num, bytes: bytes, stamp: stamp, ts: now, label: bodyAttr(html, 'label'), novel: bodyAttr(html, 'novel') });
       return bytes;
     });
   }
@@ -78,6 +88,13 @@
   function listMeta(slug) {
     return read(function (chapters, meta) { return meta.getAll(); }).then(function (all) {
       return (all || []).filter(function (row) { return row && row.slug === slug; });
+    });
+  }
+
+  // كل الفصول المنزّلة على الجهاز (كل الروايات) — لصفحة التنزيلات
+  function listAll() {
+    return read(function (chapters, meta) { return meta.getAll(); }).then(function (all) {
+      return (all || []).filter(function (row) { return row && row.slug && typeof row.num === 'number'; });
     });
   }
 
@@ -202,7 +219,7 @@
     var armedTimer = 0;
     var haveSet = {};
     var staleNums = [];
-    var countMode = '50';
+    var countMode = 'all';
 
     function setMeta(text) { if (metaEl) metaEl.textContent = text; }
 
@@ -386,10 +403,80 @@
     refresh();
   }
 
+  /* ---------- صفحة التنزيلات ---------- */
+
+  var ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>';
+
+  function escText(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  // فهرس البحث (JSON في كل صفحة) فيه عنوان كل رواية وغلافها — بنستخدمه بدل أي طلب شبكة
+  function novelIndex() {
+    var node = document.getElementById('search-index');
+    if (!node) return {};
+    var map = {};
+    try {
+      (JSON.parse(node.textContent) || []).forEach(function (row) {
+        var slug = String(row.h || '').replace(/^\/novel\//, '').replace(/\/$/, '');
+        if (slug) map[slug] = row;
+      });
+    } catch (e) { /* فهرس تالف: بنكمل بالأسماء المخزّنة */ }
+    return map;
+  }
+
+  function chapterLabel(row) {
+    return row.label || ('الفصل ' + row.num);
+  }
+
+  // الروايات اللي فيها فصول منزّلة، وتحت كل رواية الفصول المنزّلة بس. مفيش حاجة منزّلة = صفحة فاضية.
+  function renderPage() {
+    var host = document.getElementById('dlpage');
+    if (!host) return;
+    listAll().then(function (rows) {
+      if (!rows.length) { host.textContent = ''; return; }
+      var groups = {};
+      rows.forEach(function (row) {
+        var group = groups[row.slug];
+        if (!group) { group = groups[row.slug] = { slug: row.slug, novel: '', last: 0, rows: [] }; }
+        group.rows.push(row);
+        if ((row.ts || 0) > group.last) group.last = row.ts || 0;
+        if (!group.novel && row.novel) group.novel = row.novel;
+      });
+      var index = novelIndex();
+      var list = Object.keys(groups).map(function (slug) { return groups[slug]; });
+      list.sort(function (a, b) { return b.last - a.last; });
+      host.innerHTML = list.map(function (group) {
+        var meta = index[group.slug] || {};
+        var title = meta.t || group.novel || group.slug;
+        var cover = meta.v ? String(meta.v).replace('/covers/', '/covers/thumbs/') : '';
+        var chapters = group.rows.slice().sort(function (a, b) { return a.num - b.num; });
+        return '<section class="dlgroup">'
+          + '<a class="dlgroup__head" href="/novel/' + escText(group.slug) + '/">'
+          + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" loading="lazy" decoding="async">' : '') + '</span>'
+          + '<span class="dlgroup__title">' + escText(title) + '</span>'
+          + '<span class="dlgroup__count">' + chapters.length + '</span>'
+          + '</a>'
+          + '<ol class="chapter-list">'
+          + chapters.map(function (row) {
+            return '<li><a class="chapter-row" href="/novel/' + escText(group.slug) + '/' + row.num + '/">'
+              + '<span class="chapter-row__num">' + row.num + '</span>'
+              + '<span class="chapter-row__main"><span class="chapter-row__title">' + escText(chapterLabel(row)) + '</span></span>'
+              + '<span class="chapter-row__arrow" aria-hidden="true">' + ARROW + '</span>'
+              + '</a></li>';
+          }).join('')
+          + '</ol></section>';
+      }).join('');
+    }).catch(function () { host.textContent = ''; });
+  }
+
   function init() {
     bindFilter();
     var blocks = document.querySelectorAll('[data-dl-block]');
     for (var i = 0; i < blocks.length; i++) initBlock(blocks[i]);
+    renderPage();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -398,6 +485,7 @@
   window.NovelDL = {
     download: download,
     listMeta: listMeta,
+    listAll: listAll,
     clearSlug: clearSlug,
     fmtSize: fmtSize,
     has: function (slug, num) {

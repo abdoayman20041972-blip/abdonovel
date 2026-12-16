@@ -5,6 +5,7 @@
 **النشر دلوقتي يدوي.** GitHub Actions واقف على الحساب (رسالة spending limit)، فالـworkflow `.github/workflows/deploy.yml` موجود بس مش بيشتغل. النشر الفعلي:
 
 ```bash
+npx wrangler d1 execute abdonovel-comments --remote --file=worker/schema-settings.sql   # مرة واحدة: جداول الإعدادات والموضع
 node tools/publish/preflight.mjs          # بوابة: أسرار + lint + تستات + بناء + جرد العلامات
 npx wrangler pages deploy dist --project-name abdonovel --branch main
 node tools/publish/verify-live.mjs        # اللايف على نفس الكوميت؟

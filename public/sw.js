@@ -18,6 +18,7 @@ const SHELL_URLS = [
   '/manifest.webmanifest',
   '/offline.html',
   '/favorites/',
+  '/downloads/',
 ];
 
 self.addEventListener('install', function (event) {
