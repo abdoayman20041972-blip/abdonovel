@@ -345,10 +345,12 @@ async function googleCallback(request, env, url) {
   if (!user || !user.id) return fail('google_failed');
 
   const session = await sessionToken(String(user.id), env.SITE_PASS);
+  const isOwnerEmail = String(claims.email || '').toLowerCase() === String(env.ADMIN_EMAIL || '').toLowerCase() && Boolean(env.ADMIN_EMAIL);
   // كوكي الجلسة وكوكي التنظيف لازم يكونوا **هيدرين منفصلين**: لو اتحطوا في مصفوفة
   // جوه Headers بيتجمعوا في هيدر واحد بفاصلة، والمتصفح بيرفض الاتنين — الجلسة بتضيع
   // والرد بيبان ناجح. (اتمسك في تجربة حقيقية: صف المستخدم اتعمل والكوكي ماوصلتش.)
-  const headers = withSecurity({ Location: next, 'cache-control': 'no-store' });
+  const target = isOwnerEmail ? `/admin-unlock?next=${encodeURIComponent(next)}` : next;
+  const headers = withSecurity({ Location: target, 'cache-control': 'no-store' });
   headers.append('set-cookie', cookieHeader(session.token, SESSION_SECONDS));
   headers.append('set-cookie', clearCookie);
   return new Response(null, { status: 302, headers });
@@ -425,6 +427,15 @@ function noteLoginFail(key) {
 
 const fontCache = new Map();
 
+async function assetDataUri(env, path, mime) {
+  if (fontCache.has(path)) return fontCache.get(path);
+  const response = await env.ASSETS.fetch(new Request(`https://assets.internal${path}`));
+  if (!response.ok) return '';
+  const uri = `data:${mime};base64,${toBase64(await response.arrayBuffer())}`;
+  fontCache.set(path, uri);
+  return uri;
+}
+
 async function fontDataUri(env, path) {
   if (fontCache.has(path)) return fontCache.get(path);
   const response = await env.ASSETS.fetch(new Request(`https://assets.internal${path}`));
@@ -436,7 +447,7 @@ async function fontDataUri(env, path) {
 
 /* ---------- صفحة الدخول ---------- */
 
-function loginCss(kufi, latin) {
+function loginCss(kufi, latin, logo) {
   return `
 @font-face{font-family:"Kufi";src:url(${kufi}) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Brand";src:url(${latin}) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E}
@@ -455,6 +466,9 @@ input[type=password]:focus-visible{outline:2px solid var(--accent);outline-offse
 button{width:100%;min-height:48px;margin-top:.9rem;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 button:active{transform:translateY(1px)}
 .hint{margin:1.15rem 0 0;color:var(--ink-3);font-size:.76rem;line-height:1.7}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:0;background:url("${logo}") center/58% no-repeat;opacity:.05}
+@media (prefers-color-scheme:dark){.wm{opacity:.09}}
+.card{position:relative;z-index:1}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
 .gbtn:active{transform:translateY(1px)}
 .gbtn svg{width:18px;height:18px;flex:none}
@@ -468,7 +482,8 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
     fontDataUri(env, '/assets/fonts/kufi-regular.woff2'),
     fontDataUri(env, '/assets/fonts/latin.woff2'),
   ]);
-  const css = loginCss(kufi, latin);
+  const logo = await assetDataUri(env, '/assets/favicon.svg', 'image/svg+xml');
+  const css = loginCss(kufi, latin, logo);
   const hash = `'sha256-${toBase64(await crypto.subtle.digest('SHA-256', enc.encode(css)))}'`;
   const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241d19'/%3E%3Cpath d='M32 14l9 18-9 18-9-18z' fill='%23e7d6b8'/%3E%3C/svg%3E";
 
@@ -481,28 +496,28 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>دخول — Abdo Novel</title>
+<title>دخول — FoxNov</title>
 <link rel="icon" href="${icon}">
 <style>${css}</style>
 </head>
 <body>
+<div class="wm" aria-hidden="true"></div>
 <main class="card">
-  <a class="brand" href="/login">Abdo Novel</a>
-  <h1>دخول</h1>
-  <p class="sub">ادخل بحساب جوجل عشان تحفظ مفضلتك وتعلّق. القراءة نفسها مش محتاجة حساب.</p>
+  <a class="brand" href="/login">FoxNov</a>
+  <h1>تسجيل دخول</h1>
+  <p class="sub">ادخل بحساب جوجل عشان تحفظ اللي بتقراه وتعلّق. القراية نفسها مش محتاجة حساب.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
   ${google ? `<a class="gbtn" href="/auth/google/start?next=${encodeURIComponent(next)}">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4H24v7.6h12.1c-.2 2-1.5 5-4.4 7l6.7 5.2c4-3.7 6.7-9.1 6.7-15.8z"/><path fill="#34A853" d="M24 46c5.9 0 10.8-1.9 14.4-5.3l-6.7-5.2c-1.9 1.3-4.4 2.2-7.7 2.2-5.9 0-10.9-3.9-12.7-9.3l-7 5.4C7.9 41.1 15.3 46 24 46z"/><path fill="#FBBC05" d="M11.3 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4l-7-5.4C2.8 17 2 20.4 2 24s.8 7 2.3 9.8l7-5.4z"/><path fill="#EA4335" d="M24 10.9c3.3 0 5.6 1.4 6.9 2.6l5.9-5.7C33.3 4.3 28.9 2 24 2 15.3 2 7.9 6.9 4.3 14.2l7 5.4c1.8-5.4 6.8-8.7 12.7-8.7z"/></svg>
     الدخول بحساب جوجل
   </a>
-  <p class="or">أو بكلمة السر</p>` : ''}
-  <form method="post" action="/login">
+  <p class="hint">مفيش حسابات ولا كلمة سر — كل حاجة بجوجل.</p>` : `<form method="post" action="/login">
     <input type="hidden" name="next" value="${nextAttr}">
     <label for="password">كلمة السر</label>
-    <input id="password" name="password" type="password" required ${google ? '' : 'autofocus'} autocomplete="current-password" spellcheck="false" dir="ltr">
+    <input id="password" name="password" type="password" required autofocus autocomplete="current-password" spellcheck="false" dir="ltr">
     <button type="submit">دخول</button>
   </form>
-  <p class="hint">${google ? 'كلمة السر دي بتاعة صاحب الموقع بس.' : 'الدخول بجوجل مش متظبط على السيرفر لسه. الدخول بكلمة السر شغال عادي.'}</p>
+  <p class="hint">الدخول بجوجل مش متظبط على السيرفر لسه.</p>`}
 </main>
 </body>
 </html>`;
@@ -513,6 +528,45 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
       ...(retryAfter ? { 'retry-after': String(retryAfter) } : {}),
+      'content-security-policy': `default-src 'none'; style-src ${hash}; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+    }),
+  });
+}
+
+// خطوة تانية للأدمن بس: بعد رجوع جوجل، لو الإيميل هو إيميل صاحب الموقع،
+// بنطلب كلمة السر. غلط فيها = بيفضل قارئ عادي.
+async function adminUnlockPage(env, { error = '', next = '/', status = 200 } = {}) {
+  const [kufi, latin] = await Promise.all([
+    fontDataUri(env, '/assets/fonts/kufi-regular.woff2'),
+    fontDataUri(env, '/assets/fonts/latin.woff2'),
+  ]);
+  const logo = await assetDataUri(env, '/assets/favicon.svg', 'image/svg+xml');
+  const css = loginCss(kufi, latin, logo);
+  const hash = `'sha256-${toBase64(await crypto.subtle.digest('SHA-256', enc.encode(css)))}'`;
+  const html = `<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>خطوة الأدمن — FoxNov</title>
+<style>${css}</style></head>
+<body><div class="wm" aria-hidden="true"></div>
+<main class="card">
+  <a class="brand" href="/">FoxNov</a>
+  <h1>خطوة الأدمن</h1>
+  <p class="sub">انت داخل بحساب صاحب الموقع. اكتب كلمة السر عشان تبقى أدمن.</p>
+  ${error ? `<p class="error" role="alert">${error}</p>` : ''}
+  <form method="post" action="/admin-unlock">
+    <input type="hidden" name="next" value="${next.replace(/"/g, '&quot;')}">
+    <label for="password">كلمة السر</label>
+    <input id="password" name="password" type="password" required autofocus autocomplete="current-password" spellcheck="false" dir="ltr">
+    <button type="submit">يلا بينا</button>
+  </form>
+  <p class="hint">مش عايز؟ <a href="/">كمّل زي قارئ عادي</a>.</p>
+</main></body></html>`;
+  return new Response(html, {
+    status,
+    headers: withSecurity({
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
       'content-security-policy': `default-src 'none'; style-src ${hash}; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
     }),
   });
@@ -718,7 +772,7 @@ function privacyPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>سياسة الخصوصية — Abdo Novel</title>
+<title>سياسة الخصوصية — FoxNov</title>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="page-privacy">
@@ -800,7 +854,7 @@ function adminPage(user, active = 'comments') {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>الإشراف — Abdo Novel</title>
+<title>الإشراف — FoxNov</title>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="page-admin">
@@ -904,6 +958,32 @@ export default {
     }
 
     const session = await readSession(request, password);
+
+    if (path === '/admin-unlock') {
+      const next = safeNext(url.searchParams.get('next') || (request.method === 'POST' ? '' : '/'));
+      if (request.method === 'POST') {
+        if (!isSameOriginWrite(request, url)) {
+          return noticePage('طلب مرفوض', 'الطلب ده مش جاي من صفحات الموقع.', 403);
+        }
+        let form;
+        try {
+          form = await request.formData();
+        } catch (error) {
+          return adminUnlockPage(env, { error: 'الطلب مش مفهوم. جرّب تاني.', next });
+        }
+        const given = String(form.get('password') || '');
+        const wantNext = safeNext(String(form.get('next') || '/'));
+        if (timingSafeEqual(given, password)) {
+          const adminSession = await sessionToken(PASSWORD_UID, password);
+          return new Response(null, {
+            status: 302,
+            headers: withSecurity({ Location: wantNext, 'Set-Cookie': cookieHeader(adminSession.token, SESSION_SECONDS), 'cache-control': 'no-store' }),
+          });
+        }
+        return adminUnlockPage(env, { error: 'كلمة السر غلط. مش هتبقى أدمن.', next: wantNext });
+      }
+      return adminUnlockPage(env, { next });
+    }
 
     if (path === '/auth/google/start') return await startGoogle(env, url);
     if (path === '/auth/google/callback') return await googleCallback(request, env, url);

@@ -22,24 +22,46 @@
       login.textContent = 'دخول';
       slot.appendChild(login);
     } else {
-      var name = document.createElement('span');
-      name.className = 'account__name';
-      name.textContent = data.name || 'حسابي';
-      slot.appendChild(name);
+      // دايرة أول حرف بس — الاسم الكامل ما يظهرش
+      var initial = (String(data.name || '؟').trim()[0] || '؟');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'account__avatar';
+      button.textContent = initial;
+      button.setAttribute('aria-label', 'حسابي');
+      button.setAttribute('aria-haspopup', 'true');
+      button.setAttribute('aria-expanded', 'false');
+
+      var menu = document.createElement('div');
+      menu.className = 'account__menu';
+      menu.hidden = true;
+
+      var out = document.createElement('a');
+      out.href = '/logout';
+      out.textContent = 'تسجيل خروج';
+      menu.appendChild(out);
 
       if (data.role === 'admin') {
         var admin = document.createElement('a');
-        admin.className = 'account__link';
         admin.href = '/admin/';
-        admin.textContent = 'إشراف';
-        slot.appendChild(admin);
+        admin.textContent = 'إعدادات الموقع';
+        menu.appendChild(admin);
       }
 
-      var out = document.createElement('a');
-      out.className = 'account__link';
-      out.href = '/logout';
-      out.textContent = 'خروج';
-      slot.appendChild(out);
+      button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var open = menu.hidden;
+        menu.hidden = !open;
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function () {
+        menu.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+      });
+
+      slot.appendChild(button);
+      slot.appendChild(menu);
     }
 
     slot.hidden = false;
