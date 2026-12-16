@@ -37,7 +37,8 @@ raw.exec(fs.readFileSync(path.join(root, 'worker', 'schema.sql'), 'utf8'));
 const db = { raw, prepare: (sql) => new Statement(raw, sql) };
 
 const KEY = 'test-site-key';
-const env = { DB: db, SITE_KEY: KEY, IP_SALT: 'test-salt' };
+// شرط IP_SALT في العامل: 16 حرف على الأقل و8 حروف مختلفة على الأقل، وإلا كل طلب بيرد 500 not_configured
+const env = { DB: db, SITE_KEY: KEY, IP_SALT: 'test-salt-0123456789abcdef' };
 
 /* ---------- أدوات ---------- */
 

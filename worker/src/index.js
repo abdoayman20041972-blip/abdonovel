@@ -25,6 +25,7 @@ const LIMITS = {
   reportsPerHour: 20,
   listLimit: 300,
   maxBodyBytes: 4096,
+  hideAfterReports: 5,   // عدد أجهزة مختلفة تبلّغ عن نفس التعليق قبل ما يتخفي من العرض العام
 };
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -64,10 +65,20 @@ async function sha256(text) {
 }
 
 // بصمة الجهاز: IP + ملح سري. الـIP الخام عمره ما بيتخزن ولا بيترجع.
+// الملح إجباري ومفيش قيمة افتراضية: لو وقع على مفتاح معروف (أو نص ثابت في الكود) أي حد يقدر
+// يعمل قاموس IP → بصمة ويوصل لنفس البصمات، وده بيكسر الغرض من التخزين المجزّأ.
+function saltOf(env) {
+  const salt = typeof env.IP_SALT === 'string' ? env.IP_SALT.trim() : '';
+  if (salt.length < 16) return '';
+  // الطول لوحده مش دليل: «aaaaaaaaaaaaaaaa» ملح ضعيف. لازم تنوّع حروف معقول.
+  // التوليد الصح: openssl rand -hex 32
+  const distinct = new Set(salt).size;
+  return distinct >= 8 ? salt : '';
+}
+
 async function fingerprint(request, env) {
   const ip = request.headers.get('X-Client-IP') || request.headers.get('CF-Connecting-IP') || '';
-  const salt = env.IP_SALT || env.SITE_KEY || 'abdonovel';
-  return sha256(`${salt}:${ip}`);
+  return sha256(`${saltOf(env)}:${ip}`);
 }
 
 // تنظيف النص: نشيل محارف التحكم، نوحّد السطور، نطوي المسافات، ونقصّ الأطراف.
@@ -266,7 +277,9 @@ async function reportComment(request, env) {
   if (!Number.isInteger(id) || id <= 0) return fail(400, 'bad_id', 'التعليق مش موجود.');
 
   const comment = await env.DB.prepare(`SELECT id, status FROM comments WHERE id = ?1`).bind(id).first();
-  if (!comment || comment.status !== 'published') return fail(404, 'not_found', 'التعليق مش موجود.');
+  if (!comment) return fail(404, 'not_found', 'التعليق مش موجود.');
+  // بلاغ على تعليق متخفي أو مرفوض: مفيش خطأ، بنرد 200 بهدوء
+  if (comment.status !== 'published') return json({ ok: true, reported: true });
 
   const ipHash = await fingerprint(request, env);
 
@@ -293,9 +306,20 @@ async function reportComment(request, env) {
   await env.DB.prepare(
     `INSERT INTO comment_reports (comment_id, ip_hash, created_at) VALUES (?1, ?2, ?3)`,
   ).bind(id, ipHash, nowIso()).run();
-  await env.DB.prepare(`UPDATE comments SET reports = reports + 1 WHERE id = ?1`).bind(id).run();
+  const counted = await env.DB.prepare(
+    `UPDATE comments SET reports = reports + 1 WHERE id = ?1 RETURNING reports`,
+  ).bind(id).first();
 
-  return json({ ok: true, reported: true });
+  // الإخفاء التلقائي: بيتشال من العرض العام (status) لكنه بيفضل في الداتابيز للرجوع
+  let hidden = false;
+  if (Number(counted?.reports || 0) >= LIMITS.hideAfterReports) {
+    await env.DB.prepare(
+      `UPDATE comments SET status = 'hidden' WHERE id = ?1 AND status = 'published'`,
+    ).bind(id).run();
+    hidden = true;
+  }
+
+  return json({ ok: true, reported: true, hidden });
 }
 
 /* ---------- الدخول ---------- */
@@ -307,6 +331,10 @@ export default {
 
     if (!env.SITE_KEY) {
       return fail(500, 'not_configured', 'المفتاح المشترك مش متظبط على الـWorker.');
+    }
+    // مفيش ملح = مفيش تخزين بصمات: بنرفض الطلب بدل ما نخزّن بصمة قابلة للتخمين
+    if (!saltOf(env)) {
+      return fail(500, 'not_configured', 'ملح بصمة الجهاز (IP_SALT) مش متظبط أو أقصر من 16 حرف.');
     }
     if (!timingSafeEqual(request.headers.get('X-Site-Key'), env.SITE_KEY)) {
       return fail(403, 'forbidden', 'الطلب مش من الموقع.');

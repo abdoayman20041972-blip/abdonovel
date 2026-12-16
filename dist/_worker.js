@@ -2,10 +2,31 @@
 // كلمة السر بتتقرأ من متغير البيئة SITE_PASS — مش في الكود.
 // (SITE_USER لسه متسجل في إعدادات المشروع بس مش مستخدم: الدخول بكلمة سر واحدة.)
 
-const COOKIE = 'abdonovel_session';
+// بادئة __Host- بتخلي المتصفح يرفض أي كوكي بنفس الاسم جاي من دومين فرعي أو من غير Secure —
+// يعني مفيش حد يقدر يزرع كوكي جلسة من subdomain أو من http. شرطها: Secure + Path=/ + مفيش Domain.
+const COOKIE = '__Host-abdonovel_session';
 const SESSION_SECONDS = 60 * 60 * 24 * 30; // 30 يوم
 
 const enc = new TextEncoder();
+
+// رؤوس الأمان اللي لازم تكون على كل رد من الـWorker — الصفحات الديناميكية (الدخول/الإشعارات)
+// والتحويلات (302) مش بتعدّي على _headers، فكانت بترجع من غير HSTS ومن غير Permissions-Policy.
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=63072000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'geolocation=(), camera=(), microphone=()',
+  'x-robots-tag': 'noindex, nofollow, noarchive, nosnippet',
+};
+
+function withSecurity(headers) {
+  const out = new Headers(headers || {});
+  Object.keys(SECURITY_HEADERS).forEach((key) => {
+    if (!out.has(key)) out.set(key, SECURITY_HEADERS[key]);
+  });
+  return out;
+}
 
 /* ---------- أدوات ---------- */
 
@@ -36,15 +57,16 @@ async function sign(secret, data) {
   return toBase64Url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
-function cookieHeader(value, maxAge, secure) {
+function cookieHeader(value, maxAge) {
+  // Secure دايمًا: بادئة __Host- بترفض الكوكي من غيرها، والموقع https أصلاً (http بيتحوّل 301)
   return [
     `${COOKIE}=${value}`,
     'Path=/',
     'HttpOnly',
-    secure ? 'Secure' : '',
+    'Secure',
     'SameSite=Lax',
     `Max-Age=${maxAge}`,
-  ].filter(Boolean).join('; ');
+  ].join('; ');
 }
 
 function readCookie(header) {
@@ -72,6 +94,73 @@ function safeNext(raw) {
   if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
   if (/[\s\\]/.test(raw)) return '/';
   return raw;
+}
+
+/* ---------- التحقق من مصدر طلبات الكتابة ---------- */
+// أي POST (دخول أو تعليق) لازم ييجي من صفحات الموقع نفسه: Origin مطابق أو Sec-Fetch-Site: same-origin.
+// SameSite=Lax بيمنع الكوكي في POST من موقع تاني، وده خط تاني فوقه.
+function isSameOriginWrite(request, url) {
+  const site = request.headers.get('sec-fetch-site');
+  if (site !== 'same-origin') return false;   // مفيش إشارة موثوقة = مرفوض (مش بنعدّي بالافتراض)
+  const origin = request.headers.get('origin');
+  // مع referrer-policy: no-referrer المتصفح بيبعت Origin: null في POST من نفس الصفحة،
+  // فبنعتمد على Sec-Fetch-Site في الحالة دي (اتأكد بتجربة كروم حقيقية).
+  if (origin && origin !== 'null') {
+    try { return new URL(origin).host === url.host; } catch (error) { return false; }
+  }
+  return true;
+}
+
+/* ---------- حدّ محاولات الدخول ---------- */
+// كلمة السر واحدة للموقع كله، فالتخمين الآلي هو أخطر باب. العدّاد هنا في ذاكرة الـisolate:
+// بيوقف الهجوم من نفس الـIP فورًا، ومش ضمانة مطلقة (Cloudflare ممكن تشغّل أكتر من isolate)
+// بس بيقلل المحاولات من آلاف لـ10 كل 10 دقايق. المفتاح بصمة IP (مش الـIP نفسه).
+const LOGIN_WINDOW_MS = 10 * 60 * 1000;
+const LOGIN_MAX_FAILS = 10;
+const LOGIN_MAX_TRACKED = 2000;
+const LOGIN_GLOBAL_MAX = 60;   // سقف كل الـisolate: بيمسك التوزيع على شبكات كتير
+const loginFails = new Map();
+const loginGlobal = { count: 0, first: Date.now(), until: 0 };
+
+async function attemptKey(request, secret) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${secret}:${ip}`));
+  return toBase64Url(new Uint8Array(digest)).slice(0, 24);
+}
+
+function globalBlocked() {
+  const now = Date.now();
+  if (loginGlobal.until && loginGlobal.until > now) return Math.ceil((loginGlobal.until - now) / 1000);
+  if (now - loginGlobal.first > LOGIN_WINDOW_MS) { loginGlobal.count = 0; loginGlobal.first = now; loginGlobal.until = 0; }
+  return 0;
+}
+
+function loginBlocked(key) {
+  const entry = loginFails.get(key);
+  if (!entry) return 0;
+  const now = Date.now();
+  if (entry.until && entry.until > now) return Math.ceil((entry.until - now) / 1000);
+  if (now - entry.first > LOGIN_WINDOW_MS) loginFails.delete(key);
+  return 0;
+}
+
+function noteLoginFail(key) {
+  const now = Date.now();
+  const entry = loginFails.get(key) || { count: 0, first: now, until: 0 };
+  if (now - entry.first > LOGIN_WINDOW_MS) { entry.count = 0; entry.first = now; entry.until = 0; }
+  entry.count += 1;
+  if (entry.count >= LOGIN_MAX_FAILS) entry.until = now + LOGIN_WINDOW_MS;
+  loginFails.set(key, entry);
+  // سقف عام + سطر لوج من غير أي بيانات شخصية (لا IP ولا كلمة سر)
+  loginGlobal.count += 1;
+  if (loginGlobal.count >= LOGIN_GLOBAL_MAX) loginGlobal.until = now + LOGIN_WINDOW_MS;
+  if (entry.count === LOGIN_MAX_FAILS) console.warn('login: تم حجب محاولات متكررة (حد الـIP)');
+  if (loginFails.size > LOGIN_MAX_TRACKED) {
+    for (const [staleKey, stale] of loginFails) {
+      if (now - stale.first > LOGIN_WINDOW_MS) loginFails.delete(staleKey);
+      if (loginFails.size <= LOGIN_MAX_TRACKED) break;
+    }
+  }
 }
 
 /* ---------- الخطوط (بتتقرأ من ملفات الموقع نفسها، ومش متاحة من غير دخول) ---------- */
@@ -111,7 +200,7 @@ button:active{transform:translateY(1px)}
 `.trim();
 }
 
-async function loginPage(env, { error = '', next = '/' } = {}) {
+async function loginPage(env, { error = '', next = '/', status = 200, retryAfter = 0 } = {}) {
   const [kufi, latin] = await Promise.all([
     fontDataUri(env, '/assets/fonts/kufi-regular.woff2'),
     fontDataUri(env, '/assets/fonts/latin.woff2'),
@@ -149,16 +238,13 @@ async function loginPage(env, { error = '', next = '/' } = {}) {
 </html>`;
 
   return new Response(html, {
-    status: 200,
-    headers: {
+    status,
+    headers: withSecurity({
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow, noarchive',
-      'x-frame-options': 'DENY',
-      'x-content-type-options': 'nosniff',
-      'referrer-policy': 'no-referrer',
+      ...(retryAfter ? { 'retry-after': String(retryAfter) } : {}),
       'content-security-policy': `default-src 'none'; style-src ${hash}; font-src data:; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
-    },
+    }),
   });
 }
 
@@ -172,11 +258,10 @@ h1{font-size:1.25rem;margin:0 0 .6rem}p{margin:0;color:#5d5446;font-size:.92rem}
 <body><div><h1>${title}</h1><p>${text}</p></div></body></html>`;
   return new Response(html, {
     status,
-    headers: {
+    headers: withSecurity({
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow',
-    },
+    }),
   });
 }
 
@@ -191,12 +276,10 @@ const API_MAX_BYTES = 4096;
 function apiJson(status, message) {
   return new Response(JSON.stringify({ ok: false, error: 'proxy', message }), {
     status,
-    headers: {
+    headers: withSecurity({
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-      'x-robots-tag': 'noindex, nofollow',
-    },
+    }),
   });
 }
 
@@ -249,17 +332,19 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname;
-    const secure = url.protocol === 'https:';
 
     if (path === '/logout') {
       return new Response(null, {
         status: 302,
-        headers: { Location: '/login', 'Set-Cookie': cookieHeader('', 0, secure), 'cache-control': 'no-store' },
+        headers: withSecurity({ Location: '/login', 'Set-Cookie': cookieHeader('', 0), 'cache-control': 'no-store' }),
       });
     }
 
     if (path === '/login') {
       if (request.method === 'POST') {
+        if (!isSameOriginWrite(request, url)) {
+          return noticePage('طلب مرفوض', 'الطلب ده مش جاي من صفحات الموقع.', 403);
+        }
         let form;
         try {
           form = await request.formData();
@@ -269,23 +354,42 @@ export default {
         const given = String(form.get('password') || '');
         const next = safeNext(String(form.get('next') || '/'));
 
-        if (timingSafeEqual(given, password)) {
+        const attemptKeyValue = await attemptKey(request, password);
+        const correct = timingSafeEqual(given, password);
+
+        // الحجب بيتطبق على المحاولات الغلط بس: صاحب الموقع بكلمة السر الصح بيدخل دايمًا،
+        // حتى لو حد تاني كان بيخمّن من نفس الشبكة أو من شبكات كتير (مفيش قفل على الحساب).
+        if (!correct) {
+          const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
+          if (blockedFor) {
+            return loginPage(env, {
+              error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
+              next,
+              status: 429,
+              retryAfter: blockedFor,
+            });
+          }
+        }
+
+        if (correct) {
+          loginFails.delete(attemptKeyValue);
           const exp = Date.now() + SESSION_SECONDS * 1000;
           const token = `${exp}.${await sign(password, String(exp))}`;
           return new Response(null, {
             status: 302,
-            headers: {
+            headers: withSecurity({
               Location: next,
-              'Set-Cookie': cookieHeader(token, SESSION_SECONDS, secure),
+              'Set-Cookie': cookieHeader(token, SESSION_SECONDS),
               'cache-control': 'no-store',
-            },
+            }),
           });
         }
+        noteLoginFail(attemptKeyValue);
         return loginPage(env, { error: 'كلمة السر غلط. جرّب تاني.', next });
       }
 
       if (await readSession(request, password)) {
-        return new Response(null, { status: 302, headers: { Location: safeNext(url.searchParams.get('next')), 'cache-control': 'no-store' } });
+        return new Response(null, { status: 302, headers: withSecurity({ Location: safeNext(url.searchParams.get('next')), 'cache-control': 'no-store' }) });
       }
       return loginPage(env, { next: safeNext(url.searchParams.get('next')) });
     }
@@ -298,12 +402,15 @@ export default {
       const target = path + url.search;
       return new Response(null, {
         status: 302,
-        headers: { Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' },
+        headers: withSecurity({ Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' }),
       });
     }
 
     // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
     if (/^\/api\/(comments|health)/.test(path)) {
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return apiJson(403, 'الطلب ده مش جاي من صفحات الموقع.');
+      }
       return await proxyComments(request, env);
     }
 
