@@ -4892,3 +4892,11 @@ html, body { overflow-x: hidden; }
 .site-head__end { flex: 0 0 auto; min-width: 0; }
 .site-head .account, .site-head .account * { flex: 0 0 auto; white-space: nowrap; }
 .site-head .account a, .site-head .account button { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* الترويسة: هامش داخلي كامل ومفيش عنصر مقطوع على الحافة */
+.site-head {
+  padding-inline: max(12px, env(safe-area-inset-left));
+  gap: 6px;
+}
+.site-head__end { margin-inline-end: 0; padding-inline-end: 2px; }
+.site-head .theme-toggle { flex: 0 0 auto; }

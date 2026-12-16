@@ -140,12 +140,14 @@ function themeButton() {
 </button>`;
 }
 
-function siteHead({ site, active, burger = false }) {
+function siteHead({ site, active, burger = false, headSearch = false }) {
   const link = (href, label, key) =>
     `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-  const burgerBtn = burger
-    ? `<button class="head-menu" type="button" id="head-menu-btn" aria-controls="head-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>`
-    : '';
+  const burgerBtn = headSearch
+    ? `<button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>`
+    : (burger
+      ? `<button class="head-menu" type="button" id="head-menu-btn" aria-controls="head-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>`
+      : '');
   const burgerMenu = burger
     ? `<div class="head-menu__list" id="head-menu" hidden>
     <a href="/">الروايات</a>
@@ -470,7 +472,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
-  const main = `${siteHead({ site, active: 'library', burger: true })}
+  const main = `${siteHead({ site, active: 'library', headSearch: true })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
