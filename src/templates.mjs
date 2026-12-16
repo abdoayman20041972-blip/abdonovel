@@ -939,14 +939,15 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   const next = index < novel.chapters.length - 1 ? novel.chapters[index + 1] : null;
   const label = chapterLabelOf(chapter);
 
-  // زر تنقل: نفس الشكل والمقاس للاتنين، والتالي على اليمين والسابق على الشمال
+  // زر تنقل: سهم بس من غير كلام — التالي سهمه على الشمال، والسابق سهمه على اليمين.
+  // من غير نص، فالسهم لازم يتعلن: aria-label ثابت على الحالتين (شغّال ومعطّل).
   const navBtn = (target, dir) => {
     const isPrev = dir === 'prev';
-    const text = isPrev ? 'السابق' : 'التالي';
     const aria = isPrev ? 'الفصل السابق' : 'الفصل التالي';
+    const icon = isPrev ? ICONS.prev : ICONS.next;
     return target
-      ? `<a class="rhead__btn" href="${target.href}" rel="${dir}" aria-label="${aria}">${text}</a>`
-      : `<span class="rhead__btn is-off" aria-disabled="true">${text}</span>`;
+      ? `<a class="rhead__btn rhead__btn--arw" href="${target.href}" rel="${dir}" aria-label="${aria}">${icon}</a>`
+      : `<span class="rhead__btn rhead__btn--arw is-off" role="button" aria-disabled="true" aria-label="${aria}">${icon}</span>`;
   };
 
   // هيدر القارئ: لوجو، اسم الرواية، اسم الفصل، عدد الكلمات، وصف تنقل واحد

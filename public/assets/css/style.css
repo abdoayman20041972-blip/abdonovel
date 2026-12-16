@@ -3565,10 +3565,12 @@ body.resume-pill-open .to-top { display: none; }
 }
 .rhead__brand {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 2px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 2px 6px;
   border-radius: 10px;
   color: var(--brand-fixed);
   text-decoration: none;
@@ -3589,6 +3591,12 @@ body.resume-pill-open .to-top { display: none; }
   .rhead__meta {
     max-width: var(--reading-width);
     margin-inline: auto;
+  }
+  /* نفس حافة عمود القراءة بالظبط على الديسكتوب */
+  .rhead .rhead__novel,
+  .rhead .rhead__title,
+  .rhead .rhead__meta {
+    padding-inline: clamp(1.25rem, 6vw, 1.85rem);
   }
 }
 /* زرار القايمة: في الهيدر على حرف الصفحة، مش في صف التنقل */
@@ -3645,23 +3653,26 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mitem:hover { background: var(--paper-2); }
 .rhead__novel {
   display: block;
-  margin-top: 2px;
+  /* نفس حافة أول حرف في عمود القراءة (padding.prose ناقص padding الهيدر) */
+  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
+  margin-block: 6px 0;
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.5;
   color: var(--accent);
-  text-align: center;
+  text-align: start;
   text-decoration: none;
 }
 .rhead__title {
-  margin: 2px 0 0;
+  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
+  margin-block: 1px 0;
   font-family: var(--font-ui);
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--ink);
-  text-align: center;
+  text-align: start;
 }
 .rhead__label {
   margin-inline-end: 6px;
@@ -3672,19 +3683,20 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__meta {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
-  margin: 4px 0 0;
+  padding-inline: calc(clamp(1.25rem, 6vw, 1.85rem) - 14px);
+  margin-block: 2px 0;
   font-family: var(--font-ui);
   font-size: 11px;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 .rhead__pct:empty { display: none; }
-.rhead__pct::before { content: "·"; margin-inline-end: 6px; opacity: 0.6; }
+.rhead__pct::after { content: "·"; margin-inline-start: 6px; opacity: 0.6; }
 .rhead__nav {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   gap: 8px;
   max-width: var(--reading-width);
   margin: 10px auto;
@@ -3695,7 +3707,7 @@ body.resume-pill-open .to-top { display: none; }
   justify-content: center;
   min-width: 0;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--accent);
@@ -3711,7 +3723,9 @@ body.resume-pill-open .to-top { display: none; }
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.rhead__btn--all { font-weight: 700; }
+.rhead__btn--all { padding: 0 10px; font-weight: 700; }
+.rhead__btn--arw { width: 44px; }
+.rhead__btn--arw svg { display: block; }
 .rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .rhead__btn.is-off {
   border-color: var(--line);
@@ -3825,6 +3839,7 @@ body.resume-pill-open .to-top { display: none; }
 .phead__title {
   margin: 3px 0 9px;
   padding-inline-end: 46px;
+  text-align: start;
   font-family: var(--font-ui);
   font-size: 15px;
   font-weight: 700;
