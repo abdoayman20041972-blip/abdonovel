@@ -243,6 +243,8 @@ async function chapterCounts(env, url) {
 
 async function createComment(request, env) {
   const author = await verifyUser(request, env);
+  // التعليق للحسابات بس: هوية ناقصة أو توقيع غلط = مفيش تعليق خالص، مش تعليق مجهول.
+  if (!author) return fail(401, 'auth_required', 'سجّل دخول الأول عشان تعلّق.');
   const body = await readJsonBody(request);
   if (body.error === 'too_large') return fail(413, 'too_large', 'النص أطول من المسموح.');
   if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');

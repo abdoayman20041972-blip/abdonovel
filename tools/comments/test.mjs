@@ -50,10 +50,27 @@ function check(name, ok, extra) {
   failures.push(name + (extra === undefined ? '' : ' :: ' + JSON.stringify(extra).slice(0, 300)));
 }
 
-async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY } = {}) {
+const { createHmac } = await import('node:crypto');
+
+// هوية موقّعة زي ما بروكسي الموقع بيبعتها
+function identity({ id = 7, name = 'قارئ', role = 'reader', sig } = {}) {
+  const stamp = String(Date.now());
+  const signature = sig || createHmac('sha256', KEY).update(`${id}|${name}|${role}|${stamp}`).digest('base64url');
+  return {
+    'X-User-Id': String(id),
+    'X-User-Name': encodeURIComponent(name),
+    'X-User-Role': role,
+    'X-User-Ts': stamp,
+    'X-User-Sig': signature,
+  };
+}
+
+async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY, user = 'default' } = {}) {
   const headers = {};
   if (key !== null) headers['X-Site-Key'] = key;
   if (ip) headers['X-Client-IP'] = ip;
+  if (user === 'default') Object.assign(headers, identity());
+  else if (user) Object.assign(headers, user);
   const init = { method, headers };
   if (body !== undefined) {
     init.body = typeof body === 'string' ? body : JSON.stringify(body);
@@ -69,6 +86,16 @@ async function call(url, { method = 'GET', body, ip = '10.0.0.1', key = KEY } = 
 const post = (body, ip) => call('/api/comments', { method: 'POST', body, ip });
 
 /* ---------- الاختبارات ---------- */
+
+// 0) التعليق محتاج هوية صالحة
+{
+  const noUser = await call('/api/comments', { method: 'POST', user: null, body: { novel: 'demo', chapter: 11, name: 'مجهول', body: 'بدون هوية' } });
+  check('من غير هوية = 401', noUser.status === 401, noUser.status);
+  const badUser = await call('/api/comments', { method: 'POST', user: identity({ sig: 'x'.repeat(43) }), body: { novel: 'demo', chapter: 11, name: 'مزور', body: 'توقيع غلط' } });
+  check('توقيع غلط = 401', badUser.status === 401, badUser.status);
+  const rows = raw.prepare('SELECT COUNT(*) AS n FROM comments').get().n;
+  check('مفيش صف اتكتب من الطلبين', rows === 0, rows);
+}
 
 // 1) الحماية
 check('بدون مفتاح = 403', (await call('/api/comments?novel=x&chapter=1', { key: null })).status === 403);

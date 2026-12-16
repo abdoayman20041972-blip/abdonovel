@@ -462,10 +462,9 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('تعليق بتوقيع صح: user_id اتخزن', stored && stored.user_id === 7, stored);
 
   const badResponse = await comment(badSig, '5.6.7.8');
-  const badBody = await badResponse.json();
-  check('تعليق بتوقيع غلط: مفيش user_id', badResponse.status === 201 && badBody.comment.id, badBody);
-  const storedBad = db.raw.prepare('SELECT user_id FROM comments WHERE id = ?').get(badBody.comment.id);
-  check('تعليق بتوقيع غلط: user_id فاضي', storedBad && storedBad.user_id === null, storedBad);
+  check('تعليق بتوقيع غلط: 401 مش تعليق مجهول', badResponse.status === 401, badResponse.status);
+  const count = db.raw.prepare('SELECT COUNT(*) AS n FROM comments').get().n;
+  check('تعليق بتوقيع غلط: مفيش صف اتكتب', count === 1, count);
 
   // الإشراف
   const adminSig = crypto.createHmac('sha256', env.SITE_KEY).update(`9|مسؤول|admin|${stamp}`).digest('base64url');
@@ -482,7 +481,7 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
     },
   }), env);
   const listBody = await listResponse.json();
-  check('إشراف: القايمة بترجع التعليقات', listResponse.status === 200 && (listBody.comments || []).length === 2, listBody);
+  check('إشراف: القايمة بترجع التعليقات', listResponse.status === 200 && (listBody.comments || []).length === 1, listBody);
 
   const hideResponse = await commentsWorker.fetch(new Request('https://comments.test/api/admin/comments', {
     method: 'POST',
