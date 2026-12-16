@@ -310,16 +310,26 @@ function favoriteButton({ novel }) {
   return `<button class="fav-btn" type="button" data-fav="${esc(novel.slug)}" aria-pressed="false" aria-label="حفظ «${esc(novel.title)}» في المفضلة" title="حفظ في المفضلة">${ICONS.bookmark}<span class="fav-btn__text">حفظ</span></button>`;
 }
 
+// نقطة حالة الرواية: اللون بيتبع كلمة الحالة نفسها (مكتملة = أحمر، مستمرة = أزرق)
+// الكلمة بتيجي من novel.status في data/novels.json — مفيش حقل جديد.
+function statusBadge(status, { dir = false } = {}) {
+  if (!status) return '';
+  const kind = status === 'مكتملة' ? 'complete' : (status === 'مستمرة' ? 'ongoing' : '');
+  const attrs = `${kind ? ` class="status-dot status-dot--${kind}"` : ''}${dir ? ' dir="auto"' : ''}`;
+  const label = kind ? '<span class="sr-only">حالة الرواية: </span>' : '';
+  return `<span${attrs}>${label}${esc(status)}</span>`;
+}
+
 function novelCard({ novel, eager = false }) {
-  const meta = [chapterCount(novel.chapters.length)];
-  if (novel.status) meta.push(novel.status);
+  const meta = [chapterCount(novel.chapters.length)].map((part) => `<span>${esc(part)}</span>`);
+  if (novel.status) meta.push(statusBadge(novel.status));
   const tags = (novel.tags || []).join(' ');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
         <span class="novel-card__title" title="${esc(novel.title)}">${esc(novel.title)}</span>
         <span class="novel-card__excerpt">${esc(cardExcerpt(novel))}</span>
-        <span class="novel-card__meta">${meta.map((part) => `<span>${esc(part)}</span>`).join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
+        <span class="novel-card__meta">${meta.join('<span class="novel-card__dot" aria-hidden="true">·</span>')}</span>
       </a>
       ${favoriteButton({ novel })}
     </li>`;
@@ -393,8 +403,9 @@ function metaLine({ novel, withCount = true }) {
       : chapterCount(novel.chapters.length));
   }
   parts.push(`آخر تحديث ${formatDate(novel.updated)}`, wordCount(novel.words));
-  if (novel.status) parts.push(novel.status);
-  return `<p class="meta">${parts.map((part) => `<span dir="auto">${esc(part)}</span>`).join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
+  const spans = parts.map((part) => `<span dir="auto">${esc(part)}</span>`);
+  if (novel.status) spans.push(statusBadge(novel.status, { dir: true }));
+  return `<p class="meta">${spans.join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
 }
 
 // فلاتر الأنواع: بتتبني من تاجات الروايات نفسها، فمفيش قايمة يدوية بتقدم
