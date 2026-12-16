@@ -1,0 +1,12 @@
+import { put, load, save, sortChapters } from './lib.mjs';
+const S = process.argv[2];
+const jobs = JSON.parse(process.argv[3]);
+const data = load();
+for (const [n, src] of jobs) put(S, n, src, data, data, 0);
+save(data);
+const novel = data.novels.find((x) => x.slug === S);
+const nums = sortChapters(data, S).split(',').map(Number);
+const gaps = [];
+for (let i = nums[0]; i <= nums[nums.length-1]; i++) if (!nums.includes(i)) gaps.push(i);
+console.log('novel:', S, '| chapters:', novel.chapters.length, '| range:', nums[0] + '-' + nums[nums.length-1], '| gaps:', gaps.length ? (gaps.length > 6 ? gaps[0] + '..' + gaps[gaps.length-1] + ' (' + gaps.length + ')' : gaps.join(',')) : 'none');
+console.log('total site chapters:', data.novels.reduce((a, n) => a + n.chapters.length, 0));
