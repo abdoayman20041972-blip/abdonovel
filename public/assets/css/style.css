@@ -3172,3 +3172,10 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
 .reader-bar.rbar.is-compact .rbar__btn { min-height: 40px; }
 .rbar__meta { margin-bottom: 2px; }
 .rbar__btn--list { flex-direction: row; align-items: center; justify-content: center; gap: 6px; }
+
+/* ===== دورة 6: وضع «النظام» ===== */
+.psw--system {
+  background: linear-gradient(135deg, #ffffff 0 50%, #1b1714 50% 100%);
+  border-color: var(--line);
+}
+.pmodes { grid-template-columns: repeat(5, minmax(0, 1fr)); }

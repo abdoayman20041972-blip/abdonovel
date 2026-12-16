@@ -142,7 +142,7 @@
     pressOnly('auto-chips', 'data-auto', next.auto);
     pressOnly('btn-chips', 'data-btn', next.btn);
     pressOnly('text-chips', 'data-text', next.text);
-    pressOnly('theme-chips', 'data-theme', currentTheme());
+    pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
     if (picoDark) picoDark.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
 
@@ -196,13 +196,26 @@
 
   /* ---------- أوضاع القراءة الأربعة ---------- */
 
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  function systemTheme() { return darkQuery.matches ? 'dark' : 'wood'; }
+
   function setTheme(theme) {
-    if (THEMES.indexOf(theme) < 0) return;
-    root.dataset.theme = theme;
+    // «النظام» بيتبع إعداد الجهاز، والباقي أوضاع ثابتة
+    var resolved = theme === 'system' ? systemTheme() : theme;
+    if (THEMES.indexOf(resolved) < 0) return;
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
     pressOnly('theme-chips', 'data-theme', theme);
-    if (picoDark) picoDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    if (picoDark) picoDark.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
+    // لون النص بيعتمد على الوضع، فبنعيد التطبيق لو كان «النظام» واتغيّر
+    if (theme === 'system') applySettings(settings);
   }
+
+  // لو المستخدم مختار «النظام» والجهاز غيّر وضعه، الصفحة بتتغيّر معاه
+  darkQuery.addEventListener('change', function () {
+    if (root.dataset.themeChoice === 'system') setTheme('system');
+  });
 
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
