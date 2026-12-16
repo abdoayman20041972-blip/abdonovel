@@ -9480,6 +9480,12 @@
           "title": "ممارس فنون القتال",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-82.json"
+        },
+        {
+          "number": 83,
+          "title": "فراش الموت (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-83.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
