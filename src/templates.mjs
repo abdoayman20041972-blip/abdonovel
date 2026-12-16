@@ -634,8 +634,9 @@ const PHOENIX_COLORS = [
   ['#9d9129', 'أصفر'], ['#9a3c3c', 'أحمر'], ['#c47813', 'برتقالي'], ['#9747a0', 'بمبي'],
 ];
 
+// كل درجة ليها كلاس في الـCSS — الـCSP (`style-src 'self'`) بيمنع أي style جوه الـHTML
 function colorDots({ id, attr, label, pressed }) {
-  const dots = PHOENIX_COLORS.map(([hex, name]) => `<button class="pdot" type="button" ${attr}="${hex}" style="--dot:${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
+  const dots = PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" ${attr}="${hex}" title="${name}" aria-label="${name}" aria-pressed="${pressed === hex ? 'true' : 'false'}"></button>`);
   const auto = `<button class="pdot pdot--auto" type="button" ${attr}="auto" title="افتراضي" aria-label="افتراضي" aria-pressed="${pressed === 'auto' ? 'true' : 'false'}"></button>`;
   return `<div class="pbox">
     <div class="pbox__t">${label}</div>

@@ -2760,3 +2760,17 @@ button, input, select, textarea, a { font: inherit; }
   padding: 6px 0 0;
   background: var(--paper-2);
 }
+
+/* درجات فونيكس الـ12 — كلاسات بدل style جوه الـHTML (الـCSP بيمنعه) */
+.pdot--c0 { --dot: #727272; }
+.pdot--c1 { --dot: #1c7cbc; }
+.pdot--c2 { --dot: #574dbb; }
+.pdot--c3 { --dot: #405189; }
+.pdot--c4 { --dot: #3c59bc; }
+.pdot--c5 { --dot: #2b6f93; }
+.pdot--c6 { --dot: #3a7c45; }
+.pdot--c7 { --dot: #496614; }
+.pdot--c8 { --dot: #9d9129; }
+.pdot--c9 { --dot: #9a3c3c; }
+.pdot--c10 { --dot: #c47813; }
+.pdot--c11 { --dot: #9747a0; }
