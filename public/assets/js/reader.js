@@ -215,7 +215,10 @@
       var box = document.getElementById('comments');
       if (!box) return;
       var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      box.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      // الهيدر ملزوق فوق، فبننزّل بمقدار ارتفاعه عشان الصندوق ما يغطّيهوش
+      var headH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+      var top = box.getBoundingClientRect().top + window.scrollY - headH - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
     });
   }
 
@@ -296,6 +299,37 @@
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  /* ---------- الهيدر الملزوق: حالة «مثبّت» عشان يتقلّص على الموبايل ---------- */
+  if (readerBar) {
+    var headStuck = false;
+    var headTitle = readerBar.querySelector('.rhead__title');
+    var headMeta = readerBar.querySelector('.rhead__meta');
+    // قد إيه بيتشال من الهيدر لما يتقلّص — بنقيسه وهو مفرود، وبنجوّضه بهامش عشان مفيش قفزة
+    function measureHeadCut() {
+      var was = readerBar.classList.contains('is-stuck');
+      if (was) readerBar.classList.remove('is-stuck');
+      var cut = 0;
+      [headTitle, headMeta].forEach(function (el) {
+        if (el) cut += el.getBoundingClientRect().height;
+      });
+      root.style.setProperty('--rhead-cut', Math.round(cut) + 'px');
+      if (was) readerBar.classList.add('is-stuck');
+    }
+    function syncHeadStuck() {
+      var next = window.scrollY > 24;
+      if (next === headStuck) return;
+      headStuck = next;
+      readerBar.classList.toggle('is-stuck', headStuck);
+    }
+    window.addEventListener('scroll', syncHeadStuck, { passive: true });
+    window.addEventListener('resize', function () {
+      measureHeadCut();
+      syncHeadStuck();
+    });
+    measureHeadCut();
+    syncHeadStuck();
   }
 
   /* ---------- درج الفصول: انتقال لرقم فصل + ترتيب ---------- */

@@ -3552,9 +3552,21 @@ body.resume-pill-open .to-top { display: none; }
 .rhead {
   /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
   --brand-fixed: #a8623c;
+  /* ملزوق فوق: بيفضل ظاهر وانت بتنزل في نص الفصل.
+     sticky مش fixed، فمكانه في التخطيط محجوز — مفيش قفزة أول ما يثبت. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
   padding: 8px 14px 0;
-  background: var(--paper);
+  /* خلفية شبه معتمة + بلور خفيف عشان النص اللي تحته مايتلخبطش */
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
   border-bottom: 1px solid var(--line);
+}
+/* لو المتصفح مش بيدعم البلور: خلفية مصمتة بدل الشفافية */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rhead { background: var(--paper); }
 }
 .rhead__brandrow {
   position: relative;
@@ -3695,9 +3707,11 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__pct:empty { display: none; }
 .rhead__pct::after { content: "·"; margin-inline-start: 6px; opacity: 0.6; }
 .rhead__nav {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  gap: 8px;
+  /* مجموعة متوسطة في النص: سهم السابق يمين، «كل الفصول» في النص، سهم التالي شمال */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   max-width: var(--reading-width);
   margin: 10px auto;
 }
@@ -3723,8 +3737,17 @@ body.resume-pill-open .to-top { display: none; }
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.rhead__btn--all { padding: 0 10px; font-weight: 700; }
-.rhead__btn--arw { width: 44px; }
+.rhead__btn--all {
+  flex: 0 0 auto;
+  width: 150px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+@media (min-width: 720px) {
+  .rhead__btn--all { width: 200px; }
+}
+.rhead__btn--arw { flex: 0 0 44px; width: 44px; }
 .rhead__btn--arw svg { display: block; }
 .rhead__btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .rhead__btn.is-off {
@@ -3757,8 +3780,26 @@ body.resume-pill-open .to-top { display: none; }
   font-size: 10px;
   line-height: 1.7;
 }
+/* على الموبايل الهيدر طويل، فلما يثبت بيتقلّص: عنوان الفصل وعدد الكلمات بيسيبوا المكان
+   واللوجو واسم الرواية وصف الأزرار بيفضلوا. الانتقال على max-height عشان مفيش قفزة. */
+@media (max-width: 719px) {
+  .rhead__title,
+  .rhead__meta {
+    max-height: 120px;
+    overflow: hidden;
+    transition: max-height 0.22s ease, opacity 0.18s ease;
+  }
+  .rhead__meta { max-height: 48px; }
+  .rhead.is-stuck .rhead__title,
+  .rhead.is-stuck .rhead__meta {
+    max-height: 0;
+    opacity: 0;
+  }
+  /* بنعوّض الجزء اللي اتشال بهامش سفلي، فالمقال مايتحركش ولا سطر لما الهيدر يتقلّص */
+  .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rhead__btn, .rhead__menubtn { transition: none; }
+  .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
 }
 /* أسود صريح في ألوان النص: بيظهر في الأوضاع الفاتحة بس (تباينه في الغامق وحش) */
 .pdot--black { --dot: #000000; }

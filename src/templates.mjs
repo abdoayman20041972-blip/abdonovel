@@ -970,9 +970,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(label)}</span>${esc(chapter.title)}` : esc(label)}</h1>
   <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
-    ${navBtn(next, 'next')}
-    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
     ${navBtn(prev, 'prev')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(next, 'next')}
   </div>
   <div class="rhead__progress" aria-hidden="true"><span id="bar"></span></div>
 </header>
@@ -986,9 +986,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     }).join('\n    ')}
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
-    ${navBtn(next, 'next')}
-    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
     ${navBtn(prev, 'prev')}
+    <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
+    ${navBtn(next, 'next')}
   </nav>
   ${commentsBlock()}
   <p class="offline-note" id="offline-note" role="status" aria-live="polite" hidden></p>
