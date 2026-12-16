@@ -157,6 +157,12 @@ function assertClean(name, text, prose = [], allowedUrls = []) {
   if (relative) {
     throw new Error(`${name}: فيه رابط مش من جذر الموقع (${relative[0]}) — كل المسارات لازم تبدأ بـ /`);
   }
+
+  // «//host» بيبدأ بـ/ فبيعدّي الفحص اللي فوق، وهو رابط خارجي في الحقيقة
+  const protocolRelative = withoutAllowed.match(/(?:href|src)="\/\/[^"]*"/);
+  if (protocolRelative) {
+    throw new Error(`${name}: فيه رابط بروتوكول نسبي (${protocolRelative[0]}) — ممنوع، المسارات داخلية بس`);
+  }
 }
 
 async function writePage(relative, html, prose = [], allowedUrls = []) {
