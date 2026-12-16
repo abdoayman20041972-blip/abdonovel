@@ -5176,65 +5176,81 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .panel { margin-bottom: 0; }
 .panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 
-/* الدراور الجانبي: قايمة كاملة + بحث جوه القايمة — في كل الشاشات */
+
+/* ===== الدراور الجانبي (قايمة الموقع) ===== */
 .drawer-backdrop { position: fixed; inset: 0; z-index: 69; background: rgba(0, 0, 0, 0.55); }
 .drawer-backdrop[hidden] { display: none; }
-.search.drawer {
+.drawer {
   position: fixed;
   inset-block: 0;
-  top: 0;
-  bottom: 0;
   inset-inline-start: 0;
   width: min(86vw, 360px);
-  height: auto;
-  max-height: none;
+  z-index: 70;
   display: flex;
   flex-direction: column;
-  grid-template-rows: none;
   gap: 0;
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
   background: var(--surface);
   border-inline-end: 1px solid var(--line);
-  border-radius: 0;
-  z-index: 70;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
-.search.drawer[hidden] { display: none; }
+.drawer[hidden] { display: none; }
 .drawer__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
-.drawer__brand { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; color: var(--accent); }
-.drawer__close { width: 40px; height: 40px; }
-.drawer__nav { display: grid; gap: 2px; padding-block: 10px; }
-.drawer__link { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-decoration: none; }
-.drawer__link svg { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; }
-.drawer__link:hover, .drawer__link[aria-current="page"] { background: var(--paper-2); color: var(--accent); }
-.drawer__search { display: none; flex-direction: column; gap: 8px; }
-.search.drawer.is-searching .drawer__top,
-.search.drawer.is-searching .drawer__nav { display: none; }
-.search.drawer.is-searching .drawer__search { display: flex; flex: 1 1 auto; min-height: 0; }
-.drawer__searchbtn { width: 100%; background: transparent; border: 0; cursor: pointer; font-family: var(--font-ui); text-align: start; }
-.search.drawer .search__field { flex: none; width: 100%; }
-.search.drawer .search__body { overflow-y: auto; overscroll-behavior: contain; padding: 0; flex: 1 1 auto; min-height: 0; max-height: none; }
-.search.drawer #search-empty { grid-row: auto; grid-column: auto; padding: 12px 0 0; align-self: auto; overflow: visible; }
-.search.drawer #search-empty[hidden] { display: none; }
-.search.drawer .empty__title { font-size: 0.9rem; color: var(--ink-2); }
-.search.drawer { box-shadow: 0 0 40px rgba(0, 0, 0, 0.5); }
-
-/* فراغ واضح بين شريط الحالة وعناصر الهيدر — كل الشاشات ما عدا شاشة القراءة */
-.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
-
-/* نتايج البحث في الدراور: غلاف الرواية + الاسم */
-.search.drawer .search-hit { align-items: center; gap: 10px; padding: 6px 4px; border-radius: 10px; }
-.search.drawer .search-hit__cover { flex: 0 0 44px; width: 44px; height: 66px; border-radius: 6px; overflow: hidden; }
-.search.drawer .search-hit__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.search.drawer .search-hit__cover .mini-badge { width: 44px; height: 66px; }
-.search.drawer .search-hit__title { font-size: 0.95rem; }
-.search.drawer .search-hit__sub { font-size: 0.72rem; }
-
-/* وردمارك الدراور: نفس تدرّج الهيدر (برتقالي -> أزرق) */
 .drawer__brand {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
   background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
+.drawer__close { width: 40px; height: 40px; }
+.drawer__nav { display: grid; gap: 2px; padding-block: 10px; }
+.drawer__link { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-decoration: none; }
+.drawer__link svg { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; }
+.drawer__link:hover, .drawer__link[aria-current="page"] { background: var(--paper-2); color: var(--accent); }
+.drawer__searchbtn { width: 100%; background: transparent; border: 0; cursor: pointer; font-family: var(--font-ui); text-align: start; }
+
+/* ===== صفحة البحث: شريط لوحده في التلت العلوي، مفيش أي حاجة حواليه ===== */
+.search.searchview {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26dvh 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  grid-template-rows: none;
+  overflow: hidden;
+}
+.search.searchview[hidden] { display: none; }
+.search.searchview .search__field { flex: none; width: 100%; }
+.search.searchview .search__input {
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 1rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+.search.searchview .search__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 0; }
+.search.searchview .search-hit { align-items: center; gap: 10px; padding: 8px 4px; border-radius: 10px; }
+.search.searchview .search-hit__cover { flex: 0 0 44px; width: 44px; height: 66px; border-radius: 6px; overflow: hidden; }
+.search.searchview .search-hit__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.search.searchview .search-hit__cover .mini-badge { width: 44px; height: 66px; }
+.search.searchview .search-hit__title { font-size: 1rem; }
+.search.searchview .search-hit__sub { font-size: 0.74rem; }
+.search.searchview #search-empty { grid-row: auto; grid-column: auto; padding: 8px 0 0; align-self: auto; overflow: visible; }
+.search.searchview #search-empty[hidden] { display: none; }
+
+/* هيدر: اللوجو والوردمارك في النص بالظبط، والأزرار على الجانبين */
+.site-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 8px; }
+.site-head__start { display: flex; align-items: center; gap: 2px; justify-self: start; min-width: 0; }
+.site-head__brand { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.site-head__end { display: flex; align-items: center; gap: 2px; justify-self: end; margin-inline-start: 0; }
+.site-head__brand .brand__logo { width: 34px; height: 34px; }
+.site-head__brand .brand__name { font-size: 1.45rem; }

@@ -43,6 +43,7 @@
   }
 
   var overlay = document.getElementById('search');
+  var drawerEl = document.getElementById('drawer');
   var backdrop = document.getElementById('drawer-backdrop');
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
@@ -118,49 +119,59 @@
     });
   }
 
-  function setMode(searching) {
+  function openSearch() {
     if (!overlay) return;
-    overlay.classList.toggle('is-searching', !!searching);
-    if (searching) {
-      render();
-      if (input) input.focus();
-    } else if (input) {
-      input.value = '';
-      syncClear();
-      render();
-    }
-  }
-
-  function openSearch(mode) {
-    if (!overlay) return;
-    if (navSearch) {
-      navPrev = document.querySelector('.bottom-nav__item[aria-current="page"]');
-      if (navPrev === navSearch) navPrev = null;
-      document.querySelectorAll('.bottom-nav__item[aria-current="page"]').forEach(function (el) {
-        el.removeAttribute('aria-current');
-      });
-      navSearch.setAttribute('aria-current', 'page');
-    }
     lastFocus = document.activeElement;
     overlay.hidden = false;
-    if (backdrop) backdrop.hidden = false;
     setOpeners(true);
     document.body.classList.add('search-open');
     if (input) input.value = '';
-    setMode(mode === 'search');
+    syncClear();
+    render();
+    if (input) input.focus();
+    // زرار رجوع الموبايل يقفل صفحة البحث من غير ما يخرج من الموقع
+    try {
+      if (!(window.history.state && window.history.state.foxSearch)) {
+        window.history.pushState({ foxSearch: true }, '');
+      }
+    } catch (error) { /* المتصفح قافل الهيستوري */ }
   }
 
-  function closeSearch() {
+  function closeSearch(fromPop) {
     if (!overlay || overlay.hidden) return;
-    overlay.classList.remove('is-searching');
     overlay.hidden = true;
-    if (backdrop) backdrop.hidden = true;
     setOpeners(false);
     document.body.classList.remove('search-open');
-    if (navSearch) navSearch.removeAttribute('aria-current');
-    if (navPrev) navPrev.setAttribute('aria-current', 'page');
-    navPrev = null;
+    if (!fromPop) {
+      try {
+        if (window.history.state && window.history.state.foxSearch) window.history.back();
+      } catch (error) { /* المتصفح قافل الهيستوري */ }
+    }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  window.addEventListener('popstate', function () {
+    if (overlay && !overlay.hidden) closeSearch(true);
+  });
+
+  function openDrawer() {
+    if (!drawerEl) return;
+    drawerEl.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+    document.body.classList.add('search-open');
+    document.querySelectorAll('[data-drawer-open]').forEach(function (button) {
+      button.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function closeDrawer() {
+    if (!drawerEl || drawerEl.hidden) return;
+    drawerEl.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    document.body.classList.remove('search-open');
+    document.querySelectorAll('[data-drawer-open]').forEach(function (button) {
+      button.setAttribute('aria-expanded', 'false');
+    });
   }
 
   /* ---------- الملخص: المزيد ---------- */
@@ -224,14 +235,15 @@
 
   document.querySelectorAll('[data-search-open]').forEach(function (button) {
     button.addEventListener('click', function () {
-      openSearch(button.hasAttribute('data-nav-search') ? 'search' : 'menu');
+      closeDrawer();
+      openSearch();
     });
   });
-  document.querySelectorAll('[data-search-mode]').forEach(function (button) {
-    button.addEventListener('click', function () { setMode(true); });
+  document.querySelectorAll('[data-drawer-open]').forEach(function (button) {
+    button.addEventListener('click', openDrawer);
   });
-  document.querySelectorAll('[data-search-close]').forEach(function (button) {
-    button.addEventListener('click', closeSearch);
+  document.querySelectorAll('[data-drawer-close]').forEach(function (button) {
+    button.addEventListener('click', closeDrawer);
   });
   // فخ التركيز: Tab جوه اللوحة بيلف على عناصرها بدل ما يطلع للصفحة اللي وراها
   if (overlay) {
@@ -263,6 +275,8 @@
   }
   syncClear();
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeSearch();
+    if (event.key !== 'Escape') return;
+    closeSearch();
+    closeDrawer();
   });
 })();

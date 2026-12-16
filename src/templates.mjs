@@ -61,32 +61,32 @@ function searchIndex(novels) {
 }
 
 function searchOverlay(siteName) {
-  // الدراور الجانبي = قايمة الموقع + البحث، وهو الموجود في كل الشاشات.
-  // البحث ليه وضع لوحده: المربع فوق مكان العنوان، وكل حاجة تانية تختفي.
-  return `<div class="drawer-backdrop" id="drawer-backdrop" data-search-close hidden></div>
-<div class="search drawer" id="search" role="dialog" aria-modal="true" aria-label="القائمة والبحث" hidden>
+  // مكوّنين منفصلين: دراور القايمة، وصفحة بحث لوحدها (شريط في التلت العلوي ومفيش أي حاجة حواليه)
+  const drawer = `<div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="قايمة الموقع" hidden>
   <div class="drawer__top">
     <span class="drawer__brand">${esc(siteName || 'FoxNovel')}</span>
-    <button class="icon-btn drawer__close" type="button" data-search-close aria-label="إغلاق القائمة">${ICONS.close}</button>
+    <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة">${ICONS.close}</button>
   </div>
   <nav class="drawer__nav" aria-label="أقسام الموقع">
     <a class="drawer__link" href="/">${ICONS.home}<span>الروايات</span></a>
     <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
     <a class="drawer__link" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
     <a class="drawer__link" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
-    <button class="drawer__link drawer__searchbtn" type="button" data-search-mode>${ICONS.search}<span>بحث</span></button>
+    <button class="drawer__link drawer__searchbtn" type="button" data-search-open aria-controls="search" aria-expanded="false">${ICONS.search}<span>بحث</span></button>
   </nav>
-  <div class="drawer__search">
-    <div class="search__field">
-      <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
-      <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden>${ICONS.close}</button>
-    </div>
-    <div class="search__body" id="search-results"></div>
-    <div class="empty" id="search-empty" hidden>
-      <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
-    </div>
+</div>`;
+  const search = `<div class="search searchview" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
+  <div class="search__field">
+    <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
+    <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden>${ICONS.close}</button>
+  </div>
+  <div class="search__body" id="search-results"></div>
+  <div class="empty" id="search-empty" hidden>
+    <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
   </div>
 </div>`;
+  return drawer + search;
 }
 
 // بصمة الكوميت اللي اتبنى منها الموقع، بتتحط في كل صفحة كـdata-commit.
@@ -130,7 +130,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
 <style>
 /* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.site-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
 .site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
 .site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
 .site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -164,20 +164,19 @@ function themeButton() {
 }
 
 function siteHead({ site, active, burger = false, headSearch = false }) {
-  const link = (href, label, key) =>
-    `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
-  // زرار التلات خطوط بيفتح الدراور الجانبي الكامل (قايمة + بحث) في كل الشاشات
-  const burgerBtn = `<button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="القائمة والبحث">${ICONS.list}</button>`;
-  const burgerMenu = '';
+  // التلات خطوط (الدراور) + أيقونة البحث على جنب، واللوجو والوردمارك في نص الهيدر بالظبط
   return `<header class="site-head">
-  ${burgerBtn}
-  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
-  <a class="brand__name-link" href="/"><span class="brand__name">${esc(site)}</span></a>
+  <div class="site-head__start">
+    <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
+  </div>
+  <div class="site-head__brand">
+    <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+    <a class="brand__name-link" href="/"><span class="brand__name">${esc(site)}</span></a>
+  </div>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
     ${themeButton()}
   </div>
-  ${burgerMenu}
 </header>`;
 }
 
@@ -1011,7 +1010,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
       <span class="rhead__brandname">FoxNovel</span>
     </a>
-    <button class="rhead__menubtn" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="القائمة والبحث">${ICONS.list}</button>
+    <button class="rhead__menubtn" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
     <div class="rhead__theme">${themeButton()}</div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
