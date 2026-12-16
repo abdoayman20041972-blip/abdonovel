@@ -5413,3 +5413,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .site-head--novel { padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 0; align-items: center; justify-content: space-between; }
 .page-novel .wrap { padding-top: 0.2rem; }
 .page-novel .back-link { margin: 0; }
+
+/* كارد الرواية: المسافة بين اسم الرواية والسطر التفصيلي تحته = نص المسافة القديمة */
+.novel-card__title + .novel-card__excerpt { margin-top: -0.22rem; }
