@@ -9258,6 +9258,12 @@
           "title": "محظور (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-45.json"
+        },
+        {
+          "number": 46,
+          "title": "محظور (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-46.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
