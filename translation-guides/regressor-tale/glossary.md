@@ -90,3 +90,16 @@
 | underground battle | معركة تحت الأرض | مصطلح سياسي بين القبيلتين |
 | Cheombyeok City | مدينة تشومبيوك | |
 | Yunryung | يونريونغ | مكان تجمع |
+
+## إضافات الفصل 31
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Record of Gazing Cultivation and Exceeding Martial Arts | «أسرار النظر في الزراعة وتجاوز فنون القتال» | السايت بيكتبها Secrets مرة وRecord مرة؛ العربي موحّد على «أسرار النظر…» |
+| Gazing Martial Arts and Exceeding Martial Arts Scripture | «كتاب النظر في فنون القتال وتجاوزها» | فن ثالث |
+| Qi Silk | حرير التشي | العالم اللي بعد الزهور الثلاث |
+| Layered Mountains | جبال مطبقة | حركة من فن سيف قطع الجبل |
+| Makli Wangshin | ماكلي وانغشين | الإمبراطور المؤسس في يانغو، زارع بناء تشي |
+| Makli Hyun | ماكلي هيون | ابن الإمبراطور |
+| spiritual energy | الطاقة الروحية | |
+| soul consolation rite | طقوس مواساة الأرواح | |
