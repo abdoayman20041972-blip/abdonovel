@@ -5372,3 +5372,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* ضمان: أي عنصر [hidden] مش بيظهر مهما كان الكلاس بتاعه */
 .empty[hidden], #search-empty[hidden], .drawer[hidden], .searchdrawer[hidden], .drawer-backdrop[hidden] { display: none !important; }
+
+/* الفصل: «منزّل» + سلة مهملات جوه الكارد نفسه، والسلة حمرا */
+.chapter-item { display: block; }
+.chapter-act { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.chapter-act__btn { min-width: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: #b3261e; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.chapter-act__del[data-armed="1"] { font-size: 0.72rem; font-family: var(--font-ui); padding: 0 6px; }
+.chapter-act .chapter-row__dl { margin: 0; }

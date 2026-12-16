@@ -400,10 +400,10 @@ function chapterRow(chapter, slug = '') {
         <span class="chapter-row__main">
           <span class="chapter-row__title">${esc(chapterTitle(chapter))}</span>
           ${counter}
+          <span class="chapter-act" data-chapter-act="${chapter.number}"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true">${ICONS.arrow}</span>
       </a>
-      <span class="chapter-act" data-chapter-act="${chapter.number}"></span>
     </li>`;
 }
 
