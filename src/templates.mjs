@@ -803,13 +803,19 @@ function readerPanel({ novel, chapter, label }) {
     <div class="phead__bar" aria-hidden="true"><span id="panel-progress"></span></div>
     <button class="phead__close" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
+  <!-- نفس قاعدة شريط القارئ: التالي على اليمين بسهم يمين، والسابق على الشمال بسهم شمال -->
   <div class="panel__icons" role="group" aria-label="تنقل سريع">
-    ${iconBtn(chapter.prev, 'prev')}
+    ${iconBtn(chapter.next, 'next')}
     <a class="picon" href="/" aria-label="الرئيسية">${ICONS.home}</a>
     <button class="picon" type="button" id="pico-chapters" aria-label="فهرس الفصول" aria-controls="sheet" aria-expanded="false">${ICONS.list}</button>
     <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
-    <button class="picon" type="button" id="pico-dark" aria-pressed="false" aria-label="الوضع الليلي">${ICONS.moon}</button>
-    ${iconBtn(chapter.next, 'next')}
+    ${iconBtn(chapter.prev, 'prev')}
+  </div>
+  <div class="panel__preview">
+    <div class="pbox--preview">
+      <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
+      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
+    </div>
   </div>
   <div class="panel__body">
     <section class="psec">
@@ -821,9 +827,6 @@ function readerPanel({ novel, chapter, label }) {
       </div>
       <input class="pvis" type="range" id="size" min="14" max="40" step="1" value="20" aria-label="حجم الخط">
       <output class="pvis" id="size-out" for="size">20</output>
-      <div class="pbox--preview">
-        <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
-      </div>
       <div class="pchips pchips--font" id="font-chips" role="group" aria-label="نوع الخط">
         <button class="pchip" type="button" data-font="naskh">نسخ</button>
         <button class="pchip" type="button" data-font="kufi">كوفي</button>
