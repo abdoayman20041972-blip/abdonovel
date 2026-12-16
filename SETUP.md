@@ -19,6 +19,10 @@ CLOUDFLARE_API_TOKEN="<التوكن>" npx wrangler pages deploy dist --project-n
 ```
 - لازم `--branch main`، وإلا النشر بيطلع preview والموقع بيفضل زي ما هو.
 - التوكن في الـvault باسم «Cloudflare API Token». كلمة سر الموقع في الـvault باسم «Salma site (salma-7dt.pages.dev)»، ومتخزنة كمان كـenv var في مشروع Pages باسم `SITE_PASS`.
+- **التعليقات** (Worker + D1) شغالة على مسار `/api/*` عن طريق بروكسي في `_worker.js`. عشان تشتغل على الموقع لازم:
+  - الـWorker `abdonovel-comments` يكون متشغّل،
+  - وفي إعدادات مشروع Pages: `COMMENTS_API` = رابط الـWorker، `COMMENTS_KEY` = نفس `SITE_KEY` بتاعه.
+  - الخطوات كاملة + الموديريشن + التكلفة في `COMMENTS.md`. لو المتغيرات دي مش موجودة، الموقع بيشتغل عادي والتعليقات بس بتقول «مش متظبطة لسه».
 
 ## المحتوى
 - `data/novels.json` = بيانات الروايات (العنوان، المؤلف، الوصف/النبذة، لون الغلاف، الفصول، `originalTitle`).
