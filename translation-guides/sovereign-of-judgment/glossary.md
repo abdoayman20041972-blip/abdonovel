@@ -166,3 +166,21 @@
 | Longsword of Desperation | سيف اليأس الطويل | اسم عنصر؛ «الطويل» جزء من الاسم مش وصف. |
 | Shoes of a Dancer | حذاء الراقص | اسم عنصر. |
 | Wyvern of Destruction | تنّين الدمار | عنوان الحلقة الجديدة (Episode 2 → الحلقة 2 في عناوين الفصول). |
+
+## 12. مصطلحات الفصل 26
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Stronghold | معقل | «معقل شينميونغ» منشور في 16. |
+| Knights of the Korean National Sport University | فرسان الجامعة الوطنية الكورية للرياضة | اسم مجموعة. |
+| Kangil Riverpark Stronghold | معقل كانغيل ريفربارك | |
+| Seonsa Hyundai I'Park Stronghold | معقل سيونسا هيونداي آي بارك | |
+| Cheonho Hyunhae Department Store Stronghold | معقل متجر هيونهاي تشونهو | |
+| Sungshin Hospital / Kyung Hee University Hospital / Hyang Hospital | مستشفى سونغشين / مستشفى جامعة كيونغهي / مستشفى هيانغ | |
+| Bae Jinman | باي جينمان | طبيب، أول معالِج. |
+| healer | معالِج | مش «معالج طبيعي» ولا «شافي». |
+| Guardian Trait | سمة الحارس | مكافأة النظام. |
+| Get up | انهضوا | مهارة دعم باسم أمر الجمع. |
+| HakIkJin formation | تشكيل هاكيغجين | اسم تشكيل كوري، يُنقل صوتيًا. |
+| Amsadong Pre-historic Settlement Site | موقع أمجادونغ للاستيطان ما قبل التاريخ | |
+| vanguard / shielder / spearmen / swordsmen / ranged attackers / vice commander / detachment | الطليعة / حاملو الدروع / حاملو الرماح / السيافون / المهاجمون البعيدون / نائب القائد / الفرقة المنفصلة | مصطلحات المعركة. |
