@@ -93,6 +93,19 @@ function safeNext(raw) {
   return raw;
 }
 
+/* ---------- التحقق من مصدر طلبات الكتابة ---------- */
+// أي POST (دخول أو تعليق) لازم ييجي من صفحات الموقع نفسه: Origin مطابق أو Sec-Fetch-Site: same-origin.
+// SameSite=Lax بيمنع الكوكي في POST من موقع تاني، وده خط تاني فوقه.
+function isSameOriginWrite(request, url) {
+  const site = request.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin' && site !== 'none') return false;
+  const origin = request.headers.get('origin');
+  if (origin) {
+    try { return new URL(origin).host === url.host; } catch (error) { return false; }
+  }
+  return site === 'same-origin' || site === 'none';
+}
+
 /* ---------- حدّ محاولات الدخول ---------- */
 // كلمة السر واحدة للموقع كله، فالتخمين الآلي هو أخطر باب. العدّاد هنا في ذاكرة الـisolate:
 // بيوقف الهجوم من نفس الـIP فورًا، ومش ضمانة مطلقة (Cloudflare ممكن تشغّل أكتر من isolate)
@@ -312,6 +325,9 @@ export default {
 
     if (path === '/login') {
       if (request.method === 'POST') {
+        if (!isSameOriginWrite(request, url)) {
+          return noticePage('طلب مرفوض', 'الطلب ده مش جاي من صفحات الموقع.', 403);
+        }
         let form;
         try {
           form = await request.formData();
@@ -369,6 +385,9 @@ export default {
 
     // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
     if (/^\/api\/(comments|health)/.test(path)) {
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return apiJson(403, 'الطلب ده مش جاي من صفحات الموقع.');
+      }
       return await proxyComments(request, env);
     }
 
