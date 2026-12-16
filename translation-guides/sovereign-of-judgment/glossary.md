@@ -293,3 +293,14 @@
 | preliminary sovereigns | سيّدات مبدئيون | وضع القادة غير المؤهّلين. |
 | Warrior Boots / Mountain Orc's Leather Armor | حذاء المحارب / درع أورك الجبل الجلدي | عناصر عتاد. |
 | Karma Heart Discipline | انضباط قلب الكارما | من 32. |
+
+## 22. مصطلحات الفصل 36
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Leaders of Hundred / Leaders of Ten Thousand | قادة المئة / قادة العشرة آلاف | الألقاب الجديدة بعد إلغاء ألقاب الملوك. |
+| Yeouido Park | حديقة يوييدو | مكان البوابة. |
+| Speeding Blade / High-Speed Breakaway | النصلة المتسارعة / الانفصال عالي السرعة | مهارات لي جينهي. |
+| Iron Defense / Instant Pierce | الدفاع الحديدي / الاختراق اللحظي | مهارات بايك سو-إن. |
+| injeolmi / sujeonggwa | إنيولمي / سوجونغغوا | أطعمة كورية، تُنقل صوتيًا. |
+| the Tao that can be spoken… | «الطاو الذي يمكن نطقه ليس الطاو الأبدي» | مقولة لاوتسي، بالنص المتعارف عليه. |
