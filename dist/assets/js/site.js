@@ -495,11 +495,14 @@
 
 })();
 
-/* المفضلة — محفوظة على الجهاز (localStorage)، بتشتغل أوفلاين */
+/* المفضلة — على السيرفر للحساب اللي داخل، وعلى الجهاز للزوّار (وبتشتغل أوفلاين في الحالتين).
+   أول دخول: قايمة الجهاز بتتدمج مع قايمة الحساب (اتحاد، مفيش حاجة بتضيع)، وبعد كده السيرفر هو الأصل. */
 (function () {
   'use strict';
 
   var KEY = 'abdonovel.fav';
+  var SYNCED = 'abdonovel.fav-synced';
+  var signedIn = false;
 
   function read() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (error) { return []; }
@@ -507,6 +510,48 @@
 
   function write(list) {
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function syncedBefore() {
+    try { return localStorage.getItem(SYNCED) === '1'; } catch (error) { return true; }
+  }
+
+  function markSynced() {
+    try { localStorage.setItem(SYNCED, '1'); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function api(method, path, body) {
+    return fetch(path, {
+      method: method,
+      credentials: 'same-origin',
+      headers: body ? { 'content-type': 'application/json', accept: 'application/json' } : { accept: 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (response) {
+      if (response.status === 401) return { ok: false, guest: true };
+      return response.json().catch(function () { return { ok: false }; });
+    });
+  }
+
+  // مزامنة أول مرة في المتصفح ده: بنرفع قايمة الجهاز، والسيرفر بيرجّع الاتحاد.
+  function firstSync() {
+    var local = read();
+    if (syncedBefore()) {
+      return api('GET', '/api/favorites').then(function (data) {
+        if (!data || !data.ok) return;
+        signedIn = true;
+        write(data.slugs || []);
+        paint();
+        render();
+      });
+    }
+    return api('POST', '/api/favorites/sync', { slugs: local }).then(function (data) {
+      if (!data || !data.ok) return;
+      signedIn = true;
+      markSynced();
+      write(data.slugs || []);
+      paint();
+      render();
+    });
   }
 
   function slugOf(href) {
@@ -532,12 +577,32 @@
     event.preventDefault();
     event.stopPropagation();
     var slug = button.getAttribute('data-fav');
-    var list = read();
+    var before = read();
+    var list = before.slice();
     var at = list.indexOf(slug);
-    if (at >= 0) list.splice(at, 1); else list.push(slug);
+    var on = at < 0;
+    if (on) list.push(slug); else list.splice(at, 1);
     write(list);
     paint();
     if (document.body.classList.contains('page-favorites')) render();
+
+    if (!signedIn) return;
+
+    // السيرفر هو الأصل: لو الطلب فشل بنرجّع الحالة اللي كانت.
+    api('POST', '/api/favorites', { slug: slug, on: on }).then(function (data) {
+      if (data && data.ok && data.slugs) {
+        write(data.slugs);
+        paint();
+        if (document.body.classList.contains('page-favorites')) render();
+      } else if (!data || !data.ok) {
+        write(before);
+        paint();
+        if (document.body.classList.contains('page-favorites')) render();
+      }
+    }).catch(function () {
+      write(before);
+      paint();
+    });
   }, true);
 
   function index() {
@@ -587,6 +652,7 @@
   function start() {
     paint();
     render();
+    if (window.fetch) firstSync().catch(function () { /* أوفلاين: بنكمل بالقايمة المحلية */ });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

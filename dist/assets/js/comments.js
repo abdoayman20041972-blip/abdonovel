@@ -134,6 +134,18 @@
     var cooldownTimer = 0;
 
     nameInput.value = readStore(NAME_KEY);
+
+    // داخل بحساب؟ نملّي الاسم باسمه (ويقدر يغيّره لاسم مستعار — الاسم المستعار بيتحفظ على الجهاز).
+    if (!nameInput.value && window.fetch) {
+      fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) {
+          if (data && data.ok && data.signedIn && data.name && !nameInput.value) {
+            nameInput.value = String(data.name).slice(0, MAX_NAME);
+          }
+        })
+        .catch(function () { /* مش مشكلة */ });
+    }
     bodyInput.value = readStore(DRAFT_KEY);
 
     function setHint(text, kind) {
