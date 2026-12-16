@@ -8735,7 +8735,7 @@
       "excerpt": "في الطريق إلى ورشة عمل الشركة، سقطنا في عالم من الخالدين الممارسين للزراعة ونحن لا نزال في السيارة. فمن كان لديه جذور روحية وقدرات فريدة دُعي إلى الانضمام إلى طوائف الزراعة، وعاش في رخاء. أما أنا، الذي لا جذور روحية لديه ولا قدرات خاصة، فعشت كإنسان عادي خمسين سنة، مستسلمًا للقدر حتى موتي. هذا ما ظننته. حتى تراجعت.",
       "description": "في الطريق إلى ورشة عمل الشركة، سقطنا في عالم من الخالدين الممارسين للزراعة ونحن لا نزال في السيارة. فمن كان لديه جذور روحية وقدرات فريدة دُعي إلى الانضمام إلى طوائف الزراعة، وعاش في رخاء. أما أنا، الذي لا جذور روحية لديه ولا قدرات خاصة، فعشت كإنسان عادي خمسين سنة، مستسلمًا للقدر حتى موتي. هذا ما ظننته. حتى تراجعت.",
       "status": "مستمرة",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "chapters": [
         {
           "number": 0,
@@ -8904,6 +8904,60 @@
           "title": "حياة (2)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-027.json"
+        },
+        {
+          "number": 28,
+          "title": "حياة (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-028.json"
+        },
+        {
+          "number": 29,
+          "title": "حياة (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-029.json"
+        },
+        {
+          "number": 30,
+          "title": "حياة (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-030.json"
+        },
+        {
+          "number": 31,
+          "title": "حياة (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-031.json"
+        },
+        {
+          "number": 32,
+          "title": "حياة (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-032.json"
+        },
+        {
+          "number": 33,
+          "title": "حياة (8)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-033.json"
+        },
+        {
+          "number": 34,
+          "title": "جبال بلا نهاية خلف الجبال (山外山不盡)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-034.json"
+        },
+        {
+          "number": 35,
+          "title": "أول يوم في الدورة السادسة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-035.json"
+        },
+        {
+          "number": 36,
+          "title": "خمس طاقات تتلاقى في الأصل والتغيرات التي تلتها",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-036.json"
         },
         {
           "number": 301,
@@ -9608,181 +9662,181 @@
           "number": 21,
           "title": "الرجل الذي لا يُقهَر",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-21.json"
+          "file": "crazy-lich/ch-021.json"
         },
         {
           "number": 22,
           "title": "إغراء",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-22.json"
+          "file": "crazy-lich/ch-022.json"
         },
         {
           "number": 23,
           "title": "الدماء والتعاويذ الممنوعة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-23.json"
+          "file": "crazy-lich/ch-023.json"
         },
         {
           "number": 24,
           "title": "قوة القانون",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-24.json"
+          "file": "crazy-lich/ch-024.json"
         },
         {
           "number": 25,
           "title": "الحكم",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-25.json"
+          "file": "crazy-lich/ch-025.json"
         },
         {
           "number": 26,
           "title": "الفرسان المقدّسون البائسون",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-26.json"
+          "file": "crazy-lich/ch-026.json"
         },
         {
           "number": 27,
           "title": "التوازن الهشّ",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-27.json"
+          "file": "crazy-lich/ch-027.json"
         },
         {
           "number": 28,
           "title": "دليل خطوة بخطوة لصنع البضائع المقلّدة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-28.json"
+          "file": "crazy-lich/ch-028.json"
         },
         {
           "number": 29,
           "title": "الانتظار",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-29.json"
+          "file": "crazy-lich/ch-029.json"
         },
         {
           "number": 30,
           "title": "الموكّل إليه",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-30.json"
+          "file": "crazy-lich/ch-030.json"
         },
         {
           "number": 31,
           "title": "العنقاء الصغيرة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-31.json"
+          "file": "crazy-lich/ch-031.json"
         },
         {
           "number": 32,
           "title": "ليزا",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-32.json"
+          "file": "crazy-lich/ch-032.json"
         },
         {
           "number": 33,
           "title": "الحقيقة ونصف الشيطانة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-33.json"
+          "file": "crazy-lich/ch-033.json"
         },
         {
           "number": 34,
           "title": "الحكم",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-34.json"
+          "file": "crazy-lich/ch-034.json"
         },
         {
           "number": 35,
           "title": "نثر البذور",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-35.json"
+          "file": "crazy-lich/ch-035.json"
         },
         {
           "number": 36,
           "title": "السيف المتقاطع",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-36.json"
+          "file": "crazy-lich/ch-036.json"
         },
         {
           "number": 37,
           "title": "شيلو والملوك السماويون الأربعة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-37.json"
+          "file": "crazy-lich/ch-037.json"
         },
         {
           "number": 38,
           "title": "الإلف ومدينة البلاتين",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-38.json"
+          "file": "crazy-lich/ch-038.json"
         },
         {
           "number": 39,
           "title": "السوق",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-39.json"
+          "file": "crazy-lich/ch-039.json"
         },
         {
           "number": 40,
           "title": "الطُعم",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-40.json"
+          "file": "crazy-lich/ch-040.json"
         },
         {
           "number": 41,
           "title": "التشقّق",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-41.json"
+          "file": "crazy-lich/ch-041.json"
         },
         {
           "number": 42,
           "title": "حقيقة التاريخ",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-42.json"
+          "file": "crazy-lich/ch-042.json"
         },
         {
           "number": 43,
           "title": "الفراشة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-43.json"
+          "file": "crazy-lich/ch-043.json"
         },
         {
           "number": 44,
           "title": "قبل العاصفة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-44.json"
+          "file": "crazy-lich/ch-044.json"
         },
         {
           "number": 45,
           "title": "أسطورة",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-45.json"
+          "file": "crazy-lich/ch-045.json"
         },
         {
           "number": 46,
           "title": "الطمع",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-46.json"
+          "file": "crazy-lich/ch-046.json"
         },
         {
           "number": 47,
           "title": "العبث بالموقف",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-47.json"
+          "file": "crazy-lich/ch-047.json"
         },
         {
           "number": 48,
           "title": "دوائر النبلاء فوضى حقًّا",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-48.json"
+          "file": "crazy-lich/ch-048.json"
         },
         {
           "number": 49,
           "title": "التحوّل والانطلاق",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-49.json"
+          "file": "crazy-lich/ch-049.json"
         },
         {
           "number": 50,
           "title": "الناهب",
           "date": "2026-12-16",
-          "file": "crazy-lich/ch-50.json"
+          "file": "crazy-lich/ch-050.json"
         }
       ]
     },
