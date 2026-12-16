@@ -840,8 +840,7 @@ body > main { flex: 1 0 auto; }
 
 /* 8) صفحة القارئ */
 .reader-bar {
-  position: sticky;
-  top: 0;
+  position: static;
   z-index: 70;
   display: flex;
   align-items: center;
@@ -2846,22 +2845,13 @@ button, input, select, textarea, a { font: inherit; }
   white-space: nowrap;
 }
 .rbar--bottom {
-  position: fixed;
-  inset-inline: 0;
-  top: auto;
-  bottom: 0;
-  z-index: 55;
-  padding: 6px 14px calc(6px + env(safe-area-inset-bottom));
+  position: static;
+  margin: 0.4rem 14px 2rem;
+  padding: 10px 0 0;
   border-top: 1px solid var(--line);
-  border-bottom: 0;
-  background: var(--paper);
-  box-shadow: 0 -10px 24px -22px rgba(0, 0, 0, 0.5);
+  background: transparent;
 }
 .rbar--bottom .rbar__nav { margin-top: 0; }
-/* مساحة تحت النص بقيمة الشريط السفلي عشان ما يغطيش آخر سطر */
-.prose { padding-bottom: 118px; }
-.reader-main { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
-.to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
-.restore { bottom: calc(84px + env(safe-area-inset-bottom)); }
-.toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
-.offline-note { margin-bottom: 0.9rem; }
+/* الشريطان بقوا جزء من الصفحة، فمفيش مساحة إضافية مطلوبة */
+.prose { padding-bottom: 72px; }
+.offline-note { margin-bottom: 0.6rem; }

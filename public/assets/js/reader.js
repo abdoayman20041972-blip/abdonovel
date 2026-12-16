@@ -217,6 +217,15 @@
   }
 
   var lastScrollY = window.scrollY;
+  // زر «للأعلى» يختفي لما شريط التنقل اللي آخر الفصل يبان، عشان ما يركبش عليه
+  var bottomNavInView = false;
+  var bottomNav = document.querySelector('.rbar--bottom');
+  if (bottomNav && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      bottomNavInView = entries[0].isIntersecting;
+      if (bottomNavInView && toTop) toTop.hidden = true;
+    }, { threshold: 0.2 }).observe(bottomNav);
+  }
   if (toTop) {
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -346,7 +355,7 @@
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
-      toTop.hidden = y < 400 || goingUp;
+      toTop.hidden = y < 400 || goingUp || bottomNavInView;
       lastScrollY = y;
     }
     // الفصل التالي تلقائي: لما توصل آخر الفصل ونست شوية
