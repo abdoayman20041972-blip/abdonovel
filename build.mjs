@@ -129,6 +129,7 @@ async function computeStamp() {
     'assets/css/style.css',
     'assets/js/theme-init.js',
     'assets/js/site.js',
+    'assets/js/prefs.js',
     'assets/js/reader.js',
     'assets/js/downloads.js',
     'assets/js/comments.js',
