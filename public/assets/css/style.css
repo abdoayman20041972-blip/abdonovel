@@ -3214,3 +3214,23 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
 }
 /* آخر إعداد ما يختفيش ورا الفوتر */
 .panel__body { padding-bottom: 96px; }
+
+/* ===== دورة 8 (صغيرة ومحدودة): رأس الحرف ما يتقطعش + مسار التقدم يبان ===== */
+/* التلاشي بقى بيغطي أول ~15px من تحت الشريط بلون الورق كامل، فالسطر اللي في نص الحد
+   بيختفي خالص بدل ما يبان مقصوص، وبعده تدريج لحد 34px */
+.reader-bar.rbar::after {
+  height: 34px;
+  bottom: -34px;
+  background: linear-gradient(
+    to bottom,
+    var(--paper) 0%,
+    var(--paper) 52%,
+    color-mix(in srgb, var(--paper) 88%, transparent) 66%,
+    color-mix(in srgb, var(--paper) 50%, transparent) 82%,
+    transparent 100%
+  );
+}
+/* مسار التقدم الفاضي: تباين 35% وسماكة 5px */
+.reader-bar__progress { height: 5px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
+html { scroll-padding-top: 56px; }
