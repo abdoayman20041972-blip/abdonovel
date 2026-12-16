@@ -9555,9 +9555,15 @@
         },
         {
           "number": 146,
-          "title": "يون يون (1)",
+          "title": "مسرحية يون (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-146.json"
+        },
+        {
+          "number": 147,
+          "title": "مسرحية يون (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-147.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
