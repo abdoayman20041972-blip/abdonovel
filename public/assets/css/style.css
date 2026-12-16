@@ -5331,3 +5331,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
     --accent-wash: color-mix(in srgb, var(--accent-choice) 22%, var(--paper));
   }
 }
+
+/* زرار «تنزيل الكل» جنب زرار التنزيل العادي */
+.dl__top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.dl__all[data-stopping] { border-color: var(--accent); color: var(--accent); background: transparent; }

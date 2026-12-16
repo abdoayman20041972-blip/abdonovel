@@ -129,12 +129,13 @@
 
   function download(slug, nums, onProgress) {
     var queue = nums.slice();
-    var state = { done: 0, failed: 0, total: nums.length };
+    var state = { done: 0, failed: 0, total: nums.length, stopped: false };
     var stamp = currentStamp();
 
     function tick() { if (onProgress) { try { onProgress(state); } catch (e) { /* تجاهل */ } } }
 
     function worker() {
+      if (state.stopped) return Promise.resolve();
       var num = queue.shift();
       if (num === undefined) return Promise.resolve();
       var url = '/novel/' + encodeURIComponent(slug) + '/' + num + '/';
@@ -155,7 +156,8 @@
 
     return {
       state: state,
-      promise: Promise.all(workers).then(function () { return state; })
+      promise: Promise.all(workers).then(function () { return state; }),
+      stop: function () { state.stopped = true; queue.length = 0; }
     };
   }
 
@@ -217,6 +219,7 @@
     var fromInput = root.querySelector('[data-dl-from]');
     var toInput = root.querySelector('[data-dl-to]');
     var updateBtn = root.querySelector('[data-dl-update]');
+    var allBtn = root.querySelector('[data-dl-all]');
     var toggleBtn = root.querySelector('[data-dl-toggle]');
     var panelEl = root.querySelector('[data-dl-panel]');
     var job = null;
@@ -305,6 +308,7 @@
         if (updateBtn) updateBtn.hidden = count === 0;
         paintStale();
         markRows();
+        paintAll();
       }).catch(function () {
         if (startBtn) startBtn.hidden = true;
         if (clearBtn) clearBtn.hidden = true;
@@ -312,9 +316,31 @@
       });
     }
 
+    // زرار «تنزيل الكل»: بيقول هينزّل كام (ولا «الباقي» لو فيه منزّل)، وبيتحوّل لإيقاف وقت التنزيل
+    function paintAll() {
+      if (!allBtn) return;
+      if (job) {
+        allBtn.disabled = false;
+        allBtn.textContent = 'إيقاف التنزيل';
+        allBtn.setAttribute('data-stopping', '1');
+        return;
+      }
+      allBtn.removeAttribute('data-stopping');
+      var all = allNums();
+      var missing = all.filter(function (num) { return !haveSet[num]; });
+      if (!missing.length) {
+        allBtn.disabled = true;
+        allBtn.textContent = 'كله منزّل (' + all.length + ')';
+        return;
+      }
+      allBtn.disabled = false;
+      allBtn.textContent = (missing.length === all.length ? 'تنزيل الكل (' : 'تنزيل الباقي (') + missing.length + ')';
+    }
+
     function run(nums) {
       if (!nums.length) return;
       startBtn.disabled = true;
+      paintAll();
       if (bar) bar.hidden = false;
       if (fill) fill.style.width = '0%';
       job = download(slug, nums, function (state) {
@@ -329,9 +355,20 @@
         if (bar) bar.hidden = true;
         if (fill) fill.style.width = '0%';
         return refresh().then(function () {
-          if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
+          paintAll();
+          if (state.stopped) setMeta('اتوقف التنزيل — نزّلت ' + state.done + ' فصل. تقدر تكمّل الباقي في أي وقت.');
+          else if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
           else setMeta('نزّلت ' + state.done + ' فصل — هيفتحوا من غير نت.');
         });
+      });
+    }
+
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        if (job) { job.stop(); return; }
+        var missing = allNums().filter(function (num) { return !haveSet[num]; });
+        if (!missing.length) return;
+        run(missing);
       });
     }
 
