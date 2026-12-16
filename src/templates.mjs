@@ -711,12 +711,14 @@ function readerPanel({ prev, next }) {
     <h2 id="panel-title">إعدادات القراءة</h2>
     <button class="icon-btn" type="button" id="panel-close" aria-label="إغلاق الإعدادات">${ICONS.close}</button>
   </div>
-  <div class="panel__body">
+  <div class="panel__preview">
     <div class="pbox pbox--preview">
       <div class="pbox__t">معاينة</div>
       <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
       <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
     </div>
+  </div>
+  <div class="panel__body">
     <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
       <div class="psize">

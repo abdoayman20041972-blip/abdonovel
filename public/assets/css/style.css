@@ -3288,3 +3288,66 @@ body.resume-pill-open .to-top { display: none; }
 @media (min-width: 720px) { .panel__body { padding-bottom: 128px; } }
 [data-theme="dark"] .panel .pfoot .pbtn--prim { color: #1b1714; }
 [data-theme="dark"] .panel .pfoot .pbtn--prim:hover { color: #1b1714; }
+
+/* ===== دورة 10 (تحسينات نهائية) ===== */
+/* كارت المعاينة: خلفية معتمة + حافة سفلية وظل، فالصف اللي بيعدي تحته بيبان ورا شريط مش مقصوص */
+.pbox--preview {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 18px -14px rgba(0, 0, 0, 0.55);
+  padding-bottom: 10px;
+}
+.pbox--preview .ppreview { -webkit-line-clamp: 2; }
+/* مسار التقدم الفاضي: أفتح بكتير عشان الفرق مع المملوء يبان */
+:root, [data-theme="white"], [data-theme="wood"], [data-theme="warm"] {
+  --track-empty: #ddd5c8;
+}
+[data-theme="dark"] { --track-empty: #4a453f; }
+.reader-bar__progress { background: var(--track-empty); }
+/* زر إغلاق اللوحة: أكبر وجوه حاوية زي باقي عناصر الواجهة */
+.panel__head .icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.panel__head .icon-btn svg { width: 22px; height: 22px; }
+/* اتجاه تعبئة السلايدرات موحّد: من اليمين للشمال في كل اللوحة */
+.panel input[type="range"] { direction: rtl; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), var(--track-empty, var(--line)) var(--fill, 0%));
+}
+/* علامة ✓ واضحة على لون التمييز المفعّل */
+#hl-chips .pdot[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+#hl-chips .pdot[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* المعاينة بقت فوق منطقة السكرول: مفيش صف بيتقص تحتها، وهي ظاهرة دايمًا */
+.panel__preview { padding: 8px 1.1rem 0; flex: 0 0 auto; }
+.pbox--preview {
+  position: static;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  box-shadow: none;
+}
+.panel__body { padding-top: 10px; }
