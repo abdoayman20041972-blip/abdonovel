@@ -68,9 +68,9 @@ function searchOverlay() {
   </div>
   <div class="search__body" id="search-results"></div>
   <div class="empty" id="search-empty" hidden>
-    <p class="empty__title">لا توجد نتيجة لـ«<span data-empty-query></span>»</p>
+    <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
     <p class="empty__hint">جرّب اسم الرواية، أو اسم المؤلف، أو كلمة أقصر.</p>
-    <button class="btn btn--sm" type="button" data-search-close>العودة إلى المكتبة</button>
+    <button class="btn btn--sm" type="button" data-search-close>ارجع للمكتبة</button>
   </div>
 </div>`;
 }
@@ -165,7 +165,7 @@ function bottomNav({ active }) {
 
 function siteFoot({ site }) {
   return `<footer class="site-foot">
-  <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. لا تحليلات ولا تتبع ولا إعلانات.</p>
+  <p><span class="brand-latin">${esc(site)}</span> — موقع خاص. مفيش تحليلات ولا تتبع ولا إعلانات.</p>
 </footer>`;
 }
 
@@ -452,7 +452,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ? `<ol class="novel-grid" id="novel-grid">
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
-    : '<div class="empty"><p>لا توجد روايات هنا بعد.</p></div>';
+    : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
   const count = novels.length
     ? `${esc(novelCount(novels.length))} · ${esc(chapterCount(totalChapters))}`
     : '';
@@ -538,7 +538,7 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-lede">آخر الفصول المنشورة، الأحدث أولًا.</p>
+    <p class="library-lede">آخر الفصول اللي نزلت، الأحدث الأول.</p>
     <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
@@ -632,7 +632,7 @@ export function notFoundPage({ site, novels = [], stamp }) {
   const main = `${siteHead({ site, active: '' })}
 <main class="wrap wrap--narrow">
   <header class="page-head">
-    <h1>هذه الصفحة غير موجودة</h1>
+    <h1>الصفحة دي مش موجودة</h1>
     <p class="page-note">يمكن الرابط قديم، أو فيه غلطة في الكتابة.</p>
   </header>
   <div class="actions">
@@ -892,7 +892,7 @@ function readerPanel({ novel, chapter, label }) {
     </section>
 
     <section class="psec psec--reset">
-      <button class="pbtn pfoot__reset" type="button" id="reset">إعادة للافتراضي</button>
+      <button class="pbtn pfoot__reset" type="button" id="reset">رجّع الافتراضي</button>
     </section>
   </div>
   <div class="pfoot">
