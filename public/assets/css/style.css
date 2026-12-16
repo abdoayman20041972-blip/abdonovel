@@ -274,9 +274,8 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
 
 /* 5) الهيدر والفوتر */
 .site-head {
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  /* جزء من جسم الصفحة: بيطلع بره الشاشة مع النزول، مفيش تثبيت ولا طفو */
+  position: static;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -285,8 +284,6 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
   padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(12px);
 }
 .brand {
   font-family: "Brand", "Kufi", ui-sans-serif, system-ui, sans-serif;
@@ -3593,11 +3590,9 @@ body.resume-pill-open .to-top { display: none; }
 .rhead {
   /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
   --brand-fixed: #a8623c;
-  /* ملزوق فوق: بيفضل ظاهر وانت بتنزل في نص الفصل.
-     sticky مش fixed، فمكانه في التخطيط محجوز — مفيش قفزة أول ما يثبت. */
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  /* جزء من الصفحة: فوق نص الفصل مباشرة، وبيطلع بره الشاشة مع النزول.
+     مفيش تثبيت ولا إخفاء ولا تصغير أثناء التمرير. */
+  position: static;
   /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
      جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور. */
   width: 100%;
@@ -3605,10 +3600,7 @@ body.resume-pill-open .to-top { display: none; }
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
-  /* بيختفي وانت بتنزل ويرجع لما تطلع — transform بس، فالتخطيط مايتغيّرش */
-  transition: transform 0.18s ease;
 }
-.rhead.is-hidden { transform: translateY(-100%); }
 .rhead__brandrow {
   position: relative;
   display: flex;
@@ -3807,24 +3799,6 @@ body.resume-pill-open .to-top { display: none; }
   color: var(--accent);
   font-size: 10px;
   line-height: 1.7;
-}
-/* على الموبايل الهيدر طويل، فلما يثبت بيتقلّص: عنوان الفصل وعدد الكلمات بيسيبوا المكان
-   واللوجو واسم الرواية وصف الأزرار بيفضلوا. الانتقال على max-height عشان مفيش قفزة. */
-@media (max-width: 719px) {
-  .rhead__title,
-  .rhead__meta {
-    max-height: 120px;
-    overflow: hidden;
-    transition: max-height 0.22s ease, opacity 0.18s ease;
-  }
-  .rhead__meta { max-height: 48px; }
-  .rhead.is-stuck .rhead__title,
-  .rhead.is-stuck .rhead__meta {
-    max-height: 0;
-    opacity: 0;
-  }
-  /* بنعوّض الجزء اللي اتشال بهامش سفلي، فالمقال مايتحركش ولا سطر لما الهيدر يتقلّص */
-  .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rhead, .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
