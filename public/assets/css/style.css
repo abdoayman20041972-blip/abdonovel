@@ -4053,7 +4053,10 @@ body.resume-pill-open .to-top { display: none; }
   border-color: var(--p-accent);
   background: #262626;
   color: var(--p-accent);
-  font-weight: 700;
+  /* الحالة المختارة بتتميز بالإطار والخلفية واللون مش بالوزن: الوزن 700 على
+     شرائح الخط (نسخ/كوفي) بينزّل ملف الخط العريض (naskh-bold 44KB) في كل
+     صفحة فصل علشان 3 حروف بس. */
+  font-weight: 400;
 }
 .panel .pmodes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
 .panel .pmode {
