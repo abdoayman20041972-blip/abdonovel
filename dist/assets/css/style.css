@@ -3644,7 +3644,7 @@ body.resume-pill-open .to-top { display: none; }
 .rhead__mark svg { display: block; }
 .rhead__brandname {
   font-family: "Brand", var(--font-ui);
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.2px;
 }
@@ -4391,7 +4391,7 @@ input[type="number"] { height: 44px; min-height: 44px; }
 .brand__name { color: var(--accent); }
 
 /* ترويسة القارئ: نفس شعار التعلب */
-.rhead__mark { width: 40px; height: 40px; display: block; flex: 0 0 auto; }
+.rhead__mark { width: 52px; height: 52px; display: block; flex: 0 0 auto; }
 
 /* منيو الحساب ما يخرجش بره الشاشة: يتثبت على حد الشاشة الداخلي وعرضه محدود */
 .account__menu {
@@ -4659,8 +4659,8 @@ html, body { overflow-x: hidden; }
 /* ترويسة القارئ: اللوجو والأيقونات أكبر ومتناسقة مع الاسم المكبّر */
 .rhead__btn { min-height: 50px; }
 .rhead__btn svg { width: 24px; height: 24px; }
-.rhead__menubtn { width: 44px; height: 44px; }
-.rhead__menubtn svg { width: 24px; height: 24px; }
+.rhead__menubtn { width: 48px; height: 48px; }
+.rhead__menubtn svg { width: 28px; height: 28px; }
 .rhead__btn--arw { flex: 0 0 52px; width: 52px; }
 
 /* ===== تظبيطات اللوحة (22:26) ===== */
@@ -4690,8 +4690,7 @@ html, body { overflow-x: hidden; }
 .panel__icons { background: var(--p-bg); border-bottom: 0; }
 
 /* 4) الترويسة: صف أفقي — الثعلب يمين، الاسم في النص، والهامبرجر شمال */
-.rhead__brand { flex-direction: row; gap: .6rem; }
-.rhead__brandrow { justify-content: flex-start; }
+.rhead__brand { flex-direction: column; gap: .25rem; }
 
 /* 6) اللوحة تاخد لون صفحة القراءة الحالية (أبيض في الوضع الأبيض) */
 @media (max-width: 719px) {
