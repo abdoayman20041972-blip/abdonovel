@@ -585,7 +585,8 @@ function sortButton({ compact = false } = {}) {
 
 export function chaptersPage({ site, novels, novel, stamp }) {
   // أقصى رقم معروض = عدد الفصول (الترقيم المعروض متصل 1..n)
-  const maxNumber = novel.chapters.length;
+  // أقصى رقم معروض = أقصى رقم فصل مخزّن (الترقيم بقى أرقام المصدر، مش متسلسل)
+  const maxNumber = novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 1);
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap wrap--narrow">
   <a class="back-link" href="${novel.href}">${ICONS.prev}<span>${esc(novel.title)}</span></a>
@@ -775,7 +776,7 @@ function chapterSheet({ novel, chapter }) {
     <div class="sheet__tools">
       <form class="sheet__jump" id="sheet-jump-form" novalidate>
         <label for="sheet-jump">انتقال إلى فصل</label>
-        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.length}" id="sheet-jump" placeholder="رقم الفصل">
+        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 1)}" id="sheet-jump" placeholder="رقم الفصل">
         <button class="sheet__go" type="submit">اذهب</button>
       </form>
       ${sortButton({ compact: true })}

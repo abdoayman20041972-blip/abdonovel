@@ -62,8 +62,8 @@ async function loadChapters(entry) {
   }
 
   chapters.sort((a, b) => a.number - b.number);
-  // الرقم المعروض = ترتيب الفصل داخل الرواية (1..n)، والرقم المخزَّن بيفضل في المسار
-  chapters.forEach((chapter, index) => { chapter.display = index + 1; });
+  // الرقم المعروض = رقم الفصل المخزَّن نفسه (نفس رقم المصدر)، والمسار بيستخدمه برضه
+  chapters.forEach((chapter) => { chapter.display = chapter.number; });
   const numbers = new Set(chapters.map((chapter) => chapter.number));
   if (numbers.size !== chapters.length) {
     throw new Error(`data/novels.json: «${entry.title}» فيه رقم فصل متكرر`);

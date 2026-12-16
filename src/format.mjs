@@ -104,7 +104,7 @@ export function chapterLabel(number) {
   return ordinal ? `الفصل ${ordinal}` : `الفصل ${number}`;
 }
 
-// الرقم المعروض = ترتيب الفصل داخل الرواية (1..n)؛ الرقم المخزَّن بيفضل في المسار
+// الرقم المعروض = رقم الفصل المخزَّن (نفس رقم المصدر)؛ والمسار بيستخدمه برضه
 export function chapterDisplay(chapter) {
   if (chapter && Number.isInteger(chapter.display)) return chapter.display;
   return chapter && Number.isInteger(chapter.number) ? chapter.number : 0;
