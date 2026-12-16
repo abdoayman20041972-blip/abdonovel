@@ -3133,7 +3133,7 @@
           "number": 45,
           "title": "التاريخ",
           "date": "2026-12-15",
-          "file": "deep-sea-embers/ch-045.json"
+          "file": "deep-sea-embers/ch-45.json"
         },
         {
           "number": 46,
@@ -7364,6 +7364,66 @@
           "title": "الغروب الطويل",
           "date": "2026-12-16",
           "file": "deep-sea-embers/ch-740.json"
+        },
+        {
+          "number": 751,
+          "title": "في وسط الليل",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-751.json"
+        },
+        {
+          "number": 752,
+          "title": "على طريق الكارثة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-752.json"
+        },
+        {
+          "number": 753,
+          "title": "خطة أخرى",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-753.json"
+        },
+        {
+          "number": 754,
+          "title": "الشروق",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-754.json"
+        },
+        {
+          "number": 755,
+          "title": "عبور الحدود",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-755.json"
+        },
+        {
+          "number": 756,
+          "title": "المسافر البعيد",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-756.json"
+        },
+        {
+          "number": 757,
+          "title": "انعكاس غير محاذى",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-757.json"
+        },
+        {
+          "number": 758,
+          "title": "المعلومات التي جاء بها البحار",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-758.json"
+        },
+        {
+          "number": 759,
+          "title": "اختراق التاريخ",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-759.json"
+        },
+        {
+          "number": 760,
+          "title": "لقاء بعد غياب طويل",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-760.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
