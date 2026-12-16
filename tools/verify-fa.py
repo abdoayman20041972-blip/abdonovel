@@ -18,6 +18,7 @@
 """
 import argparse
 import collections
+import difflib
 import json
 import os
 import re
@@ -118,26 +119,21 @@ def word_at(text, i):
 
 
 def diff_edits(old, new):
-    """كل المواضع اللي اتغيّر فيها النص على مستوى الكلمة: (قديمة، جديدة)."""
-    edits = []
-    i = j = 0
-    guard = 0
-    while i < len(old) and j < len(new) and guard < 100000:
-        guard += 1
-        if old[i] == new[j]:
-            i += 1
-            j += 1
+    """فروق الكلمات بين نسختين من نفس الفقرة: [(قديمة، جديدة)]."""
+    ow = WORD.findall(old)
+    nw = WORD.findall(new)
+    if ow == nw:
+        return []
+    sm = difflib.SequenceMatcher(None, ow, nw, autojunk=False)
+    out = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
             continue
-        ow, oi, oe = word_at(old, i)
-        nw, nj, ne = word_at(new, j)
-        if not ow and not nw:          # علامات ترقيم/مسافات
-            i += 1
-            j += 1
-            continue
-        edits.append((ow, nw))
-        i = oe if oe > i else i + 1
-        j = ne if ne > j else j + 1
-    return edits
+        a = ow[i1:i2]
+        b = nw[j1:j2]
+        for k in range(max(len(a), len(b))):
+            out.append((a[k] if k < len(a) else '', b[k] if k < len(b) else ''))
+    return out
 
 
 def paragraphs(data):
@@ -182,27 +178,35 @@ def main():
         with open(os.path.join(root, rel), encoding='utf-8') as fh:
             new = json.load(fh)
         chapter = int(re.findall(r'\d+', name)[0])
-        for a, b in zip(paragraphs(old), paragraphs(new)):
-            if a == b:
-                continue
-            for ow, nw in diff_edits(a, b):
-                total += 1
-                if nw.startswith('ثم'):
-                    actions['ثم'] += 1
-                elif ow.startswith('ف') and nw == ow[1:]:
-                    actions['حذف فـ'] += 1
-                elif ow.startswith('ف') and nw == 'و' + ow[1:]:
-                    actions['و'] += 1
-                else:
-                    actions['أخرى'] += 1
-                if nw.startswith('ثم'):
-                    candidate = norm(nw[2:])
-                elif ow.startswith('ف') and nw == 'و' + ow[1:]:
-                    candidate = norm(ow[1:])
-                else:
-                    candidate = norm(nw)
-                if candidate and not known(candidate, dictionary, lexicon):
-                    suspects.append((chapter, ow, nw))
+        a_paras = list(paragraphs(old))
+        b_paras = list(paragraphs(new))
+        if a_paras == b_paras:
+            continue
+        sm = difflib.SequenceMatcher(None, a_paras, b_paras, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag != 'replace':
+                continue          # فقرات اتضافت/اتشالت: تغيير هيكلي، مش تمريرة «فـ»
+            for a, b in zip(a_paras[i1:i2], b_paras[j1:j2]):
+                if a == b:
+                    continue
+                for ow, nw in diff_edits(a, b):
+                    total += 1
+                    if nw.startswith('ثم'):
+                        actions['ثم'] += 1
+                    elif ow.startswith('ف') and nw == ow[1:]:
+                        actions['حذف فـ'] += 1
+                    elif ow.startswith('ف') and nw == 'و' + ow[1:]:
+                        actions['و'] += 1
+                    else:
+                        actions['أخرى'] += 1
+                    if nw.startswith('ثم'):
+                        candidate = norm(nw[2:])
+                    elif ow.startswith('ف') and nw == 'و' + ow[1:]:
+                        candidate = norm(ow[1:])
+                    else:
+                        candidate = norm(nw)
+                    if candidate and not known(candidate, dictionary, lexicon):
+                        suspects.append((chapter, ow, nw))
 
     print('التعديلات: %d' % total)
     for k, v in actions.most_common():
