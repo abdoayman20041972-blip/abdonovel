@@ -158,19 +158,13 @@ function siteHead({ site, active, burger = false, headSearch = false }) {
   </div>`
     : '';
   return `<header class="site-head">
+  ${burgerBtn}
   <a class="brand" href="/"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"><span class="brand__name">${esc(site)}</span></a>
-  <nav class="site-nav" aria-label="تنقل">
-    ${link('/', 'الروايات', 'library')}
-    ${link('/updates/', 'التحديثات', 'updates')}
-  </nav>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
-    <button class="head-search" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">
-      ${ICONS.search}<span>بحث</span>
-    </button>
     ${themeButton()}
+    <button class="head-menu" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">${ICONS.search}</button>
   </div>
-  ${burgerBtn}
   ${burgerMenu}
 </header>`;
 }
@@ -472,7 +466,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
-  const main = `${siteHead({ site, active: 'library', headSearch: true })}
+  const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
@@ -1006,11 +1000,13 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
       <span class="rhead__brandname">FoxNovel</span>
     </a>
     <button class="rhead__menubtn" type="button" id="rhead-menu-btn" aria-controls="rhead-menu" aria-expanded="false" aria-label="قايمة الموقع">${ICONS.list}</button>
+    <button class="rhead__gear" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false" aria-label="إعدادات القراءة">${ICONS.gear}</button>
     <div class="rhead__menu" id="rhead-menu" hidden>
       <a class="rhead__mitem" href="/">${ICONS.home}<span>الروايات</span></a>
+      <a class="rhead__mitem" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
       <a class="rhead__mitem" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
       <a class="rhead__mitem" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
-      <button class="rhead__mitem" type="button" id="bar-settings" aria-controls="panel" aria-expanded="false">${ICONS.gear}<span>إعدادات القراءة</span></button>
+      <button class="rhead__mitem" type="button" data-search-open aria-controls="search" aria-expanded="false">${ICONS.search}<span>البحث</span></button>
     </div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>

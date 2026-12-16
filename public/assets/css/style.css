@@ -4907,3 +4907,24 @@ html, body { overflow-x: hidden; }
   .site-head .brand__logo { width: 40px; height: 40px; }
   .site-head .account { font-size: 0.7rem; }
 }
+
+/* ترويسة موحّدة في كل الصفحات: نفس المقاسات والمسافات */
+.site-head { display: flex; align-items: center; gap: 8px; }
+.site-head .brand { flex: 1 1 auto; min-width: 0; }
+.site-head .brand__logo { width: 44px; height: 44px; }
+.site-head .brand__name { font-size: 1.5rem; }
+.site-head .head-menu, .site-head .theme-toggle, .site-head .account {
+  flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex;
+  align-items: center; justify-content: center; padding: 0;
+}
+.site-head .head-menu svg, .site-head .theme-toggle svg, .site-head .account svg { width: 24px; height: 24px; }
+.site-head .account { width: auto; }
+
+/* زرار إعدادات القراءة في هيدر القارئ */
+.rhead__gear {
+  position: absolute; inset-inline-start: 44px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.rhead__gear svg { width: 24px; height: 24px; }
+.rhead__gear:hover { background: var(--paper-2); color: var(--ink); }
