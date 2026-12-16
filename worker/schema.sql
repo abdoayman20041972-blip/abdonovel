@@ -33,3 +33,10 @@ CREATE TABLE IF NOT EXISTS comment_reports (
 
 CREATE INDEX IF NOT EXISTS idx_reports_comment ON comment_reports (comment_id);
 CREATE INDEX IF NOT EXISTS idx_reports_rate ON comment_reports (ip_hash, created_at);
+
+-- آخر فصل وقف عنده القارئ لكل رواية (صف واحد لكل رواية: الموقع لصاحب واحد)
+CREATE TABLE IF NOT EXISTS reading_progress (
+  novel_slug   TEXT PRIMARY KEY,
+  chapter_slug TEXT NOT NULL,
+  updated_at   TEXT NOT NULL
+);

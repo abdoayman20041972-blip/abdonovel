@@ -319,6 +319,40 @@ async function reportComment(request, env) {
   return json({ ok: true, reported: true, hidden });
 }
 
+
+/* ---------- آخر فصل مقروء ---------- */
+
+async function readProgress(env, url) {
+  const novel = normalizeSlug(url.searchParams.get('novel'));
+  if (!novel) return fail(400, 'bad_query', 'محتاجين اسم الرواية.');
+  try {
+    const row = await env.DB.prepare(
+      `SELECT chapter_slug, updated_at FROM reading_progress WHERE novel_slug = ?1`,
+    ).bind(novel).first();
+    return json({ ok: true, progress: row ? { chapter: row.chapter_slug, updated_at: row.updated_at } : null });
+  } catch (error) {
+    // الجدول لسه مااتعملش: بنرجع «مفيش تقدم» بدل ما نكسر الصفحة
+    return json({ ok: true, progress: null });
+  }
+}
+
+async function saveProgress(request, env) {
+  const body = await readJsonBody(request);
+  if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
+  const novel = normalizeSlug(body.data.novel);
+  const chapter = normalizeSlug(body.data.chapter);
+  if (!novel || !chapter) return fail(400, 'bad_query', 'محتاجين اسم الرواية ورقم الفصل.');
+  try {
+    await env.DB.prepare(
+      `INSERT INTO reading_progress (novel_slug, chapter_slug, updated_at) VALUES (?1, ?2, ?3)
+       ON CONFLICT(novel_slug) DO UPDATE SET chapter_slug = ?2, updated_at = ?3`,
+    ).bind(novel, chapter, nowIso()).run();
+    return json({ ok: true });
+  } catch (error) {
+    return json({ ok: false, stored: false });
+  }
+}
+
 /* ---------- الدخول ---------- */
 
 export default {
@@ -342,6 +376,8 @@ export default {
       if (path === '/api/comments' && request.method === 'POST') return await createComment(request, env);
       if (path === '/api/comments/counts' && request.method === 'GET') return await chapterCounts(env, url);
       if (path === '/api/comments/report' && request.method === 'POST') return await reportComment(request, env);
+      if (path === '/api/progress' && request.method === 'GET') return await readProgress(env, url);
+      if (path === '/api/progress' && request.method === 'POST') return await saveProgress(request, env);
       if (path === '/api/health' && request.method === 'GET') return json({ ok: true });
       return fail(404, 'not_found', 'المسار مش موجود.');
     } catch (error) {

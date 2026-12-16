@@ -554,6 +554,29 @@
     try { localStorage.setItem(RESUME_KEY, JSON.stringify(payload)); } catch (error) { /* التخزين مقفول */ }
   }
 
+  // آخر فصل مقروء لكل رواية: محليًا دايمًا، وعلى السيرفر لو مسجّل دخول (عشان يتزامن بين الأجهزة)
+  (function trackProgress() {
+    var KEY = 'foxnov.progress';
+    var slug = document.body.getAttribute('data-slug') || '';
+    var chapter = document.body.getAttribute('data-chapter') || '';
+    if (!slug || !chapter) return;
+    var stamp = new Date().toISOString();
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      all[slug] = { chapter: chapter, href: location.pathname, updated: stamp };
+      localStorage.setItem(KEY, JSON.stringify(all));
+    } catch (error) { /* التخزين مقفول */ }
+    // طلب واحد لكل فصل — مش مع كل تمرير
+    try {
+      fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ novel: slug, chapter: chapter }),
+        keepalive: true,
+      }).catch(function () { /* أوفلاين: المحلي اتحفظ خلاص */ });
+    } catch (error) { /* مفيش fetch */ }
+  })();
+
   window.addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;

@@ -67,18 +67,66 @@
       }
     }
 
-    // صفحة الرواية: زر واحد بعرض كامل «أكمل · الفصل 457» بدل «ابدأ القراءة»
+  }
+
+  /* ---------- «ابدأ القراءة» / «أكمل القراءة» — آخر فصل لكل رواية ---------- */
+  // محليًا لكل رواية في foxnov.progress، وبيتزامن مع السيرفر لو الجهاز مسجّل دخول
+  var PROGRESS_KEY = 'foxnov.progress';
+
+  function readProgress(slug) {
+    try {
+      var all = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {};
+      return all[slug] || null;
+    } catch (error) { return null; }
+  }
+
+  function writeProgress(slug, value) {
+    try {
+      var all = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {};
+      all[slug] = value;
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+    } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function novelCta() {
+    var body = document.body;
+    if (!body || !body.classList.contains('page-novel')) return;
     var cta = document.getElementById('resume-cta');
     var start = document.getElementById('start-read');
     if (!cta) return;
-    var body = document.body;
-    if (!body || !body.classList.contains('page-novel')) return;
-    if (saved.slug && body.getAttribute('data-slug') !== saved.slug) return;
-    cta.textContent = 'أكمل · ' + saved.label;
-    cta.href = saved.href;
-    cta.hidden = false;
-    if (start) start.hidden = true;
+    var slug = body.getAttribute('data-slug') || '';
+    if (!slug) return;
+
+    function apply(entry) {
+      if (!entry || !entry.chapter) return;
+      cta.textContent = 'أكمل القراءة';
+      cta.href = entry.href || '/novel/' + slug + '/' + entry.chapter + '/';
+      cta.hidden = false;
+      if (start) start.hidden = true;
+    }
+
+    var local = readProgress(slug);
+    apply(local);
+
+    // السيرفر بيكسب لو أحدث — كده التقدم بيتبع القارئ على أي جهاز
+    fetch('/api/progress?novel=' + encodeURIComponent(slug), { headers: { accept: 'application/json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var remote = data && data.progress;
+        if (!remote || !remote.chapter) return;
+        var remoteTime = Date.parse(remote.updated_at || 0) || 0;
+        var localTime = Date.parse((local && local.updated) || 0) || 0;
+        if (local && local.chapter === remote.chapter) return;
+        if (!local || remoteTime > localTime) {
+          var entry = { chapter: remote.chapter, updated: remote.updated_at };
+          writeProgress(slug, entry);
+          apply(entry);
+        }
+      })
+      .catch(function () { /* أوفلاين: المحلي كفاية */ });
   }
+
+  novelCta();
 
   resume();
 
