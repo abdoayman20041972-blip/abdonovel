@@ -1,0 +1,105 @@
+# قاموس «حكاية المتراجع» (A Regressor’s Tale of Cultivation)
+
+القاموس ده اتبنى من الفصول المنشورة 0–27 (اللي هي المرجع الفعلي للترجمة على الموقع) قبل الفصل 28، وأي مصطلح جديد بيتسجل هنا في نفس يوم ترجمته.
+
+> ملاحظة إدارية: مجلد `translation-guides/regressor-tale/` ما كانش موجود على `main` وقت بداية شغل نطاق 28–300 (16 ديسمبر 2026)، مع إن التعليمات قالت إنه موجود. الملفات دي اتعملت من نص الفصول المنشورة. لو وكيل تاني عمل نسخة موازية، الاتنين لازم يتوحدوا قبل النشر.
+
+## مصطلحات الزراعة والعوالم
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| cultivation / cultivate | الزراعة / يزرع | |
+| cultivator | زارع | جمع: زرّاع / الزراع |
+| Qi Refining | تنقية التشي | |
+| Qi Building | بناء التشي | |
+| Core Formation | تشكيل النواة | |
+| 1st Star (Qi Refining 1st Star) | النجمة الأولى (النجمة الأولى من تنقية التشي) | «نجمة» مش «مستوى» |
+| spiritual roots | جذور روحية | |
+| dantian (upper/middle/lower) | دانتيان (الأعلى/الأوسط/الأدنى) | |
+| sect | طائفة (ج: طوائف) | |
+| clan (cultivator clan) | قبيلة (قبيلة زراع) | |
+| formation (سحر تحصين) | تشكيل | |
+| elixir | إكسير | |
+| external member | عضو خارجي | |
+| outer disciple | تلميذ خارجي | |
+| inner disciple | تلميذ داخلي | |
+| elder | شيخ | |
+| immortal | خالد | |
+| mortal | فانٍ | جمع: فانون / الفانين |
+
+## فنون القتال
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| martial arts | فنون القتال | |
+| martial artist | محارب فنون قتال | |
+| intent (意) | قصد (ج: قصود) | قرار منشور، ممنوع «نية» في سياق القتال |
+| murderous intent | قصد قاتل | |
+| Three Flowers Gather at the Summit (삼화취정) | الزهور الثلاث تتجمع في القمة | الهانجا الكورية بتتساب بين قوسين زي المنشور |
+| Five Energies Converging to the Origin | الطاقات الخمس تتلاقى في الأصل | |
+| Seven Emotions | المشاعر السبع | |
+| Record of Transcending Cultivation and Exhausting Martial Arts | «سجل تجاوز الزراعة وإجهاد فنون القتال» | |
+| Secrets of Gazing Cultivation and Exceeding Martial Arts | «أسرار النظر في الزراعة وتجاوز فنون القتال» | فن مختلف عن اللي فوق |
+| Peak Master | سيد القمة | |
+| first/second/third-rate | الدرجة الأولى/الثانية/الثالثة | و«منتصف الدرجة الثانية» = mid second-rate |
+| Pinnacle Realm | عالم الذروة | قرار جديد (ف 28) |
+| Gang Qi | طاقة الغانغ | |
+| Sword Gang (검강) | غانغ السيف | |
+| sword silk | حرير السيف | |
+| Mountain Lords Soaring Flight | «طيران سادة الجبال» | تقنية تنقل، قرار جديد (ف 28) |
+
+## أسماء الأماكن والتنظيمات
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Yanguo (鸢國) | يانغو (鸢國) | الهانجا بتتحفظ بين قوسين زي المنشور |
+| Makli Clan | قبيلة ماكلي | |
+| Jin Clan | قبيلة جين | |
+| Imperial Palace | القصر الإمبراطوري | |
+| Imperial family | العائلة الإمبراطورية | |
+| Shadow Guards | حراس الظل | |
+| Palace Guards | حراس القصر | |
+| Emperor’s Personal Guards | حراس الإمبراطور الشخصيون | |
+| Crown Prince | ولي العهد | |
+| Gwiyeonggak | غويونغغاك | منظمة معلومات |
+| Cheollyung City | مدينة تشوليونغ | قرار جديد (ف 28) |
+
+## ملاحظات على المصدر
+
+- السايت بيحط آخر كل فصل تلات فقرات مش من النص: `***` و`Discord: dsc.gg/wetried` و`Link to donations in the discord!` — بتتشال.
+- سطور «Translator Notes» و«Donated chapter by …» بتتشال كمان (كلام مترجم مش نص).
+- السايت بيحقن علامة مائية (`freewebnøvel.coɱ`) جوه فقرة أحيانًا — بتتشال.
+- الأسماء الصينية/الكورية المكتوبة بالهانجا بتتشال من المصدر وساعات تسيب أقواس فاضية `Gold joy ().` — العربي بيتكتب بالمعنى من غير أقواس فاضية، والواقعة بتتسجل.
+
+## إضافات الفصل 29–30
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Severing Mountain Swordsmanship (斷岳劍法) | فن سيف قطع الجبل (斷岳劍法) | منشور من قبل |
+| Mountain and Valley Transformation | تحول الجبل والوادي | حركة |
+| Mountain Echoes, Valley Responds | صدى الجبل، استجابة الوادي | حركة |
+| Flowing Ridge / Deep Mountain | الحرف المنساب / الجبل العميق | حركتان |
+| Joy of Mountains and Peaks | بهجة الجبال والقمم | حركة |
+| Severing Vein Saber Method | فن صارم قطع العروق | فن مختلف |
+| Mountain Wind / Qi Mountain, Heart Heaven | ريح الجبل / جبل التشي، سماء القلب | حركتان |
+| Lions Roar | زئير الأسد | تقنية صوتية |
+| Transcending Cultivation Formation | تشكيل تجاوز الزراعة | |
+| Heavenly Demon Army | جيش الشيطان السماوي | |
+| Gang Qi Compression Sphere (罡氣壓縮球) | كرة ضغط طاقة الغانغ (罡氣壓縮球) | |
+| Jiangshi | جيانغشي | زومبي صيني |
+| underground battle | معركة تحت الأرض | مصطلح سياسي بين القبيلتين |
+| Cheombyeok City | مدينة تشومبيوك | |
+| Yunryung | يونريونغ | مكان تجمع |
+
+## إضافات الفصل 31
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Record of Gazing Cultivation and Exceeding Martial Arts | «أسرار النظر في الزراعة وتجاوز فنون القتال» | السايت بيكتبها Secrets مرة وRecord مرة؛ العربي موحّد على «أسرار النظر…» |
+| Gazing Martial Arts and Exceeding Martial Arts Scripture | «كتاب النظر في فنون القتال وتجاوزها» | فن ثالث |
+| Qi Silk | حرير التشي | العالم اللي بعد الزهور الثلاث |
+| Layered Mountains | جبال مطبقة | حركة من فن سيف قطع الجبل |
+| Makli Wangshin | ماكلي وانغشين | الإمبراطور المؤسس في يانغو، زارع بناء تشي |
+| Makli Hyun | ماكلي هيون | ابن الإمبراطور |
+| spiritual energy | الطاقة الروحية | |
+| soul consolation rite | طقوس مواساة الأرواح | |

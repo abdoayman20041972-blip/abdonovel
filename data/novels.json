@@ -8334,6 +8334,60 @@
           "title": "حياة (2)",
           "date": "2026-12-15",
           "file": "regressor-tale/ch-027.json"
+        },
+        {
+          "number": 301,
+          "title": "الحماية (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-301.json"
+        },
+        {
+          "number": 302,
+          "title": "الحماية (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-302.json"
+        },
+        {
+          "number": 303,
+          "title": "الحماية (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-303.json"
+        },
+        {
+          "number": 304,
+          "title": "الحماية (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-304.json"
+        },
+        {
+          "number": 305,
+          "title": "الحماية (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-305.json"
+        },
+        {
+          "number": 306,
+          "title": "الحماية (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-306.json"
+        },
+        {
+          "number": 307,
+          "title": "من أجل سيو، نحو سيو (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-307.json"
+        },
+        {
+          "number": 308,
+          "title": "من أجل سيو، نحو سيو (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-308.json"
+        },
+        {
+          "number": 309,
+          "title": "من أجل سيو، نحو سيو (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-309.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
