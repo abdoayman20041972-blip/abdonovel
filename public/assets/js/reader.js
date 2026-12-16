@@ -23,7 +23,6 @@
   var readerBar = document.getElementById('reader-bar');
   var pillPct = document.getElementById('pill-pct');
   var ppreview = document.getElementById('ppreview');
-  var pct = document.getElementById('pct');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
   var panel = document.getElementById('panel');
@@ -337,8 +336,19 @@
   // ضغطة عادية في نص الشاشة (مش على لينك ولا زر) تفتح/تقفل لوحة إعدادات القراءة
   var readerMain = document.querySelector('.reader-main');
   if (readerMain) {
+    // الضغطة اللي بيفتح بيها اللوحة لازم تبقى «ضغطة» فعلًا: مش سحب على الكلام (تحديد نص)
+    // ومش بعد ما المستخدم علّم على كلام — وإلا التحديد بيضيع واللوحة بتفتح غصب عنه.
+    var tapStart = null;
+    readerMain.addEventListener('pointerdown', function (event) {
+      tapStart = { x: event.clientX, y: event.clientY };
+    });
     readerMain.addEventListener('click', function (event) {
       if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note')) return;
+      var start = tapStart;
+      tapStart = null;
+      var selection = window.getSelection();
+      if (selection && !selection.isCollapsed) return;
+      if (start && Math.abs(event.clientX - start.x) + Math.abs(event.clientY - start.y) > 8) return;
       if (body.classList.contains('panel-open')) closePanel();
       else openPanel();
     });
@@ -518,7 +528,7 @@
 
   function navTargets() {
     var list = [];
-    document.querySelectorAll('.rbar__nav [rel], .chapter-nav [rel], #pico-prev, #pico-next').forEach(function (node) {
+    document.querySelectorAll('.rbar__nav [rel]').forEach(function (node) {
       var dir = node.getAttribute('rel');
       if (dir !== 'prev' && dir !== 'next') return;
       list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
@@ -812,7 +822,6 @@
   }
 
   var scrollBtn = document.getElementById('auto-scroll');
-  var speedInput = document.getElementById('scroll-speed');
   var speedOut = document.getElementById('scroll-out');
 
   function stopScroll() {

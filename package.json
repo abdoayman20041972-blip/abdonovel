@@ -6,6 +6,12 @@
   "description": "مكتبة روايات Abdo Novel — ستاتيك، عربي، مقفول بكلمة سر",
   "scripts": {
     "build": "node build.mjs",
-    "preview": "node preview.mjs"
+    "preview": "node preview.mjs",
+    "lint": "eslint ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
   }
 }

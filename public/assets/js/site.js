@@ -3,17 +3,46 @@
   'use strict';
 
   var THEME_KEY = 'abdonovel.theme';
+  var LAST_LIGHT_KEY = 'abdonovel.theme.lastlight';
   var RESUME_KEY = 'abdonovel.resume';
+  var THEMES = ['white', 'wood', 'warm', 'dark'];
   var root = document.documentElement;
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+  function systemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'wood';
+  }
+
+  // الوضع اللي كان المستخدم شايفه قبل ما يطفّي النور — عشان زر الوضع الليلي يرجّعه زي ما كان
+  function lastLight() {
+    var saved = '';
+    try { saved = localStorage.getItem(LAST_LIGHT_KEY) || ''; } catch (error) { saved = ''; }
+    if (THEMES.indexOf(saved) >= 0 && saved !== 'dark') return saved;
+    return 'wood';
+  }
+
+  function currentChoice() {
+    var choice = root.dataset.themeChoice || '';
+    if (choice === 'system' || THEMES.indexOf(choice) >= 0) return choice;
+    return root.dataset.theme === 'dark' ? 'dark' : 'wood';
+  }
+
+  // الاختيار بيتخزّن زي ما هو (أبيض/خشبي/دافئ/داكن/النظام) — مش «light» القديمة
+  function setTheme(choice) {
+    var resolved = choice === 'system' ? systemTheme() : choice;
+    if (THEMES.indexOf(resolved) < 0) resolved = 'wood';
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = choice;
+    try { localStorage.setItem(THEME_KEY, choice); } catch (error) { /* التخزين مقفول */ }
   }
 
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      if (root.dataset.theme === 'dark') { setTheme(lastLight()); return; }
+      var keep = currentChoice();
+      // «النظام» وهو غامق أصلًا مش هيبان كفرق، فبنرجّع الخشبي
+      if (keep === 'dark' || (keep === 'system' && systemTheme() === 'dark')) keep = 'wood';
+      try { localStorage.setItem(LAST_LIGHT_KEY, keep); } catch (error) { /* التخزين مقفول */ }
+      setTheme('dark');
     });
   });
 
@@ -153,6 +182,12 @@
   var navSearch = document.querySelector('[data-nav-search]');
   var navPrev = null;
 
+  function setOpeners(expanded) {
+    document.querySelectorAll('[data-search-open]').forEach(function (button) {
+      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+  }
+
   function openSearch() {
     if (!overlay) return;
     if (navSearch) {
@@ -165,6 +200,7 @@
     }
     lastFocus = document.activeElement;
     overlay.hidden = false;
+    setOpeners(true);
     document.body.classList.add('search-open');
     render();
     if (input) {
@@ -176,6 +212,7 @@
   function closeSearch() {
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
+    setOpeners(false);
     document.body.classList.remove('search-open');
     if (navSearch) navSearch.removeAttribute('aria-current');
     if (navPrev) navPrev.setAttribute('aria-current', 'page');
@@ -248,6 +285,20 @@
   document.querySelectorAll('[data-search-close]').forEach(function (button) {
     button.addEventListener('click', closeSearch);
   });
+  // فخ التركيز: Tab جوه اللوحة بيلف على عناصرها بدل ما يطلع للصفحة اللي وراها
+  if (overlay) {
+    overlay.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var items = Array.prototype.slice.call(overlay.querySelectorAll('button, input, a[href]'))
+        .filter(function (el) { return !el.disabled && !el.hidden && el.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  }
+
   var clearButton = document.getElementById('search-clear');
   function syncClear() {
     if (clearButton) clearButton.hidden = !input || !input.value;
