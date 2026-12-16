@@ -11,7 +11,7 @@
   var LEGACY_THEMES = { light: 'wood', sepia: 'warm' };
 
   var DEFAULTS = {
-    size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
+    size: 18, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
     font: 'naskh', width: 'normal', pad: 'normal', align: 'start', progress: 'pct', auto: 'off',
     btn: '', text: ''
   };
@@ -72,8 +72,8 @@
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
     var merged = Object.assign({}, DEFAULTS, saved);
-    // الموبايل: مقاس افتراضي أصغر شوية عشان السطر يبقى 35 حرف تقريبًا بدل 31 (اختيار المستخدم بيفضل زي ما هو)
-    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 20;
+    // المقاس المسموح 14–30، والافتراضي 18 (طلب المالك)
+    merged.size = Math.min(30, Math.max(14, Math.round(Number(merged.size) || DEFAULTS.size)));
     // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
     if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
@@ -163,10 +163,17 @@
     });
   }
 
-  function update(patch) {
+  function update(patch, fromAccount) {
     settings = Object.assign({}, settings, patch);
     applySettings(settings);
     writeSettings();
+    // المقاس والمحاذاة بيتحفظوا على الحساب كمان (لو فيه تسجيل دخول)
+    if (!fromAccount && window.FoxPrefs) {
+      var prefs = {};
+      if (patch.size !== undefined) prefs.size = settings.size;
+      if (patch.align !== undefined) prefs.align = settings.align;
+      if (Object.keys(prefs).length) window.FoxPrefs.save(prefs);
+    }
   }
 
   function bindRange(input, key, transform) {
@@ -178,7 +185,7 @@
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(30, Math.max(14, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
   bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
@@ -238,13 +245,14 @@
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   function systemTheme() { return darkQuery.matches ? 'dark' : 'wood'; }
 
-  function setTheme(theme) {
+  function setTheme(theme, fromAccount) {
     // «النظام» بيتبع إعداد الجهاز، والباقي أوضاع ثابتة
     var resolved = theme === 'system' ? systemTheme() : theme;
     if (THEMES.indexOf(resolved) < 0) return;
     root.dataset.theme = resolved;
     root.dataset.themeChoice = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+    if (!fromAccount && window.FoxPrefs) window.FoxPrefs.save({ theme: theme });
     pressOnly('theme-chips', 'data-theme', theme);
     if (picoDark) picoDark.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
     // لون النص بيعتمد على الوضع، فبنعيد التطبيق لو كان «النظام» واتغيّر
@@ -265,6 +273,19 @@
     });
   }
 
+  // إعدادات الحساب: المقاس والمحاذاة والوضع بتترجع من الحساب على أي جهاز
+  if (window.FoxPrefs) {
+    window.FoxPrefs.on(function (patch) {
+      if (!patch) return;
+      var next = {};
+      if (patch.size !== undefined) next.size = Math.min(30, Math.max(14, Math.round(Number(patch.size) || DEFAULTS.size)));
+      if (patch.align !== undefined) next.align = patch.align;
+      if (Object.keys(next).length) update(next, true);
+      if (patch.theme) setTheme(patch.theme, true);
+    });
+    window.FoxPrefs.pull();
+  }
+
   if (picoDark) {
     picoDark.addEventListener('click', function () {
       var theme = currentTheme();
@@ -274,10 +295,10 @@
   }
 
   document.getElementById('size-up').addEventListener('click', function () {
-    update({ size: Math.min(40, settings.size + 1) });
+    update({ size: Math.min(30, settings.size + 1) });
   });
   document.getElementById('size-down').addEventListener('click', function () {
-    update({ size: Math.max(16, settings.size - 1) });
+    update({ size: Math.max(14, settings.size - 1) });
   });
 
   if (resetButton) {
@@ -531,6 +552,24 @@
     }, 500);
   }
 
+  var lastPositionPost = 0;
+
+  // الموضع جوه الفصل على الحساب كمان — طلب واحد كل 10 ثواني بالكتير
+  function pushPosition(payload) {
+    var at = Date.now();
+    if (at - lastPositionPost < 10000) return;
+    lastPositionPost = at;
+    try {
+      fetch('/api/position', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ novel: payload.slug, chapter: payload.chapter, percent: payload.percent, para: payload.pIndex }),
+        keepalive: true,
+      }).catch(function () { /* أوفلاين */ });
+    } catch (error) { /* مفيش fetch */ }
+  }
+
   function savePosition() {
     // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
     var pIndex = null;
@@ -552,6 +591,7 @@
       updated: Date.now(),
     };
     try { localStorage.setItem(RESUME_KEY, JSON.stringify(payload)); } catch (error) { /* التخزين مقفول */ }
+    pushPosition(payload);
   }
 
   // آخر فصل مقروء لكل رواية: محليًا دايمًا، وعلى السيرفر لو مسجّل دخول (عشان يتزامن بين الأجهزة)
@@ -627,6 +667,21 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         hideRestore();
       });
+    } else {
+      // جهاز جديد: مفيش موضع محلي، فبنجيب الموضع من الحساب لو نفس الفصل
+      fetch('/api/position?novel=' + encodeURIComponent(slug), { headers: { accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var pos = data && data.position;
+          if (!pos || String(pos.chapter) !== String(chapter)) return;
+          var para = Number(pos.para);
+          if (!(para >= 0)) return;
+          var target = prose.querySelectorAll('p')[para];
+          if (!target) return;
+          var barNow = readerBar ? Math.max(0, readerBar.getBoundingClientRect().bottom) : 0;
+          window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.scrollY - barNow - 8));
+        })
+        .catch(function () { /* أوفلاين */ });
     }
   }
 
