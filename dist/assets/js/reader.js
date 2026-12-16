@@ -1,4 +1,4 @@
-// صفحة القراءة: إعدادات الخط، شريط التقدّم، حفظ الموضع، ولوحة الإعدادات
+// صفحة القراءة: إعدادات العرض، شريط التقدّم، حفظ الموضع، التنقل أوفلاين، ولوحة الإعدادات
 (function () {
   'use strict';
 
@@ -6,46 +6,57 @@
   var RESUME_KEY = 'abdonovel.resume';
   var THEME_KEY = 'abdonovel.theme';
 
-  var DEFAULTS = { size: 20, lh: 1.95, gap: 1, bright: 100, accent: 'default', width: 'normal', font: 'naskh', align: 'start', progress: 'pct', auto: 'off' };
+  // أوضاع القراءة الأربعة + «افتراضي» للون (معناه لون الموقع حسب الوضع)
+  var THEMES = ['white', 'wood', 'warm', 'dark'];
+  var LEGACY_THEMES = { light: 'wood', sepia: 'warm' };
+
+  var DEFAULTS = {
+    size: 20, lh: 1.95, gap: 1.05, indent: 0, bright: 100,
+    font: 'naskh', width: 'normal', pad: 'normal', align: 'start', progress: 'pct', auto: 'off',
+    btn: '', text: ''
+  };
 
   var root = document.documentElement;
   var body = document.body;
   var prose = document.getElementById('prose');
   var bar = document.getElementById('bar');
-  var pct = document.getElementById('pct');
+  var readerBar = document.getElementById('reader-bar');
+  var pillPct = document.getElementById('pill-pct');
+  var ppreview = document.getElementById('ppreview');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
   var panel = document.getElementById('panel');
-  var panelOpen = document.getElementById('panel-open');
   var panelClose = document.getElementById('panel-close');
+  var panelDone = document.getElementById('panel-done');
   var sizeInput = document.getElementById('size');
   var sizeOut = document.getElementById('size-out');
   var lhInput = document.getElementById('lh');
   var lhOut = document.getElementById('lh-out');
   var gapInput = document.getElementById('gap');
   var gapOut = document.getElementById('gap-out');
+  var indentInput = document.getElementById('indent');
+  var indentOut = document.getElementById('indent-out');
   var brightInput = document.getElementById('bright');
+  var speedInput = document.getElementById('scroll-speed');
   var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
+  var restoreWrap = document.getElementById('restore-wrap');
+  var restoreClose = document.getElementById('restore-close');
+  var offlineNote = document.getElementById('offline-note');
   var sheet = document.getElementById('sheet');
   var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
-  var sheetOpen = document.getElementById('sheet-open');
+  var sheetOpens = document.querySelectorAll('[data-sheet-open]');
   var sheetClose = document.getElementById('sheet-close');
   var sheetList = document.getElementById('sheet-list');
+  var picoChapters = document.getElementById('pico-chapters');
+  var picoDark = document.getElementById('pico-dark');
 
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
   var novelTitle = body.dataset.novel || '';
-  var nextLink = document.querySelector('.chapter-nav .btn--nav[rel="next"]');
-  var prevLink = document.querySelector('.chapter-nav .btn--nav[rel="prev"]');
-
-  var ACCENTS = {
-    default: 'var(--accent)',
-    gold: '#b8892b',
-    green: '#3f7d52',
-    blue: '#2f6f9f'
-  };
+  var nextLink = document.querySelector('.rbar__nav [rel="next"]');
+  var prevLink = document.querySelector('.rbar__nav [rel="prev"]');
 
   var settings = readSettings();
   applySettings(settings);
@@ -55,11 +66,24 @@
   function readSettings() {
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (error) { saved = {}; }
-    return Object.assign({}, DEFAULTS, saved);
+    var merged = Object.assign({}, DEFAULTS, saved);
+    // الموبايل: مقاس افتراضي أصغر شوية عشان السطر يبقى 35 حرف تقريبًا بدل 31 (اختيار المستخدم بيفضل زي ما هو)
+    if (saved.size === undefined && window.matchMedia('(max-width: 600px)').matches) merged.size = 18;
+    // قيم النسخة القديمة: لون التمييز كان اسم (default/gold/green/blue) — بقى «افتراضي»
+    if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.btn) >= 0) merged.btn = '';
+    if (['default', 'gold', 'green', 'blue', 'auto'].indexOf(merged.text) >= 0) merged.text = '';
+    if (!(Number(merged.indent) >= 0)) merged.indent = DEFAULTS.indent;
+    return merged;
   }
 
   function writeSettings() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function currentTheme() {
+    var theme = root.dataset.theme;
+    if (LEGACY_THEMES[theme]) return LEGACY_THEMES[theme];
+    return THEMES.indexOf(theme) >= 0 ? theme : 'wood';
   }
 
   // تعبئة مسار السلايدر لحد القيمة، عشان «ممتلئ» يبان مش مجرد مقبض
@@ -68,19 +92,35 @@
     var min = Number(input.min) || 0;
     var max = Number(input.max) || 100;
     var value = Number(input.value);
-    var pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
-    input.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
+    var percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--fill', Math.max(0, Math.min(100, percent)) + '%');
+  }
+
+  // الدرجة الأفتح لنفس اللون (محسوبة في القالب) — للوضع الغامق
+  function darkVariant(hex) {
+    var dot = document.querySelector('[data-text="' + hex + '"]');
+    return dot && dot.dataset.dark ? dot.dataset.dark : hex;
   }
 
   function applySettings(next) {
     root.style.setProperty('--reading-size', next.size + 'px');
     root.style.setProperty('--reading-lh', String(next.lh));
     root.style.setProperty('--reading-gap', String(next.gap) + 'em');
+    root.style.setProperty('--reading-indent', String(next.indent) + 'em');
     root.style.setProperty('--reading-brightness', String(next.bright));
-    root.style.setProperty('--reader-accent', ACCENTS[next.accent] || 'var(--accent)');
+    // لون الأزرار: «افتراضي» = لون الموقع، وغيره من ألوان فونيكس الـ12
+    root.style.setProperty('--reader-accent-raw', next.btn ? next.btn : 'var(--accent)');
+    // لون النص: في الغامق بنستخدم الدرجة الأفتح من نفس اللون عشان يفضل مقروء
+    var textBase = next.text ? (currentTheme() === 'dark' ? darkVariant(next.text) : next.text) : 'var(--ink)';
+    root.style.setProperty('--reader-ink', 'color-mix(in srgb, ' + textBase + ' ' + next.bright + '%, var(--paper))');
+
     prose.dataset.width = next.width;
+    prose.dataset.pad = next.pad || 'normal';
+    // نفس عرض عمود القراءة بيتاح للشريط فوق عشان سطر التنقل يمشي على حرف النص
+    root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
+    if (ppreview) ppreview.dataset.font = next.font;
 
     if (sizeInput) sizeInput.value = String(next.size);
     if (sizeOut) sizeOut.textContent = String(next.size);
@@ -88,17 +128,22 @@
     if (lhOut) lhOut.textContent = Number(next.lh).toFixed(2);
     if (gapInput) gapInput.value = String(next.gap);
     if (gapOut) gapOut.textContent = Number(next.gap).toFixed(1);
+    if (indentInput) indentInput.value = String(next.indent);
+    if (indentOut) indentOut.textContent = Number(next.indent).toFixed(1);
     if (brightInput) brightInput.value = String(next.bright);
     if (brightOut) brightOut.textContent = String(next.bright);
-    paintFill(lhInput); paintFill(gapInput); paintFill(brightInput);
+    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput); paintFill(speedInput);
 
     pressOnly('width-chips', 'data-width', next.width);
+    pressOnly('pad-chips', 'data-pad', next.pad || 'normal');
     pressOnly('font-chips', 'data-font', next.font);
     pressOnly('align-chips', 'data-align', next.align);
     pressOnly('progress-chips', 'data-progress', next.progress);
     pressOnly('auto-chips', 'data-auto', next.auto);
-    pressOnly('accent-chips', 'data-accent', next.accent);
-    pressOnly('theme-chips', 'data-theme', root.dataset.theme || 'light');
+    pressOnly('btn-chips', 'data-btn', next.btn);
+    pressOnly('text-chips', 'data-text', next.text);
+    pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
+    if (picoDark) picoDark.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
 
   function pressOnly(containerId, attribute, value) {
@@ -124,8 +169,9 @@
     });
   }
 
-  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(14, Math.round(value))); });
+  bindRange(sizeInput, 'size', function (value) { return Math.min(40, Math.max(16, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
+  bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
   bindRange(lhInput, 'lh', function (value) { return Math.round(value * 100) / 100; });
 
@@ -140,21 +186,51 @@
   }
 
   bindChips('width-chips', 'data-width', 'width');
+  bindChips('pad-chips', 'data-pad', 'pad');
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
   bindChips('progress-chips', 'data-progress', 'progress');
   bindChips('auto-chips', 'data-auto', 'auto');
-  bindChips('accent-chips', 'data-accent', 'accent');
+  bindChips('btn-chips', 'data-btn', 'btn');
+  bindChips('text-chips', 'data-text', 'text');
+
+  /* ---------- أوضاع القراءة الأربعة ---------- */
+
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  function systemTheme() { return darkQuery.matches ? 'dark' : 'wood'; }
+
+  function setTheme(theme) {
+    // «النظام» بيتبع إعداد الجهاز، والباقي أوضاع ثابتة
+    var resolved = theme === 'system' ? systemTheme() : theme;
+    if (THEMES.indexOf(resolved) < 0) return;
+    root.dataset.theme = resolved;
+    root.dataset.themeChoice = theme;
+    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
+    pressOnly('theme-chips', 'data-theme', theme);
+    if (picoDark) picoDark.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
+    // لون النص بيعتمد على الوضع، فبنعيد التطبيق لو كان «النظام» واتغيّر
+    if (theme === 'system') applySettings(settings);
+  }
+
+  // لو المستخدم مختار «النظام» والجهاز غيّر وضعه، الصفحة بتتغيّر معاه
+  darkQuery.addEventListener('change', function () {
+    if (root.dataset.themeChoice === 'system') setTheme('system');
+  });
 
   var themeChips = document.getElementById('theme-chips');
   if (themeChips) {
     themeChips.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-theme]');
       if (!button) return;
-      var theme = button.getAttribute('data-theme');
-      root.dataset.theme = theme;
-      try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
-      pressOnly('theme-chips', 'data-theme', theme);
+      setTheme(button.getAttribute('data-theme'));
+    });
+  }
+
+  if (picoDark) {
+    picoDark.addEventListener('click', function () {
+      var theme = currentTheme();
+      setTheme(theme === 'dark' ? (settings.lastLight || 'wood') : 'dark');
+      if (theme !== 'dark') settings = Object.assign({}, settings, { lastLight: theme });
     });
   }
 
@@ -162,16 +238,26 @@
     update({ size: Math.min(40, settings.size + 1) });
   });
   document.getElementById('size-down').addEventListener('click', function () {
-    update({ size: Math.max(14, settings.size - 1) });
+    update({ size: Math.max(16, settings.size - 1) });
   });
 
   if (resetButton) {
     resetButton.addEventListener('click', function () {
-      update({ size: DEFAULTS.size, lh: DEFAULTS.lh, gap: DEFAULTS.gap, bright: DEFAULTS.bright, accent: DEFAULTS.accent, width: DEFAULTS.width, font: DEFAULTS.font, align: DEFAULTS.align, progress: DEFAULTS.progress, auto: DEFAULTS.auto });
+      update(Object.assign({}, DEFAULTS));
+      setTheme('wood');
     });
   }
 
   var lastScrollY = window.scrollY;
+  // زر «للأعلى» يختفي لما شريط التنقل اللي آخر الفصل يبان، عشان ما يركبش عليه
+  var bottomNavInView = false;
+  var bottomNav = document.querySelector('.rbar--bottom');
+  if (bottomNav && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      bottomNavInView = entries[0].isIntersecting;
+      if (bottomNavInView && toTop) toTop.hidden = true;
+    }, { threshold: 0.2 }).observe(bottomNav);
+  }
   if (toTop) {
     toTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -189,7 +275,7 @@
       event.preventDefault();
       var n = parseInt(jump.value, 10);
       if (!n) return;
-      var row = sheetList.querySelector('.sheet__row[href$="/' + n + '/"]');
+      var row = sheetList.querySelector('.sheet__row[data-num="' + n + '"]');
       if (row) {
         window.location.href = row.getAttribute('href');
       } else {
@@ -220,9 +306,9 @@
 
   function openPanel() {
     panel.classList.add('is-open');
+    if (panelBody) { panelBody.scrollTop = 0; syncPanelFade(); }
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('panel-open');
-    panelOpen.setAttribute('aria-expanded', 'true');
     panel.focus();
   }
 
@@ -230,27 +316,87 @@
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     body.classList.remove('panel-open');
-    panelOpen.setAttribute('aria-expanded', 'false');
-    panelOpen.focus();
   }
 
-  panelOpen.addEventListener('click', openPanel);
-  panelClose.addEventListener('click', closePanel);
+  var barSettings = document.getElementById('bar-settings');
+  if (barSettings) barSettings.addEventListener('click', function () { openPanel(); });
+
+  // مؤشر «فيه محتوى تحت» في اللوحة: بيظهر بس لو فيه سكرول
+  var panelBody = panel ? panel.querySelector('.panel__body') : null;
+  function syncPanelFade() {
+    if (!panelBody) return;
+    var more = panelBody.scrollHeight - panelBody.scrollTop - panelBody.clientHeight > 8;
+    panel.classList.toggle('panel--more', more);
+  }
+  if (panelBody) panelBody.addEventListener('scroll', syncPanelFade, { passive: true });
+
+  if (panelClose) panelClose.addEventListener('click', closePanel);
+  if (panelDone) panelDone.addEventListener('click', closePanel);
+
+  // ضغطة عادية في نص الشاشة (مش على لينك ولا زر) تفتح/تقفل لوحة إعدادات القراءة
+  var readerMain = document.querySelector('.reader-main');
+  if (readerMain) {
+    // الضغطة اللي بيفتح بيها اللوحة لازم تبقى «ضغطة» فعلًا: مش سحب على الكلام (تحديد نص)
+    // ومش بعد ما المستخدم علّم على كلام — وإلا التحديد بيضيع واللوحة بتفتح غصب عنه.
+    var tapStart = null;
+    readerMain.addEventListener('pointerdown', function (event) {
+      tapStart = { x: event.clientX, y: event.clientY };
+    });
+    readerMain.addEventListener('click', function (event) {
+      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note')) return;
+      var start = tapStart;
+      tapStart = null;
+      var selection = window.getSelection();
+      if (selection && !selection.isCollapsed) return;
+      if (start && Math.abs(event.clientX - start.x) + Math.abs(event.clientY - start.y) > 8) return;
+      if (body.classList.contains('panel-open')) closePanel();
+      else openPanel();
+    });
+  }
 
   document.addEventListener('click', function (event) {
     if (!body.classList.contains('panel-open')) return;
-    if (panel.contains(event.target) || panelOpen.contains(event.target)) return;
+    if (panel.contains(event.target)) return;
+    if (readerMain && readerMain.contains(event.target)) return;
     closePanel();
   });
 
   /* ---------- فهرس الفصول ---------- */
 
+  // صفوف الفهرس بتتبني من JSON مرة واحدة عند أول فتح — مش في HTML كل فصل
+  var sheetIndex = null;
+  function buildSheetRows() {
+    if (!sheetList || sheetList.children.length) return;
+    if (sheetIndex === null) {
+      var node = document.getElementById('sheet-index');
+      try { sheetIndex = node ? JSON.parse(node.textContent) : []; } catch (error) { sheetIndex = []; }
+    }
+    sheetIndex.forEach(function (row) {
+      var link = document.createElement('a');
+      link.className = 'sheet__row';
+      link.href = row[1];
+      link.setAttribute('data-num', String(row[0]));
+      if (row[3]) link.setAttribute('aria-current', 'page');
+      var num = document.createElement('span');
+      num.className = 'sheet__num';
+      num.textContent = String(row[0]);
+      var title = document.createElement('span');
+      title.className = 'sheet__title';
+      title.textContent = row[2];
+      link.appendChild(num);
+      link.appendChild(title);
+      sheetList.appendChild(link);
+    });
+  }
+
   function openSheet() {
     if (!sheet || !sheetPanel) return;
+    buildSheetRows();
+    if (body.classList.contains('panel-open')) closePanel();
     sheet.hidden = false;
     sheetPanel.setAttribute('aria-hidden', 'false');
     body.classList.add('sheet-open');
-    if (sheetOpen) sheetOpen.setAttribute('aria-expanded', 'true');
+    sheetOpens.forEach(function (node) { node.setAttribute('aria-expanded', 'true'); });
     var current = sheet.querySelector('.sheet__row[aria-current="page"]');
     if (current && sheetList) {
       sheetList.scrollTop = Math.max(0, current.offsetTop - sheetList.clientHeight / 2);
@@ -263,13 +409,11 @@
     sheet.hidden = true;
     sheetPanel.setAttribute('aria-hidden', 'true');
     body.classList.remove('sheet-open');
-    if (sheetOpen) {
-      sheetOpen.setAttribute('aria-expanded', 'false');
-      sheetOpen.focus();
-    }
+    sheetOpens.forEach(function (node) { node.setAttribute('aria-expanded', 'false'); });
   }
 
-  if (sheetOpen) sheetOpen.addEventListener('click', openSheet);
+  sheetOpens.forEach(function (node) { node.addEventListener('click', openSheet); });
+  if (picoChapters) picoChapters.addEventListener('click', openSheet);
   if (sheetClose) sheetClose.addEventListener('click', closeSheet);
   if (sheet) {
     sheet.querySelectorAll('[data-sheet-close]').forEach(function (node) {
@@ -290,11 +434,13 @@
     var percent = Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    if (pct) pct.textContent = settings.progress === 'chapter' ? 'فصل ' + chapter : lastPercent + '%';
+    // الشريط الملزوق بيبقى سطر واحد بعد ما تنزل في الفصل
+    if (readerBar) readerBar.classList.toggle('is-compact', window.scrollY > 60);
+    if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
     if (toTop) {
       var y = window.scrollY;
       var goingUp = y < lastScrollY - 4;
-      toTop.hidden = y < 400 || goingUp;
+      toTop.hidden = y < 400 || goingUp || bottomNavInView;
       lastScrollY = y;
     }
     // الفصل التالي تلقائي: لما توصل آخر الفصل ونست شوية
@@ -312,7 +458,15 @@
   }
 
   function savePosition() {
+    // رقم الفقرة اللي في أول الشاشة — الرجوع يبقى لأولها مش لنص سطر
+    var pIndex = null;
+    var barH = readerBar ? readerBar.getBoundingClientRect().height : 0;
+    var paras = prose.querySelectorAll('p');
+    for (var pi = 0; pi < paras.length; pi++) {
+      if (paras[pi].getBoundingClientRect().top >= barH - 4) { pIndex = pi; break; }
+    }
     var payload = {
+      pIndex: pIndex,
       slug: slug,
       title: novelTitle,
       chapter: chapter,
@@ -351,16 +505,396 @@
     var worthRestoring = sameChapter && saved.y > 200 && saved.percent >= 3 && saved.percent <= 97;
 
     if (worthRestoring) {
-      restoreButton.hidden = false;
+      // الرجوع تلقائي لمكان الوقوف، والزر بيبقى تأكيد صغير + طريق سريع للبداية
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var targetY = saved.y;
+      if (typeof saved.pIndex === 'number') {
+        var targetPara = prose.querySelectorAll('p')[saved.pIndex];
+        if (targetPara) {
+          var barNow = readerBar ? readerBar.getBoundingClientRect().height : 0;
+          targetY = Math.max(0, targetPara.getBoundingClientRect().top + window.scrollY - barNow - 8);
+        }
+      }
+      window.scrollTo(0, targetY);
+      restoreButton.textContent = 'ابدأ من أول الفصل';
+      if (restoreWrap) restoreWrap.hidden = false; else restoreButton.hidden = false;
+      body.classList.add('resume-pill-open');
+      function hideRestore() {
+        if (restoreWrap) restoreWrap.hidden = true; else restoreButton.hidden = true;
+        body.classList.remove('resume-pill-open');
+      }
+      window.setTimeout(hideRestore, 8000);
+      if (restoreClose) restoreClose.addEventListener('click', hideRestore);
       restoreButton.addEventListener('click', function () {
-        window.scrollTo({ top: saved.y, behavior: 'smooth' });
-        restoreButton.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        hideRestore();
       });
     }
-    window.addEventListener('scroll', function () {
-      if (!restoreButton.hidden && window.scrollY > 60) restoreButton.hidden = true;
-    }, { passive: true });
   }
+
+  /* ---------- التنقل أوفلاين: أقرب فصل منزّل ---------- */
+
+  var downloaded = null; // Set أرقام الفصول المنزّلة، null = لسه بتتحمّل
+
+  function chapterNumberFromHref(href) {
+    var match = /\/novel\/[^/]+\/(\d+)\/?$/.exec(String(href || ''));
+    return match ? Number(match[1]) : null;
+  }
+
+  function nearestDownloaded(direction) {
+    if (!downloaded || !downloaded.size) return null;
+    var nums = Array.from(downloaded).sort(function (a, b) { return a - b; });
+    var i;
+    if (direction < 0) {
+      for (i = nums.length - 1; i >= 0; i--) { if (nums[i] < chapter) return nums[i]; }
+      return null;
+    }
+    for (i = 0; i < nums.length; i++) { if (nums[i] > chapter) return nums[i]; }
+    return null;
+  }
+
+  function navTargets() {
+    var list = [];
+    document.querySelectorAll('.rbar__nav [rel]').forEach(function (node) {
+      var dir = node.getAttribute('rel');
+      if (dir !== 'prev' && dir !== 'next') return;
+      list.push({ node: node, dir: dir, num: chapterNumberFromHref(node.getAttribute('href')) });
+    });
+    return list;
+  }
+
+  function offlineActive() {
+    return navigator.onLine === false;
+  }
+
+  // علامة «أقرب منزّل» على زر التنقل: في أزرار النص بنكتبها مكان عنوان الفصل،
+  // وفي أزرار الأسهم بنكتفي باللون والـaria-label عشان الشريط يفضل سطر واحد.
+  function markHop(node, dir, target) {
+    var strong = node.querySelector('strong');
+    if (strong) {
+      if (!node.dataset.origLabel) node.dataset.origLabel = strong.textContent;
+      strong.textContent = 'أقرب منزّل · الفصل ' + target;
+    }
+    node.setAttribute('aria-label', (dir === 'prev' ? 'السابق' : 'التالي') + ': أقرب فصل منزّل هو ' + target);
+  }
+
+  function clearHop(node) {
+    var strong = node.querySelector('strong');
+    if (strong && node.dataset.origLabel) strong.textContent = node.dataset.origLabel;
+    node.removeAttribute('aria-label');
+  }
+
+  function applyOfflineNav() {
+    if (!downloaded) return;
+    var offline = offlineActive();
+
+    navTargets().forEach(function (item) {
+      var node = item.node;
+      if (!node.dataset.href) node.dataset.href = node.getAttribute('href') || '';
+      var num = item.num;
+      if (num === null) return;
+      var stored = downloaded.has(num);
+      if (!offline || stored) {
+        if (node.classList.contains('is-hop')) {
+          node.classList.remove('is-hop');
+          if (node.dataset.href) node.setAttribute('href', node.dataset.href);
+          if (node.getAttribute('aria-disabled') === 'true') node.removeAttribute('aria-disabled');
+          clearHop(node);
+        }
+        return;
+      }
+      var target = nearestDownloaded(item.dir === 'prev' ? -1 : 1);
+      node.classList.add('is-hop');
+      if (target === null) {
+        node.setAttribute('aria-disabled', 'true');
+        node.removeAttribute('href');
+        clearHop(node);
+        return;
+      }
+      node.setAttribute('href', '/novel/' + slug + '/' + target + '/');
+      markHop(node, item.dir, target);
+    });
+
+    if (!offlineNote) return;
+    if (!offline) {
+      offlineNote.hidden = true;
+      return;
+    }
+    if (!downloaded.size) {
+      offlineNote.textContent = 'إنت أوفلاين ومفيش فصول منزّلة على الجهاز. التنقل بين الفصول محتاج نت أو تنزيل.';
+      offlineNote.hidden = false;
+      return;
+    }
+    var nextNum = chapterNumberFromHref(nextLink && nextLink.dataset.href ? nextLink.dataset.href : (nextLink && nextLink.getAttribute('href')));
+    var messages = [];
+    if (nextNum !== null && !downloaded.has(nextNum)) {
+      var hop = nearestDownloaded(1);
+      messages.push(hop === null
+        ? 'إنت أوفلاين. الفصل ' + nextNum + ' مش منزّل، ومفيش فصول منزّلة بعده.'
+        : 'إنت أوفلاين. الفصل ' + nextNum + ' مش منزّل — زر «التالي» بيوديك على الفصل ' + hop + '، أقرب فصل منزّل.');
+    }
+    if (!messages.length) {
+      offlineNote.hidden = true;
+      return;
+    }
+    offlineNote.textContent = messages.join(' ');
+    offlineNote.hidden = false;
+  }
+
+  function loadDownloaded() {
+    if (!window.NovelDL || !window.NovelDL.listMeta) return;
+    window.NovelDL.listMeta(slug).then(function (rows) {
+      downloaded = new Set((rows || []).map(function (row) { return row.num; }));
+      applyOfflineNav();
+      markOfflineChip();
+    }).catch(function () {
+      downloaded = new Set();
+      applyOfflineNav();
+    });
+  }
+
+  function markOfflineChip() {
+    var meta = document.querySelector('.rbar__meta');
+    if (!meta) return;
+    var chip = document.getElementById('offline-chip');
+    if (!offlineActive()) {
+      if (chip) chip.hidden = true;
+      return;
+    }
+    if (!chip) {
+      chip = document.createElement('span');
+      chip.id = 'offline-chip';
+      chip.className = 'rbar__off';
+      chip.textContent = 'أوفلاين';
+      meta.appendChild(chip);
+    }
+    chip.hidden = false;
+  }
+
+  window.addEventListener('online', function () { applyOfflineNav(); markOfflineChip(); });
+  window.addEventListener('offline', function () { applyOfflineNav(); markOfflineChip(); });
+  loadDownloaded();
+
+
+  /* ---------- المرحلة ج: نسخ النص، التمييز، التمرير التلقائي ---------- */
+
+  var HL_KEY = 'abdonovel.highlights';
+  var SPEED_KEY = 'abdonovel.scrollspeed';
+  var hlColor = -1;
+  var lastSelection = null;
+  var scroller = { on: false, raf: 0, speed: 1 };
+
+  function toast(text) {
+    var el = document.getElementById('reader-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'reader-toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('is-on');
+    window.clearTimeout(el._timer);
+    el._timer = window.setTimeout(function () { el.classList.remove('is-on'); }, 1900);
+  }
+
+  function proseNodes() {
+    var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('.chapter-head, .statpanel, .scene-break')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    return nodes;
+  }
+
+  function offsetsOf(range) {
+    var nodes = proseNodes();
+    var pos = 0;
+    var start = -1;
+    var end = -1;
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var len = node.nodeValue.length;
+      if (node === range.startContainer) start = pos + range.startOffset;
+      if (node === range.endContainer) end = pos + range.endOffset;
+      pos += len;
+    }
+    if (start < 0 || end < 0 || end <= start) return null;
+    return { start: start, end: end };
+  }
+
+  function wrapRange(start, end, colorIndex) {
+    var nodes = proseNodes();
+    var pos = 0;
+    var tasks = [];
+    nodes.forEach(function (node) {
+      var len = node.nodeValue.length;
+      var from = Math.max(0, start - pos);
+      var to = Math.min(len, end - pos);
+      if (to > from) tasks.push({ node: node, from: from, to: to });
+      pos += len;
+    });
+    tasks.forEach(function (task) {
+      var node = task.node;
+      if (task.to < node.nodeValue.length) node.splitText(task.to);
+      var target = task.from > 0 ? node.splitText(task.from) : node;
+      var mark = document.createElement('mark');
+      mark.className = 'hl hl--c' + colorIndex;
+      target.parentNode.insertBefore(mark, target);
+      mark.appendChild(target);
+    });
+  }
+
+  function readHighlights() {
+    try { return JSON.parse(localStorage.getItem(HL_KEY) || '{}') || {}; } catch (error) { return {}; }
+  }
+
+  function writeHighlights(all) {
+    try { localStorage.setItem(HL_KEY, JSON.stringify(all)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function chapterKey() { return slug + '#' + chapter; }
+
+  function applyStoredHighlights() {
+    var all = readHighlights();
+    var list = all[chapterKey()] || [];
+    list.forEach(function (item) { wrapRange(item.start, item.end, item.color); });
+  }
+
+  function rememberSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    var range = sel.getRangeAt(0);
+    if (!prose.contains(range.commonAncestorContainer)) return;
+    lastSelection = offsetsOf(range);
+  }
+
+  function highlightSelection(index) {
+    if (!lastSelection) { toast('علّم على كلام من الفصل الأول'); return; }
+    wrapRange(lastSelection.start, lastSelection.end, index);
+    var all = readHighlights();
+    var key = chapterKey();
+    all[key] = (all[key] || []).concat([{ start: lastSelection.start, end: lastSelection.end, color: index }]);
+    writeHighlights(all);
+    lastSelection = null;
+    var sel = window.getSelection();
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    toast('اتعلّم');
+  }
+
+  function clearHighlights() {
+    var marks = prose.querySelectorAll('mark.hl');
+    for (var i = 0; i < marks.length; i++) {
+      var mark = marks[i];
+      mark.parentNode.replaceChild(document.createTextNode(mark.textContent), mark);
+    }
+    prose.normalize();
+    var all = readHighlights();
+    delete all[chapterKey()];
+    writeHighlights(all);
+    toast(marks.length ? 'اتمسح التمييز' : 'مفيش تمييز في الفصل ده');
+  }
+
+  var hlWrap = document.getElementById('hl-chips');
+  if (hlWrap) {
+    hlWrap.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-hl]');
+      if (!button) return;
+      hlColor = Number(button.getAttribute('data-hl'));
+      hlWrap.querySelectorAll('button[data-hl]').forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+      highlightSelection(hlColor);
+    });
+  }
+
+  document.addEventListener('selectionchange', rememberSelection);
+  document.addEventListener('mouseup', rememberSelection);
+  document.addEventListener('touchend', rememberSelection);
+
+  var hlClear = document.getElementById('hl-clear');
+  if (hlClear) hlClear.addEventListener('click', clearHighlights);
+
+  var copyBtn = document.getElementById('copy-text');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = (prose.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+      function fallback() {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+        document.body.removeChild(area);
+        toast(ok ? 'اتنسخ نص الفصل' : 'النسخ مش متاح');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast('اتنسخ نص الفصل'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  var scrollBtn = document.getElementById('auto-scroll');
+  var speedOut = document.getElementById('scroll-out');
+
+  function stopScroll() {
+    scroller.on = false;
+    if (scroller.raf) window.cancelAnimationFrame(scroller.raf);
+    scroller.raf = 0;
+    if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  function tickScroll() {
+    if (!scroller.on) return;
+    window.scrollBy(0, scroller.speed);
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) { stopScroll(); toast('خلص الفصل'); return; }
+    scroller.raf = window.requestAnimationFrame(tickScroll);
+  }
+
+  if (speedInput) {
+    var savedSpeed = parseFloat(localStorage.getItem(SPEED_KEY) || '1');
+    if (savedSpeed >= 0.3 && savedSpeed <= 3) scroller.speed = savedSpeed;
+    speedInput.value = String(scroller.speed);
+    if (speedOut) speedOut.textContent = Number(scroller.speed).toFixed(1);
+    paintFill(speedInput);
+    speedInput.addEventListener('input', function () {
+      scroller.speed = Math.round(Number(speedInput.value) * 10) / 10;
+      if (speedOut) speedOut.textContent = scroller.speed.toFixed(1);
+      paintFill(speedInput);
+      try { localStorage.setItem(SPEED_KEY, String(scroller.speed)); } catch (error) { /* التخزين مقفول */ }
+    });
+  }
+
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', function () {
+      if (scroller.on) { stopScroll(); return; }
+      scroller.on = true;
+      scrollBtn.setAttribute('aria-pressed', 'true');
+      if (body.classList.contains('panel-open')) closePanel();
+      scroller.raf = window.requestAnimationFrame(tickScroll);
+    });
+  }
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (name) {
+    window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
+  });
+
+  applyStoredHighlights();
 
   /* ---------- الكيبورد ---------- */
 
@@ -377,10 +911,10 @@
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-    // في العربي «التالي» على الشمال: السهم الشمال يكمّل، واليمين يرجع
-    if (event.key === 'ArrowLeft' && nextLink) {
+    // «التالي» بقى على اليمين: السهم اليمين يكمّل، والشمال يرجع
+    if (event.key === 'ArrowRight' && nextLink) {
       location.href = nextLink.href;
-    } else if (event.key === 'ArrowRight' && prevLink) {
+    } else if (event.key === 'ArrowLeft' && prevLink) {
       location.href = prevLink.href;
     }
   });

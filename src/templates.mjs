@@ -897,15 +897,23 @@ function chapterSheet({ novel, chapter }) {
       </form>
       ${sortButton({ compact: true })}
     </div>
-    <div class="sheet__list" id="sheet-list">
-      ${novel.chapters.map((item) => `<a class="sheet__row" href="${item.href}" data-num="${chapterDisplay(item)}"${item.number === chapter.number ? ' aria-current="page"' : ''}>
-        <span class="sheet__num">${chapterDisplay(item)}</span>
-        <span class="sheet__title">${esc(chapterTitle(item))}</span>
-      </a>`).join('\n      ')}
-    </div>
+    <div class="sheet__list" id="sheet-list"></div>
     <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
   </div>
-</div>`;
+</div>
+${sheetIndexJson({ novel, chapter })}`;
+}
+
+// فهرس الفصول: بيانات خفيفة (رقم + مسار + عنوان) بدل مئات الروابط في HTML كل فصل.
+// reader.js بيبني الصفوف عند أول فتح للفهرس، فالـHTML والـDOM بيصغروا بشكل كبير.
+function sheetIndexJson({ novel, chapter }) {
+  const rows = novel.chapters.map((item) => [
+    chapterDisplay(item),
+    item.href,
+    chapterTitle(item),
+    item.number === chapter.number ? 1 : 0,
+  ]);
+  return `<script type="application/json" id="sheet-index">${JSON.stringify(rows).replace(/</g, '\\u003c')}</script>`;
 }
 
 // صندوق التعليقات تحت الفصل: فورم + قايمة. الهيكل ثابت في الـHTML، والـJS بيرسم التعليقات.
