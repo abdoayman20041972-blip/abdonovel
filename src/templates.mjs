@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabel, chapterLabelOf, chapterDisplay, chapterTitle, novelCount, chapterCount, wordCount, isolateBidi, isolateBrackets, renderInline } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, novelCount, chapterCount, wordCount, isolateBrackets, renderInline } from './format.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
@@ -466,7 +466,7 @@ export function updatesPage({ site, novels, today, stamp }) {
   const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
     <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
     <ol class="update-list">
-      ${group.rows.map(({ novel, chapter, date }) => `<li>
+      ${group.rows.map(({ novel, chapter }) => `<li>
         <a class="update-row" href="${chapter.href}">
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
@@ -697,14 +697,7 @@ function colorDots({ id, attr, label, pressed }) {
 
 // لوحة إعدادات القراءة — المرحلة أ (+ المرحلة ب) بشكل Novel Phoenix:
 // كل عنصر جوه مربع، العناصر قريبة، والتنقل فوق (شريط القارئ) وتحت (آخر الفصل).
-function readerPanel({ prev, next }) {
-  const pico = (target, dir, icon, label, extra = '') => {
-    const cls = `pico${target ? '' : ' is-off'}`;
-    const inner = `${icon}<span>${label}</span>`;
-    if (!target) return `<span class="${cls}" aria-disabled="true">${inner}</span>`;
-    return `<a class="${cls}" href="${target.href}"${extra}>${inner}</a>`;
-  };
-
+function readerPanel() {
   return `<aside class="panel" id="panel" role="dialog" tabindex="-1" aria-labelledby="panel-title" aria-hidden="true">
   <span class="panel__grip" aria-hidden="true"></span>
   <div class="panel__head">
@@ -827,7 +820,7 @@ function readerPanel({ prev, next }) {
     <div class="pbox">
       <div class="pbox__t">لون التمييز — اختار لون وبعدين علّم على أي كلام</div>
       <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
-        ${PHOENIX_COLORS.map(([hex, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
+        ${PHOENIX_COLORS.map(([, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
       </div>
     </div>
   </div>
@@ -926,7 +919,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   <button class="restore__x" type="button" id="restore-close" aria-label="إغلاق التنبيه">✕</button>
 </div>
 ${chapterSheet({ novel, chapter })}
-${readerPanel({ prev, next })}`;
+${readerPanel()}`;
 
   return shell({
     title: `${label} — ${novel.title} · ${site}`,
