@@ -4928,3 +4928,15 @@ html, body { overflow-x: hidden; }
 }
 .rhead__gear svg { width: 24px; height: 24px; }
 .rhead__gear:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ترتيب الترويسة من اليمين: الثعلب · البحث · FoxNovel · الأفاتار · الدارك */
+.site-head { display: flex; align-items: center; gap: 10px; }
+.site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .account {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+}
+.site-head .brand__logo { width: 44px; height: 44px; display: block; }
+.site-head .head-menu { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); }
+.site-head .head-menu svg { width: 24px; height: 24px; }
+.site-head .brand__name-link { flex: 1 1 auto; min-width: 0; text-decoration: none; }
+.site-head .brand__name { font-size: 1.5rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.site-head .site-head__end { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
