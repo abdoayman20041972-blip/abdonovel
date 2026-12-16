@@ -317,11 +317,28 @@
       root.style.setProperty('--rhead-cut', Math.round(cut) + 'px');
       if (was) readerBar.classList.add('is-stuck');
     }
+    var headHidden = false;
+    var anchorY = window.scrollY;
     function syncHeadStuck() {
-      var next = window.scrollY > 24;
-      if (next === headStuck) return;
-      headStuck = next;
-      readerBar.classList.toggle('is-stuck', headStuck);
+      var y = window.scrollY;
+      var nextStuck = y > 24;
+      if (nextStuck !== headStuck) {
+        headStuck = nextStuck;
+        readerBar.classList.toggle('is-stuck', headStuck);
+      }
+      // اختفاء/رجوع الهيدر مع اتجاه السكرول. أي حركة أقل من 10px بتتجاهل عشان مايرفرفش.
+      var dy = y - anchorY;
+      if (Math.abs(dy) < 10) return;
+      if (dy > 0) {
+        if (y > 80 && !headHidden) {
+          headHidden = true;
+          readerBar.classList.add('is-hidden');
+        }
+      } else if (headHidden) {
+        headHidden = false;
+        readerBar.classList.remove('is-hidden');
+      }
+      anchorY = y;
     }
     window.addEventListener('scroll', syncHeadStuck, { passive: true });
     window.addEventListener('resize', function () {

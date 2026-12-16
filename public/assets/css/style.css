@@ -3564,7 +3564,10 @@ body.resume-pill-open .to-top { display: none; }
   margin-inline: auto;
   padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
   background: var(--paper);
+  /* بيختفي وانت بتنزل ويرجع لما تطلع — transform بس، فالتخطيط مايتغيّرش */
+  transition: transform 0.18s ease;
 }
+.rhead.is-hidden { transform: translateY(-100%); }
 .rhead__brandrow {
   position: relative;
   display: flex;
@@ -3777,7 +3780,7 @@ body.resume-pill-open .to-top { display: none; }
   .rhead.is-stuck { margin-bottom: var(--rhead-cut, 0px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
+  .rhead, .rhead__btn, .rhead__menubtn, .rhead__title, .rhead__meta { transition: none; }
 }
 /* أسود صريح في ألوان النص: بيظهر في الأوضاع الفاتحة بس (تباينه في الغامق وحش) */
 .pdot--black { --dot: #000000; }
