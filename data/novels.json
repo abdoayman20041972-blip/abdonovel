@@ -9792,6 +9792,12 @@
           "title": "ما هو الإنسان (3)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-235.json"
+        },
+        {
+          "number": 236,
+          "title": "ما هو الإنسان (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-236.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
