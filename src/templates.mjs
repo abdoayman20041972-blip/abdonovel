@@ -80,10 +80,11 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
-<body class="${bodyClass}"${bodyAttrs ? ' ' + bodyAttrs : ''}>
+<body class="${bodyClass}" data-stamp="${stamp}"${bodyAttrs ? ' ' + bodyAttrs : ''}>
 ${main}
 ${searchOverlay()}
 ${searchIndex(novels)}
+<script src="/assets/js/sw-reg.js?v=${stamp}"></script>
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>

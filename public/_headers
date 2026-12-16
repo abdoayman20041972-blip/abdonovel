@@ -9,3 +9,11 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/sw.js
+  Content-Security-Policy: default-src 'self'
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/assets/js/sw-reg.js
+  Cache-Control: public, max-age=604800
