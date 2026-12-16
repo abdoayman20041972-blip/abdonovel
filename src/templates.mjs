@@ -74,8 +74,6 @@ function searchOverlay() {
   <div class="search__body" id="search-results"></div>
   <div class="empty" id="search-empty" hidden>
     <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
-    <p class="empty__hint">جرّب اسم الرواية، أو اسم المؤلف، أو كلمة أقصر.</p>
-    <button class="btn btn--sm" type="button" data-search-close>ارجع للمكتبة</button>
   </div>
 </div>`;
 }
@@ -471,7 +469,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 <main class="wrap">
   <section class="library-head">
     <h1>الروايات</h1>
-    <p class="library-lede">${esc(tagline)}.</p>
     ${count ? `<p class="library-count">${count}</p>` : ''}
   </section>
 
@@ -487,9 +484,7 @@ export function libraryPage({ site, tagline, novels, stamp }) {
 
   ${list}
   <div class="empty" id="list-empty" hidden>
-    <p class="empty__title">مفيش روايات في النوع ده لسه</p>
-    <p class="empty__hint">النوع ده فاضي لسه. جرّب نوع تاني، أو اتفرج على المكتبة كلها.</p>
-    <button class="btn btn--sm" type="button" id="list-empty-reset">تصفّح كل الروايات</button>
+    <p class="empty__title">مفيش روايات في النوع ده</p>
   </div>
 </main>
 ${siteFoot({ site })}
@@ -548,7 +543,6 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-lede">آخر الفصول اللي نزلت، الأحدث الأول.</p>
     <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
@@ -643,7 +637,6 @@ export function notFoundPage({ site, novels = [], stamp }) {
 <main class="wrap wrap--narrow">
   <header class="page-head">
     <h1>الصفحة دي مش موجودة</h1>
-    <p class="page-note">يمكن الرابط قديم، أو فيه غلطة في الكتابة.</p>
   </header>
   <div class="actions">
     <a class="btn btn--primary" href="/">كل الروايات</a>
@@ -672,10 +665,8 @@ export function favoritesPage({ site, novels, stamp }) {
 <main class="wrap">
   <header class="page-head">
     <h1>المفضلة</h1>
-    <p class="page-head__sub">الروايات اللي حفظتها على الجهاز ده.</p>
   </header>
   <ul class="novel-grid" id="fav-list"></ul>
-  <p class="fav-empty" id="fav-empty" hidden>لسه مفيش روايات في المفضلة. دوس أيقونة الحفظ على أي رواية، وهتلاقيها هنا حتى من غير نت.</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'favorites' })}`;
@@ -730,14 +721,11 @@ export function chaptersPage({ site, novels, novel, stamp }) {  // أقصى رق
     <button class="pchip" type="button" data-filter="all" aria-pressed="true">كل الفصول</button>
     <button class="pchip" type="button" data-filter="dl" aria-pressed="false">المنزّل بس</button>
   </div>
-  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة في الرواية دي لسه.</p>
+  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة</p>
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map((chapter) => chapterRow(chapter, novel.slug)).join('\n    ')}
   </ol>
   ${similarBlock({ novel, novels })}
-  <p class="page-note">${novel.plannedChapters
-    ? `من ${novel.plannedChapters}. الباقي هينزل هنا أول ما يخلص.`
-    : 'الباقي هينزل هنا أول ما يخلص.'}</p>
 </main>
 ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
@@ -872,7 +860,6 @@ function readerPanel({ novel, chapter, label }) {
 
     <section class="psec">
       <h3 class="psec__t">التمييز</h3>
-      <p class="psec__hint">اختار لون وبعدين علّم على أي كلام</p>
       <div class="pdots" id="hl-chips" role="group" aria-label="لون التمييز">
         ${PHOENIX_COLORS.map(([, name], index) => `<button class="pdot pdot--c${index}" type="button" data-hl="${index}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join('\n        ')}
       </div>
@@ -989,7 +976,6 @@ function commentsBlock() {
     </form>
     <p class="comments__state" data-comments-state role="status" aria-live="polite">بنجيب التعليقات…</p>
     <ol class="clist" data-comments-list hidden></ol>
-    <p class="comments__note">التعليقات بتظهر على طول. لو شفت تعليق مش مناسب، دوس «إبلاغ» وهو هيتراجع.</p>
     <noscript><p class="comments__note">التعليقات محتاجة JavaScript شغال في المتصفح.</p></noscript>
   </section>`;
 }
