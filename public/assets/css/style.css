@@ -4734,3 +4734,20 @@ html, body { overflow-x: hidden; }
   border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
 }
 .page-note a:hover { background: var(--paper-2); }
+
+/* التلات أزرار في ترويسة القارئ: لون الثيم البني، نفس المقاس بالظبط */
+.rhead__btn,
+.rhead__btn--all,
+.rhead__btn--arw {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.rhead__btn--arw { flex: 0 0 48px; width: 48px; }
+.rhead__btn--arw svg { width: 20px; height: 20px; }
+.rhead__btn--all { width: 170px; }
+.rhead__btn:hover { background: var(--accent); border-color: var(--accent); filter: brightness(1.08); color: #fff; }
+.rhead__btn.is-off { background: var(--paper-2); border-color: var(--line); color: var(--ink-3); }
