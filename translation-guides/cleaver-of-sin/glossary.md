@@ -200,3 +200,29 @@
 | Spatial Singularity | التفرد المكاني | |
 | Black Hole | ثقب أسود | |
 | Imperial Family | الأسرة الإمبراطورية | |
+
+### إضافات دفعة 1304-1305
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Evil Sword Technique | تقنية السيف الشريرة | تقنيات كرايمار. |
+| Dark Torment | العذاب المظلم | |
+| Ghost Reflection | انعكاس الشبح | |
+| Corrupted Astra Energy | الطاقة الأسترالية المفسدة | |
+| Dark World | العالم المظلم | |
+| Dark Sword Arcs | أقواس السيف المظلمة | |
+| Nature's Embrace | عِناق الطبيعة | نوع الشفاء. |
+| Palm Of Light | كفّ النور | فرع القبضة، عنصر النور. |
+| Flickering Zero Step | خطوة الصفر الوامضة | فرع الحركة. |
+| Fist Of Judgment | قبضة الحكم | |
+| Heaven's Barrage | وابل السماء | فرع الساق. |
+| Necromancy / Necromancer | استحضار الأموات / مستحضر أموات | |
+| Undead World | عالم الأموات الأحياء | |
+| Call Of The Dead | نداء الموتى | نوع الأموات الأحياء. |
+| Word Law | قانون الكلمة | قدرة إيفريك. |
+| Holy Energy | الطاقة المقدسة | |
+| Cleansing Ray | شعاع التطهير | نوع التطهير. |
+| End-Class Monsters | وحوش فئة النهاية | |
+| Lich / Liches | ليتش / ليتشات | |
+| Lycans | ليكان | |
+| Harpies / Basilisks / Griffins | هاربيات / باسيليسك / غرريفون | |
