@@ -3073,3 +3073,102 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
   background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), color-mix(in srgb, var(--ink) 26%, var(--paper)) var(--fill, 0%));
 }
 [data-theme="dark"] .panel input[type="range"]::-moz-range-track { background: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
+
+/* ===== دورة 5 ===== */
+/* تسميات التالي/السابق + زر إعدادات في الشريط */
+.rbar__btn { flex-direction: column; gap: 1px; padding: 2px 8px; }
+.rbar__btn-label { font-size: 9px; line-height: 1.1; color: var(--ink-3); font-weight: 500; }
+.rbar__btn.is-disabled .rbar__btn-label { opacity: 0.8; }
+.rbar__btn--gear { flex: 0 0 auto; min-width: 44px; border-radius: 12px; }
+@media (min-width: 720px) { .rbar__btn-label { font-size: 10px; } }
+/* مساحة الأمان للشاشات اللي فيها نوتش */
+.reader-bar.rbar { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+.rbar__nav, .rbar__meta { max-width: min(var(--reading-col, var(--reading-width)), calc(100vw - 24px)); }
+/* خط التقدّم: بعرض الشريط كله من غير قطع */
+.reader-bar.rbar { overflow: visible; }
+.reader-bar__progress { inset-inline: 0; width: 100%; }
+/* تلاشي أطول تحت الشريط */
+.reader-bar.rbar::after { height: 26px; bottom: -26px; }
+/* نقاط الألوان: مساحة لمس 44px + علامة ✓ على المختار */
+.pbox--colors .pdots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pbox--colors .pdot { width: 100%; max-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; justify-self: center; border-radius: 12px; }
+.pdot[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.pdot--auto[aria-pressed="true"]::after { content: "✓"; font-size: 16px; }
+/* الألوان الضعيفة على الورق الفاتح مش بتتعرض فيه */
+[data-theme="white"] .pdot--weak-light,
+[data-theme="wood"] .pdot--weak-light,
+[data-theme="warm"] .pdot--weak-light { display: none; }
+/* زر «تم» في الغامق: نص غامق على البرتقالي الفاتح */
+[data-theme="dark"] .pbtn--prim { color: #1b1714; }
+[data-theme="dark"] .pbtn--prim:hover { color: #1b1714; }
+/* المعاينة بتفضل مثبتة أول اللوحة وبتعرض لون الأزرار */
+.pbox--preview { position: sticky; top: 0; z-index: 2; background: var(--paper-2); }
+.ppreview-btns { display: flex; gap: 6px; margin-top: 10px; }
+.ppreview-btn {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--reader-accent, var(--accent));
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+}
+[data-theme="dark"] .ppreview-btn { color: #1b1714; }
+.ppreview-btn--ghost { background: transparent; border: 1px solid var(--reader-accent, var(--accent)); color: var(--reader-accent, var(--accent)); }
+[data-theme="dark"] .ppreview-btn--ghost { color: var(--reader-accent, var(--accent)); }
+/* هوامش القراءة */
+.prose[data-pad="tight"] { padding-inline: clamp(0.7rem, 3vw, 1rem); }
+.prose[data-pad="wide"] { padding-inline: clamp(1.5rem, 7vw, 2.6rem); }
+/* الرجوع لأول الفقرة: الهدف ما يختبيش تحت الشريط */
+.prose p { scroll-margin-top: 76px; }
+/* مفيش مقبض سحب للوحة على الديسكتوب */
+@media (min-width: 720px) { .panel__grip { display: none; } }
+/* لون الأزرار في الغامق بيتفتّح تلقائيًا لحد تباين مقروء */
+:root { --reader-accent: var(--reader-accent-raw, var(--accent)); }
+[data-theme="dark"] { --reader-accent: color-mix(in srgb, var(--reader-accent-raw, var(--accent)) 58%, #ffffff); }
+
+/* ===== دورة 5 (تكملة ملاحظات عبده ١) ===== */
+/* تلاشي أقوى: بيبدأ من لون الورق نفسه وينتهي بشفاف */
+.reader-bar.rbar::after {
+  height: 30px;
+  bottom: -30px;
+  background: linear-gradient(to bottom, var(--paper) 0%, color-mix(in srgb, var(--paper) 72%, transparent) 38%, color-mix(in srgb, var(--paper) 32%, transparent) 72%, transparent 100%);
+}
+/* خط التقدّم: جوّه عرض شريط المحتوى على الديسكتوب + مسار فاضي باين في الغامق */
+.reader-bar__progress { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+@media (min-width: 720px) {
+  .reader-bar__progress {
+    inset-inline: 0;
+    width: min(var(--reading-col, var(--reading-width)), calc(100vw - 24px));
+    margin-inline: auto;
+    border-radius: 2px;
+  }
+}
+/* تسميات الخيارات غير المحددة: تباين أعلى في الغامق */
+[data-theme="dark"] .panel .pchip,
+[data-theme="dark"] .panel .pmode,
+[data-theme="dark"] .panel .pico,
+[data-theme="dark"] .panel .pstep { color: color-mix(in srgb, var(--ink) 82%, var(--paper)); }
+[data-theme="dark"] .panel .pchip[aria-pressed="true"],
+[data-theme="dark"] .panel .pmode[aria-pressed="true"] { color: var(--ink); }
+
+/* ===== دورة 5 (تكملة): الشريط ما يبقاش مزحوم ===== */
+.rbar__btn { min-height: 42px; padding: 2px 6px; white-space: nowrap; }
+.rbar__btn--list { flex: 1 1 auto; min-width: 0; max-width: 46%; }
+.rbar__btn--list span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbar__btn--gear { padding: 2px 4px; }
+.reader-bar.rbar.is-compact .rbar__btn-label { display: none; }
+.reader-bar.rbar.is-compact .rbar__btn { min-height: 40px; }
+.rbar__meta { margin-bottom: 2px; }
+.rbar__btn--list { flex-direction: row; align-items: center; justify-content: center; gap: 6px; }
