@@ -512,7 +512,7 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 <body>
 <main class="card">
   <img class="hero-logo" src="${logo}" alt="" width="96" height="96">
-  <a class="brand" href="/login"><img class="brand__logo" src="${logo}" alt="" width="22" height="22"><span class="brand__name">FoxNov</span></a>
+  <a class="brand" href="/login"><span class="brand__name">FoxNov</span></a>
   <h1>تسجيل دخول</h1>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
   ${google ? `<a class="gbtn" href="/auth/google/start?next=${encodeURIComponent(next)}">
