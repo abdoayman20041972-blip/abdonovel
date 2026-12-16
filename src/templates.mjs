@@ -715,7 +715,7 @@ function readerPanel({ prev, next }) {
     <div class="pbox pbox--preview">
       <div class="pbox__t">معاينة</div>
       <p class="ppreview" id="ppreview">قرأتُ الفصلَ التالي في ليلةٍ واحدة، وما زال السؤالُ نفسُه: من ينتظرُ على الضفةِ الأخرى؟</p>
-      <div class="ppreview-btns"><span class="ppreview-btn ppreview-btn--ghost">السابق</span><span class="ppreview-btn">التالي</span></div>
+      <div class="ppreview-swatch"><span class="ppreview-dot" aria-hidden="true"></span><span>لون الأزرار</span></div>
     </div>
     <div class="pbox">
       <div class="pbox__t">حجم الخط</div>
