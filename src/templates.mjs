@@ -703,7 +703,6 @@ function readerPanel({ prev, next }) {
         ${pico(next, 'next', ICONS.prev, 'التالي', ' rel="next" id="pico-next"')}
         <a class="pico" href="/">${ICONS.home}<span>الرئيسية</span></a>
         <button class="pico" type="button" id="pico-chapters" aria-controls="sheet">${ICONS.list}<span>الفصول</span></button>
-        <button class="pico" type="button" id="pico-dark" aria-pressed="false">${ICONS.moon}<span>داكن</span></button>
         ${pico(prev, 'prev', ICONS.next, 'السابق', ' rel="prev" id="pico-prev"')}
       </div>
     </div>
