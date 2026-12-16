@@ -539,7 +539,6 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <p class="library-count">${esc(chapterCount(totalChapters))}</p>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
 </main>

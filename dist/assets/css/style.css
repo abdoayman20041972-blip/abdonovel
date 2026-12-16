@@ -283,8 +283,8 @@ body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
   justify-content: space-between;
   gap: 1rem;
   height: auto;
-  min-height: 96px;
-  padding-block: 0.5rem;
+  min-height: 72px;
+  padding-block: 0.35rem;
   padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
@@ -4483,9 +4483,11 @@ html, body { overflow-x: hidden; }
   font-family: var(--font-ui);
   font-size: 1rem;
   font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 .dlgroup__count {
   font-family: var(--font-ui);
@@ -4498,7 +4500,7 @@ html, body { overflow-x: hidden; }
 .dlgroup .chapter-row { grid-template-columns: minmax(0, 1fr) auto; }
 
 /* اللوجو فوق اسم الموقع وأكبر (الترويسة والقارئ) */
-.brand { flex-direction: column; gap: 0.1rem; height: auto; }
+.brand { flex-direction: row; align-items: center; gap: 0.55rem; height: auto; }
 .brand__logo { width: 64px; height: 64px; }
 .brand__name { font-size: 1.4rem; font-weight: 700; }
 .site-head { height: auto; padding-block: 0.55rem; padding-top: calc(0.55rem + env(safe-area-inset-top)); }
