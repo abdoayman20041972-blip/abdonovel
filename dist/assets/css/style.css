@@ -5456,3 +5456,9 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .dl__icon { min-width: 44px; min-height: 40px; padding: 0 0.5rem; }
 .page-novel .dl__danger { color: #b3261e; border-color: #b3261e; }
 .page-novel .dl__danger.is-armed { background: #b3261e; color: #fff; }
+
+/* كارد المكتبة: التفصيل ملزوق تحت الاسم بأقل مسافة، وبيعمل نفس الشكل لو الاسم سطرين */
+.novel-card { gap: 0; }
+.novel-card__cover { margin-bottom: 0.3rem; }
+.novel-card__title { margin: 0 0 0.05rem; }
+.novel-card__title + .novel-card__meta { margin-top: 0; }
