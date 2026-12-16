@@ -9882,6 +9882,12 @@
           "title": "الابتلاء السماوي (2)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-250.json"
+        },
+        {
+          "number": 251,
+          "title": "الابتلاء السماوي (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-251.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
