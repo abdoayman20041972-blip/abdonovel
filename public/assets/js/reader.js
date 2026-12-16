@@ -41,6 +41,8 @@
   var brightOut = document.getElementById('bright-out');
   var resetButton = document.getElementById('reset');
   var restoreButton = document.getElementById('restore');
+  var restoreWrap = document.getElementById('restore-wrap');
+  var restoreClose = document.getElementById('restore-close');
   var offlineNote = document.getElementById('offline-note');
   var sheet = document.getElementById('sheet');
   var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
@@ -426,11 +428,17 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       window.scrollTo(0, saved.y);
       restoreButton.textContent = 'رجعت لمكانك · ابدأ من الأول';
-      restoreButton.hidden = false;
-      window.setTimeout(function () { restoreButton.hidden = true; }, 7000);
+      if (restoreWrap) restoreWrap.hidden = false; else restoreButton.hidden = false;
+      body.classList.add('resume-pill-open');
+      function hideRestore() {
+        if (restoreWrap) restoreWrap.hidden = true; else restoreButton.hidden = true;
+        body.classList.remove('resume-pill-open');
+      }
+      window.setTimeout(hideRestore, 9000);
+      if (restoreClose) restoreClose.addEventListener('click', hideRestore);
       restoreButton.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        restoreButton.hidden = true;
+        hideRestore();
       });
     }
   }

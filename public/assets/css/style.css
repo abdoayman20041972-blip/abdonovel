@@ -3023,3 +3023,53 @@ button, input, select, textarea, a { font: inherit; }
 }
 .ppreview[data-font="kufi"] { font-family: var(--font-ui); font-size: calc(var(--reading-size) - 1px); line-height: calc(var(--reading-lh) - 0.2); }
 .ppreview[data-font="brand"] { font-family: var(--font-ui); }
+
+/* ===== دورة 4: الألوان في قسم بيتفتح، وبانر «رجعت لمكانك» مبقاش يغطي النص ===== */
+.pbox--colors-more { padding-bottom: 2px; }
+.pbox--colors-more[open] { padding-bottom: 12px; }
+.pbox--colors-more .pbox { padding: 0; border: 0; background: transparent; margin-top: 10px; }
+.pbox--colors-more .pbox__t { font-size: 0.72rem; color: var(--ink-2); }
+body.resume-pill-open .reader-main { padding-bottom: 84px; }
+.restore { font-size: 0.8rem; min-height: 42px; }
+
+/* ===== دورة 4 (تكملة): فصل واضح تحت الشريط، خط تقدّم ملزوق بيه، وبانر بزر إغلاق ===== */
+.reader-bar.rbar { box-shadow: 0 1px 0 var(--line); }
+.reader-bar.rbar::after {
+  height: 22px;
+  bottom: -22px;
+  opacity: 1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 92%, transparent), color-mix(in srgb, var(--paper) 55%, transparent) 45%, transparent);
+}
+.reader-bar__progress { height: 3px; bottom: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.reader-bar__progress span { background: var(--reader-accent, var(--accent)); }
+.restore-wrap {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 1.6rem);
+  margin-inline: auto;
+}
+.restore-wrap[hidden] { display: none; }
+.restore-wrap .restore { position: static; inset-inline: auto; bottom: auto; margin-inline: 0; }
+.restore__x {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+[data-theme="dark"] .panel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--reader-accent, var(--accent)) var(--fill, 0%), color-mix(in srgb, var(--ink) 26%, var(--paper)) var(--fill, 0%));
+}
+[data-theme="dark"] .panel input[type="range"]::-moz-range-track { background: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
