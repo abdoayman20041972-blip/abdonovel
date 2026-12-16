@@ -4203,3 +4203,16 @@ body.resume-pill-open .to-top { display: none; }
   border-top: 1px solid var(--line);
   padding-top: 1.1rem;
 }
+
+/* أهداف اللمس: 44×44 كحد أدنى (بُعد الأجهزة — دورة 1) */
+.brand, .rhead__novel { min-height: 44px; display: inline-flex; align-items: center; }
+.icon-btn, .theme-toggle, .fav-btn { min-width: 44px; min-height: 44px; }
+.pchip, .btn--sm, .sort-btn, .sort__select, .chapter-jump__input { min-height: 44px; }
+
+/* دورة 2: ارتفاع صريح بدل min-height (قواعد سابقة كانت بتثبّت الارتفاع) */
+.fav-btn { height: 44px; }
+.pchip { height: 44px; }
+.chapter-jump__input { width: 44px; }
+.chapter-jump__input, .download-count, input[type="number"] { min-width: 44px; width: auto; }
+.btn--primary.btn--sm, .btn--sm { height: 44px; }
+input[type="number"] { height: 44px; min-height: 44px; }
