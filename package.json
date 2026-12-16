@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node preview.mjs",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --no-warnings tools/auth/test.mjs && node --no-warnings tools/comments/test.mjs"
   },
   "dependencies": {},
   "devDependencies": {
