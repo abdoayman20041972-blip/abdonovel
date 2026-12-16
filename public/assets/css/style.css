@@ -5293,3 +5293,14 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
   cursor: pointer;
 }
 .set__themes button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+
+/* قايمة الأفاتار: متمسّكة بحافة الشمال وبتاخد عرض محتواها */
+.account { position: static; }
+.account__menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  inset-inline-start: auto;
+  inset-inline-end: 8px;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+}
