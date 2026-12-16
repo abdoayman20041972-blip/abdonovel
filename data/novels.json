@@ -9254,6 +9254,402 @@
           "file": "regressor-tale/ch-036.json"
         },
         {
+          "number": 37,
+          "title": "زارع (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-37.json"
+        },
+        {
+          "number": 38,
+          "title": "زارع (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-38.json"
+        },
+        {
+          "number": 39,
+          "title": "زارع (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-39.json"
+        },
+        {
+          "number": 40,
+          "title": "زارع (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-40.json"
+        },
+        {
+          "number": 41,
+          "title": "تنقية التشي (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-41.json"
+        },
+        {
+          "number": 42,
+          "title": "تنقية التشي (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-42.json"
+        },
+        {
+          "number": 43,
+          "title": "تنقية التشي (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-43.json"
+        },
+        {
+          "number": 44,
+          "title": "تنقية التشي (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-44.json"
+        },
+        {
+          "number": 45,
+          "title": "محظور (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-45.json"
+        },
+        {
+          "number": 46,
+          "title": "محظور (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-46.json"
+        },
+        {
+          "number": 47,
+          "title": "محظور (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-47.json"
+        },
+        {
+          "number": 48,
+          "title": "محظور (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-48.json"
+        },
+        {
+          "number": 49,
+          "title": "الشجرة العملاقة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-49.json"
+        },
+        {
+          "number": 50,
+          "title": "أول يوم في الدورة السابعة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-50.json"
+        },
+        {
+          "number": 51,
+          "title": "السماوات فوق (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-51.json"
+        },
+        {
+          "number": 52,
+          "title": "السماوات فوق (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-52.json"
+        },
+        {
+          "number": 53,
+          "title": "السماوات فوق (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-53.json"
+        },
+        {
+          "number": 54,
+          "title": "الرعد السماوي (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-54.json"
+        },
+        {
+          "number": 55,
+          "title": "الرعد السماوي (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-55.json"
+        },
+        {
+          "number": 56,
+          "title": "الرعد السماوي (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-56.json"
+        },
+        {
+          "number": 57,
+          "title": "الرعد السماوي (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-57.json"
+        },
+        {
+          "number": 58,
+          "title": "الرعد السماوي (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-58.json"
+        },
+        {
+          "number": 59,
+          "title": "الرعد السماوي (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-59.json"
+        },
+        {
+          "number": 60,
+          "title": "اليوم الأول من الدورة الثامنة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-60.json"
+        },
+        {
+          "number": 61,
+          "title": "العاصفة العاتية (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-61.json"
+        },
+        {
+          "number": 62,
+          "title": "العاصفة العاتية (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-62.json"
+        },
+        {
+          "number": 63,
+          "title": "العاصفة العاتية (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-63.json"
+        },
+        {
+          "number": 64,
+          "title": "العاصفة العاتية (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-64.json"
+        },
+        {
+          "number": 65,
+          "title": "العاصفة العاتية (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-65.json"
+        },
+        {
+          "number": 66,
+          "title": "العاصفة العاتية (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-66.json"
+        },
+        {
+          "number": 67,
+          "title": "العاصفة العاتية (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-67.json"
+        },
+        {
+          "number": 68,
+          "title": "الليلة السابقة (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-68.json"
+        },
+        {
+          "number": 69,
+          "title": "الليلة السابقة (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-69.json"
+        },
+        {
+          "number": 70,
+          "title": "الليلة السابقة (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-70.json"
+        },
+        {
+          "number": 71,
+          "title": "الليلة السابقة (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-71.json"
+        },
+        {
+          "number": 72,
+          "title": "الليلة السابقة (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-72.json"
+        },
+        {
+          "number": 73,
+          "title": "الليلة السابقة (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-73.json"
+        },
+        {
+          "number": 74,
+          "title": "الليلة السابقة (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-74.json"
+        },
+        {
+          "number": 75,
+          "title": "اليوم الأول من الدورة التاسعة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-75.json"
+        },
+        {
+          "number": 76,
+          "title": "القدر (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-76.json"
+        },
+        {
+          "number": 77,
+          "title": "القدر (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-77.json"
+        },
+        {
+          "number": 78,
+          "title": "القدر (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-78.json"
+        },
+        {
+          "number": 79,
+          "title": "القدر (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-79.json"
+        },
+        {
+          "number": 80,
+          "title": "بناء التشي",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-80.json"
+        },
+        {
+          "number": 81,
+          "title": "جوهر القلب",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-81.json"
+        },
+        {
+          "number": 82,
+          "title": "ممارس فنون القتال",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-82.json"
+        },
+        {
+          "number": 83,
+          "title": "فراش الموت (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-83.json"
+        },
+        {
+          "number": 84,
+          "title": "فراش الموت (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-84.json"
+        },
+        {
+          "number": 85,
+          "title": "فراش الموت (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-85.json"
+        },
+        {
+          "number": 86,
+          "title": "فراش الموت (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-86.json"
+        },
+        {
+          "number": 87,
+          "title": "على فراش الموت (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-87.json"
+        },
+        {
+          "number": 88,
+          "title": "الزهرة الحية (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-88.json"
+        },
+        {
+          "number": 89,
+          "title": "الزهرة الحية (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-89.json"
+        },
+        {
+          "number": 90,
+          "title": "الزهرة الحية (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-90.json"
+        },
+        {
+          "number": 91,
+          "title": "الزهرة الحية (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-91.json"
+        },
+        {
+          "number": 92,
+          "title": "أول يوم في الدورة العاشرة",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-92.json"
+        },
+        {
+          "number": 93,
+          "title": "اللوتس (1)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-93.json"
+        },
+        {
+          "number": 94,
+          "title": "اللوتس (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-94.json"
+        },
+        {
+          "number": 95,
+          "title": "اللوتس (3)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-95.json"
+        },
+        {
+          "number": 96,
+          "title": "اللوتس (4)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-96.json"
+        },
+        {
+          "number": 97,
+          "title": "اللوتس (5)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-97.json"
+        },
+        {
+          "number": 98,
+          "title": "اللوتس (6)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-98.json"
+        },
+        {
+          "number": 99,
+          "title": "اللوتس (7)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-99.json"
+        },
+        {
+          "number": 100,
+          "title": "اللوتس (8)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-100.json"
+        },
+        {
+          "number": 101,
+          "title": "اللوتس (9)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-101.json"
+        },
+        {
+          "number": 102,
+          "title": "اللوتس (10)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-102.json"
+        },
+        {
           "number": 301,
           "title": "الحماية (2)",
           "date": "2026-12-16",
@@ -9498,102 +9894,6 @@
           "title": "جبل سوميرو (5)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-592.json"
-        },
-        {
-          "number": 87,
-          "title": "على فراش الموت (5)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-87.json"
-        },
-        {
-          "number": 88,
-          "title": "الزهرة الحية (1)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-88.json"
-        },
-        {
-          "number": 89,
-          "title": "الزهرة الحية (2)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-89.json"
-        },
-        {
-          "number": 90,
-          "title": "الزهرة الحية (3)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-90.json"
-        },
-        {
-          "number": 91,
-          "title": "الزهرة الحية (4)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-91.json"
-        },
-        {
-          "number": 92,
-          "title": "أول يوم في الدورة العاشرة",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-92.json"
-        },
-        {
-          "number": 93,
-          "title": "اللوتس (1)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-93.json"
-        },
-        {
-          "number": 94,
-          "title": "اللوتس (2)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-94.json"
-        },
-        {
-          "number": 95,
-          "title": "اللوتس (3)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-95.json"
-        },
-        {
-          "number": 96,
-          "title": "اللوتس (4)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-96.json"
-        },
-        {
-          "number": 97,
-          "title": "اللوتس (5)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-97.json"
-        },
-        {
-          "number": 98,
-          "title": "اللوتس (6)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-98.json"
-        },
-        {
-          "number": 99,
-          "title": "اللوتس (7)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-99.json"
-        },
-        {
-          "number": 100,
-          "title": "اللوتس (8)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-100.json"
-        },
-        {
-          "number": 101,
-          "title": "اللوتس (9)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-101.json"
-        },
-        {
-          "number": 102,
-          "title": "اللوتس (10)",
-          "date": "2026-12-16",
-          "file": "regressor-tale/ch-102.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
