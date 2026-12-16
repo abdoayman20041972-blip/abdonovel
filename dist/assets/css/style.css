@@ -4887,3 +4887,8 @@ html, body { overflow-x: hidden; }
 @media (max-width: 420px) {
   .site-head .account { font-size: 0.72rem; }
 }
+
+/* الترويسة: «تسجيل دخول» في سطر واحد مهما ضاق العرض */
+.site-head__end { flex: 0 0 auto; min-width: 0; }
+.site-head .account, .site-head .account * { flex: 0 0 auto; white-space: nowrap; }
+.site-head .account a, .site-head .account button { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
