@@ -103,7 +103,9 @@ function isSameOriginWrite(request, url) {
   const site = request.headers.get('sec-fetch-site');
   if (site && site !== 'same-origin' && site !== 'none') return false;
   const origin = request.headers.get('origin');
-  if (origin) {
+  // مع referrer-policy: no-referrer المتصفح بيبعت Origin: null في POST من نفس الصفحة،
+  // فبنعتمد على Sec-Fetch-Site في الحالة دي (اتأكد بتجربة كروم حقيقية).
+  if (origin && origin !== 'null') {
     try { return new URL(origin).host === url.host; } catch (error) { return false; }
   }
   return site === 'same-origin' || site === 'none';
