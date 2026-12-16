@@ -5425,3 +5425,12 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* صفحة الرواية: المسافة بين الشرائح وسطر «الفصول» أصغر، والتنزيل نص عادي بدون بورد */
 .hero__tags { margin-bottom: 0.45rem; }
 .page-novel .block__head { margin-bottom: 0.4rem; }
+
+/* كارت تنزيل الفصول: صفوف مرتّبة ومسافات منتظمة */
+.page-novel .dl__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; }
+.page-novel .dl__panel { display: grid; gap: 0.65rem; padding-block: 0.35rem 0.15rem; }
+.page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.page-novel .dl__row .btn { min-height: 40px; padding: 0 0.95rem; }
+.page-novel .dl__num { width: 66px; min-height: 40px; }
+.page-novel .dl__lab { font-size: 0.84rem; }
+.page-novel .dl__bar { margin-top: 0.35rem; }
