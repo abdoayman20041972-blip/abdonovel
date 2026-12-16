@@ -6704,6 +6704,66 @@
           "title": "التحليق في السماوات",
           "date": "2026-12-16",
           "file": "deep-sea-embers/ch-640.json"
+        },
+        {
+          "number": 641,
+          "title": "بصيرة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-641.json"
+        },
+        {
+          "number": 642,
+          "title": "دمار الغروب",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-642.json"
+        },
+        {
+          "number": 643,
+          "title": "بعد فناء كل شيء",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-643.json"
+        },
+        {
+          "number": 644,
+          "title": "نوم أبدي",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-644.json"
+        },
+        {
+          "number": 645,
+          "title": "العودة إلى السكينة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-645.json"
+        },
+        {
+          "number": 646,
+          "title": "وداع مؤقت",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-646.json"
+        },
+        {
+          "number": 647,
+          "title": "الشتلة",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-647.json"
+        },
+        {
+          "number": 648,
+          "title": "هل ماتت الآلهة؟",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-648.json"
+        },
+        {
+          "number": 649,
+          "title": "يوم الدمار المؤجل",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-649.json"
+        },
+        {
+          "number": 650,
+          "title": "ذاكرة البلورات",
+          "date": "2026-12-16",
+          "file": "deep-sea-embers/ch-650.json"
         }
       ],
       "cover": "/covers/deep-sea-embers.jpg"
