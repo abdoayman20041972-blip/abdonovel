@@ -1080,7 +1080,7 @@
     var atEnd = window.innerHeight + window.scrollY >= docH - 2;
     // الانتقال التلقائي للفصل اللي بعده: بعد ما يتحرك فعليًا ويقعد شوية، ومش في فصل قصير
     var longEnough = docH > window.innerHeight + 200;
-    if (atEnd && longEnough && scroller.moved > 60 && scroller.elapsed > 1500) {
+    if (atEnd && longEnough && lastPercent >= 97 && scroller.moved > 60 && scroller.elapsed > 4000) {
       stopScroll();
       writeAuto(true); // يفضل شغال في الفصل الجديد كمان
       var nextLink = document.querySelector('.rhead__nav a[rel="next"]');
