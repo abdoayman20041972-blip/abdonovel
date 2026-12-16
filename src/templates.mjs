@@ -490,8 +490,8 @@ function statusControl() {
       <h2 class="genres__title">الحالة</h2>
       <div class="chip-row" id="status-filters" role="group" aria-label="فلترة بالحالة">
         <button class="chip" type="button" data-status="" aria-pressed="true">الكل</button>
-        <button class="chip" type="button" data-status="مكتملة" aria-pressed="false">مكتملة</button>
         <button class="chip" type="button" data-status="مستمرة" aria-pressed="false">مستمرة</button>
+        <button class="chip" type="button" data-status="منتهية" aria-pressed="false">منتهية</button>
       </div>
     </div>`;
 }

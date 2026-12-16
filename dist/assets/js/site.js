@@ -251,7 +251,9 @@
       items.forEach(function (item) {
         var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
         var okTag = !state.tag || tags.indexOf(state.tag) >= 0;
-        var okStatus = !state.status || (item.getAttribute('data-status') || '') === state.status;
+        var itemStatus = item.getAttribute('data-status') || '';
+        var okStatus = !state.status
+          || (state.status === 'منتهية' ? /مكتمل|منته/.test(itemStatus) : itemStatus === state.status);
         var visible = okTag && okStatus;
         item.hidden = !visible;
         if (visible) shown += 1;

@@ -5566,3 +5566,14 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
     -webkit-touch-callout: default;
   }
 }
+
+/* الأنواع والحالة: شرائح ملتفّة في صفوف (مش سحب أفقي) وبنفس الحجم */
+.genres .chip-row,
+#status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  overflow: visible;
+}
+.genres .chip,
+#status-filters .chip { flex: 0 0 auto; }
