@@ -1,5 +1,27 @@
--- جداول التعليقات — D1 (SQLite)
--- التشغيل مرة واحدة: npx wrangler d1 execute abdonovel-comments --remote --file=schema.sql
+-- قاعدة D1: الحسابات والمفضلة والتعليقات (SQLite)
+-- التشغيل مرة واحدة على قاعدة جديدة: npx wrangler d1 execute abdonovel-comments --remote --file=schema.sql
+-- قاعدة شغالة بالفعل: شغّل schema-accounts.sql بدلها (بيضيف الحسابات والمفضلة لغير مساس بالبيانات).
+
+CREATE TABLE IF NOT EXISTS users (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  google_sub    TEXT    NOT NULL UNIQUE,               -- المعرّف الثابت من جوجل (sub)
+  email         TEXT    NOT NULL,                      -- البريد بحروف صغيرة
+  name          TEXT,                                  -- الاسم زي ما جوجل بتبعته
+  picture       TEXT,                                  -- رابط الصورة (https بس)
+  role          TEXT    NOT NULL DEFAULT 'reader',     -- reader | admin
+  created_at    TEXT    NOT NULL,
+  last_login_at TEXT
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users (email);
+
+-- المفضلة على السيرفر. owner: 'pw' لجلسة صاحب الموقع بكلمة السر، أو رقم صف المستخدم كنص.
+CREATE TABLE IF NOT EXISTS favorites (
+  owner      TEXT NOT NULL,
+  novel_slug TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (owner, novel_slug)
+);
 
 CREATE TABLE IF NOT EXISTS comments (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -11,7 +33,8 @@ CREATE TABLE IF NOT EXISTS comments (
   created_at   TEXT    NOT NULL,                       -- ISO 8601 بتوقيت UTC
   status       TEXT    NOT NULL DEFAULT 'published',   -- published | hidden
   reports      INTEGER NOT NULL DEFAULT 0,             -- عدد الإبلاغات (للمراجعة اليدوية)
-  ip_hash      TEXT                                    -- بصمة الجهاز الموقّعة بالملح — مش الـIP
+  ip_hash      TEXT,                                   -- بصمة الجهاز الموقّعة بالملح — مش الـIP
+  user_id      INTEGER                                 -- صاحب التعليق لو داخل بحساب جوجل (وإلا NULL) — مفيش FK عن قصد
 );
 
 CREATE INDEX IF NOT EXISTS idx_comments_chapter

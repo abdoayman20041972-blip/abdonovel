@@ -113,6 +113,7 @@ ${main}
 ${searchOverlay()}
 ${searchIndex(novels)}
 <script src="/assets/js/sw-reg.js?v=${stamp}"></script>
+<script src="/assets/js/account.js?v=${stamp}"></script>
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>
@@ -136,6 +137,7 @@ function siteHead({ site, active }) {
     ${link('/updates/', 'التحديثات', 'updates')}
   </nav>
   <div class="site-head__end">
+    <span class="account" id="account" hidden></span>
     <button class="head-search" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false">
       ${ICONS.search}<span>بحث</span>
     </button>

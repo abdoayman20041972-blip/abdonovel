@@ -7,6 +7,13 @@
 const COOKIE = '__Host-abdonovel_session';
 const SESSION_SECONDS = 60 * 60 * 24 * 30; // 30 يوم
 
+// كوكي مؤقتة بتعيش 10 دقايق بس، بين ما نروح لجوجل ونرجع. فيها state + PKCE verifier + nonce + المسار.
+const OAUTH_COOKIE = '__Host-abdonovel_oauth';
+const OAUTH_TTL_SECONDS = 600;
+
+// جلسة كلمة السر (صاحب الموقع) معرّفها ثابت 'pw'، ومستخدمين جوجل معرّفهم رقم الصف في D1.
+const PASSWORD_UID = 'pw';
+
 const enc = new TextEncoder();
 
 // رؤوس الأمان اللي لازم تكون على كل رد من الـWorker — الصفحات الديناميكية (الدخول/الإشعارات)
@@ -57,10 +64,10 @@ async function sign(secret, data) {
   return toBase64Url(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
-function cookieHeader(value, maxAge) {
+function cookieHeader(value, maxAge, name = COOKIE) {
   // Secure دايمًا: بادئة __Host- بترفض الكوكي من غيرها، والموقع https أصلاً (http بيتحوّل 301)
   return [
-    `${COOKIE}=${value}`,
+    `${name}=${value}`,
     'Path=/',
     'HttpOnly',
     'Secure',
@@ -79,13 +86,24 @@ function readCookie(header) {
   return out;
 }
 
+// الجلسة: `<المعرّف>.<وقت الانتهاء>.<التوقيع>` — التوقيع على الاتنين اللي قبلهم، فمفيش حد يقدر يغيّر
+// المعرّف ويبقى أدمن. مفيش تخزين جلسات: تغيير SITE_PASS بيلغي كل الجلسات (زي ما كان).
 async function readSession(request, secret) {
   const raw = readCookie(request.headers.get('Cookie') || '')[COOKIE];
-  if (!raw) return false;
-  const [exp, signature] = raw.split('.');
-  if (!exp || !signature || !/^\d+$/.test(exp)) return false;
-  if (Number(exp) < Date.now()) return false;
-  return timingSafeEqual(signature, await sign(secret, exp));
+  if (!raw) return null;
+  const parts = raw.split('.');
+  if (parts.length !== 3) return null;
+  const [uid, exp, signature] = parts;
+  if (!/^(pw|[0-9]{1,12})$/.test(uid)) return null;
+  if (!/^\d+$/.test(exp)) return null;
+  if (Number(exp) < Date.now()) return null;
+  if (!timingSafeEqual(signature, await sign(secret, `${uid}.${exp}`))) return null;
+  return { uid, exp: Number(exp) };
+}
+
+async function sessionToken(uid, secret) {
+  const exp = Date.now() + SESSION_SECONDS * 1000;
+  return { token: `${uid}.${exp}.${await sign(secret, `${uid}.${exp}`)}`, exp };
 }
 
 // المسار اللي هنرجعله بعد الدخول: لازم يكون مسار داخلي بس (ممنوع تحويل لموقع تاني)
@@ -94,6 +112,248 @@ function safeNext(raw) {
   if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
   if (/[\s\\]/.test(raw)) return '/';
   return raw;
+}
+
+/* ---------- الدخول بحساب جوجل (OAuth 2.0 + PKCE) ---------- */
+// المسار: /auth/google/start ← جوجل ← /auth/google/callback. الـredirect URI بيتحسب من
+// الـorigin بتاع الطلب نفسه، فيشتغل على الدومين وعلى localhost من غير قيمة ثابتة في الكود.
+// مفيش refresh token ومفيش تخزين توكنات: بناخد الهوية من الـID token وبس.
+
+const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
+const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
+const GOOGLE_JWKS = 'https://www.googleapis.com/oauth2/v3/certs';
+const GOOGLE_ISSUERS = ['accounts.google.com', 'https://accounts.google.com'];
+
+const LOGIN_ERRORS = {
+  google_denied: 'الدخول بجوجل اتلغى. جرّب تاني أو ادخل بكلمة السر.',
+  google_unavailable: 'الدخول بجوجل لسه مش متاح للكل — التطبيق لسه في مرحلة التجربة. ادخل بكلمة السر دلوقتي، أو اطلب من صاحب الموقع يضيف حسابك.',
+  google_state: 'الجلسة المؤقتة بتاعة الدخول خلصت أو مش مطابقة. جرّب تاني.',
+  google_failed: 'مش قادرين نتأكد من حساب جوجل دلوقتي. جرّب تاني.',
+  google_off: 'الدخول بجوجل مش متظبط على السيرفر لسه.',
+};
+
+function googleEnabled(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function fromBase64Url(text) {
+  const normal = String(text).replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normal + '='.repeat((4 - (normal.length % 4)) % 4);
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function randomToken(bytes = 32) {
+  const buffer = new Uint8Array(bytes);
+  crypto.getRandomValues(buffer);
+  return toBase64Url(buffer);
+}
+
+async function sha256Base64Url(text) {
+  return toBase64Url(await crypto.subtle.digest('SHA-256', enc.encode(text)));
+}
+
+function redirectUri(url) {
+  return `${url.origin}/auth/google/callback`;
+}
+
+function adminEmails(env) {
+  return String(env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+// مفاتيح جوجل العامة بتتغير ببطء — بنكاشها في الذاكرة ساعة، وبنعيد الجلب مرة لو الـkid مش موجود.
+let jwksCache = { keys: [], fetchedAt: 0 };
+
+async function googleKeys(force) {
+  const now = Date.now();
+  if (!force && jwksCache.keys.length && now - jwksCache.fetchedAt < 3600000) return jwksCache.keys;
+  const response = await fetch(GOOGLE_JWKS, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error('jwks_fetch_failed');
+  const body = await response.json();
+  const keys = Array.isArray(body.keys) ? body.keys : [];
+  jwksCache = { keys, fetchedAt: now };
+  return keys;
+}
+
+// التحقق الكامل من الـID token: التوقيع بمفتاح جوجل العام (RS256)، وبعدين المُدّعين.
+async function verifyIdToken(idToken, { clientId, nonce }) {
+  const parts = String(idToken || '').split('.');
+  if (parts.length !== 3) return null;
+  const [rawHeader, rawPayload, rawSignature] = parts;
+
+  let header;
+  let claims;
+  try {
+    header = JSON.parse(new TextDecoder().decode(fromBase64Url(rawHeader)));
+    claims = JSON.parse(new TextDecoder().decode(fromBase64Url(rawPayload)));
+  } catch (error) {
+    return null;
+  }
+  if (!header || header.alg !== 'RS256' || !header.kid) return null;
+
+  let keys = await googleKeys(false);
+  let jwk = keys.find((key) => key.kid === header.kid);
+  if (!jwk) {
+    keys = await googleKeys(true);
+    jwk = keys.find((key) => key.kid === header.kid);
+  }
+  if (!jwk) return null;
+
+  const key = await crypto.subtle.importKey(
+    'jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify'],
+  );
+  const valid = await crypto.subtle.verify(
+    'RSASSA-PKCS1-v1_5', key, fromBase64Url(rawSignature), enc.encode(`${rawHeader}.${rawPayload}`),
+  );
+  if (!valid) return null;
+
+  const now = Math.floor(Date.now() / 1000);
+  if (!GOOGLE_ISSUERS.includes(claims.iss)) return null;
+  const audience = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!audience.includes(clientId)) return null;
+  if (!Number.isFinite(claims.exp) || claims.exp < now - 60) return null;
+  if (Number.isFinite(claims.iat) && claims.iat > now + 300) return null;
+  if (nonce && claims.nonce !== nonce) return null;
+  if (!claims.sub || !claims.email) return null;
+  if (claims.email_verified !== true) return null;
+  return claims;
+}
+
+function cleanName(value) {
+  return String(value || '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60);
+}
+
+async function startGoogle(env, url) {
+  if (!googleEnabled(env)) {
+    console.warn('auth: GOOGLE_CLIENT_ID مش متظبط — الدخول بجوجل متعطّل');
+    return noticePage('الدخول بجوجل مش متظبط', 'ناقص GOOGLE_CLIENT_ID وGOOGLE_CLIENT_SECRET في إعدادات المشروع.', 503);
+  }
+
+  const state = randomToken(16);
+  const verifier = randomToken(32);
+  const nonce = randomToken(16);
+  const next = safeNext(url.searchParams.get('next'));
+  const payload = `${state}.${verifier}.${nonce}.${encodeURIComponent(next)}`;
+  const signature = await sign(env.SITE_PASS, payload);
+
+  const target = new URL(GOOGLE_AUTH);
+  target.searchParams.set('client_id', env.GOOGLE_CLIENT_ID);
+  target.searchParams.set('redirect_uri', redirectUri(url));
+  target.searchParams.set('response_type', 'code');
+  target.searchParams.set('scope', 'openid email profile');
+  target.searchParams.set('state', state);
+  target.searchParams.set('code_challenge', await sha256Base64Url(verifier));
+  target.searchParams.set('code_challenge_method', 'S256');
+  target.searchParams.set('nonce', nonce);
+  target.searchParams.set('prompt', 'select_account');
+
+  return new Response(null, {
+    status: 302,
+    headers: withSecurity({
+      Location: target.toString(),
+      'Set-Cookie': cookieHeader(`${payload}.${signature}`, OAUTH_TTL_SECONDS, OAUTH_COOKIE),
+      'cache-control': 'no-store',
+    }),
+  });
+}
+
+async function upsertUser(env, claims) {
+  const email = String(claims.email).trim().toLowerCase();
+  const role = adminEmails(env).includes(email) ? 'admin' : 'reader';
+  const name = cleanName(claims.name) || email.split('@')[0];
+  const picture = /^https:\/\//.test(String(claims.picture || '')) ? String(claims.picture) : '';
+  const now = new Date().toISOString();
+
+  return env.DB.prepare(
+    `INSERT INTO users (google_sub, email, name, picture, role, created_at, last_login_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
+     ON CONFLICT(google_sub) DO UPDATE SET
+       email = ?2, name = ?3, picture = ?4, role = ?5, last_login_at = ?6
+     RETURNING id, role`,
+  ).bind(String(claims.sub), email, name, picture, role, now).first();
+}
+
+async function googleCallback(request, env, url) {
+  const clearCookie = cookieHeader('', 0, OAUTH_COOKIE);
+  const fail = (code) => new Response(null, {
+    status: 302,
+    headers: withSecurity({
+      Location: `/login?error=${code}`,
+      'Set-Cookie': clearCookie,
+      'cache-control': 'no-store',
+    }),
+  });
+
+  const googleError = url.searchParams.get('error');
+  if (googleError) return fail(googleError === 'access_denied' ? 'google_unavailable' : 'google_denied');
+
+  const code = url.searchParams.get('code') || '';
+  const state = url.searchParams.get('state') || '';
+  const raw = readCookie(request.headers.get('Cookie') || '')[OAUTH_COOKIE] || '';
+  const parts = raw.split('.');
+  if (!code || !state || parts.length < 5) return fail('google_state');
+
+  const signature = parts[parts.length - 1];
+  const payload = parts.slice(0, -1).join('.');
+  if (!timingSafeEqual(signature, await sign(env.SITE_PASS, payload))) return fail('google_state');
+
+  const [cookieState, verifier, nonce] = parts;
+  if (!timingSafeEqual(state, cookieState)) return fail('google_state');
+  const next = safeNext(decodeURIComponent(parts.slice(3, -1).join('.')));
+
+  if (!googleEnabled(env)) return fail('google_off');
+  if (!env.DB) return fail('google_off');
+
+  let claims = null;
+  try {
+    const response = await fetch(GOOGLE_TOKEN, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: redirectUri(url),
+        grant_type: 'authorization_code',
+        code_verifier: verifier,
+      }).toString(),
+    });
+    if (!response.ok) throw new Error(`token_${response.status}`);
+    const tokens = await response.json();
+    claims = await verifyIdToken(tokens.id_token, { clientId: env.GOOGLE_CLIENT_ID, nonce });
+  } catch (error) {
+    console.warn('auth: تبادل كود جوجل فشل', error && error.message ? error.message : 'unknown');
+    return fail('google_failed');
+  }
+  if (!claims) return fail('google_failed');
+
+  let user;
+  try {
+    user = await upsertUser(env, claims);
+  } catch (error) {
+    console.warn('auth: حفظ المستخدم فشل', error && error.message ? error.message : 'unknown');
+    return fail('google_failed');
+  }
+  if (!user || !user.id) return fail('google_failed');
+
+  const session = await sessionToken(String(user.id), env.SITE_PASS);
+  return new Response(null, {
+    status: 302,
+    headers: withSecurity({
+      Location: next,
+      'Set-Cookie': [cookieHeader(session.token, SESSION_SECONDS), clearCookie],
+      'cache-control': 'no-store',
+    }),
+  });
 }
 
 /* ---------- التحقق من مصدر طلبات الكتابة ---------- */
@@ -197,6 +457,11 @@ input[type=password]:focus-visible{outline:2px solid var(--accent);outline-offse
 button{width:100%;min-height:48px;margin-top:.9rem;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
 button:active{transform:translateY(1px)}
 .hint{margin:1.15rem 0 0;color:var(--ink-3);font-size:.76rem;line-height:1.7}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:700}
+.gbtn:active{transform:translateY(1px)}
+.gbtn svg{width:18px;height:18px;flex:none}
+.or{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .2rem;color:var(--ink-3);font-size:.74rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 `.trim();
 }
 
@@ -209,6 +474,8 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
   const hash = `'sha256-${toBase64(await crypto.subtle.digest('SHA-256', enc.encode(css)))}'`;
   const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241d19'/%3E%3Cpath d='M32 14l9 18-9 18-9-18z' fill='%23e7d6b8'/%3E%3C/svg%3E";
 
+  const google = googleEnabled(env);
+  const nextAttr = next.replace(/"/g, '&quot;');
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -223,16 +490,21 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 <body>
 <main class="card">
   <a class="brand" href="/login">Abdo Novel</a>
-  <h1>الموقع مقفول</h1>
-  <p class="sub">اكتب كلمة السر عشان تفتح المكتبة.</p>
+  <h1>دخول</h1>
+  <p class="sub">ادخل بحساب جوجل عشان تحفظ مفضلتك وتعلّق. القراءة نفسها مش محتاجة حساب.</p>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
+  ${google ? `<a class="gbtn" href="/auth/google/start?next=${encodeURIComponent(next)}">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4H24v7.6h12.1c-.2 2-1.5 5-4.4 7l6.7 5.2c4-3.7 6.7-9.1 6.7-15.8z"/><path fill="#34A853" d="M24 46c5.9 0 10.8-1.9 14.4-5.3l-6.7-5.2c-1.9 1.3-4.4 2.2-7.7 2.2-5.9 0-10.9-3.9-12.7-9.3l-7 5.4C7.9 41.1 15.3 46 24 46z"/><path fill="#FBBC05" d="M11.3 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4l-7-5.4C2.8 17 2 20.4 2 24s.8 7 2.3 9.8l7-5.4z"/><path fill="#EA4335" d="M24 10.9c3.3 0 5.6 1.4 6.9 2.6l5.9-5.7C33.3 4.3 28.9 2 24 2 15.3 2 7.9 6.9 4.3 14.2l7 5.4c1.8-5.4 6.8-8.7 12.7-8.7z"/></svg>
+    الدخول بحساب جوجل
+  </a>
+  <p class="or">أو بكلمة السر</p>` : ''}
   <form method="post" action="/login">
-    <input type="hidden" name="next" value="${next.replace(/"/g, '&quot;')}">
+    <input type="hidden" name="next" value="${nextAttr}">
     <label for="password">كلمة السر</label>
-    <input id="password" name="password" type="password" required autofocus autocomplete="current-password" spellcheck="false" dir="ltr">
+    <input id="password" name="password" type="password" required ${google ? '' : 'autofocus'} autocomplete="current-password" spellcheck="false" dir="ltr">
     <button type="submit">دخول</button>
   </form>
-  <p class="hint">مش معاك كلمة السر؟ اطلبها من صاحب الموقع.</p>
+  <p class="hint">${google ? 'كلمة السر دي بتاعة صاحب الموقع بس.' : 'الدخول بجوجل مش متظبط على السيرفر لسه. الدخول بكلمة السر شغال عادي.'}</p>
 </main>
 </body>
 </html>`;
@@ -265,6 +537,110 @@ h1{font-size:1.25rem;margin:0 0 .6rem}p{margin:0;color:#5d5446;font-size:.92rem}
   });
 }
 
+/* ---------- المستخدم الحالي + المفضلة ---------- */
+
+function jsonOut(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: withSecurity({
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+    }),
+  });
+}
+
+async function readJsonBody(request, maxBytes = 4096) {
+  const length = Number(request.headers.get('content-length') || 0);
+  if (length > maxBytes) return { error: 'too_large' };
+  let raw;
+  try {
+    raw = await request.text();
+  } catch (error) {
+    return { error: 'bad_body' };
+  }
+  if (raw.length > maxBytes) return { error: 'too_large' };
+  try {
+    const parsed = JSON.parse(raw || '{}');
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'bad_body' };
+    return { data: parsed };
+  } catch (error) {
+    return { error: 'bad_body' };
+  }
+}
+
+// بيرجّع { uid, name, role } أو null. مستخدم جوجل بيتأكد من صفّه في D1 (عشان الحذف/الحجب يشتغل
+// فورًا حتى لو الكوكي لسه معاه).
+async function currentUser(env, session) {
+  if (!session) return null;
+  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', role: 'admin' };
+  if (!env.DB) return null;
+  const id = Number(session.uid);
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const row = await env.DB.prepare('SELECT id, name, email, role FROM users WHERE id = ?1').bind(id).first();
+  if (!row) return null;
+  return {
+    uid: String(row.id),
+    name: cleanName(row.name) || String(row.email || '').split('@')[0],
+    role: row.role === 'admin' ? 'admin' : 'reader',
+  };
+}
+
+const FAVORITES_MAX = 200;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function favoritesList(env, owner) {
+  const rows = await env.DB.prepare(
+    'SELECT novel_slug FROM favorites WHERE owner = ?1 ORDER BY created_at DESC, novel_slug ASC',
+  ).bind(owner).all();
+  return (rows.results || []).map((row) => row.novel_slug);
+}
+
+async function favoritesRoute(request, env, user, url) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'المفضلة محتاجة قاعدة البيانات، وهي مش متظبطة لسه.' });
+  const owner = user.uid;
+
+  if (request.method === 'GET') {
+    return jsonOut(200, { ok: true, slugs: await favoritesList(env, owner) });
+  }
+
+  if (request.method !== 'POST') return jsonOut(405, { ok: false, message: 'الطلب ده مش مسموح.' });
+
+  const body = await readJsonBody(request);
+  if (body.error) return jsonOut(400, { ok: false, message: 'الطلب مش مفهوم.' });
+
+  // دمج أول دخول: قايمة الجهاز + قايمة الحساب — اتحاد، مفيش حاجة بتضيع.
+  if (url.pathname === '/api/favorites/sync') {
+    const slugs = Array.isArray(body.data.slugs) ? body.data.slugs : [];
+    const clean = [...new Set(slugs.map((slug) => String(slug || '').trim().toLowerCase()))]
+      .filter((slug) => SLUG_RE.test(slug))
+      .slice(0, FAVORITES_MAX);
+    const now = new Date().toISOString();
+    for (const slug of clean) {
+      await env.DB.prepare(
+        'INSERT OR IGNORE INTO favorites (owner, novel_slug, created_at) VALUES (?1, ?2, ?3)',
+      ).bind(owner, slug, now).run();
+    }
+    return jsonOut(200, { ok: true, slugs: await favoritesList(env, owner) });
+  }
+
+  const slug = String(body.data.slug || '').trim().toLowerCase();
+  if (!SLUG_RE.test(slug)) return jsonOut(400, { ok: false, message: 'الرواية مش معروفة.' });
+
+  if (body.data.on === false) {
+    await env.DB.prepare('DELETE FROM favorites WHERE owner = ?1 AND novel_slug = ?2').bind(owner, slug).run();
+  } else {
+    const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM favorites WHERE owner = ?1').bind(owner).first();
+    if (Number(count && count.n) >= FAVORITES_MAX) {
+      return jsonOut(400, { ok: false, message: 'وصلت الحد الأقصى للمفضلة.' });
+    }
+    await env.DB.prepare(
+      'INSERT OR IGNORE INTO favorites (owner, novel_slug, created_at) VALUES (?1, ?2, ?3)',
+    ).bind(owner, slug, new Date().toISOString()).run();
+  }
+
+  return jsonOut(200, { ok: true, slugs: await favoritesList(env, owner) });
+}
+
 /* ---------- التعليقات: بروكسي لـ/api/* ---------- */
 // الصفحات بتكلّم /api/comments على نفس أصل الموقع (الـCSP فيه connect-src 'self')،
 // والـWorker بتاع التعليقات مش بيتنادى من المتصفح مباشرة: البروكسي ده هو اللي بيكلمه
@@ -283,7 +659,7 @@ function apiJson(status, message) {
   });
 }
 
-async function proxyComments(request, env) {
+async function proxyComments(request, env, user) {
   const base = String(env.COMMENTS_API || '').replace(/\/+$/, '');
   if (!base || !env.COMMENTS_KEY) {
     return apiJson(503, 'التعليقات مش متظبطة على السيرفر لسه.');
@@ -305,6 +681,16 @@ async function proxyComments(request, env) {
     'x-client-ip': request.headers.get('cf-connecting-ip') || '',
     accept: 'application/json',
   });
+  // هوية المستخدم بتتبعت موقّعة بمفتاح التعليقات — الـWorker بيتحقق منها قبل ما يثق فيها،
+  // والمتصفح عمره ما بيقدر يزوّرها (البروكسي هو اللي بيحطها).
+  if (user) {
+    const stamp = String(Date.now());
+    headers.set('x-user-id', user.uid);
+    headers.set('x-user-name', encodeURIComponent(user.name || ''));
+    headers.set('x-user-role', user.role === 'admin' ? 'admin' : 'reader');
+    headers.set('x-user-ts', stamp);
+    headers.set('x-user-sig', await sign(String(env.COMMENTS_KEY), `${user.uid}|${user.name || ''}|${user.role}|${stamp}`));
+  }
   if (body) headers.set('content-type', 'application/json');
 
   let upstream;
@@ -319,6 +705,100 @@ async function proxyComments(request, env) {
   out.set('x-content-type-options', 'nosniff');
   out.delete('set-cookie');
   return new Response(upstream.body, { status: upstream.status, headers: out });
+}
+
+/* ---------- سياسة الخصوصية (عامة) ---------- */
+// جوجل بتطلب رابط سياسة خصوصية شغّال عشان تنشر تطبيق OAuth، فالصفحة دي برّه القفل.
+// النص النهائي بيتكتب بعد موافقة صاحب الموقع — اللي هنا نسخة مؤقتة بتوصّف اللي الكود بيعمله فعلًا.
+
+function privacyPage() {
+  const html = `<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>سياسة الخصوصية — Abdo Novel</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="page-privacy">
+<main class="wrap privacy">
+  <h1>سياسة الخصوصية</h1>
+  <p class="privacy__updated">آخر تحديث: نسخة مؤقتة — النص النهائي لسه محتاج موافقة صاحب الموقع.</p>
+
+  <h2>إيه اللي بناخده</h2>
+  <p>لو دخلت بحساب جوجل، بناخد من جوجل: معرّف الحساب الثابت، البريد الإلكتروني، الاسم، وصورة الحساب (لو موجودة). مفيش أي حاجة تانية، ومفيش وصول لأي بريد أو ملفات أو جهات اتصال.</p>
+  <p>لو دخلت بكلمة السر بس، مفيش أي بيانات شخصية بتتخزن.</p>
+
+  <h2>إيه اللي بيتخزن</h2>
+  <ul>
+    <li>صف حساب: معرّف جوجل، البريد، الاسم، الصورة، الدور (قارئ/مسؤول)، وتواريخ أول دخول وآخر دخول.</li>
+    <li>مفضلتك: أسماء الروايات اللي حفظتها.</li>
+    <li>تعليقاتك: الاسم اللي كتبته والنص والتوقيت.</li>
+    <li>بصمة جهاز مجزّأة (SHA-256 مع ملح سري) لحدّ المعدّل ومنع التكرار — مش عنوان IP.</li>
+  </ul>
+
+  <h2>إيه اللي مش بنعمله</h2>
+  <p>مفيش تحليلات، ولا تتبع، ولا إعلانات، ولا بيع أو مشاركة بيانات مع أي طرف تاني. مفيش أي سكربت من نطاق خارجي على صفحات الموقع.</p>
+
+  <h2>الاحتفاظ والحذف</h2>
+  <p>البيانات بتفضل لحد ما تطلب حذفها. لطلب حذف حسابك وبياناتك: اطلبها من صاحب الموقع.</p>
+
+  <p class="privacy__back"><a href="/">رجوع للمكتبة</a></p>
+</main>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: withSecurity({
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'content-security-policy': "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    }),
+  });
+}
+
+/* ---------- صفحة الإشراف (للمسؤول بس) ---------- */
+// صفحة خفيفة: الهيكل هنا، والبيانات والزرار في /assets/js/admin.js اللي بيكلّم /api/admin/*
+// (البروكسي بيمرّر الطلب لـWorker التعليقات بهوية المسؤول الموقّعة).
+
+function adminPage(user) {
+  const html = `<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>الإشراف — Abdo Novel</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="page-admin">
+<main class="wrap admin">
+  <header class="admin__head">
+    <h1>الإشراف على التعليقات</h1>
+    <p class="admin__who">${user.name ? `داخل باسم ${user.name}` : ''} · <a href="/logout">خروج</a></p>
+  </header>
+  <nav class="admin__tabs" aria-label="فلتر">
+    <button type="button" class="admin__tab is-on" data-filter="reported">مبلَّغ عنها</button>
+    <button type="button" class="admin__tab" data-filter="hidden">مخفية</button>
+    <button type="button" class="admin__tab" data-filter="all">كلها</button>
+  </nav>
+  <p class="admin__state" id="admin-state" role="status">بيحمّل…</p>
+  <ul class="admin__list" id="admin-list"></ul>
+</main>
+<script src="/assets/js/admin.js" defer></script>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: withSecurity({
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
+    }),
+  });
 }
 
 /* ---------- المسار الرئيسي ---------- */
@@ -373,13 +853,12 @@ export default {
 
         if (correct) {
           loginFails.delete(attemptKeyValue);
-          const exp = Date.now() + SESSION_SECONDS * 1000;
-          const token = `${exp}.${await sign(password, String(exp))}`;
+          const session = await sessionToken(PASSWORD_UID, password);
           return new Response(null, {
             status: 302,
             headers: withSecurity({
               Location: next,
-              'Set-Cookie': cookieHeader(token, SESSION_SECONDS),
+              'Set-Cookie': cookieHeader(session.token, SESSION_SECONDS),
               'cache-control': 'no-store',
             }),
           });
@@ -391,10 +870,74 @@ export default {
       if (await readSession(request, password)) {
         return new Response(null, { status: 302, headers: withSecurity({ Location: safeNext(url.searchParams.get('next')), 'cache-control': 'no-store' }) });
       }
-      return loginPage(env, { next: safeNext(url.searchParams.get('next')) });
+      const code = String(url.searchParams.get('error') || '');
+      return loginPage(env, {
+        next: safeNext(url.searchParams.get('next')),
+        error: LOGIN_ERRORS[code] || '',
+      });
     }
 
-    if (!(await readSession(request, password))) {
+    const session = await readSession(request, password);
+
+    if (path === '/auth/google/start') return await startGoogle(env, url);
+    if (path === '/auth/google/callback') return await googleCallback(request, env, url);
+
+    const user = await currentUser(env, session);
+
+    // مين أنا؟ بترد للزوّار كمان (signedIn: false) — الصفحات بتستخدمها عشان ترسم زر الدخول/الاسم.
+    // سياسة الخصوصية: عامة دايمًا (جوجل بتطلب رابط شغّال من غير بوابة)، ومفيش عليها كاش.
+    if (path === '/privacy' || path === '/privacy/') {
+      return privacyPage();
+    }
+
+    if (path === '/api/me') {
+      return jsonOut(200, user
+        ? { ok: true, signedIn: true, name: user.name, role: user.role }
+        : { ok: true, signedIn: false, name: '', role: '' });
+    }
+
+    if (path === '/api/favorites' || path === '/api/favorites/sync') {
+      if (!user) return jsonOut(401, { ok: false, message: 'سجّل دخول الأول عشان تحفظ في المفضلة.' });
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
+      }
+      return await favoritesRoute(request, env, user, url);
+    }
+
+    // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
+    if (/^\/api\/(comments|health)/.test(path)) {
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return apiJson(403, 'الطلب ده مش جاي من صفحات الموقع.');
+      }
+      if (request.method !== 'GET' && !user) {
+        return apiJson(401, 'سجّل دخول الأول عشان تعلّق أو تبلّغ.');
+      }
+      return await proxyComments(request, env, user);
+    }
+
+    if (path === '/api/admin' || path.indexOf('/api/admin/') === 0) {
+      if (!user || user.role !== 'admin') {
+        return jsonOut(403, { ok: false, message: 'الصفحة دي للمسؤول بس.' });
+      }
+      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
+        return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
+      }
+      return await proxyComments(request, env, user);
+    }
+
+    if (path === '/admin' || path === '/admin/') {
+      if (!user || user.role !== 'admin') {
+        return new Response(null, {
+          status: 302,
+          headers: withSecurity({ Location: `/login?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),
+        });
+      }
+      return adminPage(user);
+    }
+
+    // القراءة مفتوحة للزوّار (PUBLIC_READING=off بيرجّع القفل القديم على كل حاجة).
+    const publicReading = String(env.PUBLIC_READING || 'on') !== 'off';
+    if (!publicReading && !user) {
       // مسارات الـAPI بترد JSON مش تحويل لصفحة الدخول
       if (path === '/api' || path.indexOf('/api/') === 0) {
         return apiJson(401, 'لازم تدخل الموقع الأول.');
@@ -404,14 +947,6 @@ export default {
         status: 302,
         headers: withSecurity({ Location: `/login?next=${encodeURIComponent(target)}`, 'cache-control': 'no-store' }),
       });
-    }
-
-    // التعليقات بتمشي على بروكسي للـWorker — مفيش أي طلب من الصفحة لسيرفر تاني
-    if (/^\/api\/(comments|health)/.test(path)) {
-      if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
-        return apiJson(403, 'الطلب ده مش جاي من صفحات الموقع.');
-      }
-      return await proxyComments(request, env);
     }
 
     const response = await env.ASSETS.fetch(request);

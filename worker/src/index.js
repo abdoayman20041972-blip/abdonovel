@@ -64,6 +64,53 @@ async function sha256(text) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+function toBase64Url(bytes) {
+  let text = '';
+  const view = new Uint8Array(bytes);
+  for (let i = 0; i < view.length; i += 0x8000) text += String.fromCharCode.apply(null, view.subarray(i, i + 0x8000));
+  return btoa(text).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function hmac(secret, data) {
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  );
+  return toBase64Url(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
+}
+
+// هوية المستخدم بتيجي من بروكسي الموقع موقّعة بمفتاح الموقع المشترك.
+// المتصفح مبيشوفش المفتاح، فالبروكسي هو الوحيد اللي يقدر يوقّع. التوقيع صالح 5 دقايق بس.
+const USER_SIG_TTL_MS = 5 * 60 * 1000;
+
+async function verifyUser(request, env) {
+  const id = request.headers.get('X-User-Id') || '';
+  const rawName = request.headers.get('X-User-Name') || '';
+  const role = request.headers.get('X-User-Role') || '';
+  const stamp = request.headers.get('X-User-Ts') || '';
+  const signature = request.headers.get('X-User-Sig') || '';
+  if (!id || !stamp || !signature) return null;
+
+  const age = Math.abs(Date.now() - Number(stamp));
+  if (!Number.isFinite(age) || age > USER_SIG_TTL_MS) return null;
+
+  let name = '';
+  try {
+    name = decodeURIComponent(rawName);
+  } catch (error) {
+    return null;
+  }
+
+  const expected = await hmac(String(env.SITE_KEY), `${id}|${name}|${role}|${stamp}`);
+  if (!timingSafeEqual(signature, expected)) return null;
+
+  const numeric = Number(id);
+  return {
+    id: Number.isInteger(numeric) && numeric > 0 ? numeric : null,
+    name: name.slice(0, 60),
+    role: role === 'admin' ? 'admin' : 'reader',
+  };
+}
+
 // بصمة الجهاز: IP + ملح سري. الـIP الخام عمره ما بيتخزن ولا بيترجع.
 // الملح إجباري ومفيش قيمة افتراضية: لو وقع على مفتاح معروف (أو نص ثابت في الكود) أي حد يقدر
 // يعمل قاموس IP → بصمة ويوصل لنفس البصمات، وده بيكسر الغرض من التخزين المجزّأ.
@@ -195,6 +242,7 @@ async function chapterCounts(env, url) {
 }
 
 async function createComment(request, env) {
+  const author = await verifyUser(request, env);
   const body = await readJsonBody(request);
   if (body.error === 'too_large') return fail(413, 'too_large', 'النص أطول من المسموح.');
   if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
@@ -203,7 +251,7 @@ async function createComment(request, env) {
   const chapter = normalizeChapter(body.data.chapter);
   if (!novel || !chapter) return fail(400, 'bad_query', 'محتاجين اسم الرواية ورقم الفصل.');
 
-  const name = cleanText(body.data.name, LIMITS.nameMax + 1);
+  const name = cleanText(body.data.name || (author ? author.name : ''), LIMITS.nameMax + 1);
   const text = cleanText(body.data.body, LIMITS.bodyMax + 1);
   if (name.length < LIMITS.nameMin) return fail(400, 'name_short', 'الاسم قصير أوي (حرفين على الأقل).');
   if (name.length > LIMITS.nameMax) return fail(400, 'name_long', `الاسم أطول من ${LIMITS.nameMax} حرف.`);
@@ -251,10 +299,10 @@ async function createComment(request, env) {
 
   const created = nowIso();
   const inserted = await env.DB.prepare(
-    `INSERT INTO comments (novel_slug, chapter_slug, parent_id, author_name, body, created_at, status, ip_hash)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'published', ?7)
+    `INSERT INTO comments (novel_slug, chapter_slug, parent_id, author_name, body, created_at, status, ip_hash, user_id)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'published', ?7, ?8)
      RETURNING id, created_at`,
-  ).bind(novel, chapter, parentId, name, text, created, ipHash).first();
+  ).bind(novel, chapter, parentId, name, text, created, ipHash, author?.id ?? null).first();
 
   return json({
     ok: true,
@@ -322,6 +370,61 @@ async function reportComment(request, env) {
   return json({ ok: true, reported: true, hidden });
 }
 
+/* ---------- الإشراف ---------- */
+// للمسؤول بس: شوف المبلَّغ عنه والمخفي، واخفي/رجّع/امسح. الحماية من هوية البروكسي الموقّعة.
+
+async function adminList(request, env, url) {
+  const author = await verifyUser(request, env);
+  if (!author || author.role !== 'admin') return fail(403, 'forbidden', 'الصفحة دي للمسؤول بس.');
+
+  const filter = String(url.searchParams.get('filter') || 'reported');
+  const where = filter === 'hidden'
+    ? "status = 'hidden'"
+    : filter === 'all'
+      ? '1 = 1'
+      : "status = 'published' AND reports > 0";
+
+  const rows = await env.DB.prepare(
+    `SELECT id, novel_slug, chapter_slug, parent_id, author_name, body, created_at, status, reports, user_id
+       FROM comments
+      WHERE ${where}
+      ORDER BY reports DESC, id DESC
+      LIMIT 100`,
+  ).all();
+
+  return json({ ok: true, filter, comments: rows.results || [] });
+}
+
+async function adminAction(request, env) {
+  const author = await verifyUser(request, env);
+  if (!author || author.role !== 'admin') return fail(403, 'forbidden', 'الصفحة دي للمسؤول بس.');
+
+  const body = await readJsonBody(request);
+  if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
+
+  const id = Number(body.data.id);
+  const action = String(body.data.action || '');
+  if (!Number.isInteger(id) || id <= 0) return fail(400, 'bad_id', 'التعليق مش موجود.');
+
+  const exists = await env.DB.prepare('SELECT id FROM comments WHERE id = ?1').bind(id).first();
+  if (!exists) return fail(404, 'not_found', 'التعليق مش موجود.');
+
+  if (action === 'hide') {
+    await env.DB.prepare("UPDATE comments SET status = 'hidden' WHERE id = ?1").bind(id).run();
+  } else if (action === 'publish') {
+    await env.DB.prepare("UPDATE comments SET status = 'published', reports = 0 WHERE id = ?1").bind(id).run();
+    await env.DB.prepare('DELETE FROM comment_reports WHERE comment_id = ?1').bind(id).run();
+  } else if (action === 'delete') {
+    await env.DB.prepare('DELETE FROM comment_reports WHERE comment_id = ?1').bind(id).run();
+    await env.DB.prepare('DELETE FROM comments WHERE parent_id = ?1').bind(id).run();
+    await env.DB.prepare('DELETE FROM comments WHERE id = ?1').bind(id).run();
+  } else {
+    return fail(400, 'bad_action', 'الإجراء مش معروف.');
+  }
+
+  return json({ ok: true, id, action });
+}
+
 /* ---------- الدخول ---------- */
 
 export default {
@@ -345,6 +448,8 @@ export default {
       if (path === '/api/comments' && request.method === 'POST') return await createComment(request, env);
       if (path === '/api/comments/counts' && request.method === 'GET') return await chapterCounts(env, url);
       if (path === '/api/comments/report' && request.method === 'POST') return await reportComment(request, env);
+      if (path === '/api/admin/comments' && request.method === 'GET') return await adminList(request, env, url);
+      if (path === '/api/admin/comments' && request.method === 'POST') return await adminAction(request, env);
       if (path === '/api/health' && request.method === 'GET') return json({ ok: true });
       return fail(404, 'not_found', 'المسار مش موجود.');
     } catch (error) {

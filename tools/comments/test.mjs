@@ -37,7 +37,8 @@ raw.exec(fs.readFileSync(path.join(root, 'worker', 'schema.sql'), 'utf8'));
 const db = { raw, prepare: (sql) => new Statement(raw, sql) };
 
 const KEY = 'test-site-key';
-const env = { DB: db, SITE_KEY: KEY, IP_SALT: 'test-salt' };
+// الملح لازم 16 حرف وفيه تنوّع (شرط فرعه الأمان) — 'test-salt' القديم بقى مرفوض والـWorker بيرد 500
+const env = { DB: db, SITE_KEY: KEY, IP_SALT: 'test-salt-0123456789abcdef' };
 
 /* ---------- أدوات ---------- */
 
