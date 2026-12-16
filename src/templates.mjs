@@ -70,7 +70,7 @@ function searchOverlay(siteName) {
   </div>
   <div class="drawer__user">
     <span class="drawer__usericon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5"/></svg></span>
-    <span class="drawer__username" data-drawer-name>—</span>
+    <span class="drawer__username" data-drawer-name>…</span>
   </div>
   <nav class="drawer__nav" aria-label="أقسام الموقع">
     <a class="drawer__link" href="/">${ICONS.home}<span>الروايات</span></a>
@@ -524,7 +524,7 @@ ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
 
   return shell({
-    title: `${site} — ${tagline}`,
+    title: `${site} · ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
     siteName: site, url: '/', image: '/assets/og/default.png',
@@ -565,7 +565,7 @@ export function updatesPage({ site, novels, today, stamp }) {
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
             <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
-            <span class="update-row__chapter">${esc(chapterLabelOf(chapter))} — ${esc(chapterTitle(chapter))}</span>
+            <span class="update-row__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
           </span>
         </a>
       </li>`).join('\n      ')}
@@ -583,7 +583,7 @@ ${siteFoot({ site })}
 ${bottomNav({ active: 'updates' })}`;
 
   return shell({
-    title: `آخر التحديثات — ${site}`,
+    title: `آخر التحديثات · ${site}`,
     description: 'آخر الفصول المنشورة على الموقع.',
     bodyClass: 'page-updates', main, scripts: ['site.js'], stamp, novels,
     siteName: site, url: '/updates/',
@@ -639,7 +639,7 @@ export function novelPage({ site, novels, novel, stamp }) {
         ${favoriteButton({ novel })}
       </div>
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
-      ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} — <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
+      ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} · <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${metaLine({ novel, withCount: false })}
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
     </div>
@@ -663,7 +663,7 @@ ${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
 
   return shell({
-    title: `${novel.title} — ${novel.tagline} · ${site}`,
+    title: `${novel.title} · ${novel.tagline} · ${site}`,
     description: novel.excerpt,
     bodyClass: 'page-novel', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
     siteName: site, url: novel.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'book',
@@ -684,7 +684,7 @@ ${siteFoot({ site })}
 ${bottomNav({ active: '' })}`;
 
   return shell({
-    title: `غير موجودة — ${site}`,
+    title: `غير موجودة · ${site}`,
     description: 'الصفحة دي مش موجودة.',
     bodyClass: 'page-404', main, stamp, novels,
     siteName: site,
@@ -704,7 +704,7 @@ export function settingsPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>حسابي</h1>
   </header>
-  <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">—</span></p>
+  <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">…</span></p>
   <section class="set">
     <h2>اسم المستخدم</h2>
     <div class="set__namerow">
