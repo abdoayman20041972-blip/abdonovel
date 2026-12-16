@@ -4662,3 +4662,46 @@ html, body { overflow-x: hidden; }
 .rhead__menubtn { width: 44px; height: 44px; }
 .rhead__menubtn svg { width: 24px; height: 24px; }
 .rhead__btn--arw { flex: 0 0 52px; width: 52px; }
+
+/* ===== تظبيطات اللوحة (22:26) ===== */
+/* 1) مربعات الخلفية: المربع كله لون واحد، مفيش دايرة جوه مربع */
+.pmode { position: relative; overflow: hidden; isolation: isolate; }
+.pmode .psw {
+  position: absolute; inset: 0; width: auto; height: auto;
+  border-radius: inherit; box-shadow: none; z-index: 0;
+}
+.pmode > span:last-child { position: relative; z-index: 1; font-weight: 600; }
+.pmode[data-theme="white"] > span:last-child,
+.pmode[data-theme="wood"] > span:last-child,
+.pmode[data-theme="warm"] > span:last-child { color: #241d17; }
+.pmode[data-theme="dark"] > span:last-child,
+.pmode[data-theme="system"] > span:last-child { color: #f2ece4; }
+.pmode[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+
+/* 2) صف أيقونات اللوحة: من غير صناديق حدود، مقاس موحّد */
+.panel__icons .picon {
+  border: 0; border-radius: 0; background: transparent;
+  min-height: 48px; height: 48px;
+}
+.panel__icons .picon svg { width: 24px; height: 24px; }
+
+/* 3) مساحة تمرير نظيفة تحت صف الأيقونات */
+.panel__body { padding-block-start: 12px; scroll-padding-block-start: 12px; }
+.panel__icons { background: var(--p-bg); border-bottom: 0; }
+
+/* 4) الترويسة: صف أفقي — الثعلب يمين، الاسم في النص، والهامبرجر شمال */
+.rhead__brand { flex-direction: row; gap: .6rem; }
+.rhead__brandrow { justify-content: flex-start; }
+
+/* 6) اللوحة تاخد لون صفحة القراءة الحالية (أبيض في الوضع الأبيض) */
+@media (max-width: 719px) {
+  .panel, .panel__body, .panel__head, .panel .pfoot, .panel__icons { background: var(--p-bg); }
+}
+[data-theme="dark"] .panel, [data-theme="dark"] .panel__body,
+[data-theme="dark"] .panel__head, [data-theme="dark"] .panel .pfoot,
+[data-theme="dark"] .panel__icons { background: #0d0d0f; }
+
+/* 6) اللوحة بتتبع وضع القراءة: أبيض/خشبي/دافئ تبقى فاتحة زي الصفحة */
+[data-theme="white"] .panel { --p-bg: #ffffff; --p-card: #f5f5f6; --p-line: #e3e3e7; --p-ink: #1b1b1f; --p-ink-2: #62626b; --p-accent: #a8623c; --p-on: #ffffff; }
+[data-theme="wood"] .panel { --p-bg: #f7f1e6; --p-card: #fffaf0; --p-line: #e4d9c6; --p-ink: #241d17; --p-ink-2: #6b5f52; --p-accent: #a8623c; --p-on: #f7f1e6; }
+[data-theme="warm"] .panel { --p-bg: #f4e3c3; --p-card: #fbeed4; --p-line: #e3cfab; --p-ink: #241d17; --p-ink-2: #6b5a44; --p-accent: #a8623c; --p-on: #f4e3c3; }
