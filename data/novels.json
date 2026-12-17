@@ -13130,6 +13130,16 @@
           "file": "regressor-tale/ch-681.json"
         },
         {
+          "number": 682,
+          "title": "رقصة إله السيف (2)",
+          "file": "regressor-tale/ch-682.json"
+        },
+        {
+          "number": 683,
+          "title": "رقصة إله السيف (3)",
+          "file": "regressor-tale/ch-683.json"
+        },
+        {
           "number": 684,
           "title": "رقصة إله السيف (4)",
           "file": "regressor-tale/ch-684.json"
@@ -13650,6 +13660,11 @@
           "file": "regressor-tale/ch-796.json"
         },
         {
+          "number": 797,
+          "title": "الفوضى الأولى (3)",
+          "file": "regressor-tale/ch-797.json"
+        },
+        {
           "number": 820,
           "title": "مصير جديد وزلزلة (1)",
           "file": "regressor-tale/ch-820.json"
@@ -13698,6 +13713,86 @@
           "number": 830,
           "title": "قصة جانبية - النطاق الذهبي الأرجواني (3)",
           "file": "regressor-tale/ch-830.json"
+        },
+        {
+          "number": 831,
+          "title": "قصة جانبية - تلميذ بان تا",
+          "file": "regressor-tale/ch-831.json"
+        },
+        {
+          "number": 840,
+          "title": "قصة جانبية - الأثر الأسطوري (5)",
+          "file": "regressor-tale/ch-840.json"
+        },
+        {
+          "number": 841,
+          "title": "قصة جانبية - الأثر الأسطوري (6)",
+          "file": "regressor-tale/ch-841.json"
+        },
+        {
+          "number": 842,
+          "title": "قصة جانبية - الأثر الأسطوري (7)",
+          "file": "regressor-tale/ch-842.json"
+        },
+        {
+          "number": 843,
+          "title": "قصة جانبية - الانسجام الكامل (1)",
+          "file": "regressor-tale/ch-843.json"
+        },
+        {
+          "number": 844,
+          "title": "قصة جانبية - الانسجام الكامل (2)",
+          "file": "regressor-tale/ch-844.json"
+        },
+        {
+          "number": 845,
+          "title": "قصة جانبية - الانسجام الكامل (3)",
+          "file": "regressor-tale/ch-845.json"
+        },
+        {
+          "number": 846,
+          "title": "قصة جانبية - درب التدريب الخالد (1)",
+          "file": "regressor-tale/ch-846.json"
+        },
+        {
+          "number": 847,
+          "title": "قصة جانبية - درب التدريب الخالد (2)",
+          "file": "regressor-tale/ch-847.json"
+        },
+        {
+          "number": 848,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (1)",
+          "file": "regressor-tale/ch-848.json"
+        },
+        {
+          "number": 849,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (2)",
+          "file": "regressor-tale/ch-849.json"
+        },
+        {
+          "number": 850,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (3)",
+          "file": "regressor-tale/ch-850.json"
+        },
+        {
+          "number": 851,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (4)",
+          "file": "regressor-tale/ch-851.json"
+        },
+        {
+          "number": 852,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (1)",
+          "file": "regressor-tale/ch-852.json"
+        },
+        {
+          "number": 853,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (2)",
+          "file": "regressor-tale/ch-853.json"
+        },
+        {
+          "number": 854,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (3)",
+          "file": "regressor-tale/ch-854.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
