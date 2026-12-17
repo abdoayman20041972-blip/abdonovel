@@ -195,7 +195,7 @@
 | Immortal Arts (仙術) | الفنون الخالدة (仙術) | |
 | Heterodox Axis Foundation | أساس المحور غير الأرثوذكسي | مقابل أساس المحور الأرثوذكسي |
 | recognising sin Taenghwa (識罪幀畫圖) | لوحة تاينغهوا لتقدير الذنب (識罪幀畫圖) | |
-| Quasi-Immortal / Great Net Divine Immortal | شبه خالد / خالد إلهي عظيم الشبكة | |
+| Quasi-Immortal / Great Net Divine Immortal | شبه خالد / خالد إلهي من الشبكة العظمى | |
 | Yang Su-jin | يانغ سو-جين | |
 | Hong Su-ryeong | هونغ سو-ريونغ | |
 | Seo Ran | سيو ران | |
@@ -232,7 +232,7 @@
 | Thunder Bird Golden Shaking Sect | طائفة الطائر الذهبي المرتجف البرقي | |
 | Golden Shaking Bird | الطائر الذهبي المرتجف | |
 | Immortal Talent (仙才) | الموهبة الخالدية (仙才) | |
-| Great Net Immortal | خالد عظيم الشبكة | زي «خالد إلهي عظيم الشبكة» في الجزء ب. |
+| Great Net Immortal | خالد من الشبكة العظمى | زي «خالد إلهي من الشبكة العظمى» في الجزء ب. |
 | Great Immortal (大仙) | خالد عظيم (大仙) | |
 | Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
 | Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |
