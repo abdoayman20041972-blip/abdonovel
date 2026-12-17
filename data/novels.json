@@ -11551,6 +11551,12 @@
           "title": "المكان الذي لا تُوجد فيه الأفعى (4)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-462.json"
+        },
+        {
+          "number": 463,
+          "title": "المكان الذي لا تُوجد فيه الأفعى (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-463.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
