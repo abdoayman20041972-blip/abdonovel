@@ -5577,3 +5577,13 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 }
 .genres .chip,
 #status-filters .chip { flex: 0 0 auto; }
+
+/* كارت التنزيل: خانات وأزرار وكلام أصغر، ومسافات أوسع */
+.page-novel .dl__num { width: 54px; min-height: 34px; font-size: 0.85rem; padding: 0 0.4rem; }
+.page-novel .dl__row .btn { min-height: 34px; padding: 0 0.75rem; font-size: 0.82rem; }
+.page-novel .dl__lab { font-size: 0.78rem; }
+.page-novel .dl__row { gap: 0.75rem; }
+.page-novel .dl__panel { gap: 0.85rem; }
+.page-novel .dl { gap: 0.75rem; }
+.page-novel .dl__row--all { gap: 1.1rem; }
+.page-novel .dl__toggle { font-size: 0.85rem; min-height: 34px; }
