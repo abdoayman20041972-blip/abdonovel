@@ -53,7 +53,7 @@
 | Sword Spear Heavenly Lord | السيد السماوي رمح السيف | يانغ جي-هوانغ. |
 | Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | |
 | Rain Dew Heavenly Lord | السيد السماوي لندى المطر | |
-| Purple Gold Heavenly Lord | الشيخ الموقر السماوي للذهب الأرجواني | المبعوث المرشد الساقط. |
+| Purple Gold Heavenly Lord | السيد السماوي للذهب الأرجواني | المبعوث المرشد الساقط؛ Heavenly Lord = «السيد السماوي» مش «الموقر». |
 | Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأعظم للخلاء (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
 | Swallowing Heaven Supreme Deity, Hyeon Ryul | الإله الأعظم لبلع السماء، هيون ريول | 先天 Supreme Deity؛ ثقب أسود فائق. |
 | Naming Supreme Deity, Hyeon Rang | الإله الأعظم للتسمية، هيون رانغ | |
@@ -245,7 +245,7 @@
 | Wind Path True Lord Du Shi (風途眞君 都市) | السيد الحقيقي لدرب الريح دو شي (風途眞君 都市) | المقعد العاشر. |
 | Yama True Lord Yan Luo | السيد الحقيقي ياما يان لو | القاضي الرئيسي؛ لم ينزل في 638. |
 | Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
-| Martial Melody Heavenly Lord | سيد السماء لحن القتال | المقعد السادس. |
+| Martial Melody Heavenly Lord | السيد السماوي للحن القتالي | المقعد السادس. |
 | White-Winged Heavenly Pegasus | البيغاسوس السماوي الأبيض الجناحين | الوحش الخالد، مشرف زهور حقل سماء الشرق. |
 | Flower Overseer | مشرف الزهور | |
 | Narayana Nature / Mahesvara Nature | طبيعة نارايانا / طبيعة ماهيشوارا | |
@@ -265,7 +265,7 @@
 | Audience Chamber | قاعة الجمهور | |
 | Radiance Hall | قاعة الإشراق | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
-| Great Forest / Rain Dew / Sword Spear Heavenly Lord | سيد السماء الغابة العظيمة / ندى المطر / السيف والرمح | |
+| Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
 | Palace of Radiance | قصر الإشراق | |
 | Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
 | Cedar Wood Grove | غابة خشب الأرز | |
@@ -311,8 +311,8 @@
 | mianguan | التاج الإمبراطوري | قلنسوة الإمبراطور. |
 | Northern Dipper Sealing Immortal Flags | رايات مغرفة الشمال الخالدة الخاتمة | شروطها: عودة البرد الشاسع؛ هزيمة موقر سماوي وتخصصه. |
 | Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
-| Sword Spear Heavenly Lord | سيد السماء السيف والرمح | المقعد الخامس لخوالد الإشراق الثمانية. |
-| Rain Dew / Great Forest Heavenly Lord | سيد السماء ندى المطر / الغابة العظيمة | |
+| Sword Spear Heavenly Lord | السيد السماوي رمح السيف | المقعد الخامس لخوالد الإشعاع الثمانية. |
+| Rain Dew / Great Forest Heavenly Lord | السيد السماوي لندى المطر / للغابة الكبرى | |
 | Filling the Heavens Sword Rain | مطر سيف ملء السماوات | |
 | Sword-Guided Star Rain | مطر النجوم المقتاد بالسيف | |
 | Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
@@ -364,8 +364,8 @@
 | Vestige Liberation Immortal | الخالد المتحرر من الرفات | |
 | Madam Ghost Mother | السيدة أم الأشباح | |
 | Vast Cold Great War | حرب البرد الشاسع الكبرى | |
-| Rain Dew Heavenly Lord | سيد السماء ندى المطر | منفذ خوالد الإشراق الثمانية، الناجي الوحيد من الحرب. |
-| Great Forest Heavenly Lord | سيد السماء الغابة العظيمة | المقعد الأول وممثل خوالد الإشراق الثمانية. |
+| Rain Dew Heavenly Lord | السيد السماوي لندى المطر | منفذ خوالد الإشعاع الثمانية، الناجي الوحيد من الحرب. |
+| Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | المقعد الأول وممثل خوالد الإشعاع الثمانية. |
 | Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
 | Heaven and Earth Dual Cultivation | الزراعة المزدوجة للسماء والأرض | winged garment + ring. |
 | winged garment / ring | الثوب المجنح / الحلقة | دليل النزول الإلهي واستدعاء الروح = نوع من التاج الخالد. |
@@ -436,8 +436,8 @@
 | Ten Great Hells | الجحيمات العشرة الكبرى | كل جحيم نطاق سماوي بذاته. |
 | Flesh / Blood / Bone / Breath / Soul Restoring Flower | زهرة إعادة اللحم / الدم / العظم / النفس / الروح | إحياء الطائر الذهبي المرتجف. |
 | Southern Heavenly Venerable True Ultimate | الموقر السماوي الجنوبي الحق الأقصى | الموقر السماوي الجنوبي (صيغة مؤقتة). |
-| Serving Command (奉命), Bong Myeong's Immortal Title | بونغ ميونغ (القيادة) | اللقب الخالد؛ الاسم الحقيقي غونغ ميو تشيون-سايك. |
-| Gongmyo Cheon-saek (孔卯 千色) | غونغ ميو تشيون-سايك (孔卯 千色) | أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق. |
+| Serving Command (奉命), Bong Myeong's Immortal Title | بونغ ميونغ (القيادة) | اللقب الخالد؛ الاسم الحقيقي غونغ-ميو تشيون-سايك. |
+| Gongmyo Cheon-saek (孔卯 千色) | غونغ-ميو تشيون-سايك (孔卯 千色) | أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق. |
 | Ra Cheon | را تشيون | اللقب الخالد الذي طرحه غواك آم. |
 | Yang Hwe (陽輝) | يانغ هوي (陽輝) | الاسم الذي حاول أول التسمية منحه للموقر الإمبراطوري، فردّه. |
 | Guide (引導) | المرشد | من يقود المنهي إلى قدره؛ مقدَّر لهم الموت دائمًا. |
@@ -593,7 +593,7 @@
 | Makli Clan | عشيرة ماكلي | والخطان: خط ماكلي سيوكيونغ (البيت الرئيسي) وخط ماكلي ليانشان (الفرع). |
 | Yanguo / Penglai Star | يانغو / نجم بينغلاي | وعالم الرأس هو الاسم القديم لنجم بينغلاي. |
 | Extreme Ghost Path Body | جسد درب الأشباح الأقصى | |
-| Ascension Gate / Ascension Path | بوابة الصعود / درب الصعود | |
+| Ascension Gate / Ascension Path | بوابة الصعود / طريق الصعود | «درب الصعود» ممنوعة (قرار 17 ديسمبر). |
 | Naming Dao Conferring Gods Canon | قانون درب التسمية لمنح الألوهية | طريقة عائلة التسمية. |
 | Pacifying Myriad Demons Under the Heavens Survey | سِجل ترويض الشياطين تحت السماوات | الطريقة الكونفوشية. |
 | Canvas of Myriad Forms and Star Genesis | لوحة الأشكال التي لا تُحصى وخلق النجوم | طريقة الشامان. |
@@ -637,4 +637,3 @@
 | Lee Seo-ah / Park Sung-hyun / Ahn Geum / Ahn Gyeong / Jegal Mikhail / Kim Shin-ju | لي سو-آه / بارك سونغ-هيون / آن غوم / آن غيونغ / جيغال ميخائيل / كيم شين-جو |
 | Jin Young-hoon / Jin Myeong-hoon | جين يونغ-هون / جين ميونغ-هون |
 | Gongmyo Min-hee | غونغمويو مين-هي |
-
