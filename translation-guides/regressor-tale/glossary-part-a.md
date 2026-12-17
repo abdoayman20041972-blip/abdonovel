@@ -294,7 +294,7 @@
 | Six Harmonies Fully Blooming (六合滿開) | انسجام الوحدات الست يزهر تمامًا (六合滿開) | |
 | Heavenly Lotus Mountain | جبل اللوتس السماوي | |
 | Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
-| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل العظيم | |
+| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل الكبير | |
 | Cheongmun Ryeong | تشيونغ-مون-ريونغ | |
 | Buk Hyang-hwa | بوك هيانغ-هوا | |
 | norigae | نوريغي | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
