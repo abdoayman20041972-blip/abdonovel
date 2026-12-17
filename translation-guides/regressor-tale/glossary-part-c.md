@@ -41,7 +41,7 @@
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | تعويذة سيو أون-هيون. |
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | سلطة غواك آم. |
 | Great Mountain Supreme Deity | الإله الأعظم للجبل الكبير | |
-| Devilish Path / Devilish (魔) | درب الشياطين / الشيطاني (魔) | |
+| Devilish Path / Devilish (魔) | طريق الشياطين / الشيطاني (魔) | |
 | Entering Heavens | دخول السماوات | |
 | Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | |
 | Crystal Glass Realm | عالم الزجاج البلوري | العالم اللي بيحكمه سيو أون-هيون في النطاق ده. |

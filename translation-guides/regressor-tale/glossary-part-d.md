@@ -245,7 +245,7 @@
 | Wind Path True Lord Du Shi (風途眞君 都市) | السيد الحقيقي لدرب الريح دو شي (風途眞君 都市) | المقعد العاشر. |
 | Yama True Lord Yan Luo | السيد الحقيقي ياما يان لو | القاضي الرئيسي؛ لم ينزل في 638. |
 | Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
-| Martial Melody Heavenly Lord | سيد السماء لحن القتال | المقعد السادس. |
+| Martial Melody Heavenly Lord | السيد السماوي للحن القتالي | المقعد السادس. |
 | White-Winged Heavenly Pegasus | البيغاسوس السماوي الأبيض الجناحين | الوحش الخالد، مشرف زهور حقل سماء الشرق. |
 | Flower Overseer | مشرف الزهور | |
 | Narayana Nature / Mahesvara Nature | طبيعة نارايانا / طبيعة ماهيشوارا | |
@@ -265,7 +265,7 @@
 | Audience Chamber | قاعة الجمهور | |
 | Radiance Hall | قاعة الإشراق | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
-| Great Forest / Rain Dew / Sword Spear Heavenly Lord | سيد السماء الغابة العظيمة / ندى المطر / السيف والرمح | |
+| Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
 | Palace of Radiance | قصر الإشراق | |
 | Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
 | Cedar Wood Grove | غابة خشب الأرز | |
@@ -311,8 +311,8 @@
 | mianguan | التاج الإمبراطوري | قلنسوة الإمبراطور. |
 | Northern Dipper Sealing Immortal Flags | رايات مغرفة الشمال الخالدة الخاتمة | شروطها: عودة البرد الشاسع؛ هزيمة موقر سماوي وتخصصه. |
 | Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
-| Sword Spear Heavenly Lord | سيد السماء السيف والرمح | المقعد الخامس لخوالد الإشراق الثمانية. |
-| Rain Dew / Great Forest Heavenly Lord | سيد السماء ندى المطر / الغابة العظيمة | |
+| Sword Spear Heavenly Lord | السيد السماوي رمح السيف | المقعد الخامس لخوالد الإشعاع الثمانية. |
+| Rain Dew / Great Forest Heavenly Lord | السيد السماوي لندى المطر / للغابة الكبرى | |
 | Filling the Heavens Sword Rain | مطر سيف ملء السماوات | |
 | Sword-Guided Star Rain | مطر النجوم المقتاد بالسيف | |
 | Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
@@ -364,8 +364,8 @@
 | Vestige Liberation Immortal | الخالد المتحرر من الرفات | |
 | Madam Ghost Mother | السيدة أم الأشباح | |
 | Vast Cold Great War | حرب البرد الشاسع الكبرى | |
-| Rain Dew Heavenly Lord | سيد السماء ندى المطر | منفذ خوالد الإشراق الثمانية، الناجي الوحيد من الحرب. |
-| Great Forest Heavenly Lord | سيد السماء الغابة العظيمة | المقعد الأول وممثل خوالد الإشراق الثمانية. |
+| Rain Dew Heavenly Lord | السيد السماوي لندى المطر | منفذ خوالد الإشعاع الثمانية، الناجي الوحيد من الحرب. |
+| Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | المقعد الأول وممثل خوالد الإشعاع الثمانية. |
 | Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
 | Heaven and Earth Dual Cultivation | الزراعة المزدوجة للسماء والأرض | winged garment + ring. |
 | winged garment / ring | الثوب المجنح / الحلقة | دليل النزول الإلهي واستدعاء الروح = نوع من التاج الخالد. |
