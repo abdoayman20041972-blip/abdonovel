@@ -69,6 +69,7 @@
 | Cheongmun Dan / Cheongmun Jeon | تشيونغ-مون دان / تشيونغ-مون جونغ | من قبيلة تشيونغ-مون؛ «جيون» ممنوعة |
 | Makli Yeun-ryo / Gomyo Cheon-saek | ماكلي يون-ريو / غوميو تشيون-سايك | كيمياء وإكسيرات / أدوات سحرية. |
 | Black Ghost Valley | وادي الأشباح السوداء | صيغة القاموس؛ المصدر القديم بيكتب Black Bone Valley — نفس المكان. |
+| Azure Ghost Valley | وادي الأشباح الأزرق | كيان مستقل عن Black Ghost Valley (116: «the legacy of the Azure Ghost Valley» مقابل «Black Ghost Valley's notorious formation»). |
 | Shattered Heaven Peak | قمة السماء المحطمة | |
 | Yang Su-jin | يانغ سو-جين | حامل الرعد الذهبي. |
 
