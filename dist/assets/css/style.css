@@ -5585,3 +5585,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* ملاحظة التخزين في صفحة التنزيلات */
 .dlpage__note { margin: 0 0 0.8rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
 .dlpage__note[hidden] { display: none; }
+
+/* سطر حالة التنزيل (منزّل X من Y · الحجم) */
+.page-novel .dl__meta { margin: 0.2rem 0 0; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
