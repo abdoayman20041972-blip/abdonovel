@@ -516,7 +516,7 @@
 | Severing Mountain Swordsmanship / Severing Heaven Sword Form | فن سيف قطع الجبل / شكل سيف قطع السماء | الحركة 36 تطبق مبدأ تعويذة إفناء الظواهر. |
 | Entering / Treading / Punishing Heaven | دخول السماء / دوس السماء / معاقبة السماء | الأشكال الثلاثة. |
 | Transcending Peaks | تجاوز القمم | الحركة الأولى من فن سيف قطع الجبل. |
-| Candle Dragon / Candle Shadow | تنين الشمعة / ظل الشمعة | الوحش الخالد الذي يتجلى في الحركة 36. |
+| Candle Dragon / Candle Shadow | التنين الشمعي / ظل الشمعة | الوحش الخالد الذي يتجلى في الحركة 36. |
 
 ## 16. مصطلحات الفصول 669–683
 

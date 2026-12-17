@@ -209,7 +209,7 @@
 | Esteemed One (尊貴) | المبجل | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «مبجل السقوط»، «مبجل التحطيم»، «مبجل السماء»، «مبجل الأشباح». |
 | Tower of Trials | برج المحاولات | «الابتلاء» محجوزة للـHeavenly Tribulation. |
 | Reaper (of the Netherworld / of the Underworld) | حاصد العالم السفلي (ج. الحصدة) | صيغة واحدة تغطي الاثنين. |
-| Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصفاء السماوي العظيم / نجم الغيوم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
+| Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصحو السماوي العظيم / نجم الغيم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
 | Heavenly Inner / Outer Diagram Great Star | النجم العظيم للرسم السماوي الداخلي / الخارجي | |
 | Crystal Glass to Treading Sea (Star) | الزجاج البلوري إلى (نجم) دوس البحر | «دوس البحر» هنا اسم مستقل، مش «عبور البحر». |
 | Sword Sea / Avīci Hell / Mysterious Bizarre / Wind-Painting / Heavenly Shatter Star Body | جسد نجم بحر السيف / جسد نجم جحيم أفيتشي / جسد نجم العجيب الغريب / جسد نجم رسم الريح / جسد نجم تحطيم السماوات | صيغة «جسد نجم X». |

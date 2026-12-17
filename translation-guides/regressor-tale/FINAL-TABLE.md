@@ -267,3 +267,18 @@
 - **twilight true energy** ← «طاقة الشفق الحقيقية» — ترتيب المصدر
 - **ultimate pinnacle** ← «القمة القصوى» — FINAL-TABLE
 - **wonderfully mysterious fortress** ← «قلعة العجيب الغامض» — إزالة التشديد من داخل الاسم
+
+## تصحيحات 18 ديسمبر — بعد مراجعة التعارضات
+
+| الإنجليزي | العربي المعتمد | ممنوع / ملاحظة |
+|---|---|---|
+| Candle Dragon | التنين الشمعي · الجمع: تنانين الشمع | تنين الشموع · تنين الشمعة — المصدر Candle Dragon (494)، والغالب المنشور «التنين الشمعي» (80 مقابل 30) |
+| Heavenly Rain (star) | نجم المطر السماوي | — |
+| Heavenly Clearing (star) | نجم الصحو السماوي | الصفاء |
+| Heavenly Cloudiness (star) | نجم الغيم السماوي | الغيوم |
+| Heavenly Want of Connection (star) | نجم انقطاع الصلة السماوي | الشوق إلى الوصل |
+| Heavenly Crossing (star) | نجم العبور السماوي | — |
+
+**أسماء النجوم الخمسة من المصدر الرسمي فصل 480:** «Heavenly Rain, Heavenly Clearing, Heavenly Cloudiness, Heavenly Want of Connection, and Heavenly Crossing». «Want of Connection» = انعدام الصلة، فـ«الشوق إلى الوصل» معنى معاكس وممنوعة.
+
+**قاعدة:** «الإله المتغطرس» المعتمدة لـArrogant God (494)، و«الإله المتعالي» ممنوعة — «المتعالي» اسم من أسماء الله ومينفعش يبقى لقب إله وثني.
