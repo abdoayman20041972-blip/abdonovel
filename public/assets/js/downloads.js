@@ -579,8 +579,11 @@
     var host = document.getElementById('dlpage');
     if (!host) return;
     listAll().then(function (rows) {
-      // مفيش أي تنزيل = صفحة فاضية تمامًا، من غير أي كلام
-      if (!rows.length) { host.textContent = ''; return; }
+      // مفيش أي تنزيل: سطر واحد يوضّح الحالة بدل صفحة بيضا
+      if (!rows.length) {
+        host.innerHTML = '<p class="empty__title" style="padding:2rem 0">لسه مفيش فصول منزّلة على الجهاز.</p>';
+        return;
+      }
       var groups = {};
       rows.forEach(function (row) {
         var group = groups[row.slug];
@@ -632,7 +635,9 @@
           + '<span class="dlgroup__count">' + group.rows.length + '</span>'
           + '</a></section>';
       }).join('');
-    }).catch(function () { host.textContent = ''; });
+    }).catch(function () {
+      host.innerHTML = '<p class="empty__title" style="padding:2rem 0">مش قادرين نقرا التنزيلات على المتصفح ده.</p>';
+    });
   }
 
   function init() {
