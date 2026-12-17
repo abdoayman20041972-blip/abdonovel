@@ -43,7 +43,7 @@
 
 | الإنجليزي | العربي المعتمد | ليه |
 |---|---|---|
-| Formless Sword | السيف اللاشكلي | زي المنشور في 0–27 |
+| Formless Sword | السيف بلا شكل | زي المنشور في 0–27 |
 | Treading/Entering Heavens Formless Sword | سيف دخول السماوات اللاشكلي | |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل | من القاموس الأساسي |
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | حركة من فن سيف قطع الجبل |
