@@ -94,3 +94,9 @@
 - ملاحظة: «الإله الأعظم الموقر للنجوم الآمرة» ليس من الأشكال الممنوعة (الموقر هنا صفة في اسم إله، لا ترجمة لـHeavenly Venerable) — سأبقيها إلا لو الأب قال غير ذلك.
 - ملف translation-guides/regressor-tale/forbidden-forms.md غير موجود في هذا الفرع (git ls-files لا يجده)؛ القائمة وصلتني نصًا في الرسالة.
 - ch-804 | ملك المستقبل (5) | 929 paras | commit 882a4dc | pushed+verified
+- ch-805 | ملك المستقبل (6) | 409 paras | commit 4b233c1 | pushed+verified
+- ch-806 | حكاية العائد في طريق الصقل الخالد | 816 paras | commit fb62f10 | pushed+verified
+- ch-807 | حكاية العائد في طريق الصقل الخالد | 901 paras | pushed+verified
+- ch-808 | كلمة المؤلف | 206 paras | commit 8651e9f | pushed+verified
+- ch-809 | حكاية جانبية 1: غو جو | 359 paras | commit 5615faf | pushed+verified
+- النطاق 778–809 خلص بالكامل (785 مش موجود في المصدر). 810–819 لمترجم آخر.
