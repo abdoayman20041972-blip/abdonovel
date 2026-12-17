@@ -321,6 +321,10 @@ async function createComment(request, env) {
       name,
       body: text,
       created_at: inserted?.created_at || created,
+      // اللي نشر التعليق هو صاحبه، ولو مسؤول يقدر يمسح أي حاجة —
+      // من غير العلمين دول الصف الجديد كان بيظهر من غير زرار حذف لحد ما الصفحة تتعمل لها reload
+      mine: Boolean(author),
+      can_delete: Boolean(author),
     },
   }, 201);
 }
