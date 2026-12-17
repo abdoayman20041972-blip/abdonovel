@@ -11134,49 +11134,49 @@
         },
         {
           "number": 311,
-          "title": "من أجل سيو، نحو سيو (6)",
+          "title": "هل كنت بخير؟ (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-311.json"
         },
         {
           "number": 312,
-          "title": "من أجل سيو، نحو سيو (7)",
+          "title": "هل كنت بخير؟ (2)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-312.json"
         },
         {
           "number": 313,
-          "title": "من أجل سيو، نحو سيو (8)",
+          "title": "هل كنت بخير؟ (3)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-313.json"
         },
         {
           "number": 314,
-          "title": "من أجل سيو، نحو سيو (9)",
+          "title": "هل كنت بخير؟ (4)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-314.json"
         },
         {
           "number": 315,
-          "title": "من أجل سيو، نحو سيو (10)",
+          "title": "لست سيدًا (君) (1)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-315.json"
         },
         {
           "number": 316,
-          "title": "من أجل بعضنا، نحو بعضنا (1)",
+          "title": "لست سيدًا (君) (2)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-316.json"
         },
         {
           "number": 317,
-          "title": "من أجل بعضنا، نحو بعضنا (2)",
+          "title": "لست سيدًا (君) (3)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-317.json"
         },
         {
           "number": 318,
-          "title": "من أجل بعضنا، نحو بعضنا (3)",
+          "title": "لست سيدًا (君) (4)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-318.json"
         },
@@ -11224,7 +11224,7 @@
         },
         {
           "number": 326,
-          "title": "بلا عنوان",
+          "title": "اليوم الأول من الدورة التاسعة عشرة",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-326.json"
         },
@@ -13436,403 +13436,363 @@
         },
         {
           "number": 719,
-          "title": "الألعاب النارية",
+          "title": "مالك الأسماء (2)",
           "file": "regressor-tale/ch-719.json"
         },
         {
           "number": 720,
-          "title": "ربيع قبل تساقط الزهور (花落以前春)",
+          "title": "أول يوم للدورة 2012",
           "file": "regressor-tale/ch-720.json"
         },
         {
           "number": 721,
-          "title": "النجوم السبعة",
+          "title": "ما لا اسم له (1)",
           "file": "regressor-tale/ch-721.json"
         },
         {
           "number": 722,
-          "title": "مالك الأسماء (1)",
+          "title": "ما لا اسم له (2)",
           "file": "regressor-tale/ch-722.json"
         },
         {
           "number": 723,
-          "title": "مالك الأسماء (2)",
+          "title": "ما لا اسم له (3)",
           "file": "regressor-tale/ch-723.json"
         },
         {
           "number": 724,
-          "title": "أول يوم للدورة 2012",
+          "title": "بلا اسم (1)",
           "file": "regressor-tale/ch-724.json"
         },
         {
           "number": 725,
-          "title": "ما لا اسم له (1)",
+          "title": "بلا اسم (2)",
           "file": "regressor-tale/ch-725.json"
         },
         {
           "number": 726,
-          "title": "ما لا اسم له (2)",
+          "title": "بلا اسم (3)",
           "file": "regressor-tale/ch-726.json"
         },
         {
           "number": 727,
-          "title": "ما لا اسم له (3)",
+          "title": "الآباء (1)",
           "file": "regressor-tale/ch-727.json"
         },
         {
           "number": 728,
-          "title": "بلا اسم (1)",
+          "title": "الآباء (2)",
           "file": "regressor-tale/ch-728.json"
         },
         {
           "number": 729,
-          "title": "بلا اسم (2)",
+          "title": "الآباء (3)",
           "file": "regressor-tale/ch-729.json"
         },
         {
           "number": 730,
-          "title": "بلا اسم (3)",
+          "title": "الآباء (4)",
           "file": "regressor-tale/ch-730.json"
         },
         {
           "number": 731,
-          "title": "الآباء (1)",
+          "title": "الملك السماوي الفضي بلا اسم",
           "file": "regressor-tale/ch-731.json"
         },
         {
           "number": 732,
-          "title": "الآباء (2)",
+          "title": "المخفي (隱) (1)",
           "file": "regressor-tale/ch-732.json"
         },
         {
           "number": 733,
-          "title": "الآباء (3)",
+          "title": "المخفي (隱) (2)",
           "file": "regressor-tale/ch-733.json"
         },
         {
           "number": 734,
-          "title": "الآباء (4)",
+          "title": "المخفي (隱) (3)",
           "file": "regressor-tale/ch-734.json"
         },
         {
           "number": 735,
-          "title": "الملك السماوي الفضي بلا اسم",
+          "title": "المخفي (隱) (4)",
           "file": "regressor-tale/ch-735.json"
         },
         {
           "number": 736,
-          "title": "المخفي (隱) (1)",
+          "title": "الأفاعي (1)",
           "file": "regressor-tale/ch-736.json"
         },
         {
           "number": 737,
-          "title": "المخفي (隱) (2)",
+          "title": "الأفاعي (2)",
           "file": "regressor-tale/ch-737.json"
         },
         {
           "number": 738,
-          "title": "المخفي (隱) (3)",
+          "title": "الأفاعي (3)",
           "file": "regressor-tale/ch-738.json"
         },
         {
           "number": 739,
-          "title": "المخفي (隱) (4)",
+          "title": "الأفاعي (4)",
           "file": "regressor-tale/ch-739.json"
         },
         {
           "number": 740,
-          "title": "الأفاعي (1)",
+          "title": "الإله الشرير (1)",
           "file": "regressor-tale/ch-740.json"
         },
         {
           "number": 741,
-          "title": "الأفاعي (2)",
+          "title": "الإله الشرير (2)",
           "file": "regressor-tale/ch-741.json"
         },
         {
           "number": 742,
-          "title": "الأفاعي (3)",
+          "title": "الإله الشرير (3)",
           "file": "regressor-tale/ch-742.json"
         },
         {
           "number": 743,
-          "title": "الأفاعي (4)",
+          "title": "الإله الشرير (4)",
           "file": "regressor-tale/ch-743.json"
         },
         {
           "number": 744,
-          "title": "الإله الشرير (1)",
+          "title": "الإله الشرير (5)",
           "file": "regressor-tale/ch-744.json"
         },
         {
           "number": 745,
-          "title": "الإله الشرير (2)",
+          "title": "النور والملح (1)",
           "file": "regressor-tale/ch-745.json"
         },
         {
           "number": 746,
-          "title": "الإله الشرير (3)",
+          "title": "النور والملح (2)",
           "file": "regressor-tale/ch-746.json"
         },
         {
           "number": 747,
-          "title": "الإله الشرير (4)",
+          "title": "النور والملح (3)",
           "file": "regressor-tale/ch-747.json"
         },
         {
           "number": 748,
-          "title": "الإله الشرير (5)",
+          "title": "النور والملح (4)",
           "file": "regressor-tale/ch-748.json"
         },
         {
           "number": 749,
-          "title": "النور والملح (1)",
+          "title": "النور والملح (5)",
           "file": "regressor-tale/ch-749.json"
         },
         {
           "number": 750,
-          "title": "النور والملح (2)",
+          "title": "النور والملح (6)",
           "file": "regressor-tale/ch-750.json"
         },
         {
           "number": 751,
-          "title": "النور والملح (3)",
+          "title": "النور والملح (7)",
           "file": "regressor-tale/ch-751.json"
         },
         {
           "number": 752,
-          "title": "النور والملح (4)",
+          "title": "النور والملح (8)",
           "file": "regressor-tale/ch-752.json"
         },
         {
           "number": 753,
-          "title": "النور والملح (5)",
+          "title": "النور والملح (9)",
           "file": "regressor-tale/ch-753.json"
         },
         {
           "number": 754,
-          "title": "النور والملح (6)",
+          "title": "النور والملح (10)",
           "file": "regressor-tale/ch-754.json"
         },
         {
           "number": 755,
-          "title": "النور والملح (7)",
+          "title": "النور والملح (11)",
           "file": "regressor-tale/ch-755.json"
         },
         {
           "number": 756,
-          "title": "النور والملح (8)",
+          "title": "سيد الشياطين (1)",
           "file": "regressor-tale/ch-756.json"
         },
         {
           "number": 757,
-          "title": "النور والملح (9)",
+          "title": "سيد الشياطين (2)",
           "file": "regressor-tale/ch-757.json"
         },
         {
           "number": 758,
-          "title": "النور والملح (10)",
+          "title": "سيد الشياطين (3)",
           "file": "regressor-tale/ch-758.json"
         },
         {
           "number": 759,
-          "title": "النور والملح (11)",
+          "title": "سيد الشياطين (4)",
           "file": "regressor-tale/ch-759.json"
         },
         {
           "number": 760,
-          "title": "سيد الشياطين (1)",
+          "title": "سيد الشياطين (5)",
           "file": "regressor-tale/ch-760.json"
         },
         {
           "number": 761,
-          "title": "سيد الشياطين (2)",
+          "title": "الأحلام والنمو (1)",
           "file": "regressor-tale/ch-761.json"
         },
         {
           "number": 762,
-          "title": "سيد الشياطين (3)",
+          "title": "الأحلام والنمو (2)",
           "file": "regressor-tale/ch-762.json"
         },
         {
           "number": 763,
-          "title": "سيد الشياطين (4)",
+          "title": "الأحلام والنمو (3)",
           "file": "regressor-tale/ch-763.json"
         },
         {
           "number": 764,
-          "title": "سيد الشياطين (5)",
+          "title": "الأحلام والنمو (4)",
           "file": "regressor-tale/ch-764.json"
         },
         {
           "number": 765,
-          "title": "الأحلام والنمو (1)",
+          "title": "الأحلام والنمو (5)",
           "file": "regressor-tale/ch-765.json"
         },
         {
-          "number": 766,
-          "title": "الأحلام والنمو (2)",
-          "file": "regressor-tale/ch-766.json"
-        },
-        {
-          "number": 767,
-          "title": "الأحلام والنمو (3)",
-          "file": "regressor-tale/ch-767.json"
-        },
-        {
-          "number": 768,
-          "title": "الأحلام والنمو (4)",
-          "file": "regressor-tale/ch-768.json"
-        },
-        {
-          "number": 769,
-          "title": "الأحلام والنمو (5)",
-          "file": "regressor-tale/ch-769.json"
-        },
-        {
           "number": 774,
-          "title": "الإشعاع (5)",
+          "title": "إرادة الذهب",
           "file": "regressor-tale/ch-774.json"
         },
         {
           "number": 775,
-          "title": "صديقي",
+          "title": "إرادة الفضة",
           "file": "regressor-tale/ch-775.json"
         },
         {
           "number": 776,
-          "title": "بدء معركة الجبل الكبير",
+          "title": "قطع الجبل",
           "file": "regressor-tale/ch-776.json"
         },
         {
           "number": 777,
-          "title": "قتال قبيح",
+          "title": "النور",
           "file": "regressor-tale/ch-777.json"
         },
         {
           "number": 778,
-          "title": "إرادة الذهب",
+          "title": "نهاية الزراعة الخلدة",
           "file": "regressor-tale/ch-778.json"
         },
         {
           "number": 779,
-          "title": "إرادة الفضة",
+          "title": "شكرًا على كل شيء حتى الآن",
           "file": "regressor-tale/ch-779.json"
         },
         {
           "number": 780,
-          "title": "قطع الجبل",
+          "title": "مالك النجوم التي لا تُحصى",
           "file": "regressor-tale/ch-780.json"
         },
         {
           "number": 781,
-          "title": "النور",
+          "title": "اليوم الأول من الدورة 2013",
           "file": "regressor-tale/ch-781.json"
         },
         {
           "number": 782,
-          "title": "نهاية الزراعة الخلدة",
+          "title": "لنذهب",
           "file": "regressor-tale/ch-782.json"
         },
         {
           "number": 783,
-          "title": "شكرًا على كل شيء حتى الآن",
+          "title": "الصعود",
           "file": "regressor-tale/ch-783.json"
         },
         {
           "number": 784,
-          "title": "مالك النجوم التي لا تُحصى",
+          "title": "الجمهور",
           "file": "regressor-tale/ch-784.json"
         },
         {
           "number": 786,
-          "title": "لنذهب",
+          "title": "البطل (1)",
           "file": "regressor-tale/ch-786.json"
         },
         {
           "number": 787,
-          "title": "الصعود",
+          "title": "البطل (2)",
           "file": "regressor-tale/ch-787.json"
         },
         {
           "number": 788,
-          "title": "الجمهور",
+          "title": "البطل (3)",
           "file": "regressor-tale/ch-788.json"
         },
         {
           "number": 789,
-          "title": "اليوم الأول من الدورة السادسة عشرة",
+          "title": "البطل (4)",
           "file": "regressor-tale/ch-789.json"
         },
         {
           "number": 790,
-          "title": "البطل (1)",
+          "title": "البطل (5)",
           "file": "regressor-tale/ch-790.json"
         },
         {
           "number": 791,
-          "title": "البطل (2)",
+          "title": "الفوضى الأولى (1)",
           "file": "regressor-tale/ch-791.json"
         },
         {
           "number": 792,
-          "title": "البطل (3)",
+          "title": "الفوضى الأولى (2)",
           "file": "regressor-tale/ch-792.json"
         },
         {
           "number": 793,
-          "title": "البطل (4)",
+          "title": "الفوضى الأولى (3)",
           "file": "regressor-tale/ch-793.json"
         },
         {
           "number": 794,
-          "title": "البطل (5)",
+          "title": "الفوضى الأولى (4)",
           "file": "regressor-tale/ch-794.json"
         },
         {
           "number": 795,
-          "title": "الفوضى الأولى (1)",
+          "title": "الفوضى الأولى (5)",
           "file": "regressor-tale/ch-795.json"
         },
         {
           "number": 796,
-          "title": "الفوضى الأولى (2)",
+          "title": "ملك المستقبل (1)",
           "file": "regressor-tale/ch-796.json"
         },
         {
           "number": 797,
-          "title": "الفوضى الأولى (3)",
+          "title": "ملك المستقبل (2)",
           "file": "regressor-tale/ch-797.json"
         },
         {
           "number": 798,
-          "title": "الفوضى الأولى (4)",
+          "title": "ملك المستقبل (3)",
           "file": "regressor-tale/ch-798.json"
         },
         {
           "number": 799,
-          "title": "الفوضى الأولى (5)",
-          "file": "regressor-tale/ch-799.json"
-        },
-        {
-          "number": 800,
-          "title": "ملك المستقبل (1)",
-          "file": "regressor-tale/ch-800.json"
-        },
-        {
-          "number": 801,
-          "title": "ملك المستقبل (2)",
-          "file": "regressor-tale/ch-801.json"
-        },
-        {
-          "number": 802,
-          "title": "ملك المستقبل (3)",
-          "file": "regressor-tale/ch-802.json"
-        },
-        {
-          "number": 803,
           "title": "ملك المستقبل (4)",
-          "file": "regressor-tale/ch-803.json"
+          "file": "regressor-tale/ch-799.json"
         },
         {
           "number": 810,
