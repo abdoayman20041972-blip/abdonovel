@@ -105,6 +105,7 @@ async function verifyUser(request, env) {
 
   const numeric = Number(id);
   return {
+    uid: id,
     id: Number.isInteger(numeric) && numeric > 0 ? numeric : null,
     name: name.slice(0, 60),
     role: role === 'admin' ? 'admin' : 'reader',
@@ -201,14 +202,21 @@ async function listComments(request, env, url) {
   ).bind(novel, chapter, LIMITS.listLimit).all();
 
   const uid = String(request.headers.get('X-User-Id') || '');
-  const all = (rows.results || []).map((row) => ({
-    id: row.id,
-    parent_id: row.parent_id ?? null,
-    name: row.author_name,
-    body: row.body,
-    created_at: row.created_at,
-    mine: Boolean(uid) && String(row.user_id ?? '') === uid,
-  }));
+  const viewer = await verifyUser(request, env);
+  const isAdmin = viewer?.role === 'admin';
+  const all = (rows.results || []).map((row) => {
+    const mine = Boolean(uid) && String(row.user_id ?? '') === uid;
+    return {
+      id: row.id,
+      parent_id: row.parent_id ?? null,
+      name: row.author_name,
+      body: row.body,
+      created_at: row.created_at,
+      mine,
+      // المسؤول يقدر يمسح أي تعليق، حتى القديم اللي مالوش صاحب مسجّل
+      can_delete: mine || isAdmin,
+    };
+  });
 
   // التعليقات الرئيسية الأحدث الأول، والردود تحت كل تعليق بالترتيب الزمني
   const byId = new Map(all.map((item) => [item.id, { ...item, replies: [] }]));
@@ -303,7 +311,7 @@ async function createComment(request, env) {
     `INSERT INTO comments (novel_slug, chapter_slug, parent_id, author_name, body, created_at, status, ip_hash, user_id)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'published', ?7, ?8)
      RETURNING id, created_at`,
-  ).bind(novel, chapter, parentId, name, text, created, ipHash, author?.id ?? null).first();
+  ).bind(novel, chapter, parentId, name, text, created, ipHash, author ? author.uid : null).first();
 
   return json({
     ok: true,

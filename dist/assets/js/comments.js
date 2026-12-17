@@ -268,7 +268,7 @@
       foot.appendChild(report);
 
       // تعليقي أنا: زرار حذف بتأكيد (ضغطة تانية)
-      if (item.mine) {
+      if (item.mine || item.can_delete) {
         var del = make('button', 'clink clink--danger', 'حذف');
         del.type = 'button';
         var armed = false;
