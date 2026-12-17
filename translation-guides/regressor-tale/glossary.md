@@ -455,3 +455,4 @@ git checkout <main-sha> -- data/novels/regressor-tale
 |---|---|---|
 | Immortal Demon Tower | برج الشيطان الخالد | حانة الشياطين في جزيرة السماء، أول ظهور ف193؛ المصدر: Immortal Demon Tower |
 | Mysterious Bizarre Gu Technique | أسلوب الغو الغامض الغريب | ف208؛ «Bizarre» = «الغريب»، فالصيغة مطابقة للمصدر |
+| Hidden Heavens Beyond the Path | السماوات المخفية ما وراء الدرب | الصيغة المعتمدة للجزء «Beyond the Path» (18 ديسمبر): «ما وراء الدرب» في أي تركيب. «طريق الصعود» تفضل للاسم الصريح. |
