@@ -465,6 +465,13 @@ function tagFilters(novels) {
   }
   if (counts.size === 0) return '';
   const tags = [...counts.keys()];
+  // ترتيب مطلوب: «نظام» تيجي بعد «شيانشيا» مباشرة
+  const pinnedAt = tags.indexOf('نظام');
+  if (pinnedAt > -1) {
+    tags.splice(pinnedAt, 1);
+    const anchorAt = tags.indexOf('شيانشيا');
+    tags.splice(anchorAt > -1 ? anchorAt + 1 : tags.length, 0, 'نظام');
+  }
   return `<div class="genres">
     <h2 class="genres__title">الأنواع</h2>
     <div class="chip-row" id="tag-filters" role="group" aria-label="فلترة بالنوع">
