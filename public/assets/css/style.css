@@ -2825,16 +2825,7 @@ button, input, select, textarea, a { font: inherit; }
 }
 .offline-note[hidden] { display: none; }
 
-/* فلتر «المنزّل بس» + نطاق التنزيل */
-.chapter-filter { display: flex; gap: 6px; margin: 0.9rem 0 0.4rem; }
-.chapter-filter .pchip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; }
-.chapter-filter__empty {
-  margin: 0.4rem 0 0;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--ink-2);
-}
-.chapter-filter__empty[hidden] { display: none; }
+/* نطاق التنزيل */
 .dl__range { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 0.7rem 0 0; }
 .dl__range-label { font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
 .dl__chips { display: flex; gap: 4px; }

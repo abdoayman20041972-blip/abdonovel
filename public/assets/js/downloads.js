@@ -190,40 +190,6 @@
     return Math.max(1, Math.round(bytes / 1024)) + ' كيلو';
   }
 
-  /* ---------- فلتر «المنزّل بس» في صفحة الفصول ---------- */
-
-  var filterMode = 'all';
-
-  function applyFilter() {
-    var wrap = document.getElementById('chapter-filter');
-    if (!wrap) return;
-    wrap.querySelectorAll('button[data-filter]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === filterMode));
-    });
-    document.body.setAttribute('data-chapter-filter', filterMode);
-    var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
-    var visible = 0;
-    for (var i = 0; i < rows.length; i++) {
-      var shown = filterMode === 'all' || rows[i].getAttribute('data-downloaded') === '1';
-      var holder = rows[i].parentElement;
-      if (holder) holder.hidden = !shown;
-      if (shown) visible++;
-    }
-    var empty = document.getElementById('chapter-filter-empty');
-    if (empty) empty.hidden = !(filterMode === 'dl' && visible === 0);
-  }
-
-  function bindFilter() {
-    var wrap = document.getElementById('chapter-filter');
-    if (!wrap) return;
-    wrap.addEventListener('click', function (event) {
-      var button = event.target.closest('button[data-filter]');
-      if (!button) return;
-      filterMode = button.getAttribute('data-filter');
-      applyFilter();
-    });
-  }
-
   /* ---------- بلوك التنزيل ---------- */
 
   function initBlock(root) {
@@ -332,7 +298,6 @@
           act.appendChild(get);
         }
       }
-      applyFilter();
     }
 
     function paintStale() {
@@ -673,7 +638,6 @@
   }
 
   function init() {
-    bindFilter();
     var blocks = document.querySelectorAll('[data-dl-block]');
     for (var i = 0; i < blocks.length; i++) initBlock(blocks[i]);
     if (!blocks.length) markPageRows();

@@ -791,11 +791,6 @@ export function chaptersPage({ site, novels, novel, stamp }) {  // أقصى رق
     ${sortButton()}
   </div>
   <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
-  <div class="chapter-filter" id="chapter-filter" role="group" aria-label="عرض الفصول">
-    <button class="pchip" type="button" data-filter="all" aria-pressed="true">كل الفصول</button>
-    <button class="pchip" type="button" data-filter="dl" aria-pressed="false">المنزّل بس</button>
-  </div>
-  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة</p>
   <ol class="chapter-list chapter-list--full">
     ${novel.chapters.map((chapter) => chapterRow(chapter, novel.slug)).join('\n    ')}
   </ol>
