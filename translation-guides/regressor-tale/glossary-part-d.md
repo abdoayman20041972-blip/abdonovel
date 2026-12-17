@@ -17,7 +17,7 @@
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
 | Seated Detachment, Entering Hope | جلوس التجرد ودخول الأمل | صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم. |
 | First Step Before the Throne | الخطوة الأولى قبل العرش | «أمام العرش» مرفوضة (glossary.md). |
-| Flawless Mantra | تعويذة الخلو من النقص | **مفتوح للمنسّق:** سجل المراجعة (195) فيه «تعويذة الخلو من العيب»؛ النطاق ده ماشي على «النقص». |
+| Flawless Mantra | تعويذة الخلو من العيب | **موحّد بقرار المنسّق** (flawless = بلا عيب). صيغة «الخلو من النقص» مرفوضة، واتعمل تصحيح على كل فصول 593–617. |
 
 ## 1. مراحل ومقامات
 
@@ -123,7 +123,7 @@
 | History Revision (歷史改竄) | تعديل التاريخ (歷史改竄) | |
 | Causality Induction | استدراج السببية | |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
-| Flawless Mantra | تعويذة الخلو من النقص | شوف 0. |
+| Flawless Mantra | تعويذة الخلو من العيب | شوف 0. |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | |
 | Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | |
