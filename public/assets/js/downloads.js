@@ -74,6 +74,7 @@
   }
 
   function save(slug, num, html, stamp) {
+    ensurePersist();
     var bytes = html.length;
     var now = Date.now();
     return write(function (chapters, meta) {
@@ -131,6 +132,17 @@
       meta.delete(key);
       return true;
     });
+  }
+
+  // تخزين دائم: من غير كده المتصفح ممكن يمسح كل الفصول المنزّلة لوحده
+  var persistPromise = null;
+  function ensurePersist() {
+    if (persistPromise) return persistPromise;
+    if (!navigator.storage || !navigator.storage.persist) { persistPromise = Promise.resolve(false); return persistPromise; }
+    persistPromise = navigator.storage.persist().then(function (granted) {
+      return !!granted;
+    }).catch(function () { return false; });
+    return persistPromise;
   }
 
   function currentStamp() {
@@ -578,6 +590,12 @@
   function renderPage() {
     var host = document.getElementById('dlpage');
     if (!host) return;
+    var note = document.getElementById('dlpage-note');
+    ensurePersist().then(function (granted) {
+      if (!note || granted) return;
+      note.hidden = false;
+      note.textContent = 'التخزين مش مضمون على المتصفح ده — المتصفح ممكن يمسح الفصول المنزّلة لوحده.';
+    });
     listAll().then(function (rows) {
       // مفيش أي تنزيل: سطر واحد يوضّح الحالة بدل صفحة بيضا
       if (!rows.length) {

@@ -757,6 +757,7 @@ export function downloadsPage({ site, novels, stamp }) {
   const main = `${siteHead({ site, active: 'downloads' })}
 <main class="wrap wrap--narrow">
   <h1 class="pvis">التنزيلات</h1>
+  <p class="dlpage__note" id="dlpage-note" hidden></p>
   <div class="dlpage" id="dlpage"></div>
 </main>
 ${siteFoot({ site })}
