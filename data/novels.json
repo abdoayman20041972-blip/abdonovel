@@ -12995,6 +12995,101 @@
           "file": "regressor-tale/ch-662.json"
         },
         {
+          "number": 663,
+          "title": "المسار المرتب",
+          "file": "regressor-tale/ch-663.json"
+        },
+        {
+          "number": 664,
+          "title": "درب نحو التاريخ السري",
+          "file": "regressor-tale/ch-664.json"
+        },
+        {
+          "number": 665,
+          "title": "عالم البهائم (畜生道)",
+          "file": "regressor-tale/ch-665.json"
+        },
+        {
+          "number": 666,
+          "title": "شاهد الخلود (1)",
+          "file": "regressor-tale/ch-666.json"
+        },
+        {
+          "number": 667,
+          "title": "شاهد الخلود (2)",
+          "file": "regressor-tale/ch-667.json"
+        },
+        {
+          "number": 668,
+          "title": "شاهد الخلود (3)",
+          "file": "regressor-tale/ch-668.json"
+        },
+        {
+          "number": 669,
+          "title": "شاهد الخلود (4)",
+          "file": "regressor-tale/ch-669.json"
+        },
+        {
+          "number": 670,
+          "title": "شاهد الخلود (5)",
+          "file": "regressor-tale/ch-670.json"
+        },
+        {
+          "number": 671,
+          "title": "الأم المقدسة (1)",
+          "file": "regressor-tale/ch-671.json"
+        },
+        {
+          "number": 672,
+          "title": "الأم المقدسة (2)",
+          "file": "regressor-tale/ch-672.json"
+        },
+        {
+          "number": 673,
+          "title": "الأم المقدسة (3)",
+          "file": "regressor-tale/ch-673.json"
+        },
+        {
+          "number": 674,
+          "title": "الأب المقدس، إله الجبل",
+          "file": "regressor-tale/ch-674.json"
+        },
+        {
+          "number": 675,
+          "title": "العودة الأبدية",
+          "file": "regressor-tale/ch-675.json"
+        },
+        {
+          "number": 676,
+          "title": "الوقت الذي مضى لا يعود، لكن",
+          "file": "regressor-tale/ch-676.json"
+        },
+        {
+          "number": 677,
+          "title": "تاريخ مأساوي (1)",
+          "file": "regressor-tale/ch-677.json"
+        },
+        {
+          "number": 678,
+          "title": "تاريخ مأساوي (2)",
+          "file": "regressor-tale/ch-678.json"
+        },
+        {
+          "number": 679,
+          "title": "تاريخ مأساوي (3)",
+          "file": "regressor-tale/ch-679.json"
+        },
+        {
+          "number": 680,
+          "title": "تاريخ مأساوي (4)",
+          "file": "regressor-tale/ch-680.json"
+        },
+        {
+          "number": 681,
+          "title": "رقصة إله السيف (1)",
+          "file": "regressor-tale/ch-681.json"
+        },
+        {
           "number": 684,
           "title": "رقصة إله السيف (4)",
           "file": "regressor-tale/ch-684.json"
@@ -13468,6 +13563,101 @@
           "number": 787,
           "title": "الصعود",
           "file": "regressor-tale/ch-787.json"
+        },
+        {
+          "number": 788,
+          "title": "الجمهور",
+          "file": "regressor-tale/ch-788.json"
+        },
+        {
+          "number": 789,
+          "title": "اليوم الأول من الدورة السادسة عشرة",
+          "file": "regressor-tale/ch-789.json"
+        },
+        {
+          "number": 790,
+          "title": "البطل (1)",
+          "file": "regressor-tale/ch-790.json"
+        },
+        {
+          "number": 791,
+          "title": "البطل (2)",
+          "file": "regressor-tale/ch-791.json"
+        },
+        {
+          "number": 792,
+          "title": "البطل (3)",
+          "file": "regressor-tale/ch-792.json"
+        },
+        {
+          "number": 793,
+          "title": "البطل (4)",
+          "file": "regressor-tale/ch-793.json"
+        },
+        {
+          "number": 794,
+          "title": "البطل (5)",
+          "file": "regressor-tale/ch-794.json"
+        },
+        {
+          "number": 795,
+          "title": "الفوضى الأولى (1)",
+          "file": "regressor-tale/ch-795.json"
+        },
+        {
+          "number": 796,
+          "title": "الفوضى الأولى (2)",
+          "file": "regressor-tale/ch-796.json"
+        },
+        {
+          "number": 820,
+          "title": "مصير جديد وزلزلة (1)",
+          "file": "regressor-tale/ch-820.json"
+        },
+        {
+          "number": 821,
+          "title": "قصة جانبية - مصير جديد وزلزلة (2)",
+          "file": "regressor-tale/ch-821.json"
+        },
+        {
+          "number": 822,
+          "title": "قصة جانبية - مصير جديد وزلزلة (3)",
+          "file": "regressor-tale/ch-822.json"
+        },
+        {
+          "number": 823,
+          "title": "قصة جانبية - تأسيس أمة (1)",
+          "file": "regressor-tale/ch-823.json"
+        },
+        {
+          "number": 824,
+          "title": "قصة جانبية - تأسيس أمة (2)",
+          "file": "regressor-tale/ch-824.json"
+        },
+        {
+          "number": 825,
+          "title": "قصة جانبية - تأسيس أمة (3)",
+          "file": "regressor-tale/ch-825.json"
+        },
+        {
+          "number": 826,
+          "title": "قصة جانبية - تأسيس أمة (4)",
+          "file": "regressor-tale/ch-826.json"
+        },
+        {
+          "number": 828,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (1)",
+          "file": "regressor-tale/ch-828.json"
+        },
+        {
+          "number": 829,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (2)",
+          "file": "regressor-tale/ch-829.json"
+        },
+        {
+          "number": 830,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (3)",
+          "file": "regressor-tale/ch-830.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
