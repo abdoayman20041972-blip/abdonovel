@@ -122,7 +122,7 @@
 | Fate Prophecy (運命豫言) | نبوءة القدر (運命豫言) | |
 | History Revision (歷史改竄) | تعديل التاريخ (歷史改竄) | |
 | Causality Induction | استدراج السببية | |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Flawless Mantra | تعويذة الخلو من العيب | شوف 0. |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | |
@@ -255,7 +255,7 @@
 | River of Scenes | نهر المشاهد | ما يدخله سيو أون-هيون في كل رجوع. |
 | Source River | نهر المنبع | طفيلي يقلّد نهر المشاهد. |
 | ancient force / Salt Crystal | القوة القديمة / بلورة الملح | |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | استُعيدت في 637. |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | استُعيدت في 637. |
 | Immortal Art Mahayuga | الفن الخالد ماهايوغا | الألوهية الثلاثية مضخّمة؛ يُطبَّق بضرب نقاط الدم. |
 | Cedarwood Painting | لوحة خشب الأرز | |
 | treasure vault of Yang Su-jin | خزانة كنوز يانغ سو-جين | |
@@ -538,7 +538,7 @@
 | Celestial Lord Incense Burning spell | تعويذة حرق البخور للسيد السماوي | نقل القلوب/القدر بين شخصين بثمن. |
 | Primordial Chaos | الفوضى البدئية | سلطة أُو هيون-سيوك. |
 | Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج بلا لون / النار الحقة الزجاجية / الطاووس الزجاجي | |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Surpassing Radiant Genesis Form | هيئة نشأة الإشراق المتجاوزة | تقنية كيم يونغ-هون النهائية. |
 | Azure Wing Heavenly Shatter / Azure Tiger Saint | تحطيم السماء بالجناح الأزرق / قديس النمر الأزرق | |
 | Sea Dragon Palace / Sea Dragon King Seo Hweol | قصر تنين البحر / ملك تنين البحر سيو هويول | |
