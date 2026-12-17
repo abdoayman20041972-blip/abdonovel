@@ -121,7 +121,7 @@
 | Acceptance at Fate’s End | القبول عند نهاية القدر | الدائرة السماوية المحوّلة إلى محور |
 | Five Blessings Axes / Four-Axis Canopy | محاور البركات الخمس / مظلة المحاور الأربعة | |
 | Six Extremes (六極) | الأطراف الستة | Six Extremes Yin Thunder Body = جسد البرق الينّي للنهايات الست |
-| Integrated Dao Domain | نطاق الطاو المندمج | |
+| Integrated Dao Domain | نطاق الداو المندمج | |
 | Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والطاو المندمج |
 | Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
 | Three Enclosures and Twenty-Eight Stars | الحواجز الثلاثة والنجوم الثمانية والعشرون | |
@@ -174,7 +174,7 @@
 | Chief Judge of the Netherworld / Reaper | القاضي الأكبر للعالم السفلي / الحصاد | |
 | Heavenly Lotus Fruit | ثمرة اللوتس السماوية | |
 | Cedar Wood Grove (杉木叢) | غابة خشب الأرز | |
-| norigae | نوريغيه | حلية كورية؛ المصدر norigae (221). |
+| norigae | نوريغي | حلية كورية؛ المصدر norigae (221). |
 | Indra’s Net | شبكة إندرا | |
 
 تصحيحات التزام (386–429): «يانغ سو-جين» لا «ليانغ سو-جين»؛ «الروح البنفسجية تملأ السماوات» (لا «الروح الملوثة») لسيو هويول، و«روح ملوثة» وصفًا عامًا فقط؛ «المبجل» لمستوى تحطيم النجوم و«السيد المقدس» لمدير العالم.
@@ -206,7 +206,7 @@
 | River Bend | منعطف النهر | تجلي غيونغ تشانغ: «الريح المفاجئة والمطر المفاجئ» |
 | Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | out-of-standard dharma treasure | كنز دارما خارج المعيار | مستوى المحاور الأربعة وما فوق |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
 | Bright Cold Realm | عالم البرد المشرق | لا «اللامع» |
 | Daoist Seo | الداوي سيو | «الطاوي سيو» ممنوعة (قرار 18 ديسمبر: «الداوي» هي المعتمدة) |
@@ -229,7 +229,7 @@
 | Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
 | Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
 | Golden Divine | الذهبي الإلهي | لقب يانغ سو-جين |
-| Integrated Dao Domain / Heart Essence Domain | نطاق الطاو المندمج / نطاق جوهر القلب | |
+| Integrated Dao Domain / Heart Essence Domain | نطاق الداو المندمج / نطاق جوهر القلب | |
 | Pinnacle / Three Flowers Gather at the Summit / Five Energies Converging to the Origin | القمة / تجمع الزهور الثلاث في القمة / تلاقي الطاقات الخمس في الأصل | مراتب قبل التجلي |
 | Treading Heavens / Tribulating Heavens | دوس السماوات / تعذيب السماوات | المرتبتان الثانية والثالثة من التجلي |
 | Heart Demon Tribulation (心魔劫) | محنة شياطين القلب (心魔劫) | من مرحلة الاندماج في الكمال الأعظم |
@@ -297,7 +297,7 @@
 | Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل الكبير | |
 | Cheongmun Ryeong | تشيونغ-مون رييونغ | |
 | Buk Hyang-hwa | بوك هيانغ-هوا | |
-| norigae | نوريغيه | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
+| norigae | نوريغي | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
 | Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
 | Esteemed One names | سواي ريونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
 

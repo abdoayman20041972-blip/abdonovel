@@ -284,7 +284,7 @@
 | Entering Nirvana stage | مرحلة دخول النيرفانا | |
 | Nascent Soul stage | مرحلة الروح الناشئة | |
 | Alchemical furnace / pill | أتون الخيمياء / حبة | |
-| norigae | نوريغيه | زينة كورية. |
+| norigae | نوريغي | زينة كورية. |
 
 ## 10) مصطلحات من فصول 639–643 (قوة الموقرين / قوة ملك السماء / الدورة 1005)
 
@@ -531,13 +531,13 @@
 | Radiance Ten Heavenly Lords / First Radiance Supreme Deity | سادة السماء العشرة للإشعاع / الموقر الأعظم للإشعاع الأول | |
 | Sword Spear Heavenly Lord (Yang Ji-hwang) | السيد السماوي الرمح السيف (يانغ جي-هوانغ) | اسم طفولتها «هوي» (輝)؛ عرق الجناح السماوي، عشيرة يانغ. |
 | Yang Hwe (楊回) | يانغ هوي | الاسم الذي ينادي به هونغ فان العالم السفلي. |
-| Tainted / Purple / Flower Soul Filling the Heavens | الروح الملوثة تملأ السماوات / الروح البنفسجية تملأ السماوات / الروح الزهرية تملأ السماوات | |
+| Tainted / Purple / Flower Soul Filling the Heavens | الروح الملوثة تملأ السماوات / الروح البنفسجية تملأ السماوات / الروح الزهرية المالئة للسماوات | |
 | Seven Emotions (joy, anger, sorrow, love, hatred, desire, pleasure) | المشاعر السبعة (الفرح، الغضب، الحزن، الحب، الكراهية، الرغبة، اللذة) | تقابل الألوهية الثلاثية. |
 | Brahma / Narayana / Mahesvara Nature | طبيعة براهما / نارايانا / ماهيشوارا | الخلق / الحفظ / التدمير. |
 | pure spirit / Yang Pitch cultivation | الطيف النقي / تنمية يانغ بيتش | الطيف النقي: روح لم تخضع للتقمص. |
 | Celestial Lord Incense Burning spell | تعويذة حرق البخور للسيد السماوي | نقل القلوب/القدر بين شخصين بثمن. |
 | Primordial Chaos | الفوضى البدئية | سلطة أُو هيون-سيوك. |
-| Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج بلا لون / النار الحقة الزجاجية / الطاووس الزجاجي | |
+| Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج عديم اللون / نار الزجاج الحقيقية / الطاووس الزجاجي | |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Surpassing Radiant Genesis Form | هيئة نشأة الإشراق المتجاوزة | تقنية كيم يونغ-هون النهائية. |
 | Azure Wing Heavenly Shatter / Azure Tiger Saint | تحطيم السماء بالجناح الأزرق / قديس النمر الأزرق | |

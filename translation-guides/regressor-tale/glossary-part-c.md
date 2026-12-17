@@ -13,7 +13,7 @@
 | Star Shattering stage | مرحلة تحطيم النجوم | و«محطّم النجوم» للزارع فيها. |
 | Four-Axis stage | مرحلة المحاور الأربعة | |
 | Heavenly Being stage | مرحلة الكائن السماوي | |
-| Integrated Dao Domain | نطاق الطاو المندمج | |
+| Integrated Dao Domain | نطاق الداو المندمج | |
 | Immortal Body | الجسد الخالد | |
 | Immortal Art | الفن الخالد | و«الفنون الخالدة» للجمع. |
 | Immortal Treasures | الكنوز الخالدة | |
