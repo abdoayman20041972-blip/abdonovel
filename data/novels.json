@@ -8775,7 +8775,12 @@
         "غموض",
         "نفسي",
         "خارق للطبيعة"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/deep-sea-embers"
+      }
     },
     {
       "slug": "worlds-end-keyword",
@@ -9100,7 +9105,12 @@
         "شيان هوان",
         "مغامرة",
         "خيال"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/worlds-end-my-keyword-is-one-more-than-others"
+      }
     },
     {
       "slug": "regressor-tale",
@@ -13701,7 +13711,12 @@
         "دراما",
         "شيانشيا",
         "سينين"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/a-regressors-tale-of-cultivation"
+      }
     },
     {
       "slug": "sovereign-of-judgment",
@@ -14028,7 +14043,12 @@
         "مأساة",
         "خيال",
         "فنون قتالية"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/sovereign-of-judgment"
+      }
     },
     {
       "slug": "crazy-lich",
@@ -14352,7 +14372,12 @@
         "مغامرة",
         "أكشن",
         "كوميدي"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/the-experimental-log-of-the-crazy-lich"
+      }
     },
     {
       "slug": "primordial-wars",
@@ -14679,7 +14704,12 @@
         "كوميدي",
         "شيان هوان",
         "شرائح من الحياة"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/chronicles-of-primordial-wars"
+      }
     }
   ]
 }
