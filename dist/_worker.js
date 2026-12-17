@@ -889,12 +889,13 @@ async function proxyComments(request, env, user) {
   if (!base || !env.COMMENTS_KEY) {
     return apiJson(503, 'التعليقات مش متظبطة على السيرفر لسه.');
   }
-  if (request.method !== 'GET' && request.method !== 'POST') {
+  // DELETE كمان: حذف التعليق بيتبعت للـWorker من هنا، وكان بيترفض بـ405
+  if (request.method !== 'GET' && request.method !== 'POST' && request.method !== 'DELETE') {
     return apiJson(405, 'الطلب ده مش مسموح.');
   }
 
   let body;
-  if (request.method === 'POST') {
+  if (request.method !== 'GET') {
     const raw = await request.arrayBuffer();
     if (raw.byteLength > API_MAX_BYTES) return apiJson(413, 'الطلب أكبر من المسموح.');
     body = raw;
