@@ -74,6 +74,7 @@
   }
 
   function save(slug, num, html, stamp) {
+    ensurePersist();
     var bytes = html.length;
     var now = Date.now();
     return write(function (chapters, meta) {
@@ -123,18 +124,40 @@
     });
   }
 
+  // مسح فصل واحد من المنزّل
+  function deleteOne(slug, num) {
+    return write(function (chapters, meta) {
+      var key = keyOf(slug, num);
+      chapters.delete(key);
+      meta.delete(key);
+      return true;
+    });
+  }
+
+  // تخزين دائم: من غير كده المتصفح ممكن يمسح كل الفصول المنزّلة لوحده
+  var persistPromise = null;
+  function ensurePersist() {
+    if (persistPromise) return persistPromise;
+    if (!navigator.storage || !navigator.storage.persist) { persistPromise = Promise.resolve(false); return persistPromise; }
+    persistPromise = navigator.storage.persist().then(function (granted) {
+      return !!granted;
+    }).catch(function () { return false; });
+    return persistPromise;
+  }
+
   function currentStamp() {
     return (document.body && document.body.getAttribute('data-stamp')) || '1';
   }
 
   function download(slug, nums, onProgress) {
     var queue = nums.slice();
-    var state = { done: 0, failed: 0, total: nums.length };
+    var state = { done: 0, failed: 0, total: nums.length, stopped: false };
     var stamp = currentStamp();
 
     function tick() { if (onProgress) { try { onProgress(state); } catch (e) { /* تجاهل */ } } }
 
     function worker() {
+      if (state.stopped) return Promise.resolve();
       var num = queue.shift();
       if (num === undefined) return Promise.resolve();
       var url = '/novel/' + encodeURIComponent(slug) + '/' + num + '/';
@@ -155,7 +178,8 @@
 
     return {
       state: state,
-      promise: Promise.all(workers).then(function () { return state; })
+      promise: Promise.all(workers).then(function () { return state; }),
+      stop: function () { state.stopped = true; queue.length = 0; }
     };
   }
 
@@ -164,40 +188,6 @@
     var mb = bytes / (1024 * 1024);
     if (mb >= 0.05) return (Math.round(mb * 10) / 10) + ' ميجا';
     return Math.max(1, Math.round(bytes / 1024)) + ' كيلو';
-  }
-
-  /* ---------- فلتر «المنزّل بس» في صفحة الفصول ---------- */
-
-  var filterMode = 'all';
-
-  function applyFilter() {
-    var wrap = document.getElementById('chapter-filter');
-    if (!wrap) return;
-    wrap.querySelectorAll('button[data-filter]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-filter') === filterMode));
-    });
-    document.body.setAttribute('data-chapter-filter', filterMode);
-    var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
-    var visible = 0;
-    for (var i = 0; i < rows.length; i++) {
-      var shown = filterMode === 'all' || rows[i].getAttribute('data-downloaded') === '1';
-      var holder = rows[i].parentElement;
-      if (holder) holder.hidden = !shown;
-      if (shown) visible++;
-    }
-    var empty = document.getElementById('chapter-filter-empty');
-    if (empty) empty.hidden = !(filterMode === 'dl' && visible === 0);
-  }
-
-  function bindFilter() {
-    var wrap = document.getElementById('chapter-filter');
-    if (!wrap) return;
-    wrap.addEventListener('click', function (event) {
-      var button = event.target.closest('button[data-filter]');
-      if (!button) return;
-      filterMode = button.getAttribute('data-filter');
-      applyFilter();
-    });
   }
 
   /* ---------- بلوك التنزيل ---------- */
@@ -217,6 +207,8 @@
     var fromInput = root.querySelector('[data-dl-from]');
     var toInput = root.querySelector('[data-dl-to]');
     var updateBtn = root.querySelector('[data-dl-update]');
+    var allBtn = root.querySelector('[data-dl-all]');
+    var allState = root.querySelector('[data-dl-allstate]');
     var toggleBtn = root.querySelector('[data-dl-toggle]');
     var panelEl = root.querySelector('[data-dl-panel]');
     var job = null;
@@ -228,7 +220,28 @@
 
     function setMeta(text) { if (metaEl) metaEl.textContent = text; }
 
+    // الخريطة: الرقم المعروض (1،2،3…) ← رقم الفصل الحقيقي اللي في المسار
+    var pairs = {};
+    (root.getAttribute('data-pairs') || '').split(',').forEach(function (part) {
+      var bits = part.split(':');
+      var shown = parseInt(bits[0], 10);
+      var real = parseInt(bits[1], 10);
+      if (!isNaN(shown) && !isNaN(real)) pairs[shown] = real;
+    });
+    function realOf(shown) {
+      return Object.prototype.hasOwnProperty.call(pairs, shown) ? pairs[shown] : shown;
+    }
+    function shownOf(real) {
+      var keys = Object.keys(pairs);
+      for (var i = 0; i < keys.length; i++) {
+        if (pairs[keys[i]] === real) return Number(keys[i]);
+      }
+      return real;
+    }
+
     function allNums() {
+      var keys = Object.keys(pairs).map(Number);
+      if (keys.length) return keys.sort(function (a, b) { return a - b; });
       return (root.getAttribute('data-nums') || '').split(',')
         .map(function (part) { return parseInt(part, 10); })
         .filter(function (n) { return !isNaN(n); });
@@ -245,25 +258,46 @@
       return all.filter(function (num) { return num >= from && num <= to; });
     }
 
+    var TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>';
+    var DL_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>';
+
     function markRows() {
       var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         var num = parseInt(row.getAttribute('data-id'), 10);
-        var badge = row.querySelector('.chapter-row__dl');
         var have = !!haveSet[num];
         row.setAttribute('data-downloaded', have ? '1' : '0');
-        if (have && !badge) {
-          badge = document.createElement('span');
-          badge.className = 'chapter-row__dl';
-          badge.textContent = 'منزّل';
-          var main = row.querySelector('.chapter-row__main');
-          (main || row).appendChild(badge);
-        } else if (!have && badge) {
-          badge.parentNode.removeChild(badge);
+        var badge = row.querySelector('.chapter-row__dl');
+        if (badge) badge.parentNode.removeChild(badge);
+        var act = document.querySelector('[data-chapter-act="' + num + '"]');
+        if (!act) continue;
+        var want = have ? 'del' : 'get';
+        if (act.getAttribute('data-state') === want) continue;
+        act.setAttribute('data-state', want);
+        act.textContent = '';
+        if (have) {
+          var tag = document.createElement('span');
+          tag.className = 'chapter-row__dl';
+          tag.textContent = 'منزّل';
+          act.appendChild(tag);
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'chapter-act__btn chapter-act__del';
+          del.setAttribute('data-chapter-del', String(num));
+          del.setAttribute('aria-label', 'امسح الفصل ' + num + ' من المنزّل');
+          del.innerHTML = TRASH;
+          act.appendChild(del);
+        } else {
+          var get = document.createElement('button');
+          get.type = 'button';
+          get.className = 'chapter-act__btn';
+          get.setAttribute('data-chapter-get', String(num));
+          get.setAttribute('aria-label', 'نزّل الفصل ' + num);
+          get.innerHTML = DL_ICON;
+          act.appendChild(get);
         }
       }
-      applyFilter();
     }
 
     function paintStale() {
@@ -305,6 +339,7 @@
         if (updateBtn) updateBtn.hidden = count === 0;
         paintStale();
         markRows();
+        paintAll();
       }).catch(function () {
         if (startBtn) startBtn.hidden = true;
         if (clearBtn) clearBtn.hidden = true;
@@ -312,9 +347,33 @@
       });
     }
 
+    // زرار «تنزيل الكل»: بيقول هينزّل كام (ولا «الباقي» لو فيه منزّل)، وبيتحوّل لإيقاف وقت التنزيل
+    function paintAll() {
+      if (!allBtn) return;
+      if (job) {
+        allBtn.disabled = false;
+        allBtn.textContent = 'إيقاف التنزيل';
+        allBtn.setAttribute('data-stopping', '1');
+        return;
+      }
+      allBtn.removeAttribute('data-stopping');
+      var all = allNums();
+      var missing = all.filter(function (num) { return !haveSet[realOf(num)]; });
+      allBtn.hidden = false;
+      allBtn.disabled = false;
+      if (!missing.length) {
+        allBtn.textContent = 'تنزيل الكل';
+        if (allState) allState.hidden = false;
+        return;
+      }
+      if (allState) allState.hidden = true;
+      allBtn.textContent = (missing.length === all.length ? 'تنزيل الكل (' : 'تنزيل الباقي (') + missing.length + ')';
+    }
+
     function run(nums) {
       if (!nums.length) return;
-      startBtn.disabled = true;
+      if (startBtn) startBtn.disabled = true;
+      paintAll();
       if (bar) bar.hidden = false;
       if (fill) fill.style.width = '0%';
       job = download(slug, nums, function (state) {
@@ -325,13 +384,53 @@
       });
       job.promise.then(function (state) {
         job = null;
-        startBtn.disabled = false;
+        if (startBtn) startBtn.disabled = false;
         if (bar) bar.hidden = true;
         if (fill) fill.style.width = '0%';
         return refresh().then(function () {
-          if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
+          paintAll();
+          if (state.stopped) setMeta('اتوقف التنزيل — نزّلت ' + state.done + ' فصل. تقدر تكمّل الباقي في أي وقت.');
+          else if (state.failed) setMeta('خلص التنزيل، بس ' + state.failed + ' فصل مفتحوش. جرّب تاني.');
           else setMeta('نزّلت ' + state.done + ' فصل — هيفتحوا من غير نت.');
         });
+      });
+    }
+
+    var listEl = document.querySelector('.chapter-list');
+    if (listEl) {
+      listEl.addEventListener('click', function (event) {
+        var getBtn = event.target.closest('[data-chapter-get]');
+        if (getBtn) {
+          event.preventDefault();
+          if (job) return;
+          run([parseInt(getBtn.getAttribute('data-chapter-get'), 10)]);
+          return;
+        }
+        var delBtn = event.target.closest('[data-chapter-del]');
+        if (delBtn) {
+          event.preventDefault();
+          if (delBtn.getAttribute('data-armed') !== '1') {
+            delBtn.setAttribute('data-armed', '1');
+            delBtn.textContent = 'متأكد؟';
+            window.setTimeout(function () {
+              if (!delBtn.isConnected) return;
+              delBtn.removeAttribute('data-armed');
+              delBtn.innerHTML = TRASH;
+            }, 4000);
+            return;
+          }
+          var num = parseInt(delBtn.getAttribute('data-chapter-del'), 10);
+          deleteOne(slug, num).then(function () { return refresh(); }).catch(function () { /* فشل المسح */ });
+        }
+      });
+    }
+
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        if (job) { job.stop(); return; }
+        var missing = allNums().filter(function (num) { return !haveSet[realOf(num)]; });
+        if (!missing.length) return;
+        run(missing.map(realOf));
       });
     }
 
@@ -340,8 +439,8 @@
         if (job) return;
         var range = rangeNums();
         if (!range.length) return;
-        var missing = range.filter(function (num) { return !haveSet[num]; });
-        run(missing.length ? missing : range);
+        var missing = range.filter(function (num) { return !haveSet[realOf(num)]; });
+        run((missing.length ? missing : range).map(realOf));
       });
     }
 
@@ -456,9 +555,18 @@
   function renderPage() {
     var host = document.getElementById('dlpage');
     if (!host) return;
+    var note = document.getElementById('dlpage-note');
+    ensurePersist().then(function (granted) {
+      if (!note || granted) return;
+      note.hidden = false;
+      note.textContent = 'التخزين مش مضمون على المتصفح ده — المتصفح ممكن يمسح الفصول المنزّلة لوحده.';
+    });
     listAll().then(function (rows) {
-      // مفيش أي تنزيل = صفحة فاضية تمامًا، من غير أي كلام
-      if (!rows.length) { host.textContent = ''; return; }
+      // مفيش أي تنزيل: سطر واحد يوضّح الحالة بدل صفحة بيضا
+      if (!rows.length) {
+        host.innerHTML = '<p class="empty__title" style="padding:2rem 0">لسه مفيش فصول منزّلة على الجهاز.</p>';
+        return;
+      }
       var groups = {};
       rows.forEach(function (row) {
         var group = groups[row.slug];
@@ -510,13 +618,29 @@
           + '<span class="dlgroup__count">' + group.rows.length + '</span>'
           + '</a></section>';
       }).join('');
-    }).catch(function () { host.textContent = ''; });
+    }).catch(function () {
+      host.innerHTML = '<p class="empty__title" style="padding:2rem 0">مش قادرين نقرا التنزيلات على المتصفح ده.</p>';
+    });
+  }
+
+  // صفحة الفصول مالهاش بلوك تنزيل: بنشغّل نفس المنطق على عنصر وهمي عشان
+  // صفوف الفصول تتعلّم «منزّل» والفلتر يشتغل.
+  function markPageRows() {
+    var slug = document.body.getAttribute('data-slug') || '';
+    if (!slug) return;
+    var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
+    if (!rows.length || !document.querySelector('[data-chapter-act]')) return;
+    var stub = document.createElement('div');
+    stub.setAttribute('data-dl-block', '');
+    stub.setAttribute('data-slug', slug);
+    stub.setAttribute('data-total', String(rows.length));
+    initBlock(stub);
   }
 
   function init() {
-    bindFilter();
     var blocks = document.querySelectorAll('[data-dl-block]');
     for (var i = 0; i < blocks.length; i++) initBlock(blocks[i]);
+    if (!blocks.length) markPageRows();
     renderPage();
   }
 

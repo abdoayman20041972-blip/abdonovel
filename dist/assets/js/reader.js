@@ -236,10 +236,56 @@
   bindChips('pad-chips', 'data-pad', 'pad');
   bindChips('font-chips', 'data-font', 'font');
   bindChips('align-chips', 'data-align', 'align');
-  bindChips('progress-chips', 'data-progress', 'progress');
+  (function () {
+    // مؤشر التقدم: النسبة ورقم الفصل مستقلين وشغالين مع بعض (both / pct / chapter / none)
+    var box = document.getElementById('progress-chips');
+    if (!box) return;
+    function flags(value) {
+      return { pct: value === 'pct' || value === 'both', chapter: value === 'chapter' || value === 'both' };
+    }
+    function valueOf(f) {
+      if (f.pct && f.chapter) return 'both';
+      if (f.pct) return 'pct';
+      if (f.chapter) return 'chapter';
+      return 'none';
+    }
+    function paint(value) {
+      var f = flags(value);
+      box.querySelectorAll('button[data-progress]').forEach(function (button) {
+        var key = button.getAttribute('data-progress');
+        button.setAttribute('aria-pressed', String(key === 'pct' ? f.pct : f.chapter));
+      });
+    }
+    paint(settings.progress || 'pct');
+    box.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-progress]');
+      if (!button) return;
+      var key = button.getAttribute('data-progress');
+      var f = flags(settings.progress || 'pct');
+      if (key === 'pct') f.pct = !f.pct; else f.chapter = !f.chapter;
+      var next = valueOf(f);
+      update({ progress: next });
+      paint(next);
+    });
+  })();
   bindChips('auto-chips', 'data-auto', 'auto');
   bindChips('btn-chips', 'data-btn', 'btn');
   bindChips('text-chips', 'data-text', 'text');
+
+  // قفل النسخ/التحديد بره نص الفصل (في التطبيق المثبّت بس) — JS بدل CSS عشان السكرول ما يتأثرش
+  (function () {
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (!standalone) return;
+    function allowed(node) {
+      return !!(node && node.closest && node.closest('.prose, input, textarea, [contenteditable], .cform'));
+    }
+    document.addEventListener('selectstart', function (event) {
+      if (!allowed(event.target)) event.preventDefault();
+    }, true);
+    document.addEventListener('copy', function (event) {
+      if (!allowed(event.target)) event.preventDefault();
+    }, true);
+  })();
 
   /* ---------- أوضاع القراءة الأربعة ---------- */
 
@@ -263,6 +309,23 @@
   // لو المستخدم مختار «النظام» والجهاز غيّر وضعه، الصفحة بتتغيّر معاه
   darkQuery.addEventListener('change', function () {
     if (root.dataset.themeChoice === 'system') setTheme('system');
+  });
+
+  // زرار الوضع الليلي في هيدر القارئ: site.js مش متحمّل هنا، فبنربطه بنفس منطق الموقع
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var LAST_LIGHT = 'abdonovel.theme.lastlight';
+      if (root.dataset.theme === 'dark') {
+        var keep = '';
+        try { keep = localStorage.getItem(LAST_LIGHT) || ''; } catch (error) { keep = ''; }
+        if (THEMES.indexOf(keep) < 0 || keep === 'dark') keep = 'wood';
+        setTheme(keep);
+        return;
+      }
+      var choice = root.dataset.themeChoice || root.dataset.theme || 'wood';
+      try { localStorage.setItem(LAST_LIGHT, choice === 'dark' ? 'wood' : choice); } catch (error) { /* مقفول */ }
+      setTheme('dark');
+    });
   });
 
   var themeChips = document.getElementById('theme-chips');
@@ -449,7 +512,7 @@
       tapStart = { x: event.clientX, y: event.clientY };
     });
     readerMain.addEventListener('click', function (event) {
-      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note')) return;
+      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note, #comments, [data-comments], .comments, .cform, .sw-update')) return;
       var start = tapStart;
       tapStart = null;
       var selection = window.getSelection();
@@ -537,10 +600,21 @@
     var rect = prose.getBoundingClientRect();
     var top = rect.top + window.scrollY;
     var travel = Math.max(1, rect.height - window.innerHeight);
-    var percent = Math.round(((window.scrollY - top) / travel) * 100);
+    // قبل ما الصفحة تترسم بالكامل الارتفاع بيبقى صغير — منحسبش نسبة غلط
+    var percent = travel < 200 ? 0 : Math.round(((window.scrollY - top) / travel) * 100);
     lastPercent = Math.max(0, Math.min(100, percent));
     if (bar) bar.style.width = lastPercent + '%';
-    if (pillPct) pillPct.textContent = settings.progress === 'chapter' ? '' : lastPercent + '%';
+    if (pillPct) {
+      // النسبة ورقم الفصل بيشتغلوا مع بعض
+      var chapterNo = body.getAttribute('data-chapter') || '';
+      var p = settings.progress || 'pct';
+      var showPct = p === 'pct' || p === 'both';
+      var showChapter = p === 'chapter' || p === 'both';
+      var bits = [];
+      if (showChapter && chapterNo) bits.push('فصل ' + chapterNo);
+      if (showPct) bits.push(lastPercent + '%');
+      pillPct.textContent = bits.join(' · ');
+    }
     if (panelPct) panelPct.textContent = lastPercent + '%';
     if (panelProgress) panelProgress.style.width = lastPercent + '%';
     if (toTop) {
@@ -973,6 +1047,11 @@
       var button = event.target.closest('button[data-hl]');
       if (!button) return;
       hlColor = Number(button.getAttribute('data-hl'));
+      // لون التحديد بيتبع لون التمييز المختار
+      try {
+        var bg = getComputedStyle(button).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)') root.style.setProperty('--reader-hl', bg);
+      } catch (error) { /* تجاهل */ }
       hlWrap.querySelectorAll('button[data-hl]').forEach(function (other) {
         other.setAttribute('aria-pressed', String(other === button));
       });
@@ -1017,6 +1096,7 @@
 
   function stopScroll() {
     scroller.on = false;
+    if (typeof pauseTimer !== 'undefined' && pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = 0; }
     if (scroller.raf) window.cancelAnimationFrame(scroller.raf);
     scroller.raf = 0;
     if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'false');
@@ -1024,9 +1104,27 @@
 
   function tickScroll() {
     if (!scroller.on) return;
+    var before = window.scrollY;
     window.scrollBy(0, scroller.speed);
-    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (atEnd) { stopScroll(); toast('خلص الفصل'); return; }
+    var moved = Math.abs(window.scrollY - before);
+    scroller.moved = (scroller.moved || 0) + moved;
+    scroller.elapsed = Date.now() - (scroller.startedAt || Date.now());
+    var docH = document.documentElement.scrollHeight;
+    var atEnd = window.innerHeight + window.scrollY >= docH - 2;
+    // الانتقال التلقائي للفصل اللي بعده: بعد ما يتحرك فعليًا ويقعد شوية، ومش في فصل قصير
+    var longEnough = docH > window.innerHeight + 400;
+    if (atEnd && longEnough && lastPercent >= 97 && scroller.moved > 60 && scroller.elapsed > 4000) {
+      stopScroll();
+      writeAuto(true); // يفضل شغال في الفصل الجديد كمان
+      var nextLink = document.querySelector('.rhead__nav a[rel="next"]');
+      if (nextLink && nextLink.getAttribute('href')) {
+        toast('الفصل التالي');
+        window.location.href = nextLink.getAttribute('href');
+        return;
+      }
+      toast('خلص الفصل');
+      return;
+    }
     scroller.raf = window.requestAnimationFrame(tickScroll);
   }
 
@@ -1044,19 +1142,59 @@
     });
   }
 
+  // حالة التمرير التلقائي بتتخزن وتفضل زي ما هي (مش بترجع لأول وضع)
+  var AUTO_KEY = 'foxnov.autoscroll';
+  function readAuto() {
+    try { return localStorage.getItem(AUTO_KEY) === '1'; } catch (error) { return false; }
+  }
+  function writeAuto(on) {
+    try { localStorage.setItem(AUTO_KEY, on ? '1' : '0'); } catch (error) { /* التخزين مقفول */ }
+  }
+  function startScroll() {
+    scroller.on = true;
+    scroller.startedAt = Date.now();
+    scroller.moved = 0;
+    scroller.elapsed = 0;
+    if (scrollBtn) scrollBtn.setAttribute('aria-pressed', 'true');
+    if (body.classList.contains('panel-open')) closePanel();
+    scroller.raf = window.requestAnimationFrame(tickScroll);
+  }
   if (scrollBtn) {
-    scrollBtn.addEventListener('click', function () {
-      if (scroller.on) { stopScroll(); return; }
-      scroller.on = true;
-      scrollBtn.setAttribute('aria-pressed', 'true');
-      if (body.classList.contains('panel-open')) closePanel();
-      scroller.raf = window.requestAnimationFrame(tickScroll);
+    // الزرار هو المصدر الوحيد للحالة: تشغيل/إيقاف + لون
+    scrollBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (scroller.on) {
+        stopScroll();
+        writeAuto(false);
+        scrollBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        startScroll();
+        writeAuto(true);
+        scrollBtn.setAttribute('aria-pressed', 'true');
+      }
     });
   }
 
-  ['wheel', 'touchstart', 'keydown'].forEach(function (name) {
-    window.addEventListener(name, function () { if (scroller.on) stopScroll(); }, { passive: true });
+  // التمرير اليدوي في أي وقت: يوقف التلقائي مؤقتًا ثانية ونص وبعدها يرجع، من غير ما يغيّر الحالة
+  var pauseTimer = 0;
+  function pauseScroll() {
+    if (!scroller.on) return;
+    if (scroller.raf) { window.cancelAnimationFrame(scroller.raf); scroller.raf = 0; }
+    if (pauseTimer) window.clearTimeout(pauseTimer);
+    pauseTimer = window.setTimeout(function () {
+      pauseTimer = 0;
+      if (scroller.on && !scroller.raf) scroller.raf = window.requestAnimationFrame(tickScroll);
+    }, 1500);
+  }
+  ['wheel', 'touchmove', 'keydown'].forEach(function (name) {
+    window.addEventListener(name, function () { pauseScroll(); }, { passive: true });
   });
+
+  if (readAuto() && scrollBtn) {
+    // بنستأنف بعد ما الصفحة تترسم
+    window.requestAnimationFrame(function () { startScroll(); });
+  }
 
   applyStoredHighlights();
 

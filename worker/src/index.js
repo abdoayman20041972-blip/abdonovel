@@ -105,6 +105,7 @@ async function verifyUser(request, env) {
 
   const numeric = Number(id);
   return {
+    uid: id,
     id: Number.isInteger(numeric) && numeric > 0 ? numeric : null,
     name: name.slice(0, 60),
     role: role === 'admin' ? 'admin' : 'reader',
@@ -187,26 +188,35 @@ async function readJsonBody(request) {
 
 /* ---------- المسارات ---------- */
 
-async function listComments(env, url) {
+async function listComments(request, env, url) {
   const novel = normalizeSlug(url.searchParams.get('novel'));
   const chapter = normalizeChapter(url.searchParams.get('chapter'));
   if (!novel || !chapter) return fail(400, 'bad_query', 'محتاجين اسم الرواية ورقم الفصل.');
 
   const rows = await env.DB.prepare(
-    `SELECT id, parent_id, author_name, body, created_at
+    `SELECT id, parent_id, author_name, body, created_at, user_id
        FROM comments
       WHERE novel_slug = ?1 AND chapter_slug = ?2 AND status = 'published'
       ORDER BY created_at DESC, id DESC
       LIMIT ?3`,
   ).bind(novel, chapter, LIMITS.listLimit).all();
 
-  const all = (rows.results || []).map((row) => ({
-    id: row.id,
-    parent_id: row.parent_id ?? null,
-    name: row.author_name,
-    body: row.body,
-    created_at: row.created_at,
-  }));
+  const uid = String(request.headers.get('X-User-Id') || '');
+  const viewer = await verifyUser(request, env);
+  const isAdmin = viewer?.role === 'admin';
+  const all = (rows.results || []).map((row) => {
+    const mine = Boolean(uid) && String(row.user_id ?? '') === uid;
+    return {
+      id: row.id,
+      parent_id: row.parent_id ?? null,
+      name: row.author_name,
+      body: row.body,
+      created_at: row.created_at,
+      mine,
+      // المسؤول يقدر يمسح أي تعليق، حتى القديم اللي مالوش صاحب مسجّل
+      can_delete: mine || isAdmin,
+    };
+  });
 
   // التعليقات الرئيسية الأحدث الأول، والردود تحت كل تعليق بالترتيب الزمني
   const byId = new Map(all.map((item) => [item.id, { ...item, replies: [] }]));
@@ -301,7 +311,7 @@ async function createComment(request, env) {
     `INSERT INTO comments (novel_slug, chapter_slug, parent_id, author_name, body, created_at, status, ip_hash, user_id)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'published', ?7, ?8)
      RETURNING id, created_at`,
-  ).bind(novel, chapter, parentId, name, text, created, ipHash, author?.id ?? null).first();
+  ).bind(novel, chapter, parentId, name, text, created, ipHash, author ? author.uid : null).first();
 
   return json({
     ok: true,
@@ -311,8 +321,35 @@ async function createComment(request, env) {
       name,
       body: text,
       created_at: inserted?.created_at || created,
+      // اللي نشر التعليق هو صاحبه، ولو مسؤول يقدر يمسح أي حاجة —
+      // من غير العلمين دول الصف الجديد كان بيظهر من غير زرار حذف لحد ما الصفحة تتعمل لها reload
+      mine: Boolean(author),
+      can_delete: Boolean(author),
     },
   }, 201);
+}
+
+// صاحب التعليق بيمسح تعليقه (والمسؤول بيقدر يمسح أي تعليق)
+async function deleteComment(request, env) {
+  const author = await verifyUser(request, env);
+  if (!author) return fail(401, 'auth_required', 'سجّل دخول الأول.');
+  const body = await readJsonBody(request);
+  if (body.error) return fail(400, 'bad_body', 'الطلب مش مفهوم.');
+  const id = Number(body.data.id);
+  if (!Number.isInteger(id) || id <= 0) return fail(400, 'bad_id', 'التعليق مش موجود.');
+
+  const row = await env.DB.prepare('SELECT id, user_id FROM comments WHERE id = ?1').bind(id).first();
+  if (!row) return fail(404, 'not_found', 'التعليق مش موجود.');
+
+  const uid = String(request.headers.get('X-User-Id') || '');
+  const owner = String(row.user_id ?? '');
+  const isMine = Boolean(uid) && owner === uid;
+  if (!isMine && author.role !== 'admin') return fail(403, 'forbidden', 'مش تعليقك.');
+
+  await env.DB.prepare('DELETE FROM comment_reports WHERE comment_id = ?1').bind(id).run();
+  await env.DB.prepare('DELETE FROM comments WHERE parent_id = ?1').bind(id).run();
+  await env.DB.prepare('DELETE FROM comments WHERE id = ?1').bind(id).run();
+  return json({ ok: true, id });
 }
 
 async function reportComment(request, env) {
@@ -442,10 +479,11 @@ export default {
     }
 
     try {
-      if (path === '/api/comments' && request.method === 'GET') return await listComments(env, url);
+      if (path === '/api/comments' && request.method === 'GET') return await listComments(request, env, url);
       if (path === '/api/comments' && request.method === 'POST') return await createComment(request, env);
       if (path === '/api/comments/counts' && request.method === 'GET') return await chapterCounts(env, url);
       if (path === '/api/comments/report' && request.method === 'POST') return await reportComment(request, env);
+      if (path === '/api/comments' && request.method === 'DELETE') return await deleteComment(request, env);
       if (path === '/api/admin/comments' && request.method === 'GET') return await adminList(request, env, url);
       if (path === '/api/admin/comments' && request.method === 'POST') return await adminAction(request, env);
       if (path === '/api/progress' && request.method === 'GET') return await readProgress(request, env, url);

@@ -9,6 +9,20 @@
   var subs = [];
   var signedIn = false;
 
+  // لون الأزرار المختار من إعدادات القراءة = لون الموقع كله (--accent). الافتراضي أزرق (من CSS).
+  function paintAccent() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('abdonovel.settings') || '{}') || {}; } catch (error) { saved = {}; }
+    var choice = saved && typeof saved.btn === 'string' && /^#[0-9a-fA-F]{6}$/.test(saved.btn) ? saved.btn : '';
+    if (choice) document.documentElement.style.setProperty('--accent-choice', choice);
+    else document.documentElement.style.removeProperty('--accent-choice');
+  }
+
+  paintAccent();
+  window.addEventListener('storage', function (event) {
+    if (event && event.key === 'abdonovel.settings') paintAccent();
+  });
+
   function now() { return Date.now(); }
 
   function read() {

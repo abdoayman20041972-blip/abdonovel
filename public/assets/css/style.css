@@ -2205,17 +2205,6 @@ body.sheet-open { overflow: hidden; }
     height: 23px;
     stroke-width: 2.3;
   }
-  .bottom-nav__item[aria-current="page"]::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background: var(--accent);
-  }
   body:not(.page-reader) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   .site-foot { padding-bottom: 2.2rem; }
   .reader-bar__chapter { display: none; }
@@ -2825,16 +2814,7 @@ button, input, select, textarea, a { font: inherit; }
 }
 .offline-note[hidden] { display: none; }
 
-/* فلتر «المنزّل بس» + نطاق التنزيل */
-.chapter-filter { display: flex; gap: 6px; margin: 0.9rem 0 0.4rem; }
-.chapter-filter .pchip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; }
-.chapter-filter__empty {
-  margin: 0.4rem 0 0;
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  color: var(--ink-2);
-}
-.chapter-filter__empty[hidden] { display: none; }
+/* نطاق التنزيل */
 .dl__range { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 0.7rem 0 0; }
 .dl__range-label { font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
 .dl__chips { display: flex; gap: 4px; }
@@ -5011,3 +4991,612 @@ html, body { overflow-x: hidden; }
   grid-template-columns: none !important;
 }
 .pdots .pdot { flex: 1 1 34px; min-width: 34px; max-width: none; width: auto; height: 34px; }
+
+/* لون الأكسنت المختار يمشي على كل عناصر صفحة الفصل واللوحة */
+.rhead__novel { color: var(--reader-accent, var(--accent)); }
+.rhead__progress span, .rhead__progress > span { background: var(--reader-accent, var(--accent)); }
+.prose a { color: var(--reader-accent, var(--accent)); }
+.panel { --p-accent: var(--reader-accent-raw, #e6b083); }
+.pfoot .btn, .panel .btn--primary { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
+.panel .picon[aria-pressed="true"], .panel .picon:hover { color: var(--p-accent); }
+.panel .pchip[aria-pressed="true"], .panel .pmode[aria-pressed="true"] { border-color: var(--p-accent); }
+.panel .ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent); }
+.panel .psize__range { accent-color: var(--p-accent); }
+
+/* اللوحة أصغر بخطوتين: خط وأزرار وصفوف أصغر */
+.panel .psec__t { font-size: 0.8rem; }
+.panel .pbox__t, .panel .prow__t, .panel .ptog, .panel .pchip,
+.panel .psize__step, .panel .pwide { font-size: 0.78rem; }
+.panel__body { gap: 0.7rem; padding: 10px 12px 14px; }
+.panel .psec { gap: 0.5rem; }
+.panel .psize__step { width: 36px; height: 36px; min-height: 36px; }
+.panel .psize { grid-template-columns: 36px 1fr 36px; gap: 8px; }
+.panel .pchip { height: 34px; min-height: 34px; }
+.panel .ptog { min-height: 40px; padding: 0 10px; }
+.panel .ptog__sw { flex: 0 0 38px; width: 38px; height: 21px; border-radius: 11px; }
+.panel .ptog__sw::after { width: 17px; height: 17px; }
+.panel .ptog[aria-pressed="true"] .ptog__sw::after { transform: translateX(-17px); }
+.panel .pdot { height: 28px; flex: 1 1 28px; min-width: 28px; }
+.panel .pdots { gap: 5px !important; }
+.panel .picon { min-height: 40px; height: 40px; }
+.panel .picon svg { width: 20px; height: 20px; }
+.pfoot[hidden] { display: none; }
+
+/* الأكسنت المختار يوصل لكل عناصر اللوحة: السلايدرات والحدود والزر */
+.panel input[type="range"] { accent-color: var(--p-accent); }
+.panel input[type="range"]::-webkit-slider-thumb { background: var(--p-accent); border-color: var(--p-accent); }
+.panel input[type="range"]::-moz-range-thumb { background: var(--p-accent); border-color: var(--p-accent); }
+.panel input[type="range"]::-webkit-slider-runnable-track { accent-color: var(--p-accent); }
+.panel .pchip[aria-pressed="true"] { border-color: var(--p-accent); color: var(--p-accent); }
+.panel .pwide { border-color: var(--p-line); }
+.panel .pfoot .pbtn--prim { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
+.rhead__progress { background: transparent; }
+.rhead__progress > span { background: var(--reader-accent, var(--accent)); }
+
+/* تصغير إضافي للوحة (خطوتين تلاتة) */
+.panel__body { gap: 0.55rem; padding: 8px 10px 12px; }
+.panel .psec { gap: 0.4rem; }
+.panel .psec__t { font-size: 0.74rem; }
+.panel .pbox__t, .panel .prow__t, .panel .ptog, .panel .pchip,
+.panel .psize__step, .panel .pwide, .panel .phead__novel, .panel .phead__title { font-size: 0.72rem; }
+.panel .psize__step { width: 32px; height: 32px; min-height: 32px; }
+.panel .psize { grid-template-columns: 32px 1fr 32px; gap: 6px; }
+.panel .pchip { height: 30px; min-height: 30px; border-radius: 9px; }
+.panel .ptog { min-height: 34px; padding: 0 8px; }
+.panel .ptog__sw { flex: 0 0 34px; width: 34px; height: 19px; border-radius: 10px; }
+.panel .ptog__sw::after { width: 15px; height: 15px; top: 2px; right: 2px; }
+.panel .ptog[aria-pressed="true"] .ptog__sw::after { transform: translateX(-15px); }
+.panel .pdot { height: 24px; flex: 1 1 24px; min-width: 24px; }
+.panel .picon { min-height: 34px; height: 34px; }
+.panel .picon svg { width: 18px; height: 18px; }
+.panel .pmode { font-size: 0.7rem; }
+
+/* وردمارك FoxNovel: تدرّج أفقي من البرتقالي (Fox) للأزرق (Novel) */
+.brand__name,
+.rhead__brandname {
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* PWA: تحديد النص مقفول على الأزرار بس — السكرول حر تمامًا */
+button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select: none; user-select: none; }
+
+/* ===== الأكسنت المختار: البلوك النهائي الملزم (بعد كل البلوكات القديمة) ===== */
+.panel,
+[data-theme="white"] .panel, [data-theme="wood"] .panel,
+[data-theme="warm"] .panel, [data-theme="dark"] .panel {
+  --p-accent: var(--reader-accent-raw, var(--accent));
+}
+.panel input[type="range"] {
+  accent-color: var(--p-accent) !important;
+}
+.panel input[type="range"]::-webkit-slider-thumb {
+  background: var(--p-accent) !important;
+  border-color: var(--p-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-accent) 25%, transparent) !important;
+}
+.panel input[type="range"]::-moz-range-thumb {
+  background: var(--p-accent) !important;
+  border-color: var(--p-accent) !important;
+}
+.panel input[type="range"]::-webkit-slider-runnable-track { background: color-mix(in srgb, var(--p-accent) 35%, #2a2a30); }
+.panel input[type="range"]::-moz-range-track { background: color-mix(in srgb, var(--p-accent) 35%, #2a2a30); }
+.panel .pchip[aria-pressed="true"],
+.panel .pmode[aria-pressed="true"] {
+  border-color: var(--p-accent) !important;
+  color: var(--p-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--p-accent);
+}
+.panel .ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent) !important; }
+.panel .phead__bar span, .panel #panel-progress { background: var(--p-accent) !important; }
+.panel .picon[aria-pressed="true"] { color: var(--p-accent) !important; }
+.panel .pdot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--p-accent) !important; }
+
+/* أزرار صفحة الفصل تتبع نفس اللون */
+.rhead__btn, .rhead__btn--all, .rhead__btn--arw {
+  background: var(--reader-accent, var(--accent)) !important;
+  border-color: var(--reader-accent, var(--accent)) !important;
+}
+.rhead__btn.is-off { background: var(--paper-2) !important; border-color: var(--line) !important; }
+
+/* مربعات الألوان: صفوف ممتلئة بالكامل دائمًا */
+.pdots { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+.pdots .pdot { flex: 1 1 0 !important; min-width: 0 !important; height: 30px; }
+
+/* لون تحديد النص = لون التمييز المختار (أو لون الأزرار) */
+.prose ::selection,
+.prose::selection {
+  background: color-mix(in srgb, var(--reader-hl, var(--reader-accent, var(--accent))) 34%, transparent);
+  color: var(--reader-ink, inherit);
+}
+.prose ::-moz-selection,
+.prose::-moz-selection {
+  background: color-mix(in srgb, var(--reader-hl, var(--reader-accent, var(--accent))) 34%, transparent);
+  color: var(--reader-ink, inherit);
+}
+
+/* السلايدرات: المسار رمادي، الجزء الممتلئ والمقبض باللون المختار */
+.panel input[type="range"] { accent-color: auto !important; background: transparent !important; }
+.panel input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 999px;
+  background: linear-gradient(to left, var(--p-accent) var(--fill, 0%), #3b352c var(--fill, 0%)) !important;
+}
+.panel input[type="range"]::-moz-range-track {
+  height: 4px; border-radius: 999px; background: #3b352c !important;
+}
+.panel input[type="range"]::-moz-range-progress {
+  height: 4px; border-radius: 999px; background: var(--p-accent) !important;
+}
+.panel input[type="range"]::-webkit-slider-thumb {
+  background: var(--p-accent) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-accent) 22%, transparent) !important;
+}
+
+/* مفيش خط فاصل تحت صف الأزرار، والنص يطلع فوق شوية */
+.rhead__progress { background: transparent; }
+.rhead { border-bottom: 0; box-shadow: none; }
+.rhead__nav { margin: 16px auto 2px; }
+.reader-main { margin-top: 0; }
+.prose { padding-top: clamp(0.75rem, 2.2vw, 1.25rem); }
+
+/* مسافات أضيق في هيدر القارئ: الاسم قريب من الهيدر، وعنوان الفصل ملتصق بيه */
+.rhead__brandrow { margin-bottom: 0; min-height: 40px; }
+.rhead__novel { margin-block: 2px 0; }
+.rhead__title { margin-block: 3px 0; }
+
+/* اللوحة: نفس ارتفاعها وموضعها من فوق، والحافة السفلية بس ملزوقة في آخر الشاشة */
+@media (max-width: 719px) {
+  .panel { inset-block-start: auto; inset-block-end: 0; height: auto; max-height: 84dvh; margin-bottom: 0; border-radius: 18px 18px 0 0; }
+  .panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+.panel { margin-bottom: 0; }
+.panel__body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+
+/* ===== الدراور الجانبي (قايمة الموقع) ===== */
+.drawer-backdrop { position: fixed; inset: 0; z-index: 69; background: rgba(0, 0, 0, 0.55); }
+.drawer-backdrop[hidden] { display: none; }
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(86vw, 360px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.drawer[hidden] { display: none; }
+.drawer__top { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
+.drawer__close { position: absolute; inset-inline-end: 0; top: -4px; }
+.drawer__mark { width: 30px; height: 30px; display: block; flex: 0 0 auto; }
+.drawer__brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.drawer__brand {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.drawer__close { width: 40px; height: 40px; }
+.drawer__nav { display: grid; gap: 2px; padding-block: 10px; }
+.drawer__link { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-decoration: none; }
+.drawer__link svg { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; }
+.drawer__link:hover, .drawer__link[aria-current="page"] { background: var(--paper-2); color: var(--accent); }
+.drawer__searchbtn { width: 100%; background: transparent; border: 0; cursor: pointer; font-family: var(--font-ui); text-align: start; }
+
+/* ===== البحث: شريط جانبي فيه لوجو كبير ومربع البحث بس، والنتايج تحته ===== */
+.searchdrawer {
+  padding: calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  gap: 14px;
+}
+.searchdrawer__logo { width: min(56vw, 200px); height: auto; display: block; margin: 0 auto; }
+.searchdrawer .search__field { flex: none; width: 100%; }
+.searchdrawer .search__input { min-height: 50px; border-radius: 14px; font-size: 1rem; }
+.searchdrawer .search__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0; }
+.searchdrawer .search-hit { align-items: center; gap: 10px; padding: 8px 4px; border-radius: 10px; }
+.searchdrawer .search-hit__cover { flex: 0 0 44px; width: 44px; height: 66px; border-radius: 6px; overflow: hidden; }
+.searchdrawer .search-hit__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.searchdrawer .search-hit__cover .mini-badge { width: 44px; height: 66px; }
+.searchdrawer .search-hit__title { font-size: 0.98rem; }
+.searchdrawer .search-hit__sub { font-size: 0.74rem; }
+.searchdrawer #search-empty { grid-row: auto; grid-column: auto; padding: 8px 0 0; align-self: auto; overflow: visible; }
+.searchdrawer #search-empty[hidden] { display: none; }
+
+/* قايمة الأفاتار: من حافة الشمال، بعرض المحتوى، وما تتقصّش من الهيدر */
+.site-head { overflow: visible; }
+.account__menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-width: 0;
+  width: max-content;
+  max-width: min(22rem, 92vw);
+  z-index: 90;
+}
+.account__menu a { font-size: 0.85rem; white-space: nowrap; }
+.account__mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-align: start;
+}
+.account__mail-label { color: var(--ink); font-weight: 600; }
+.account__mail-value { color: var(--ink-2); word-break: break-all; }
+.account__mail-value:empty { display: none; }
+.account__menu-out { color: var(--ink-2); }
+
+/* صفحة الإعدادات */
+.set { display: grid; gap: 0.6rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.set h2 { font-size: 1rem; margin: 0; }
+.set__mail { margin: 0; font-size: 0.9rem; color: var(--ink-2); word-break: break-all; }
+.set__themes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.set__themes button {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.set__themes button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+
+/* قايمة الأفاتار: متمسّكة بحافة الشمال وبتاخد عرض محتواها */
+.account { position: static; }
+.account__menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  inset-inline-start: auto;
+  inset-inline-end: 8px;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+}
+
+/* وردمارك الدراور: نفس تدرّج الهيدر، مع اللوجو جنبه في النص */
+.drawer__name {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.05rem;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* لون الأزرار المختار = --accent على مستوى الموقع كله، والافتراضي أزرق.
+   نفس خصوصية بلوكات الثيمات (:root[data-theme]) عشان يغلبها — الكود ده آخر الملف. */
+:root { --accent-choice: #1f5fd0; }
+:root,
+:root[data-theme] {
+  --accent: var(--accent-choice);
+  --accent-2: var(--accent-choice);
+  --accent-wash: color-mix(in srgb, var(--accent-choice) 14%, var(--paper));
+}
+:root[data-theme="dark"] {
+  --accent: color-mix(in srgb, var(--accent-choice) 62%, #ffffff);
+  --accent-2: var(--accent);
+  --accent-wash: color-mix(in srgb, var(--accent-choice) 22%, var(--paper));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent: color-mix(in srgb, var(--accent-choice) 62%, #ffffff);
+    --accent-2: var(--accent);
+    --accent-wash: color-mix(in srgb, var(--accent-choice) 22%, var(--paper));
+  }
+}
+
+/* زرار «تنزيل الكل» جنب زرار التنزيل العادي */
+.dl__top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.dl__all[data-stopping] { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+/* لستة الفصول: زرار تنزيل لكل فصل، وشارة «منزّل» + سلة مهملات للفصول المنزّلة */
+.chapter-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.chapter-act { display: flex; align-items: center; gap: 6px; }
+.chapter-act__btn {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.chapter-act__btn:hover { border-color: var(--accent); color: var(--accent); }
+.chapter-act__del[data-armed="1"] { border-color: #b3261e; color: #b3261e; font-size: 0.72rem; padding: 0 8px; font-family: var(--font-ui); }
+.chapter-act .chapter-row__dl { margin: 0; }
+
+/* قايمة الأفاتار: كل عنصر في سطر لوحده */
+.account__menu a { display: flex; align-items: center; }
+
+/* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
+
+/* صفحة إعدادات الموقع */
+.set__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0; }
+.set__lab { color: var(--ink-2); font-size: 0.85rem; }
+.set__val { color: var(--ink); font-size: 0.92rem; word-break: break-all; }
+.set__back { padding-block: 1.4rem 2rem; }
+
+/* صفحة الحساب (إعدادات الموقع) */
+.set__account { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0 0 1.2rem; }
+.set__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-family: var(--font-ui); font-size: 0.92rem; text-decoration: none; }
+.set__link[hidden] { display: none; }
+.set__note { margin: 0; font-size: 0.82rem; color: var(--ink-3); }
+.set__out { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 0.9rem; text-decoration: none; }
+.set__out:hover { color: var(--accent); }
+
+/* ضمان: أي عنصر [hidden] مش بيظهر مهما كان الكلاس بتاعه */
+.empty[hidden], #search-empty[hidden], .drawer[hidden], .searchdrawer[hidden], .drawer-backdrop[hidden] { display: none !important; }
+
+/* الفصل: «منزّل» + سلة مهملات جوه الكارد نفسه، والسلة حمرا */
+.chapter-item { display: block; }
+.chapter-act { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.chapter-act__btn { min-width: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; color: #b3261e; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.chapter-act__del[data-armed="1"] { font-size: 0.72rem; font-family: var(--font-ui); padding: 0 6px; }
+.chapter-act .chapter-row__dl { margin: 0; }
+
+/* صفحة الرواية: مفيش هيدر كامل — اللوجو لوحده على الشمال */
+.site-head--novel { justify-content: flex-end; border-bottom: 0; }
+
+/* هيدر: أيقونات أكبر شوية والمسافة العلوية 20px */
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
+.site-head .brand__logo { width: 50px; height: 50px; }
+.site-head .head-menu svg, .site-head .theme-toggle svg { width: 27px; height: 27px; }
+.site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
+
+/* التلات أزرار في صفحة الرواية: نفس الشكل ومتراصة على نفس الخط من تحت */
+.hero__actions, .novel-actions, .actions { align-items: flex-end; }
+.hero__actions > *, .novel-actions > *, .actions > * { border-radius: 12px; }
+
+/* أزرار صفحة الرواية (محفوظة · مشاركة · أكمل القراءة): نفس الشكل الهندسي ومتراصة على نفس الخط من تحت */
+.hero__cta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
+.hero__cta > .btn,
+.hero__cta > .fav-btn {
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+/* صفحة الرواية: اللوجو وزرار الرجوع في نفس السطر، ومفيش فراغ كبير تحت اللوجو */
+.page-novel .site-head--novel { padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 0; align-items: center; justify-content: space-between; }
+.page-novel .wrap { padding-top: 0.2rem; }
+.page-novel .back-link { margin: 0; }
+
+/* كارد الرواية: المسافة بين اسم الرواية والسطر التفصيلي تحته = نص المسافة القديمة */
+.novel-card__title + .novel-card__excerpt { margin-top: -0.22rem; }
+
+/* صفحة الرواية: الفراغ الكبير بين سطر (اللوجو + كل الروايات) والهيرو يتشال */
+.page-novel .hero { padding-top: 0; margin-top: 0; }
+.page-novel .back-link { margin-block: 0 0.5rem; }
+.page-novel .hero__cover, .page-novel .hero__body { margin-top: 0; padding-top: 0; }
+
+/* صفحة الرواية: المسافة بين الشرائح وسطر «الفصول» أصغر، والتنزيل نص عادي بدون بورد */
+.hero__tags { margin-bottom: 0.45rem; }
+.page-novel .block__head { margin-bottom: 0.4rem; }
+
+/* كارت تنزيل الفصول: صفوف مرتّبة ومسافات منتظمة */
+.page-novel .dl__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; }
+.page-novel .dl__panel { display: grid; gap: 0.65rem; padding-block: 0.35rem 0.15rem; }
+.page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.page-novel .dl__row .btn { min-height: 40px; padding: 0 0.95rem; }
+.page-novel .dl__num { width: 66px; min-height: 40px; }
+.page-novel .dl__lab { font-size: 0.84rem; }
+.page-novel .dl__bar { margin-top: 0.35rem; }
+
+/* كارد الرواية في المكتبة: مسافات صغيرة ومتساوية بين الغلاف والاسم والوصف والتفصيل */
+.novel-card { gap: 0.32rem; }
+.novel-card__title + .novel-card__excerpt { margin-top: 0; }
+.novel-card__excerpt + .novel-card__meta { margin-top: 0; }
+.novel-card__cover { margin-bottom: 0; }
+
+/* قسم «روايات مشابهة»: مسافة أقل فوقه */
+.block.block--similar { margin-top: 18px; }
+
+/* كارد المكتبة: أقل مسافة ممكنة بين اسم الرواية وسطر التفصيل */
+.novel-card__title + .novel-card__meta { margin-top: -0.15rem; }
+
+/* كارت التنزيلات: ترتيب الصفوف + مسح أحمر */
+.page-novel .dl { display: grid; gap: 0.5rem; }
+.page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.page-novel .dl__row--all { gap: 0.6rem; }
+.page-novel .dl__state { font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-3); }
+.page-novel .dl__state[hidden] { display: none; }
+.page-novel .dl__icon { min-width: 44px; min-height: 40px; padding: 0 0.5rem; }
+.page-novel .dl__danger { color: #b3261e; border-color: #b3261e; }
+.page-novel .dl__danger.is-armed { background: #b3261e; color: #fff; }
+
+/* كارد المكتبة: التفصيل ملزوق تحت الاسم بأقل مسافة، وبيعمل نفس الشكل لو الاسم سطرين */
+.novel-card { gap: 0; }
+.novel-card__cover { margin-bottom: 0.3rem; }
+.novel-card__title { margin: 0 0 0.05rem; }
+.novel-card__title + .novel-card__meta { margin-top: 0; }
+
+/* المفضلة: علامة الحفظ نفسها بتتملى بلون الأكسنت (مش حلقة حوالينها بس) */
+.fav-btn[aria-pressed="true"] svg path { fill: var(--accent); stroke: var(--accent); }
+.fav-btn[aria-pressed="true"] svg { color: var(--accent); }
+
+/* كارت التنزيلات: الشارة أزرق، تحديث الكل نص أزرق، مسح الكل نص أسود على أحمر مملي */
+.chapter-act .chapter-row__dl,
+.chapter-row__dl { color: var(--accent); background: var(--accent-wash); border-color: var(--accent); }
+.page-novel .dl__update { color: var(--accent); border-color: var(--accent); }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+.page-novel .dl__danger.is-armed { background: #b3261e; color: #ffffff; }
+.page-novel .dl__row--all { gap: 0.9rem; }
+
+/* تحديث الكل: نص أسود على أزرق مملي — مسح الكل: نص أسود على أحمر مملي */
+.page-novel .dl__update { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+
+/* عنوان كارد المكتبة: مفيش حجز مساحة لـ3 سطور — الفراغ يختفي لو الاسم سطر */
+.novel-card__title { min-height: 0; }
+@media (min-width: 1024px) { .novel-card__title { min-height: 0; } }
+.novel-card__title + .novel-card__meta { margin-top: 0.05rem; }
+
+/* صفحة الرواية: «كل الروايات» جوه الهيدر على نفس سطر اللوجو */
+.page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
+.page-novel .site-head--novel .back-link { margin: 0; padding: 0; }
+.page-novel .wrap { padding-top: 0.2rem; }
+
+/* كارت التنزيل: مسافات منتظمة + «التنزيل» toggle بيفتح ويقفل المحتوى */
+.page-novel .dl { display: grid; gap: 0.55rem; }
+.page-novel .dl__toggle { justify-self: start; }
+.page-novel .dl__panel { display: grid; gap: 0.55rem; }
+.page-novel .dl__panel[hidden] { display: none; }
+.page-novel .dl__row { gap: 0.5rem; }
+.page-novel .dl__row--all { gap: 0.9rem; }
+
+/* الرئيسية: مفيش فاصل/فوتر تحت آخر صف كروت، والفراغ قبل البار السفلي 60% */
+.page-library .site-foot { display: none; }
+.page-library .wrap { padding-bottom: 1rem; }
+
+/* التعليقات: سطر «بتعلّق باسم» بدل خانة الاسم لما يكون معروف */
+.cform__namerow[hidden] { display: none; }
+.cform__asname { margin: 0 0 0.6rem; font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-2); }
+.cform__asname[hidden] { display: none; }
+.cform__asname b { color: var(--ink); font-weight: 700; }
+.cform__nameedit { border: 0; background: transparent; color: var(--accent); font-family: var(--font-ui); font-size: 0.84rem; cursor: pointer; padding: 0 4px; text-decoration: underline; }
+
+/* توست التحديث ما ياخدش أي ضغطة */
+.sw-update { pointer-events: none; }
+
+/* حذف التعليق: أحمر */
+.clink--danger { color: #b3261e; }
+.clink--danger:hover { color: #8f1e18; }
+
+/* الدراور: صف المستخدم تحت الشعار */
+.drawer__user { display: flex; align-items: center; gap: 10px; padding-block: 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.drawer__usericon { display: inline-flex; color: var(--ink-2); }
+.drawer__username { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; }
+
+/* صفحة الحساب: محرر الاسم */
+.set__namerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.set__namerow .cform__name { flex: 1 1 10rem; min-height: 44px; }
+
+/* صفحة الرواية: اللوجو + (الحساب والوضع الليلي) على سطر واحد */
+.page-novel .site-head--novel .site-head__end { display: flex; align-items: center; gap: 4px; }
+
+/* قسم الأنواع: شرائح أفقية قابلة للسحب باتجاه RTL */
+.genres { margin: 0 0 0.9rem; }
+.genres__title { font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--ink); }
+.genres .chip-row { display: flex; flex-wrap: nowrap; gap: 0.45rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.genres .chip-row::-webkit-scrollbar { display: none; }
+.genres .chip { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* فلترة الرئيسية: الأنواع + الترتيب + الحالة */
+.filter-group { display: grid; gap: 0.35rem; margin-bottom: 0.7rem; }
+.filter-group .genres__title { margin: 0; }
+.toolbar__row { display: grid; gap: 0.6rem; }
+
+/* وردمارك Fox|Novel: فاصل رفيع بين الكلمتين */
+.wm-sep {
+  display: inline-block;
+  width: 0.28em;
+  height: 1px;
+  margin: 0;
+  vertical-align: middle;
+  background: transparent;
+}
+
+
+/* التطبيق المثبّت (standalone): قفل السحب-للتحديث على html بس.
+   قفل تحديد/نسخ النص مبقى CSS خالص (كان بيكسر السكرول في WebView) — بقى JS في صفحة القارئ */
+@media (display-mode: standalone) {
+  html { overscroll-behavior-y: contain; }
+}
+
+/* الأنواع والحالة: شرائح ملتفّة في صفوف (مش سحب أفقي) وبنفس الحجم */
+.genres .chip-row,
+#status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  overflow: visible;
+}
+.genres .chip,
+#status-filters .chip { flex: 0 0 auto; }
+
+/* كارت التنزيل: خانات وأزرار وكلام أصغر، ومسافات أوسع */
+.page-novel .dl__num { width: 54px; min-height: 34px; font-size: 0.85rem; padding: 0 0.4rem; }
+.page-novel .dl__row .btn { min-height: 34px; padding: 0 0.75rem; font-size: 0.82rem; }
+.page-novel .dl__lab { font-size: 0.78rem; }
+.page-novel .dl__row { gap: 0.75rem; }
+.page-novel .dl__panel { gap: 0.85rem; }
+.page-novel .dl { gap: 0.75rem; }
+.page-novel .dl__row--all { gap: 1.1rem; }
+.page-novel .dl__toggle { font-size: 0.85rem; min-height: 34px; }
+
+/* الموبايل: فوتر الموقع بدون خط/حشو عشان المحتوى يلزق في البار السفلي (الديسكتوب زي ما هو) */
+@media (max-width: 719px) {
+  .site-foot { border-top: 0; padding: 0; margin-top: 0; }
+}
+
+/* ملاحظة التخزين في صفحة التنزيلات */
+.dlpage__note { margin: 0 0 0.8rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+.dlpage__note[hidden] { display: none; }
+
+/* سطر حالة التنزيل (منزّل X من Y · الحجم) */
+.page-novel .dl__meta { margin: 0.2rem 0 0; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+
+/* صفحة الفصول: خانة «انتقال إلى فصل» تبان كاملة من غير ما الكلمة تتقطع */
+.page-chapters .chapter-jump__input { flex: 1 1 auto; min-width: 5rem; padding: 0 0.4rem; font-size: 0.82rem; }
+
+/* صفحة الفصول: مربع «الأقدم أولًا» أصغر شوية */
+.page-chapters .sort-btn { height: 40px; min-height: 40px; padding: 0 0.55rem; font-size: 0.78rem; }
+
+/* صفحة الفصول: اسم الرواية بلون الأزرار، أكبر مرتين، وفي النص */
+.page-chapters .back-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* شرائح الأنواع: «نظام» تفضل في نفس سطر «شيانشيا» في الفراغ اللي بعده.
+   الفراغ كان أقل من عرض الزرار بحوالي 4 بكسل بسبب المسافة بين الشرائح،
+   فقلّلنا المسافة 7.2 لـ6 ووسّعنا حدود السطر من ناحية الشمال 8 بكسل.
+   كل ده على سطر شرائح الأنواع بس، ومفيش زرار بيتغيّر مقاسه أو مكان بدايته. */
+#tag-filters { gap: 6px; padding-left: 12px; }
+
+/* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
+.drawer__top { padding-block-end: 16px; }
+.drawer__brand { transform: scale(1.4); transform-origin: left top; }
+
+/* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
+.drawer__top { padding-block-end: 16px; }
+.drawer__brand { transform: scale(1.4); transform-origin: left top; }

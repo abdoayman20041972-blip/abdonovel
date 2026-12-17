@@ -52,6 +52,11 @@
     meta.setAttribute('content', color);
   }
 
+  // صفحة الإعدادات بتغيّر الوضع من برّه
+  document.addEventListener('fox:set-theme', function (event) {
+    if (event && event.detail) setTheme(String(event.detail));
+  });
+
   document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {
       if (root.dataset.theme === 'dark') { setTheme(lastLight()); return; }
@@ -200,197 +205,6 @@
     return esc(text.slice(0, start)) + '<mark>' + esc(text.slice(start, end)) + '</mark>' + esc(text.slice(end));
   }
 
-  var overlay = document.getElementById('search');
-  var input = document.getElementById('search-input');
-  var results = document.getElementById('search-results');
-  var emptyNote = document.getElementById('search-empty');
-  var index = [];
-  try {
-    index = JSON.parse(document.getElementById('search-index').textContent || '[]') || [];
-  } catch (error) { index = []; }
-
-  function chaptersText(count) {
-    if (count === 1) return 'فصل واحد';
-    if (count === 2) return 'فصلين';
-    if (count <= 10) return count + ' فصول';
-    return count + ' فصل';
-  }
-
-  function badgeInitial(title) {
-    var clean = String(title || '؟').trim().replace(/^ال/, '');
-    return (/^[اأإآ]/.test(clean) ? clean.slice(0, 2) : clean.slice(0, 1)) || '؟';
-  }
-
-  function hitMarkup(row, query) {
-    var sub = [row.a, chaptersText(row.c)].filter(Boolean).join(' · ');
-    return '<a class="search-hit" href="' + esc(row.h) + '">'
-      + '<span class="search-hit__cover"><span class="mini-badge ' + esc(row.k || '') + '"><b>' + esc(badgeInitial(row.t)) + '</b></span></span>'
-      + '<span class="search-hit__body">'
-      + '<span class="search-hit__title">' + highlight(row.t, query) + '</span>'
-      + '<span class="search-hit__sub">' + esc(sub) + '</span>'
-      + '</span></a>';
-  }
-
-  function render() {
-    if (!overlay || !results) return;
-    var query = input ? input.value : '';
-    var needle = normalize(query);
-    var matches = index.filter(function (row) {
-      if (!needle) return true;
-      return normalize(row.t).indexOf(needle) >= 0
-        || normalize(row.o).indexOf(needle) >= 0
-        || normalize(row.a).indexOf(needle) >= 0
-        || normalize(row.g).indexOf(needle) >= 0;
-    }).slice(0, 8);
-
-    results.innerHTML = matches.map(function (row) { return hitMarkup(row, query); }).join('');
-    if (emptyNote) {
-      emptyNote.hidden = matches.length > 0;
-      var slot = emptyNote.querySelector('[data-empty-query]');
-      if (slot) slot.textContent = query.trim();
-    }
-  }
-
-  var lastFocus = null;
-
-  var navSearch = document.querySelector('[data-nav-search]');
-  var navPrev = null;
-
-  function setOpeners(expanded) {
-    document.querySelectorAll('[data-search-open]').forEach(function (button) {
-      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    });
-  }
-
-  function openSearch() {
-    if (!overlay) return;
-    if (navSearch) {
-      navPrev = document.querySelector('.bottom-nav__item[aria-current="page"]');
-      if (navPrev === navSearch) navPrev = null;
-      document.querySelectorAll('.bottom-nav__item[aria-current="page"]').forEach(function (el) {
-        el.removeAttribute('aria-current');
-      });
-      navSearch.setAttribute('aria-current', 'page');
-    }
-    lastFocus = document.activeElement;
-    overlay.hidden = false;
-    setOpeners(true);
-    document.body.classList.add('search-open');
-    render();
-    if (input) {
-      input.value = '';
-      input.focus();
-    }
-  }
-
-  function closeSearch() {
-    if (!overlay || overlay.hidden) return;
-    overlay.hidden = true;
-    setOpeners(false);
-    document.body.classList.remove('search-open');
-    if (navSearch) navSearch.removeAttribute('aria-current');
-    if (navPrev) navPrev.setAttribute('aria-current', 'page');
-    navPrev = null;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  /* ---------- الملخص: المزيد ---------- */
-
-  // «المزيد» يظهر بس لو المحتوى فعلًا مقصوص
-  document.querySelectorAll('[data-more]').forEach(function (button) {
-    var box0 = button.parentElement.querySelector('.prose__more');
-    var clamp0 = button.closest('[data-clamp]') || (button.parentElement && button.parentElement.querySelector('[data-clamp]'));
-    var target = box0 || clamp0;
-    if (target) {
-      var overflows = target.scrollHeight - target.clientHeight > 2;
-      if (!overflows) {
-        button.hidden = true;
-        if (clamp0) clamp0.classList.remove('is-clamped');
-      }
-    }
-  });
-
-  document.querySelectorAll('[data-more]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var box = button.parentElement.querySelector('.prose__more');
-      var open;
-      if (box) {
-        open = box.hidden;
-        box.hidden = !open;
-      } else {
-        var clamp = button.closest('[data-clamp]') || (button.parentElement && button.parentElement.querySelector('[data-clamp]'));
-        if (!clamp) return;
-        open = clamp.classList.contains('is-clamped');
-        clamp.classList.toggle('is-clamped', !open);
-      }
-      button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? 'أقل' : 'المزيد';
-    });
-  });
-
-  /* ---------- شير الرواية ---------- */
-
-  var shareButton = document.querySelector('[data-share]');
-  if (shareButton) {
-    shareButton.addEventListener('click', function () {
-      var label = shareButton.querySelector('[data-share-label]');
-      var data = { title: document.title, url: location.href };
-      function done(text) {
-        if (!label) return;
-        var old = label.textContent;
-        label.textContent = text;
-        setTimeout(function () { label.textContent = old; }, 1800);
-      }
-      if (navigator.share) {
-        navigator.share(data).catch(function () { /* المستخدم قفل الشير */ });
-        return;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(data.url).then(function () { done('الرابط اتنسخ'); }, function () { done('تعذّر النسخ'); });
-      } else {
-        done('تعذّر النسخ');
-      }
-    });
-  }
-
-  document.querySelectorAll('[data-search-open]').forEach(function (button) {
-    button.addEventListener('click', openSearch);
-  });
-  document.querySelectorAll('[data-search-close]').forEach(function (button) {
-    button.addEventListener('click', closeSearch);
-  });
-  // فخ التركيز: Tab جوه اللوحة بيلف على عناصرها بدل ما يطلع للصفحة اللي وراها
-  if (overlay) {
-    overlay.addEventListener('keydown', function (event) {
-      if (event.key !== 'Tab') return;
-      var items = Array.prototype.slice.call(overlay.querySelectorAll('button, input, a[href]'))
-        .filter(function (el) { return !el.disabled && !el.hidden && el.offsetParent !== null; });
-      if (!items.length) return;
-      var first = items[0];
-      var last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    });
-  }
-
-  var clearButton = document.getElementById('search-clear');
-  function syncClear() {
-    if (clearButton) clearButton.hidden = !input || !input.value;
-  }
-  if (input) input.addEventListener('input', function () { syncClear(); render(); });
-  if (clearButton) {
-    clearButton.addEventListener('click', function () {
-      if (!input) return;
-      input.value = '';
-      syncClear();
-      render();
-      input.focus();
-    });
-  }
-  syncClear();
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeSearch();
-  });
 
   /* ---------- فلترة وترتيب المكتبة ---------- */
 
@@ -414,16 +228,17 @@
     var state = {
       tag: params.get('tag') || '',
       sort: params.get('sort') || 'updated',
+      status: params.get('status') || '',
     };
+    var statusBox = document.getElementById('status-filters');
 
     function compare(a, b) {
-      if (state.sort === 'alpha') {
-        var left = a.getAttribute('data-title') || '';
-        var right = b.getAttribute('data-title') || '';
-        return collator ? collator.compare(left, right) : left.localeCompare(right);
-      }
-      if (state.sort === 'longest') {
+      if (state.sort === 'popular') {
         return Number(b.getAttribute('data-chapters')) - Number(a.getAttribute('data-chapters'));
+      }
+      if (state.sort === 'new') {
+        // «جديد» = الأقل فصولًا آخر إضافة (الروايات بتتضاف بأرقام فصول متتالية)
+        return Number(a.getAttribute('data-chapters')) - Number(b.getAttribute('data-chapters'));
       }
       var dateA = a.getAttribute('data-updated') || '';
       var dateB = b.getAttribute('data-updated') || '';
@@ -435,7 +250,11 @@
       var shown = 0;
       items.forEach(function (item) {
         var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
-        var visible = !state.tag || tags.indexOf(state.tag) >= 0;
+        var okTag = !state.tag || tags.indexOf(state.tag) >= 0;
+        var itemStatus = item.getAttribute('data-status') || '';
+        var okStatus = !state.status
+          || (state.status === 'مكتمل' ? /مكتمل|منته/.test(itemStatus) : /مستمر/.test(itemStatus));
+        var visible = okTag && okStatus;
         item.hidden = !visible;
         if (visible) shown += 1;
       });
@@ -444,13 +263,18 @@
 
       if (countLabel) {
         countLabel.textContent = novelCountText(shown);
-        countLabel.hidden = !state.tag;
+        countLabel.hidden = !(state.tag || state.status);
       }
       if (emptyState) emptyState.hidden = shown > 0;
 
       if (chips) {
         chips.querySelectorAll('button[data-tag]').forEach(function (button) {
           button.setAttribute('aria-pressed', String(button.getAttribute('data-tag') === state.tag));
+        });
+      }
+      if (statusBox) {
+        statusBox.querySelectorAll('button[data-status]').forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-status') === state.status));
         });
       }
       if (sortSelect) sortSelect.value = state.sort;
@@ -476,6 +300,14 @@
         var button = event.target.closest('button[data-tag]');
         if (!button) return;
         state.tag = button.getAttribute('data-tag') || '';
+        apply();
+      });
+    }
+    if (statusBox) {
+      statusBox.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-status]');
+        if (!button) return;
+        state.status = button.getAttribute('data-status') || '';
         apply();
       });
     }

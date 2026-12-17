@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -63,8 +63,8 @@ async function loadChapters(entry) {
   }
 
   chapters.sort((a, b) => a.number - b.number);
-  // الرقم المعروض = رقم الفصل المخزَّن نفسه (نفس رقم المصدر)، والمسار بيستخدمه برضه
-  chapters.forEach((chapter) => { chapter.display = chapter.number; });
+  // الرقم المعروض = ترقيم متسلسل 1،2،3… زي المصدر، والمسار لسه بيستخدم رقم الفصل المخزَّن
+  chapters.forEach((chapter, index) => { chapter.display = index + 1; });
   const numbers = new Set(chapters.map((chapter) => chapter.number));
   if (numbers.size !== chapters.length) {
     throw new Error(`data/novels.json: «${entry.title}» فيه رقم فصل متكرر`);
@@ -210,6 +210,7 @@ async function main() {
   written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
   written.push(await writePage('favorites/index.html', favoritesPage({ ...model, stamp })));
   written.push(await writePage('downloads/index.html', downloadsPage({ ...model, stamp })));
+  written.push(await writePage('settings/index.html', settingsPage({ ...model, stamp })));
   written.push(await writePage('404.html', notFoundPage({ ...model, stamp })));
 
   for (const novel of novels) {

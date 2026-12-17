@@ -28,7 +28,7 @@
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
 <style>
 /* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top)}
+.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
 .site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
 .site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
 .site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -37,15 +37,14 @@
 .rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=aff32b14">
-<script src="/assets/js/theme-init.js?v=aff32b14"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=eb89a2ef">
+<script src="/assets/js/theme-init.js?v=eb89a2ef"></script>
 </head>
-<body class="page-chapters" data-stamp="aff32b14" data-commit="c2e256acb-dirty">
+<body class="page-chapters" data-stamp="eb89a2ef" data-commit="087d8fdc2-dirty" data-slug="cleaver-of-sin">
 <header class="site-head">
-  
-  <button class="head-menu" type="button" data-search-open aria-label="بحث" aria-controls="search" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+  <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   <a class="brand__logo-link" href="/" aria-label="FoxNovel"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
-  <a class="brand__name-link" href="/"><span class="brand__name">FoxNovel</span></a>
+  <a class="brand__name-link" href="/"><span class="brand__name">Fox<i class="wm-sep" aria-hidden="true"></i>Novel</span></a>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
     <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="الوضع الليلي">
@@ -53,7 +52,6 @@
   <span class="theme-toggle__sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
 </button>
   </div>
-  
 </header>
 <main class="wrap wrap--narrow">
   <a class="back-link" href="/novel/cleaver-of-sin/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>ساطور الخطيئة</span></a>
@@ -70,568 +68,619 @@
     <button class="sort-btn btn btn--ghost btn--sm" type="button" data-chapter-sort data-order="asc" aria-label="ترتيب الفصول: الأقدم أولًا"><span class="sort-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6M8 6 5 9M8 6l3 3"/><path d="M16 4v14M16 18l-3-3M16 18l3-3"/></svg></span><span class="sort-btn__label">الأقدم أولًا</span></button>
   </div>
   <p class="chapter-jump__hint" data-chapter-jump-msg role="status" aria-live="polite" hidden></p>
-  <div class="chapter-filter" id="chapter-filter" role="group" aria-label="عرض الفصول">
-    <button class="pchip" type="button" data-filter="all" aria-pressed="true">كل الفصول</button>
-    <button class="pchip" type="button" data-filter="dl" aria-pressed="false">المنزّل بس</button>
-  </div>
-  <p class="chapter-filter__empty" id="chapter-filter-empty" role="status" aria-live="polite" hidden>مفيش فصول منزّلة</p>
   <ol class="chapter-list chapter-list--full">
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1292/" data-num="1292" data-id="1292">
-        <span class="chapter-row__num">1292</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1292/" data-num="1" data-id="1292">
+        <span class="chapter-row__num">1</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">القدر المُثبَّت</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1292" hidden></span>
+          <span class="chapter-act" data-chapter-act="1292"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1293/" data-num="1293" data-id="1293">
-        <span class="chapter-row__num">1293</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1293/" data-num="2" data-id="1293">
+        <span class="chapter-row__num">2</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">تكلّمي</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1293" hidden></span>
+          <span class="chapter-act" data-chapter-act="1293"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1294/" data-num="1294" data-id="1294">
-        <span class="chapter-row__num">1294</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1294/" data-num="3" data-id="1294">
+        <span class="chapter-row__num">3</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الهاوية المنحوتة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1294" hidden></span>
+          <span class="chapter-act" data-chapter-act="1294"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1295/" data-num="1295" data-id="1295">
-        <span class="chapter-row__num">1295</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1295/" data-num="4" data-id="1295">
+        <span class="chapter-row__num">4</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">رجل سعيد</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1295" hidden></span>
+          <span class="chapter-act" data-chapter-act="1295"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1296/" data-num="1296" data-id="1296">
-        <span class="chapter-row__num">1296</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1296/" data-num="5" data-id="1296">
+        <span class="chapter-row__num">5</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">تعال إليّ يا إندر</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1296" hidden></span>
+          <span class="chapter-act" data-chapter-act="1296"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1297/" data-num="1297" data-id="1297">
-        <span class="chapter-row__num">1297</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1297/" data-num="6" data-id="1297">
+        <span class="chapter-row__num">6</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">أول دم</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1297" hidden></span>
+          <span class="chapter-act" data-chapter-act="1297"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1298/" data-num="1298" data-id="1298">
-        <span class="chapter-row__num">1298</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1298/" data-num="7" data-id="1298">
+        <span class="chapter-row__num">7</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">العصا ثلاثية الأجزاء</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1298" hidden></span>
+          <span class="chapter-act" data-chapter-act="1298"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1299/" data-num="1299" data-id="1299">
-        <span class="chapter-row__num">1299</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1299/" data-num="8" data-id="1299">
+        <span class="chapter-row__num">8</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">المحو المكاني</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1299" hidden></span>
+          <span class="chapter-act" data-chapter-act="1299"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1300/" data-num="1300" data-id="1300">
-        <span class="chapter-row__num">1300</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1300/" data-num="9" data-id="1300">
+        <span class="chapter-row__num">9</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">بقاء الوهم</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1300" hidden></span>
+          <span class="chapter-act" data-chapter-act="1300"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1301/" data-num="1301" data-id="1301">
-        <span class="chapter-row__num">1301</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1301/" data-num="10" data-id="1301">
+        <span class="chapter-row__num">10</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">التفرد المكاني</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1301" hidden></span>
+          <span class="chapter-act" data-chapter-act="1301"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1302/" data-num="1302" data-id="1302">
-        <span class="chapter-row__num">1302</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1302/" data-num="11" data-id="1302">
+        <span class="chapter-row__num">11</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">إله السيف</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1302" hidden></span>
+          <span class="chapter-act" data-chapter-act="1302"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1303/" data-num="1303" data-id="1303">
-        <span class="chapter-row__num">1303</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1303/" data-num="12" data-id="1303">
+        <span class="chapter-row__num">12</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">إله الرمح</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1303" hidden></span>
+          <span class="chapter-act" data-chapter-act="1303"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1304/" data-num="1304" data-id="1304">
-        <span class="chapter-row__num">1304</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1304/" data-num="13" data-id="1304">
+        <span class="chapter-row__num">13</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">تقنية السيف الشريرة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1304" hidden></span>
+          <span class="chapter-act" data-chapter-act="1304"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1305/" data-num="1305" data-id="1305">
-        <span class="chapter-row__num">1305</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1305/" data-num="14" data-id="1305">
+        <span class="chapter-row__num">14</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">أموات أحياء من الخيال</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1305" hidden></span>
+          <span class="chapter-act" data-chapter-act="1305"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1306/" data-num="1306" data-id="1306">
-        <span class="chapter-row__num">1306</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1306/" data-num="15" data-id="1306">
+        <span class="chapter-row__num">15</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">نصل الشريط</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1306" hidden></span>
+          <span class="chapter-act" data-chapter-act="1306"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1307/" data-num="1307" data-id="1307">
-        <span class="chapter-row__num">1307</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1307/" data-num="16" data-id="1307">
+        <span class="chapter-row__num">16</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الضباب الأسود</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1307" hidden></span>
+          <span class="chapter-act" data-chapter-act="1307"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1308/" data-num="1308" data-id="1308">
-        <span class="chapter-row__num">1308</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1308/" data-num="17" data-id="1308">
+        <span class="chapter-row__num">17</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">طعن الظهر</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1308" hidden></span>
+          <span class="chapter-act" data-chapter-act="1308"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1309/" data-num="1309" data-id="1309">
-        <span class="chapter-row__num">1309</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1309/" data-num="18" data-id="1309">
+        <span class="chapter-row__num">18</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">يا للخسارة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1309" hidden></span>
+          <span class="chapter-act" data-chapter-act="1309"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1310/" data-num="1310" data-id="1310">
-        <span class="chapter-row__num">1310</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1310/" data-num="19" data-id="1310">
+        <span class="chapter-row__num">19</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">كائنات قديمة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1310" hidden></span>
+          <span class="chapter-act" data-chapter-act="1310"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1311/" data-num="1311" data-id="1311">
-        <span class="chapter-row__num">1311</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1311/" data-num="20" data-id="1311">
+        <span class="chapter-row__num">20</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">صوت لا يُرى</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1311" hidden></span>
+          <span class="chapter-act" data-chapter-act="1311"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1312/" data-num="1312" data-id="1312">
-        <span class="chapter-row__num">1312</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1312/" data-num="21" data-id="1312">
+        <span class="chapter-row__num">21</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">مأزق مالكريك</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1312" hidden></span>
+          <span class="chapter-act" data-chapter-act="1312"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1313/" data-num="1313" data-id="1313">
-        <span class="chapter-row__num">1313</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1313/" data-num="22" data-id="1313">
+        <span class="chapter-row__num">22</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">إيثان ستون</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1313" hidden></span>
+          <span class="chapter-act" data-chapter-act="1313"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1314/" data-num="1314" data-id="1314">
-        <span class="chapter-row__num">1314</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1314/" data-num="23" data-id="1314">
+        <span class="chapter-row__num">23</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">طفل</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1314" hidden></span>
+          <span class="chapter-act" data-chapter-act="1314"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1315/" data-num="1315" data-id="1315">
-        <span class="chapter-row__num">1315</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1315/" data-num="24" data-id="1315">
+        <span class="chapter-row__num">24</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الحواجز الوردية</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1315" hidden></span>
+          <span class="chapter-act" data-chapter-act="1315"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1316/" data-num="1316" data-id="1316">
-        <span class="chapter-row__num">1316</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1316/" data-num="25" data-id="1316">
+        <span class="chapter-row__num">25</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">شرنقة البتلات المتفتحة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1316" hidden></span>
+          <span class="chapter-act" data-chapter-act="1316"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1317/" data-num="1317" data-id="1317">
-        <span class="chapter-row__num">1317</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1317/" data-num="26" data-id="1317">
+        <span class="chapter-row__num">26</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">ختم الشهوة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1317" hidden></span>
+          <span class="chapter-act" data-chapter-act="1317"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1318/" data-num="1318" data-id="1318">
-        <span class="chapter-row__num">1318</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1318/" data-num="27" data-id="1318">
+        <span class="chapter-row__num">27</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">ختم الشهوة: المرحلة الثانية</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1318" hidden></span>
+          <span class="chapter-act" data-chapter-act="1318"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1319/" data-num="1319" data-id="1319">
-        <span class="chapter-row__num">1319</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1319/" data-num="28" data-id="1319">
+        <span class="chapter-row__num">28</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">أسماء كثيرة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1319" hidden></span>
+          <span class="chapter-act" data-chapter-act="1319"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1320/" data-num="1320" data-id="1320">
-        <span class="chapter-row__num">1320</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1320/" data-num="29" data-id="1320">
+        <span class="chapter-row__num">29</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">اتهام المؤلف</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1320" hidden></span>
+          <span class="chapter-act" data-chapter-act="1320"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1321/" data-num="1321" data-id="1321">
-        <span class="chapter-row__num">1321</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1321/" data-num="30" data-id="1321">
+        <span class="chapter-row__num">30</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">مأزق</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1321" hidden></span>
+          <span class="chapter-act" data-chapter-act="1321"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1322/" data-num="1322" data-id="1322">
-        <span class="chapter-row__num">1322</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1322/" data-num="31" data-id="1322">
+        <span class="chapter-row__num">31</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">قطعة أثرية</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1322" hidden></span>
+          <span class="chapter-act" data-chapter-act="1322"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1323/" data-num="1323" data-id="1323">
-        <span class="chapter-row__num">1323</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1323/" data-num="32" data-id="1323">
+        <span class="chapter-row__num">32</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">لكمة صاعدة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1323" hidden></span>
+          <span class="chapter-act" data-chapter-act="1323"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1324/" data-num="1324" data-id="1324">
-        <span class="chapter-row__num">1324</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1324/" data-num="33" data-id="1324">
+        <span class="chapter-row__num">33</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الهروب من عالم الأحلام</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1324" hidden></span>
+          <span class="chapter-act" data-chapter-act="1324"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1325/" data-num="1325" data-id="1325">
-        <span class="chapter-row__num">1325</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1325/" data-num="34" data-id="1325">
+        <span class="chapter-row__num">34</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">عكس الحقيقة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1325" hidden></span>
+          <span class="chapter-act" data-chapter-act="1325"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1326/" data-num="1326" data-id="1326">
-        <span class="chapter-row__num">1326</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1326/" data-num="35" data-id="1326">
+        <span class="chapter-row__num">35</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">تروك-كون</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1326" hidden></span>
+          <span class="chapter-act" data-chapter-act="1326"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1327/" data-num="1327" data-id="1327">
-        <span class="chapter-row__num">1327</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1327/" data-num="36" data-id="1327">
+        <span class="chapter-row__num">36</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">أشر الجديد</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1327" hidden></span>
+          <span class="chapter-act" data-chapter-act="1327"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1328/" data-num="1328" data-id="1328">
-        <span class="chapter-row__num">1328</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1328/" data-num="37" data-id="1328">
+        <span class="chapter-row__num">37</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">العالم نفسه</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1328" hidden></span>
+          <span class="chapter-act" data-chapter-act="1328"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1329/" data-num="1329" data-id="1329">
-        <span class="chapter-row__num">1329</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1329/" data-num="38" data-id="1329">
+        <span class="chapter-row__num">38</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">لا رضا يُنال</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1329" hidden></span>
+          <span class="chapter-act" data-chapter-act="1329"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1330/" data-num="1330" data-id="1330">
-        <span class="chapter-row__num">1330</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1330/" data-num="39" data-id="1330">
+        <span class="chapter-row__num">39</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">نهاية مخيبة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1330" hidden></span>
+          <span class="chapter-act" data-chapter-act="1330"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1331/" data-num="1331" data-id="1331">
-        <span class="chapter-row__num">1331</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1331/" data-num="40" data-id="1331">
+        <span class="chapter-row__num">40</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">مورثرن الجزار</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1331" hidden></span>
+          <span class="chapter-act" data-chapter-act="1331"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1332/" data-num="1332" data-id="1332">
-        <span class="chapter-row__num">1332</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1332/" data-num="41" data-id="1332">
+        <span class="chapter-row__num">41</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">النتيجة غير الطبيعية</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1332" hidden></span>
+          <span class="chapter-act" data-chapter-act="1332"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1333/" data-num="1333" data-id="1333">
-        <span class="chapter-row__num">1333</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1333/" data-num="42" data-id="1333">
+        <span class="chapter-row__num">42</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">استخدام واحد</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1333" hidden></span>
+          <span class="chapter-act" data-chapter-act="1333"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1334/" data-num="1334" data-id="1334">
-        <span class="chapter-row__num">1334</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1334/" data-num="43" data-id="1334">
+        <span class="chapter-row__num">43</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الشعور بعدم الفائدة</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1334" hidden></span>
+          <span class="chapter-act" data-chapter-act="1334"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1335/" data-num="1335" data-id="1335">
-        <span class="chapter-row__num">1335</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1335/" data-num="44" data-id="1335">
+        <span class="chapter-row__num">44</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">طلب</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1335" hidden></span>
+          <span class="chapter-act" data-chapter-act="1335"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1336/" data-num="1336" data-id="1336">
-        <span class="chapter-row__num">1336</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1336/" data-num="45" data-id="1336">
+        <span class="chapter-row__num">45</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">لعل القمة بعيدة المنال</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1336" hidden></span>
+          <span class="chapter-act" data-chapter-act="1336"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1337/" data-num="1337" data-id="1337">
-        <span class="chapter-row__num">1337</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1337/" data-num="46" data-id="1337">
+        <span class="chapter-row__num">46</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">كائنات من عوالم أخرى</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1337" hidden></span>
+          <span class="chapter-act" data-chapter-act="1337"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1338/" data-num="1338" data-id="1338">
-        <span class="chapter-row__num">1338</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1338/" data-num="47" data-id="1338">
+        <span class="chapter-row__num">47</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">لا داعي للتمني</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1338" hidden></span>
+          <span class="chapter-act" data-chapter-act="1338"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1339/" data-num="1339" data-id="1339">
-        <span class="chapter-row__num">1339</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1339/" data-num="48" data-id="1339">
+        <span class="chapter-row__num">48</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">تجسّد الموت</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1339" hidden></span>
+          <span class="chapter-act" data-chapter-act="1339"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1340/" data-num="1340" data-id="1340">
-        <span class="chapter-row__num">1340</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1340/" data-num="49" data-id="1340">
+        <span class="chapter-row__num">49</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">عكس الزمن</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1340" hidden></span>
+          <span class="chapter-act" data-chapter-act="1340"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1341/" data-num="1341" data-id="1341">
-        <span class="chapter-row__num">1341</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1341/" data-num="50" data-id="1341">
+        <span class="chapter-row__num">50</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">جنيّة الأمنيات</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1341" hidden></span>
+          <span class="chapter-act" data-chapter-act="1341"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1342/" data-num="1342" data-id="1342">
-        <span class="chapter-row__num">1342</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1342/" data-num="51" data-id="1342">
+        <span class="chapter-row__num">51</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">ثنائي مثالي</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1342" hidden></span>
+          <span class="chapter-act" data-chapter-act="1342"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1343/" data-num="1343" data-id="1343">
-        <span class="chapter-row__num">1343</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1343/" data-num="52" data-id="1343">
+        <span class="chapter-row__num">52</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">استيقاظ مورغانا وإيفريك</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1343" hidden></span>
+          <span class="chapter-act" data-chapter-act="1343"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1344/" data-num="1344" data-id="1344">
-        <span class="chapter-row__num">1344</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1344/" data-num="53" data-id="1344">
+        <span class="chapter-row__num">53</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">أمر يتجاوز رتبكم</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1344" hidden></span>
+          <span class="chapter-act" data-chapter-act="1344"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1345/" data-num="1345" data-id="1345">
-        <span class="chapter-row__num">1345</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1345/" data-num="54" data-id="1345">
+        <span class="chapter-row__num">54</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الكرات</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1345" hidden></span>
+          <span class="chapter-act" data-chapter-act="1345"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1346/" data-num="1346" data-id="1346">
-        <span class="chapter-row__num">1346</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1346/" data-num="55" data-id="1346">
+        <span class="chapter-row__num">55</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">إلى اللقاء</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1346" hidden></span>
+          <span class="chapter-act" data-chapter-act="1346"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
     </li>
-    <li>
-      <a class="chapter-row" href="/novel/cleaver-of-sin/1347/" data-num="1347" data-id="1347">
-        <span class="chapter-row__num">1347</span>
+    <li class="chapter-item">
+      <a class="chapter-row" href="/novel/cleaver-of-sin/1347/" data-num="56" data-id="1347">
+        <span class="chapter-row__num">56</span>
         <span class="chapter-row__main">
           <span class="chapter-row__title">الدخول في وضع الخمول</span>
           <span class="chapter-row__comments" data-comment-count="cleaver-of-sin:1347" hidden></span>
+          <span class="chapter-act" data-chapter-act="1347"></span>
         </span>
         <span class="chapter-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
       </a>
@@ -642,33 +691,31 @@
       <h2 id="similar-title">روايات مشابهة</h2>
     </div>
     <ul class="novel-grid novel-grid--similar">
-      <li class="novel-grid__item" data-tags="خيال" data-updated="2026-12-16" data-chapters="22" data-title="استيقاظ SSS: أول ساحر أسطوري">
+      <li class="novel-grid__item" data-tags="خيال" data-status="مستمرة" data-updated="2026-12-16" data-chapters="22" data-title="استيقاظ رتبة SSS: أول ساحر أسطوري">
       <a class="novel-card" href="/novel/sss-awakening/">
-        <span class="novel-card__cover"><div class="cover cover--emerald cover--card cover--image" role="img" aria-label="غلاف رواية استيقاظ SSS: أول ساحر أسطوري">
+        <span class="novel-card__cover"><div class="cover cover--emerald cover--card cover--image" role="img" aria-label="غلاف رواية استيقاظ رتبة SSS: أول ساحر أسطوري">
       <picture><source type="image/avif" srcset="/covers/thumbs/sss-awakening.avif"><source type="image/webp" srcset="/covers/thumbs/sss-awakening.webp"><img class="cover__img" src="/covers/thumbs/sss-awakening.jpg" alt="" width="212" height="318" loading="lazy" decoding="async"></picture>
       <span class="cover__frame" aria-hidden="true"></span>
       
-      <span class="cover__title cover__title--long">استيقاظ SSS: أول ساحر أسطوري</span>
+      <span class="cover__title cover__title--long">استيقاظ رتبة SSS: أول ساحر أسطوري</span>
     </div></span>
-        <span class="novel-card__title" title="استيقاظ SSS: أول ساحر أسطوري">استيقاظ SSS: أول ساحر أسطوري</span>
-        <span class="novel-card__excerpt">وصل النظام الغامض إلى الأرض، وأعطى إنذارًا واحدًا: انجُ من محاكمة نهاية العالم واصعد إلى بُعد أعلى. أو امحُ إلى الأبد. أليكس، طالب جامعي مفلس، يُختار بشكل غير متوقع كأحد أول المشاركين في المحاكمة. فيجد نفسه مقذوفًا في محاكمة الجحيم، أصعب محاكمة على الإطلاق. وحين يظن أن الموت حتمي، يستيقظ بداخله قدرتان فريدتان أسطوريتان: [موهبة تطوير التعاويذ] و[بنية التعاويذ الأصلية]. …</span>
+        <span class="novel-card__title" title="استيقاظ رتبة SSS: أول ساحر أسطوري">استيقاظ رتبة SSS: أول ساحر أسطوري</span>
         <span class="novel-card__meta"><span>22 فصل</span><span class="novel-card__dot" aria-hidden="true">·</span><span class="status-dot status-dot--ongoing"><span class="sr-only">حالة الرواية: </span>مستمرة</span></span>
       </a>
-      <button class="fav-btn" type="button" data-fav="sss-awakening" aria-pressed="false" aria-label="حفظ «استيقاظ SSS: أول ساحر أسطوري» في المفضلة" title="حفظ في المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span class="fav-btn__text">حفظ</span></button>
+      <button class="fav-btn" type="button" data-fav="sss-awakening" aria-pressed="false" aria-label="حفظ «استيقاظ رتبة SSS: أول ساحر أسطوري» في المفضلة" title="حفظ في المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span class="fav-btn__text">حفظ</span></button>
     </li>
-      <li class="novel-grid__item" data-tags="خيال مغامرة" data-updated="2026-12-15" data-chapters="432" data-title="درب الإكسترا: ملك الصقيع الأبدي">
+      <li class="novel-grid__item" data-tags="خيال مغامرة" data-status="مستمرة" data-updated="2026-12-15" data-chapters="432" data-title="درب الإكسترا: عاهل الصقيع الأبدي">
       <a class="novel-card" href="/novel/extras-path/">
-        <span class="novel-card__cover"><div class="cover cover--frost cover--card cover--image" role="img" aria-label="غلاف رواية درب الإكسترا: ملك الصقيع الأبدي">
+        <span class="novel-card__cover"><div class="cover cover--frost cover--card cover--image" role="img" aria-label="غلاف رواية درب الإكسترا: عاهل الصقيع الأبدي">
       <picture><source type="image/avif" srcset="/covers/thumbs/extras-path.avif"><source type="image/webp" srcset="/covers/thumbs/extras-path.webp"><img class="cover__img" src="/covers/thumbs/extras-path.jpg" alt="" width="212" height="318" loading="lazy" decoding="async"></picture>
       <span class="cover__frame" aria-hidden="true"></span>
       
-      <span class="cover__title cover__title--long">درب الإكسترا: ملك الصقيع الأبدي</span>
+      <span class="cover__title cover__title--long">درب الإكسترا: عاهل الصقيع الأبدي</span>
     </div></span>
-        <span class="novel-card__title" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</span>
-        <span class="novel-card__excerpt">....... عاش أرون حياة عادية وسعيدة. لم يكن منعزلًا، ولم يكن لديه ماضٍ مأساوي. فلماذا كان هو من انتقل إلى عالم آخر؟ في أثناء تجربته للعبة جديدة، وجد نفسه داخل عالمها، في جسد إكسترا. وكأن ذلك لم يكن سيئًا بما يكفي، فقد تلقى نظامًا مكسورًا عديم الفائدة. لا يعطي مكافآت إلا إذا نجا من كل مشهد. لم يكن لديه إرشاد. ولا تحذيرات. ولا معرفة باللعبة. كان هذا العالم مقدرًا للفوضى، حيث ستحمل كائنات أبدية الحرب في المستقبل القريب. أرون — الذي صار الآن نوح — سيشق طريقه هو للنجاة. حتى لو كان ذلك يعني أن يصبح كائنًا أبديًا بنفسه. لكن في الوقت الحالي، النجاة في الأكاديمية وحدها كانت كابوسًا بالفعل.</span>
+        <span class="novel-card__title" title="درب الإكسترا: عاهل الصقيع الأبدي">درب الإكسترا: عاهل الصقيع الأبدي</span>
         <span class="novel-card__meta"><span>432 فصل</span><span class="novel-card__dot" aria-hidden="true">·</span><span class="status-dot status-dot--ongoing"><span class="sr-only">حالة الرواية: </span>مستمرة</span></span>
       </a>
-      <button class="fav-btn" type="button" data-fav="extras-path" aria-pressed="false" aria-label="حفظ «درب الإكسترا: ملك الصقيع الأبدي» في المفضلة" title="حفظ في المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span class="fav-btn__text">حفظ</span></button>
+      <button class="fav-btn" type="button" data-fav="extras-path" aria-pressed="false" aria-label="حفظ «درب الإكسترا: عاهل الصقيع الأبدي» في المفضلة" title="حفظ في المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span class="fav-btn__text">حفظ</span></button>
     </li>
     </ul>
   </section>
@@ -681,25 +728,43 @@
   <a class="bottom-nav__item" href="/favorites/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span>المفضلة</span></a>
   <a class="bottom-nav__item" href="/updates/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg><span>التحديثات</span></a>
 </nav>
-<div class="search" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
-  <div class="search__bar">
-    <button class="icon-btn" type="button" data-search-close aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg></button>
-    <div class="search__field">
-      <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
-      <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
+<div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="قايمة الموقع" hidden>
+  <div class="drawer__top">
+    <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">Fox<i class="wm-sep" aria-hidden="true"></i>Novel</span></span>
+    <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer__user">
+    <span class="drawer__usericon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5"/></svg></span>
+    <span class="drawer__username" data-drawer-name>…</span>
+  </div>
+  <nav class="drawer__nav" aria-label="أقسام الموقع">
+    <a class="drawer__link" href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>الروايات</span></a>
+    <a class="drawer__link" href="/downloads/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg><span>التنزيلات</span></a>
+    <a class="drawer__link" href="/favorites/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg><span>المفضلة</span></a>
+    <a class="drawer__link" href="/updates/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg><span>التحديثات</span></a>
+    <a class="drawer__link" href="/settings/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H2.9a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.3-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11h.1a2 2 0 1 1 0 4H21Z"/></svg><span>الإعدادات</span></a>
+    <button class="drawer__link drawer__searchbtn" type="button" data-search-open aria-controls="search" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>بحث</span></button>
+  </nav>
+</div><div class="drawer-backdrop" id="search-backdrop" data-search-close hidden></div>
+<div class="drawer searchdrawer" id="search" role="dialog" aria-modal="true" aria-label="بحث في المكتبة" hidden>
+  <img class="searchdrawer__logo" src="/assets/favicon.svg" alt="FoxNovel" width="200" height="200" decoding="async">
+  <div class="search__field">
+    <input class="search__input" id="search-input" type="search" placeholder="ابحث باسم الرواية أو المؤلف" aria-label="بحث" autocomplete="off" spellcheck="false">
+    <button class="search__clear" type="button" id="search-clear" aria-label="امسح النص" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="search__body" id="search-results"></div>
   <div class="empty" id="search-empty" hidden>
     <p class="empty__title">مفيش نتيجة لـ«<span data-empty-query></span>»</p>
   </div>
 </div>
-<script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":17,"k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":22,"k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: أنا أُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":50,"k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":56,"k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":432,"k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمرات الأعماق","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: كلمتي المفتاحية أكثر بواحدة","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":50,"k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكاية المتراجع","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":178,"k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":50,"k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّات الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب الأولى","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=aff32b14"></script>
-<script src="/assets/js/account.js?v=aff32b14"></script>
-<script src="/assets/js/prefs.js?v=aff32b14"></script>
-<script src="/assets/js/downloads.js?v=aff32b14"></script>
-<script src="/assets/js/comments.js?v=aff32b14"></script>
-<script src="/assets/js/site.js?v=aff32b14"></script>
+<script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":17,"k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":22,"k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":50,"k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":56,"k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: عاهل الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":432,"k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":50,"k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":328,"k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":50,"k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
+<script src="/assets/js/sw-reg.js?v=eb89a2ef"></script>
+<script src="/assets/js/account.js?v=eb89a2ef"></script>
+<script src="/assets/js/prefs.js?v=eb89a2ef"></script>
+<script src="/assets/js/drawer.js?v=eb89a2ef"></script>
+<script src="/assets/js/downloads.js?v=eb89a2ef"></script>
+<script src="/assets/js/comments.js?v=eb89a2ef"></script>
+<script src="/assets/js/site.js?v=eb89a2ef"></script>
 </body>
 </html>

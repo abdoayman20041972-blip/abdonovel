@@ -168,7 +168,8 @@ function redirectUri(url) {
 // الأدمن هو اللي داخل بكلمة السر وبس. حساب جوجل قارئ دايمًا، حتى لو بريده في أي قائمة.
 // (ADMIN_EMAILS اتشال عن قصد: قائمة بريدات كانت هتخلي أي حساب جوجل ياخد إشراف.)
 function isAdmin(user) {
-  return Boolean(user && user.uid === PASSWORD_UID);
+  // صاحب الموقع: جلسة الباسورد، أو حساب جوجل اللي إيمهيله = ADMIN_EMAIL
+  return Boolean(user) && (user.uid === PASSWORD_UID || user.role === 'admin');
 }
 
 // مفاتيح جوجل العامة بتتغير ببطء — بنكاشها في الذاكرة ساعة، وبنعيد الجلب مرة لو الـkid مش موجود.
@@ -457,8 +458,8 @@ function loginCss(kufi, latin, logo) {
   return `
 @font-face{font-family:"Kufi";src:url(${kufi}) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Brand";src:url(${latin}) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E}
-:root{color-scheme:light;--paper:#f7f1e6;--surface:#fffdf8;--ink:#221e19;--ink-2:#5d5446;--ink-3:#8b8171;--line:#e3d8c5;--accent:#8d4b2c;--accent-ink:#fff;--danger:#a3361f;--danger-wash:#f7e4de}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#131110;--surface:#1d1916;--ink:#e9e1d3;--ink-2:#b3a794;--ink-3:#8a8071;--line:#302923;--accent:#d69a70;--accent-ink:#1a1210;--danger:#f0a08a;--danger-wash:#2b1a15;--input:#241f1b}}
+:root{color-scheme:light;--paper:#f7f1e6;--surface:#fffdf8;--ink:#221e19;--ink-2:#5d5446;--ink-3:#8b8171;--line:#e3d8c5;--accent:#1f5fd0;--accent-ink:#fff;--danger:#a3361f;--danger-wash:#f7e4de}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#131110;--surface:#1d1916;--ink:#e9e1d3;--ink-2:#b3a794;--ink-3:#8a8071;--line:#302923;--accent:#8ab4ff;--accent-ink:#1a1210;--danger:#f0a08a;--danger-wash:#2b1a15;--input:#241f1b}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:var(--paper);color:var(--ink);font-family:"Kufi",system-ui,sans-serif;line-height:1.7}
 .card{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.4rem;box-shadow:0 2px 4px rgba(0,0,0,.04),0 24px 48px -32px rgba(0,0,0,.45)}
@@ -632,17 +633,19 @@ async function readJsonBody(request, maxBytes = 4096) {
 // فورًا حتى لو الكوكي لسه معاه).
 async function currentUser(env, session) {
   if (!session) return null;
-  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', email: '', role: 'admin' };
+  if (session.uid === PASSWORD_UID) return { uid: PASSWORD_UID, name: 'صاحب الموقع', email: String(env.ADMIN_EMAIL || ''), role: 'admin' };
   if (!env.DB) return null;
   const id = Number(session.uid);
   if (!Number.isInteger(id) || id <= 0) return null;
   const row = await env.DB.prepare('SELECT id, name, email, role FROM users WHERE id = ?1').bind(id).first();
   if (!row) return null;
+  const ownerEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const isOwner = Boolean(ownerEmail) && String(row.email || '').trim().toLowerCase() === ownerEmail;
   return {
     uid: String(row.id),
     name: cleanName(row.name) || String(row.email || '').split('@')[0],
     email: String(row.email || ''),
-    role: 'reader',
+    role: isOwner || row.role === 'admin' ? 'admin' : 'reader',
   };
 }
 
@@ -889,12 +892,13 @@ async function proxyComments(request, env, user) {
   if (!base || !env.COMMENTS_KEY) {
     return apiJson(503, 'التعليقات مش متظبطة على السيرفر لسه.');
   }
-  if (request.method !== 'GET' && request.method !== 'POST') {
+  // DELETE كمان: حذف التعليق بيتبعت للـWorker من هنا، وكان بيترفض بـ405
+  if (request.method !== 'GET' && request.method !== 'POST' && request.method !== 'DELETE') {
     return apiJson(405, 'الطلب ده مش مسموح.');
   }
 
   let body;
-  if (request.method === 'POST') {
+  if (request.method !== 'GET') {
     const raw = await request.arrayBuffer();
     if (raw.byteLength > API_MAX_BYTES) return apiJson(413, 'الطلب أكبر من المسموح.');
     body = raw;
@@ -1223,7 +1227,7 @@ export default {
         if (user) {
           return noticePage(
             'الصفحة دي للمسؤول بس',
-            'الحساب اللي داخل مش حساب المسؤول. <a href="/" style="color:#8d4b2c">ارجع للرئيسية</a>',
+            'الحساب اللي داخل مش حساب المسؤول. <a href="/" style="color:#1f5fd0">ارجع للرئيسية</a>',
             403,
           );
         }
