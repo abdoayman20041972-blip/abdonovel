@@ -64,7 +64,7 @@
 | Yin Soul Ghost Incantation | تعويذة شبح الروح الين | |
 | Art of Tainted Soul Killing Sight (濁魂煞目) | فن بصر الروح الملوثة القاتل (濁魂煞目) | |
 | Tainted Soul Killing Life | الروح الملوثة القاتلة للحياة | فن سيو هويول |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | «المتنوعة» ممنوعة |
 | Colorless Glass Sword | سيف الزجاج عديم اللون | |
 | Glass Sword Mountain | جبل سيف الزجاج | |
 | Three Great Ultimates | النهايات العظمى الثلاث | |
