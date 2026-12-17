@@ -5611,3 +5611,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 @media (max-width: 360px) {
   .site-head .brand__name { font-size: 1.1rem; }
 }
+
+/* شريط التنقل في صفحة الفصل: من غير خطوط فوقه أو تحته، ومسافة فوقه وتحته نص اللي كانت */
+.rhead__nav--bottom { border-top: 0; padding-top: 0; margin: 16px auto 1px; }
+.reader-main .comments__head { border-top: 0; padding-top: 0.8rem; }
