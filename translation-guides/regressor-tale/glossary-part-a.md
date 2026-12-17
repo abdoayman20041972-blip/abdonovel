@@ -327,3 +327,25 @@
 | dream of Penglai | حلم بنغلاي | |
 | Head Realm / Astral Realm | عالم الرأس / عالم النجوم | |
 | Four Treasures Annihilating Blade | نصل إفناء الكنوز الأربعة | |
+
+### §5-و — مصطلحات 458–460
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Twin-Head | ذو الرأسين | أفعى، محظية الشي هو |
+| Three Powers (三強) of the Continent | القوى الثلاث (三強) في القارة | سونوو، ريونغ، شي هو |
+| Rising Cloud Saint (漲雲子) | قديس السحاب الصاعد (漲雲子) | تشيونغ مون سونوو |
+| Salt Sea Master (鹹海子) | سيد البحر الملحي (鹹海子) | تشيونغ مون-ريونغ |
+| Heavenly Chess Piece (天棋子) | قطعة الشطرنج السماوية (天棋子) | لقب الشي هو |
+| Heaven-Treading Desert | صحراء دوس السماء | |
+| Manli (万里) | مانلي (万里) | تحالف قبائل شرقية |
+| Myeonrin Tribe | قبيلة ميونرين | |
+| Makli Clan | عشيرة ماكلي | |
+| Five Elements Body Tempering | تقوية الجسد بالعناصر الخمسة | |
+| sexagenary cycle (60 years) | دورة ستين سنة | وحدة قياس الطاقة الداخلية |
+| Heavenly Silkworm Controlling Ghost Art | فن دودة القز السماوية المسخّرة للأشباح | ابتكره سيو أون-هيون |
+| Formless Sword | السيف بلا شكل | |
+| Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد الفنون القتالية | |
+| Cheon-saek City | مدينة تشيون-سيك | في بيوكرا |
+| Sacred Vessel / Entering Nirvana | الوعاء المقدس / دخول النيرفانا | مرتبتان |
+| Ascension Forest / Ascension Island | غابة الصعود / جزيرة الصعود | بعد هبوط الجزيرة |
