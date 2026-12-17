@@ -48,6 +48,7 @@
 | Brilliance | الإشراق | الإشعاع (في سياق Brilliance) |
 | Beyond the Path (of the Heavens) | ما وراء الدرب | ما بعد الطريق إلى السماء · ما بعد درب السماء · ما بعد طريق السماوات · بما وراء الطريق · وراء الدرب |
 | Entering Heavens | دخول السماوات | خطو السماء (كترجمة لـEntering Heavens بس — جوه اسم الصحراء صح) |
+| Martial Arts of Beyond the Path (اسم فن) | فنون قتال ما وراء الدرب | فنون قتال ما بعد الطريق إلى السماء — اسم علم للفن، مش استخدام مجرد |
 | Entering Heavens Beyond the Path | دخول السماوات ما بعد الطريق إلى السماء | — |
 | Three Heavens Beyond the Path | السماوات الثلاث ما بعد الطريق إلى السماء | — |
 | Hidden Heavens Beyond the Path | السماوات المخفية ما وراء الدرب | السماوات المخفية ما بعد الطريق إلى السماء |
