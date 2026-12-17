@@ -796,3 +796,11 @@
 - ص177: «a foundation that will not cause her to return to thee» → «أساسًا لا يجعلها تعود إليك» (لازمة «العودة إليك» في المصدر).
 - ص228: «Devil ()» → «شيطان»؛ وص229 «Devil Lord» → «سيد الشياطين».
 - مصطلحات جديدة: Majestic Flying Scenery «المشهد الطائر الجليل»، Seventeen Folds of Petals «سبعة عشر طيّة من البتلات»، Combat Technique Form «هيئة تقنية القتال»، Seven-Treasures True-Soul Scrolls «لفائف الروح الحقيقية بالكنوز السبعة»، Reaper Tower «برج الحاصد»، White Origin Bees «نحل الأصل الأبيض»، Peach Garden Painting «لوحة حديقة الخوخ»، Glass True Fire «نار الزجاج الحقيقية»، Ten Heavens Seal «ختم السماوات العشر»، Heavenly Domain Seal «ختم النطاق السماوي»، Red Pearl Cycling Heavenly King «الملك السماوي المدوّر للؤلؤة الحمراء» (جون ميونغ-هون).
+
+### 764 — إعادات بناء من OCR بايظ
+- ص190: علامة ماء («Read complete version only at novęlfire.net») ملتصقة بنهاية فقرة؛ حُذفت.
+- ص170–171: كلمة «Dae Jin-wook» انقسمت بين سطرين في المصدر؛ دُمجت في اسم واحد.
+- ص34–36: الحروف الثلاثة (Sword/Mountain/Lord) بلا رموز صينية في المصدر → «السيف/الجبل/السيد».
+- ص42: «Sword Mountain Devil Lord (U)» → «ملك الشياطين جبل السيف».
+- ص163: «the [Owner of Liberation]» → «[مالك التحرير]».
+- مصطلحات جديدة: رسول العصر الأخير للدارما، خالد تحرير الأثر، الإله الأسمى الذي يبتلع السماء، أصل الأسماء (جوهر أصل الأسماء)، النطاق السماوي لمحور الأرض/النطاق السماوي للمحور، داي جين-ووك، بايك يونغ (سيد طائفة روح الإشراق)، بايك وون، بال جين.
