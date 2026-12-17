@@ -5603,7 +5603,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
 @media (max-width: 480px) {
-  .site-head { gap: 6px; }
+  .site-head { gap: 4px; }
+  .site-head .brand__logo { width: 36px; height: 36px; }
   .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
   .site-head .brand__name { font-size: 1.2rem; line-height: 40px; letter-spacing: 0; }
+}
+@media (max-width: 360px) {
+  .site-head .brand__name { font-size: 1.1rem; }
 }
