@@ -148,7 +148,8 @@
         "أكشن",
         "مغامرة",
         "تناسخ"
-      ]
+      ],
+      "sourceChapters": 4783
     },
     {
       "slug": "sss-awakening",
@@ -310,7 +311,8 @@
         "للبالغين",
         "مغامرة",
         "كوميدي"
-      ]
+      ],
+      "sourceChapters": 434
     },
     {
       "slug": "nameless-extra",
@@ -648,7 +650,8 @@
         "سحر",
         "تناسخ",
         "حياة مدرسية"
-      ]
+      ],
+      "sourceChapters": 458
     },
     {
       "slug": "cleaver-of-sin",
@@ -1030,7 +1033,8 @@
         "أكشن",
         "مغامرة",
         "خيال علمي"
-      ]
+      ],
+      "sourceChapters": 1350
     },
     {
       "slug": "extras-path",
@@ -3659,7 +3663,8 @@
         "رومانسي",
         "كوميدي",
         "حريم"
-      ]
+      ],
+      "sourceChapters": 433
     },
     {
       "slug": "deep-sea-embers",
@@ -8798,7 +8803,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/deep-sea-embers"
-      }
+      },
+      "sourceChapters": 851
     },
     {
       "slug": "worlds-end-keyword",
@@ -9128,7 +9134,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/worlds-end-my-keyword-is-one-more-than-others"
-      }
+      },
+      "sourceChapters": 654
     },
     {
       "slug": "regressor-tale",
@@ -13829,7 +13836,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/a-regressors-tale-of-cultivation"
-      }
+      },
+      "sourceChapters": 863
     },
     {
       "slug": "sovereign-of-judgment",
@@ -14161,7 +14169,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/sovereign-of-judgment"
-      }
+      },
+      "sourceChapters": 211
     },
     {
       "slug": "crazy-lich",
@@ -14490,7 +14499,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/the-experimental-log-of-the-crazy-lich"
-      }
+      },
+      "sourceChapters": 841
     },
     {
       "slug": "primordial-wars",
@@ -14822,7 +14832,8 @@
         "note": "ترجمة عربية لقراءة شخصية",
         "label": "الأصل على NovelPhoenix",
         "url": "https://novelphoenix.com/novel/chronicles-of-primordial-wars"
-      }
+      },
+      "sourceChapters": 849
     }
   ]
 }

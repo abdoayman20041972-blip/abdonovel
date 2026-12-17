@@ -370,8 +370,17 @@ function statusBadge(status, { dir = false } = {}) {
   return `<span${attrs}>${label}${esc(status)}</span>`;
 }
 
+// عدّاد الترجمة: كام فصل عندنا مقابل إجمالي فصول المصدر.
+// الرقم بيتحدّث مع كل فحص دوري للمصدر (sourceChapters في data/novels.json).
+function translatedCounter(novel) {
+  if (!novel.sourceChapters) return '';
+  return `المترجم: ${novel.chapters.length} من ${novel.sourceChapters}`;
+}
+
 function novelCard({ novel, eager = false }) {
   const meta = [chapterCount(novel.chapters.length)].map((part) => `<span>${esc(part)}</span>`);
+  const counter = translatedCounter(novel);
+  if (counter) meta.push(`<span dir="auto">${esc(counter)}</span>`);
   if (novel.status) meta.push(statusBadge(novel.status));
   const tags = (novel.tags || []).join(' ');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-status="${esc(novel.status || '')}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
@@ -453,6 +462,8 @@ function metaLine({ novel, withCount = true }) {
   }
   parts.push(`آخر تحديث ${formatDate(novel.updated)}`, wordCount(novel.words));
   const spans = parts.map((part) => `<span dir="auto">${esc(part)}</span>`);
+  const counter = translatedCounter(novel);
+  if (counter) spans.push(`<span dir="auto">${esc(counter)}</span>`);
   if (novel.status) spans.push(statusBadge(novel.status, { dir: true }));
   return `<p class="meta">${spans.join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
 }
