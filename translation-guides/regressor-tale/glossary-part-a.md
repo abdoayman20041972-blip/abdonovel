@@ -15,7 +15,7 @@
 | Azure Dragon / White Tiger / Black Turtle / Red Vermillion | التنين الأزرق / النمر الأبيض / السلحفاة السوداء / الطائر القرمزي | الكوكبات الأربع. |
 | Supreme Palace / Purple Forbidden / Heavenly Market Enclosure | حظيرة القصر الأعظم / حظيرة الحظر الأرجواني / حظيرة السوق السماوي | الحظائر الثلاث. |
 | Beyond the Path to Heaven | ما بعد الطريق إلى السماء | الصيغة المعتمدة 17 ديسمبر 2026. أي صيغة تانية للجزء ده ملغية. |
-| Ultimate Pinnacle | القمة العظمى | |
+| Ultimate Pinnacle | القمة القصوى | |
 | heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما بعد الطريق إلى السماء». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
@@ -28,7 +28,7 @@
 | Serving Command Palace / Seal | قصر القيادة / ختم القيادة | |
 | Longevity Tree / Longevity Fruit | شجرة طول العمر / ثمرة طول العمر | |
 | arboretum | المشتل | |
-| Nascent Soul stage | مرحلة الروح الوليدة | |
+| Nascent Soul stage | مرحلة الروح الناشئة | |
 | Grand Perfection | الكمال الأعظم | |
 | Flying Escape Technique | تقنية الهروب الطائر | |
 | Seven Stars Ritual | طقس النجوم السبعة | |
@@ -65,7 +65,7 @@
 | Song Jin | سونغ جين | روح باقية لزارع كائن سماوي في وادي الأشباح السوداء. |
 | Chang-ho | تشانغ-هو | مؤسس طائفة خلق السماء وجد قبيلة تشيونغ-مون. |
 | Heo Gwak | هو غواك | شيطان شبح العظم الأبيض، الشيخ الأكبر لوادي الأشباح السوداء. |
-| Cheongmun Ryeong | تشيونغ-مون ريونغ | خبير التشكيلات، وأستاذ سيو أون-هيون في حياة سابقة. |
+| Cheongmun Ryeong | تشيونغ-مون رييونغ | خبير التشكيلات، وأستاذ سيو أون-هيون في حياة سابقة. |
 | Cheongmun Dan / Cheongmun Jeon | تشيونغ-مون دان / تشيونغ-مون جيون | من قبيلة تشيونغ-مون. |
 | Makli Yeun-ryo / Gomyo Cheon-saek | ماكلي يون-ريو / غوميو تشيون-سايك | كيمياء وإكسيرات / أدوات سحرية. |
 | Black Ghost Valley | وادي الأشباح السوداء | صيغة القاموس؛ المصدر القديم بيكتب Black Bone Valley — نفس المكان. |
@@ -120,7 +120,7 @@
 | Earthly Bearings (地方) | المرتكزات الأرضية | |
 | Acceptance at Fate’s End | القبول عند نهاية القدر | الدائرة السماوية المحوّلة إلى محور |
 | Five Blessings Axes / Four-Axis Canopy | محاور البركات الخمس / مظلة المحاور الأربعة | |
-| Six Extremes (六極) | النهايات الست | Six Extremes Yin Thunder Body = جسد البرق الينّي للنهايات الست |
+| Six Extremes (六極) | الأطراف الستة | Six Extremes Yin Thunder Body = جسد البرق الينّي للنهايات الست |
 | Integrated Dao Domain | نطاق الطاو المندمج | |
 | Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والطاو المندمج |
 | Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
@@ -151,16 +151,16 @@
 | Esteemed One / Star Shattering stage | المبجل / مرحلة تحطيم النجوم | |
 | Quasi-Immortal / Entering Nirvana | شبه خالد / دخول النيرفانا | |
 | Vestige | البقية (ج. البقايا) | جثث/قشور الأشخاص الحقيقيين في الفراغ البيني |
-| Interdimensional Void | الفراغ البيني | |
+| Interdimensional Void | الفراغ البينبعدي | |
 | Decaying Corpse Realm | عالم الجثث المتعفنة | |
 | Astral Realm (星界) / Astral Sea (星海) | عالم النجوم / بحر النجوم | |
 | Chaos Realm / Stable Realm | عالم الفوضى / العالم المستقر | Heart Tribe territory = أراضي قبيلة القلب |
 | Heart Tribe / Heaven Tribe / Earth Tribe | قبيلة القلب / قبيلة السماء / قبيلة الأرض | |
 | Wonderfully Mysterious Innate Heart Canon | قانون القلب الفطري العجيب الغامض | |
 | Entering Heavens sight | بصر دخول السماوات | |
-| Wonderfully Mysterious Fortress | حصن العجيب الغامض | Mad Lord = السيد المجنون |
+| Wonderfully Mysterious Fortress | قلعة العجيب الغامض | Mad Lord = السيد المجنون |
 | General Seo / Black Lord | جنرال سيو / السيد الأسود | دمى السيد المجنون |
-| Nether Crossing Ship | سفينة العبور | Care Layer = طبقة الرعاية |
+| Nether Crossing Ship | سفينة عبور العالم السفلي | Care Layer = طبقة الرعاية |
 | Heaven-Earth Palace | قصر السماء والأرض | Flying Immortal Platform = منصة الخالد الطائر، Void Spirit Pond = بركة روح الفراغ |
 | Concealment Grand Formation | التشكيل العظيم للإخفاء | |
 | Swiftwind Domain | نطاق الريح السريعة | |
@@ -174,7 +174,7 @@
 | Chief Judge of the Netherworld / Reaper | القاضي الأكبر للعالم السفلي / الحصاد | |
 | Heavenly Lotus Fruit | ثمرة اللوتس السماوية | |
 | Cedar Wood Grove (杉木叢) | غابة خشب الأرز | |
-| norigae | نوريغي | حلية كورية؛ المصدر norigae (221). |
+| norigae | نوريغيه | حلية كورية؛ المصدر norigae (221). |
 | Indra’s Net | شبكة إندرا | |
 
 تصحيحات التزام (386–429): «يانغ سو-جين» لا «ليانغ سو-جين»؛ «الروح البنفسجية تملأ السماوات» (لا «الروح الملوثة») لسيو هويول، و«روح ملوثة» وصفًا عامًا فقط؛ «المبجل» لمستوى تحطيم النجوم و«السيد المقدس» لمدير العالم.
@@ -198,7 +198,7 @@
 | Transcending Rivers Embedment (川涉越深) | تجاوز الأنهار والانغراس (川涉越深) | تطبيق لتجاوز سلسلة الجبل والانغراس |
 | gayageum | كاياغوم | آلة وترية كورية |
 | Gyeong Chang | غيونغ تشانغ | شيخ عرق الصغار، نائب قائد المجلس الأعلى |
-| Wonderfully Mysterious Fortress | **قلعة العجيب الغامض** | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
+| Wonderfully Mysterious Fortress | قلعة العجيب الغامض | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
 | Ryeo Hwa (麗花) | رييو هوا | عرق الزهور والنبات، نائبة قائد المجلس الأعلى بعد غيونغ تشانغ |
 | Jae Hu | جاي هو | المحارب الأعظم في عرق القرد القزم |
 | Dok Young | دوك يونغ | الشيخ الأكبر في عرق الفطر الضئيل |
@@ -207,24 +207,24 @@
 | Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | out-of-standard dharma treasure | كنز دارما خارج المعيار | مستوى المحاور الأربعة وما فوق |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
-| Extinguishing Divine Tribulating Heavens Technique | ترتيلة إفناء الظواهر | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
+| Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
 | Bright Cold Realm | عالم البرد المشرق | لا «اللامع» |
 | Daoist Seo | الطاوي سيو | الصيغة المنشورة |
 | Black Ancient Paper | الورق القديم الأسود | |
 | Sacred Master Baek Woon | السيد المقدس بايك وون | يمنح ألقاب المبجلين |
-| Oh Hyun-seok | أو هيون-سيوك | |
+| Oh Hyun-seok | أُو هيون-سيوك | |
 | Hong Su-ryeong / Song Jin | هونغ سو-ريونغ / سونغ جين | |
 | Source River / Fate Realm (運界) | نهر المنبع / عالم القدر (運界) | نطاق الموقر السماوي للزمن |
 | Heavenly Venerable of Time | الموقر السماوي للزمن | صاحب نهر المنبع؛ كنزه الخالد يونغ سونغ |
 | Flower Realm / Eastern Heaven Flower Field | عالم الزهور / حقل زهور السماء الشرقية | |
-| Nether Perception | الإدراك الشباحي | يستشعر أطراف العالم السفلي |
+| Nether Perception | إدراك العالم السفلي | يستشعر أطراف العالم السفلي |
 | Within Heavens Star / Within Heavens Esteemed One | نجم داخل السماوات / المبجل داخل السماوات | منحة بايك وون لسيو أون-هيون |
 | Sacred Vessel stage | مرحلة الوعاء المقدس | مستوى السيد المقدس |
 | Karmic Fire | نار الكارما | |
 | Extinguishing Realm Demonic Curse Banner (滅界妖魔呪旛) | راية لعنة الشياطين المبيدة للعالم (滅界妖魔呪旛) | تطوّر رايتَي اللعنة |
 | Five Elements Blood Curse Banner / Black Ghost Curse Banner | راية لعنة الدم بالعناصر الخمسة / راية لعنة الشبح الأسود | |
 | Ascending Lightning Curse Banner | راية لعنة البرق الصاعد | من فنون يانغ سو-جين الشيطانية |
-| Lofty Dragon | التنين الرفيع | |
+| Lofty Dragon | التنين الشامخ | |
 | 21-headed Ghost King | ملك الأشباح ذو الـ21 رأسًا | |
 | Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
 | Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
@@ -240,7 +240,7 @@
 | Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب الدائرة السماوية للبرد الشاسع / المحكمة | |
 | Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
 | Sukhavati | سوخافاتي | يراه غيونغ تشانغ ويو يون |
-| Realm Annihilation Ground-Shrinking Formation | تشكيل تقليص الأرض المبيد للعالم | في قلعة العجيب الغامض |
+| Realm Annihilation Ground-Shrinking Formation | تشكيل إفناء النطاق وتقليص الأرض | في قلعة العجيب الغامض |
 | Yeon's Play | مسرحية يون | تُنشَّط عبر قانون القلب الفطري العجيب الغامض |
 | Gliding Technique of the Demon Race | تقنية انزلاق عرق الشياطين | |
 | Celestial Energy Calculation Device | جهاز حساب الطاقة السماوية | صنعه السيد المجنون |
@@ -268,7 +268,7 @@
 | Yellow Dragon Race | عرق التنين الأصفر | |
 | Reforming Calendar | التقويم المُصلِح | نسخة كنز الخالد يونغ سونغ، بلور ملح |
 | Surpassing Radiant Genesis Form / Golden Dawn Unfolds (金曉爲開) | هيئة النشأة للإشراق المتجاوز / الفجر الذهبي ينفتح (金曉爲開) | حركة كيم يونغ-هون |
-| Seated Detachment, Standing Oblivion | الانفصال في الجلوس، النسيان في الوقوف | مرتبة قبل تحطيم الخلاء |
+| Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | مرتبة قبل تحطيم الخلاء |
 | Jo Clan / Byeokra | عشيرة جو / بيوكرا | |
 | Qi Spear Pavilion | جناح رمح التشي | |
 | Wol Bi (月比) / Wol Ha-eun (月下恩) | وول بي (月比) / وول ها-أون (月下恩) | الرمح الأول تحت السماوات وتلميذته |
@@ -295,9 +295,9 @@
 | Heavenly Lotus Mountain | جبل اللوتس السماوي | |
 | Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
 | Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل الكبير | |
-| Cheongmun Ryeong | تشيونغ-مون-ريونغ | |
+| Cheongmun Ryeong | تشيونغ-مون رييونغ | |
 | Buk Hyang-hwa | بوك هيانغ-هوا | |
-| norigae | نوريغي | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
+| norigae | نوريغيه | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
 | Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
 | Esteemed One names | سواي ريونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
 
@@ -308,7 +308,7 @@
 | Full Blossom (滿開花) | التفتح الكامل (滿開花) | عنوان 455 |
 | Liberation Law Talent (解放法才) | موهبة قانون التحرر (解放法才) | «قانون التحرير» اتوحّدت (قرار 17 ديسمبر). |
 | Seat Holder of End (終命座主) | حامل مقعد النهاية (終命座主) | |
-| Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | ملك السماء البرد الشاسع المحارة العملاقة (硨磲廣寒天王) | |
+| Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | الملك السماوي للبرد الشاسع تريداكنا | |
 | Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | |
 | Intertwined Branches Heart Method | طريقة القلب المتشابك الأغصان | |
 | Paired Wings Dance | رقصة الجناحين المقترنين | |

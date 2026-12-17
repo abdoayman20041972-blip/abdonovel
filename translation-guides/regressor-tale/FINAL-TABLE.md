@@ -4,7 +4,7 @@
 |---|---|---|
 | Emperor's Sword Splitting the Great Mountain (technique) | فن الإمبراطور شاق الجبل | تقنية الإمبراطور شاقّ جبل تاي · تقنية الإمبراطور شاقّ الجبل الكبير · تقنية الإمبراطور شاقّ الجبل العظيم |
 | the Emperor Who Splits (title) | الإمبراطور الشاقّ | — |
-| Esteemed One (尊貴) | المبجل · الجمع: المبجلون | الجليل · الجلّة |
+| Esteemed One (尊貴) | المبجل | الجليل · الجلّة |
 | X Esteemed One | مبجل السقوط / مبجل التحطيم / مبجل السماء / مبجل الأشباح | جليل السقوط / … |
 | Venerable (尊) | الموقر · الجمع: الموقرون | الجليل · المبجل |
 | Heavenly Venerable | الموقر السماوي | الجليل السماوي · المبجل السماوي |
@@ -47,11 +47,11 @@
 | Radiance | الإشعاع | الإشراق (في سياق Radiance) |
 | Brilliance | الإشراق | الإشعاع (في سياق Brilliance) |
 | Beyond the Path (of the Heavens) | ما بعد الطريق إلى السماء | ما بعد درب السماء · ما بعد طريق السماوات · بما وراء الطريق · ما وراء الدرب · وراء الدرب |
-| Entering Heavens | دخول السماوات (زي ما هو) | خطو السماء (كترجمة لـEntering Heavens بس — جوه اسم الصحراء صح) |
+| Entering Heavens | دخول السماوات | خطو السماء (كترجمة لـEntering Heavens بس — جوه اسم الصحراء صح) |
 | Entering Heavens Beyond the Path | دخول السماوات ما بعد الطريق إلى السماء | — |
 | Three Heavens Beyond the Path | السماوات الثلاث ما بعد الطريق إلى السماء | — |
 | Hidden Heavens Beyond the Path | السماوات المخفية ما بعد الطريق إلى السماء | — |
-| Surpassing Path (越道) | تجاوز المسار — **مصطلح مستقل** | ممنوع خلطه بـBeyond the Path |
+| Surpassing Path (越道) | تجاوز المسار | ممنوع خلطه بـBeyond the Path |
 | Black Ghost Valley | وادي الأشباح السوداء | وادي الشبح الأسود |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | تعويذة إفناء الظواهر |
 | Heart Tribe | قبيلة القلب | — |
@@ -62,7 +62,7 @@
 | Astral Realm | عالم النجوم | عالم الأفلاك (في سياق Astral Realm) |
 | Ultimate Pinnacle | القمة القصوى | القمة العظمى (في سياق Ultimate Pinnacle — و«الأقصيات الثلاث» مصطلح تاني) |
 | Demon Core | نواة الشيطان | النواة الشيطانية |
-| Heavenly Tribulation | المحنة السماوية · الجمع: المحن السماوية | الابتلاء السماوي · الابتلاءات السماوية · ابتلاء سماوي |
+| Heavenly Tribulation | المحنة السماوية | الابتلاء السماوي · الابتلاءات السماوية · ابتلاء سماوي |
 | click one's tongue | أطقطق (لسانه) | أفرقع |
 | Conqueror King | الملك الفاتح | ملك الغزو |
 | Dao Master (لقب لغيو) | صاحب الداو | ممنوع تحويله لـ«الطاوي سيو» — ده لقب سيو مش غيو |
@@ -215,3 +215,55 @@
 **قاعدة ملزمة:** أي اختصار لـTribulation جوه الكتاب يطلع من «المحنة» مش «الابتلاء». «سماوات الابتلاء الإلهي» و«تقنية إفناء سماوات الابتلاء الإلهية» تركيبة تانية ومسموحة زي ما هي.
 
 **متحطش في القايمة دي:** «المنهون» (جمع رفع، معتمدة) · «البرد المشرق» و«البرد الشاسع» (مصطلحين مختلفين) · «تجاوز المسار» (Surpassing Path، مستقل عن Beyond the Path). — وكذلك «راية البرق السماوي» معتمدة زي ما هي (Heavenly Lightning Banner: البرق صح، و«الرعد» لاسم الطائفة بس).
+
+---
+
+## سجل أحكام التعارضات (43) — كل صف: المصطلح الإنجليزي ← المعتمد، والسبب
+
+- **ascension path** ← «طريق الصعود» — الغالب المنشور؛ «درب الصعود» ممنوعة في FINAL-TABLE
+- **astral realm** ← «عالم النجوم» — الغالب المنشور في الكتاب (155 مقابل 34)
+- **canvas of myriad forms and connections** ← «لوحة الأشكال والصلات المتنوعة» — أقرب صياغة للمعنى؛ الباقي تراكم اختلافات
+- **cheon woon** ← «تشيون وون» — نقل صوتي متسق مع بقية الأسماء
+- **cheongmun ryeong** ← «تشيونغ-مون رييونغ» — FINAL-TABLE — استثناء معتمد؛ «ريونغ» غلط
+- **corpse mountain blood sea** ← «جبل الجثث وبحر الدم» — ترتيب المصدر: Mountain ثم Sea
+- **entering heavens** ← «دخول السماوات» — FINAL-TABLE
+- **esteemed one (尊貴)** ← «المبجل» — FINAL-TABLE — والجمع «المبجلون»
+- **extinguishing divine tribulating heavens** ← «تقنية إفناء سماوات الابتلاء الإلهية» — المصدر: Extinguishing Divine Tribulating Heavens (240 · 427)
+- **extinguishing divine tribulating heavens technique** ← «تقنية إفناء سماوات الابتلاء الإلهية» — نفس الاسم الإنجليزي؛ «ترتيلة إفناء الظواهر» مش من المصدر
+- **foolish old man moves mountains** ← «العجوز الأحمق ينقل الجبال» — «ينقل» أدق من «يحرك» في المثل الصيني
+- **ghost path method** ← «أسلوب درب الأشباح» — الغالب المنشور
+- **glass avidyā advancement light** ← «ضوء التقدم اللاعلمي الزجاجي» — يحفظ «avidyā» = لاعلمي
+- **gongmyo cheon-saek (孔卯 千色)** ← «غونغ-ميو تشيون-سايك» — FINAL-TABLE
+- **great desolate path** ← «درب القفر العظيم» — المصدر: Great Desolate Path
+- **great mountain splitting emperor (technique)** ← «فن الإمبراطور شاق الجبل» — FINAL-TABLE — «الإمبراطور الشاقّ» لقب مستقل
+- **great net immortal** ← «خالد الشبكة العظمى» — الغالب المنشور
+- **heavenly domain** ← «النطاق السماوي» — الغالب المنشور
+- **heavenly tribulation** ← «المحنة السماوية» — قرار المستخدم — والجمع «المحن السماوية»
+- **heo ryeong** ← «هو رييونغ» — FINAL-TABLE — استثناء معتمد
+- **immortal beast true blood** ← «دم الوحوش الخالدة الحقيقي» — ترتيب المصدر: True Blood آخرًا
+- **interdimensional void** ← «الفراغ البينبعدي» — الغالب المنشور
+- **lofty dragon** ← «التنين الشامخ» — المصدر: Lofty Dragon (311)
+- **lofty dragon true person** ← «الشخص الحقيقي التنين الشامخ» — المصدر: Lofty Dragon True Person (311)
+- **madam ghost mother** ← «السيدة أم الأشباح» — المصدر: Ghost Mother (415)
+- **nascent soul stage** ← «مرحلة الروح الناشئة» — المصدر: Nascent Soul stage (123) — والكيان «الروح الوليدة»
+- **nether crossing ship** ← «سفينة عبور العالم السفلي» — المصدر: Nether Crossing Ship
+- **nether perception** ← «إدراك العالم السفلي» — «شباحي» مش عربية فصيحة
+- **norigae** ← «نوريغيه» — نقل صوتي أدق للكورية
+- **oh hye-seo** ← «أُو هي-سيو» — الغالب المنشور
+- **oh hyun-seok** ← «أُو هيون-سيوك» — الغالب المنشور
+- **pacifying myriad demons under the heavens survey** ← «استقراء تهدئة الشياطين التي لا تُحصى تحت السماوات» — FINAL-TABLE
+- **primordial chaos** ← «الفوضى البدئية» — الغالب المنشور
+- **radiance hall** ← «قاعة الإشراق» — FINAL-TABLE — Brilliance = الإشراق
+- **realm annihilation ground-shrinking formation** ← «تشكيل إفناء النطاق وتقليص الأرض» — ترتيب المصدر
+- **reapers** ← «حاصدو العالم السفلي» — «الحصدة» جمع غير قياسي
+- **record of transcending cultivation and exhausting martial arts** ← «سجل تجاوز الزراعة وإجهاد فنون القتال» — FINAL-TABLE — من غير تنصيص
+- **seated detachment, standing oblivion** ← «جلوس التجرد ووقوف النسيان» — أقرب لبنية المصدر
+- **severing mountain swordsmanship** ← «فن سيف قطع الجبل» — الغالب المنشور
+- **six extremes (六極)** ← «الأطراف الستة» — المصدر: Six Extremes
+- **source river** ← «نهر المنبع» — المعنى: المنبع مش الأصل
+- **surpassing path (越道)** ← «تجاوز المسار» — مصطلح مستقل (Surpassing Path)
+- **sword-guided star rain** ← «مطر النجوم المقتاد بالسيف» — «المقتاد» أدق للـguided
+- **tridacna vast cold heavenly king (硨磲廣寒天王)** ← «الملك السماوي للبرد الشاسع تريداكنا» — الغالب المنشور
+- **twilight true energy** ← «طاقة الشفق الحقيقية» — ترتيب المصدر
+- **ultimate pinnacle** ← «القمة القصوى» — FINAL-TABLE
+- **wonderfully mysterious fortress** ← «قلعة العجيب الغامض» — إزالة التشديد من داخل الاسم

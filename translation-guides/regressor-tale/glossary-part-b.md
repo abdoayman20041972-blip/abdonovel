@@ -6,7 +6,7 @@
 
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
-| Nascent Soul stage | مرحلة الروح الوليدة | |
+| Nascent Soul stage | مرحلة الروح الناشئة | |
 | Heavenly Being stage | مرحلة الكائن السماوي | منسجم مع «مرحلة الكائن السماوي» في قاموس الجزء ج |
 | early / mid / late Heavenly Being | الكائن السماوي المبكرة / الوسطى / المتأخرة | |
 | Grand Perfection Heavenly Being | الكائن السماوي في الكمال الأعظم | «الكمال الأعظم» من قاموس الجزء ج |
@@ -37,7 +37,7 @@
 | Star Shattering stage | مرحلة تحطيم النجوم | |
 | Sacred Vessel stage | مرحلة الوعاء المقدس | |
 | Entering Nirvana stage | مرحلة دخول النيرفانا | |
-| Astral Realm | عالم الأفلاك | |
+| Astral Realm | عالم النجوم | |
 
 ## 2. أسماء القوى والتقنيات
 
@@ -64,7 +64,7 @@
 | Yin Soul Ghost Incantation | تعويذة شبح الروح الين | |
 | Art of Tainted Soul Killing Sight (濁魂煞目) | فن بصر الروح الملوثة القاتل (濁魂煞目) | |
 | Tainted Soul Killing Life | الروح الملوثة القاتلة للحياة | فن سيو هويول |
-| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | |
 | Colorless Glass Sword | سيف الزجاج عديم اللون | |
 | Glass Sword Mountain | جبل سيف الزجاج | |
 | Three Great Ultimates | النهايات العظمى الثلاث | |
@@ -120,7 +120,7 @@
 | Hong Fan | هونغ فان | مرؤوس سيو لي، من عرق الحشرات، روح قديمة |
 | Bi Yul | بي يول | تلميذ/شبح في خدمة سيو لي |
 | Heo Gwak | هو غواك | شيخ أسود كبير |
-| Heo Ryeong | هو ريونغ | شيخ أسود كبير |
+| Heo Ryeong | هو رييونغ | شيخ أسود كبير |
 | Song Gil | سونغ غيل | حارس خزانة الأساليب |
 | Hon Won | هون وون | زارع في مرحلة الاندماج، خصم سيو أون-هيون |
 | Yeon Wei | يون وي | خالدة حقيقية، جدة يون جين |
@@ -128,7 +128,7 @@
 | Yuan Li / Yuan Yu | يوان لي / يوان يو | أعداء من العالم الأوسط |
 | Baek Woon | بايك وون | السيد المقدس في عالم البرد المشرق |
 | Cheon Ra (Heavenly Net) | تشون را (الشبكة السماوية) | امرأة غير موجودة أحبها هون وون |
-| Lofty Dragon True Person | الشخص الحقيقي التنين السامي | صاحب لفافة التخزين |
+| Lofty Dragon True Person | الشخص الحقيقي التنين الشامخ | صاحب لفافة التخزين |
 | Jin So-hae | جين سو-هاي | |
 | Ghost Guiding Holy Mother | الأم المقدسة المرشدة للأشباح | |
 | Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | من ملوك الإشراق السبعة |
@@ -146,7 +146,7 @@
 | clone | النسخة | |
 | merit point | نقطة استحقاق | |
 | secluded cultivation | الخلوة | |
-| Heavenly Tribulation | الابتلاء السماوي | |
+| Heavenly Tribulation | المحنة السماوية | |
 | Golden Heavenly Tribulation | الابتلاء السماوي الذهبي | |
 | streak (of tribulation) | شعبة (من الابتلاء) | |
 | Pure Human | الإنسان الخالص | |
@@ -206,7 +206,7 @@
 
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
-| Esteemed One (尊貴) | المبجل (ج. المبجلون) | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «مبجل السقوط»، «مبجل التحطيم»، «مبجل السماء»، «مبجل الأشباح». |
+| Esteemed One (尊貴) | المبجل | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «مبجل السقوط»، «مبجل التحطيم»، «مبجل السماء»، «مبجل الأشباح». |
 | Tower of Trials | برج المحاولات | «الابتلاء» محجوزة للـHeavenly Tribulation. |
 | Reaper (of the Netherworld / of the Underworld) | حاصد العالم السفلي (ج. الحصدة) | صيغة واحدة تغطي الاثنين. |
 | Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصفاء السماوي العظيم / نجم الغيوم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
@@ -232,7 +232,7 @@
 | Thunder Bird Golden Shaking Sect | طائفة الطائر الذهبي المرتجف البرقي | |
 | Golden Shaking Bird | الطائر الذهبي المرتجف | |
 | Immortal Talent (仙才) | الموهبة الخالدية (仙才) | |
-| Great Net Immortal | خالد من الشبكة العظمى | زي «خالد إلهي من الشبكة العظمى» في الجزء ب. |
+| Great Net Immortal | خالد الشبكة العظمى | زي «خالد إلهي من الشبكة العظمى» في الجزء ب. |
 | Great Immortal (大仙) | خالد عظيم (大仙) | |
 | Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
 | Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |
@@ -252,7 +252,7 @@
 | Navy Light (藍光) | الضوء النيلي (藍光) | |
 | White Jade Pavilion | جناح اليشم الأبيض | مقر السيد المقدس بايك وون. |
 | Ice Age (氷河期) | العصر الجليدي (氷河期) | |
-| Extinguishing Divine Tribulating Heavens | سماوات الابتلاء الإلهي المُطفِئ | زي الجزء ب. |
+| Extinguishing Divine Tribulating Heavens | تقنية إفناء سماوات الابتلاء الإلهية | زي الجزء ب. |
 | miangun / mianguan | ميانغون (تاج) | |
 | Golden Divine / Golden Divine Yang Su-jin | الإله الذهبي / الإله الذهبي يانغ سو-جين | |
 | Blood Yin | بلود-ين | اسم منقول، زي المنشور في 581+. |
