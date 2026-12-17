@@ -336,3 +336,50 @@
 | Flesh/Blood/Bone Restoring Flowers | زهور إصلاح اللحم/الدم/العظام | |
 | Eastern Heaven Flower Field | حقل زهور سماء الشرق | |
 | Sal Tree Heavenly Venerable | الموقر السماوي لشجرة السال | |
+
+## 11) مصطلحات من فصول 644–649 (إله العالم السفلي / صاحب الحكمة)
+
+| الأصل | العربي | ملاحظة |
+| --- | --- | --- |
+| Dreaming True Lord (夢中眞君) Blue Bird (靑鳥) | السيد الحقيقي للحلم (夢中眞君) الطائر الأزرق (靑鳥) | حامل مقعد الإدمان؛ ثلاثة أشقاء: داريو (الأكبر)، سوريو (الثاني)، والثالث الأصغر (البينغ الأزرق نفسه). |
+| Seat Holder of Addiction | حامل مقعد الإدمان | |
+| Eternal Labyrinth (永恒迷宮) | المتاهة الأبدية (永恒迷宮) | متاهة فضاء البينغ الأزرق. |
+| twilight true energy | الطاقة الحقيقية للغسق | طاقة صقل القلب وتنوير التوبة. |
+| Heaven Dao Great Net / Earth Dao Great Net | الشبكة العظمى لدرب السماء / لدرب الأرض | ترقية درب السماء تبدأ بقوة الجذب (قبول الصاعدين في الجسد). |
+| fortune and virtue | الحظ والفضيلة | |
+| destiny / Fate (運命) | المصير / القدر | |
+| Plane of Fate | مستوى القدر | يبدأ إنتاجه من خالد الشبكة العظمى. |
+| Origin Essence | جوهر المنشأ | |
+| Origin Essence of Fate / History / Abyss | جوهر منشأ القدر / التاريخ / الهاوية | الثالث (الهاوية) عرضه العالم السفلي على سيو أون-هيون فرفض. |
+| Fate Supreme Deity (運命上帝) / Future King (未來王) | الإله الأسمى للقدر (運命上帝) / الملك المستقبلي (未來王) | صاحب القدر؛ يقف وراء قاعة الجمهور. |
+| Omniscience (全知) / Akashic Records (虛空錄) | العِلم الكلي (全知) / سجلات أكاشا (虛空錄) | = جوهر منشأ الحياة = عالم الرأس (الإله الأسمى للخلاء ميونغ وون). |
+| Origin Lord (元君) | سيد المنشأ (元君) | رتبة Heaven-Earth Immortal Lord. |
+| Martial Pinnacle (武極) | قمة القتال (武極) | النطاق السابع من التجلي؛ بلغه هيون مو وكيم يونغ-هون فقط. |
+| Five Cruels (五残) | الخمسة القساة (五残) | آلهة أسمَون قتلوا وصُنع من رفاتهم دبوس شعر العالم السفلي. |
+| Golden Mother of the Jade Pond (瑤池金母) / Lady Queen Mother (王母娘娘) | الأم الذهبية لبركة اليشم (瑤池金母) / السيدة الملكة الأم (王母娘娘) | ألقاب ملكة الغرب (العالم السفلي). |
+| Imperial Throne of the Underworld (冥府帝座) / Wheel Imperial Venerable (車輪帝尊) | عرش العالم السفلي الإمبراطوري (冥府帝座) / الموقر الإمبراطوري للعجلة (車輪帝尊) | |
+| Western Heavenly Venerable, Netherworld Queen Mother | الموقر السماوي الغربي، ملكة العالم السفلي | |
+| Envoys of the Final Age of Dharma | مبعوثو العصر الأخير للدارما | |
+| Sacred Vessel stage | مرحلة الوعاء المقدس | |
+| Vestige Liberation Immortal | الخالد المتحرر من الرفات | |
+| Madam Ghost Mother | السيدة أم الأشباح | |
+| Vast Cold Great War | حرب البرد الواسع الكبرى | |
+| Rain Dew Heavenly Lord | سيد السماء ندى المطر | منفذ خوالد الإشراق الثمانية، الناجي الوحيد من الحرب. |
+| Great Forest Heavenly Lord | سيد السماء الغابة العظيمة | المقعد الأول وممثل خوالد الإشراق الثمانية. |
+| Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
+| Heaven and Earth Dual Cultivation | الزراعة المزدوجة للسماء والأرض | winged garment + ring. |
+| winged garment / ring | الثوب المجنح / الحلقة | دليل النزول الإلهي واستدعاء الروح = نوع من التاج الخالد. |
+| soul summoning (招魂) | استدعاء الروح (招魂) | |
+| Heart and Heaven Taenghwa Painting (心天幀畫) | لوحة القلب والسماء تاينغهوا (心天幀畫) | |
+| yojana | يوجانا | وحدة قياس كونية. |
+| Tainted Soul Filling the Heavens | الروح الدنسة المالئة للسماوات | فن أوه هيي-سو عبر قوة الجبل الكبير. |
+| Corpse Mountain Blood Sea | بحر دم جبل الجثث | |
+| Splitting Heaven Mantra | تعويذة شق السماء | |
+| Vast Cold Heavenly Circle | حلقة البرد الواسع السماوية | في صدر سيو أون-هيون؛ إرادة البرد الواسع الباقية. |
+| Cheongmun Ryeong / Buk Hyang-hwa | تشيونغ-مون رييونغ / بوك هيانغ-هوا | أساتذة سيو أون-هيون. |
+| Yang Su-jin | يانغ سو-جين | سيد سيو أون-هيون. |
+| Gwak Am | غواك آم | الإله الأعظم للجبل الكبير. |
+| Bong Myeong | بونغ ميونغ | الإله الأسمى للتحرر. |
+| Blue Bird siblings: Daryeo / Soryeo | داريو / سوريو | |
+| Eternal Step / Spirit Speed | الخطوة الأبدية / السرعة الروحية | |
+| Heaven-Earth Great Net | الشبكة العظمى للسماء والأرض | |
