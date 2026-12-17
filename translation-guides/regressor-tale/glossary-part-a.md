@@ -141,7 +141,7 @@
 | Star Vein / Star Vein Eye | عرق النجم / عين عرق النجم | Plane of Fate = مستوى القدر، Plane of Soul = مستوى الروح، Plane of Qi = مستوى التشي |
 | South Polar Compass (南極盤) | بوصلة القطب الجنوبي | |
 | South Polar Ritual Treasure (南極寶儀), Yeong Seung (令升) | كنز الطقس القطبي الجنوبي، يونغ سونغ | الكنز الخالد لإله الزمن؛ تجسيده = العجوز «المبجل السماوي للزمن» |
-| Heavenly Venerable of Time / God of Calendar / Owner of Time | المبجل السماوي للزمن / إله التقويم / صاحب الزمن | |
+| Heavenly Venerable of Time / God of Calendar / Owner of Time | الموقر السماوي للزمن / إله التقويم / مالك الزمن | «Owner» بتتكتب «مالك» زي «مالك المصير» (Owner of Fate 27)؛ واتوحّدت 3 مواضع كانت «صاحب الزمن». |
 | Reforming Calendar (改曆) / Calendar Calculations (曆數) | تقويم التعديل / حساب التقويم | سيفان إلهيان يندمجان في البوصلة |
 | Black Ancient Paper (現古紙) | الورق الأسود القديم | عقد الزمن |
 | gak (刻) | غاك | 15 دقيقة |
