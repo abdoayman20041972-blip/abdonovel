@@ -242,7 +242,28 @@
 
     function setMeta(text) { if (metaEl) metaEl.textContent = text; }
 
+    // الخريطة: الرقم المعروض (1،2،3…) ← رقم الفصل الحقيقي اللي في المسار
+    var pairs = {};
+    (root.getAttribute('data-pairs') || '').split(',').forEach(function (part) {
+      var bits = part.split(':');
+      var shown = parseInt(bits[0], 10);
+      var real = parseInt(bits[1], 10);
+      if (!isNaN(shown) && !isNaN(real)) pairs[shown] = real;
+    });
+    function realOf(shown) {
+      return Object.prototype.hasOwnProperty.call(pairs, shown) ? pairs[shown] : shown;
+    }
+    function shownOf(real) {
+      var keys = Object.keys(pairs);
+      for (var i = 0; i < keys.length; i++) {
+        if (pairs[keys[i]] === real) return Number(keys[i]);
+      }
+      return real;
+    }
+
     function allNums() {
+      var keys = Object.keys(pairs).map(Number);
+      if (keys.length) return keys.sort(function (a, b) { return a - b; });
       return (root.getAttribute('data-nums') || '').split(',')
         .map(function (part) { return parseInt(part, 10); })
         .filter(function (n) { return !isNaN(n); });
@@ -360,7 +381,7 @@
       }
       allBtn.removeAttribute('data-stopping');
       var all = allNums();
-      var missing = all.filter(function (num) { return !haveSet[num]; });
+      var missing = all.filter(function (num) { return !haveSet[realOf(num)]; });
       allBtn.hidden = false;
       allBtn.disabled = false;
       if (!missing.length) {
@@ -430,9 +451,9 @@
     if (allBtn) {
       allBtn.addEventListener('click', function () {
         if (job) { job.stop(); return; }
-        var missing = allNums().filter(function (num) { return !haveSet[num]; });
+        var missing = allNums().filter(function (num) { return !haveSet[realOf(num)]; });
         if (!missing.length) return;
-        run(missing);
+        run(missing.map(realOf));
       });
     }
 
@@ -441,8 +462,8 @@
         if (job) return;
         var range = rangeNums();
         if (!range.length) return;
-        var missing = range.filter(function (num) { return !haveSet[num]; });
-        run(missing.length ? missing : range);
+        var missing = range.filter(function (num) { return !haveSet[realOf(num)]; });
+        run((missing.length ? missing : range).map(realOf));
       });
     }
 

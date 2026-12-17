@@ -415,10 +415,12 @@ function chapterRow(chapter, slug = '') {
 
 // التنزيل للقراءة أوفلاين — الأرقام المخزّنة هي اللي في مسار الفصل، فالتنزيل بيمشي عليها
 function downloadBlock({ novel }) {
+  // الأرقام المعروضة متسلسلة (1..N)، والتنزيل بيمشي على رقم الفصل الحقيقي — البطاقة بتحمل الخريطة
   const nums = novel.chapters.map((chapter) => chapter.number).join(',');
-  const first = novel.chapters.length ? novel.chapters[0].number : 1;
-  const last = novel.chapters.length ? novel.chapters[novel.chapters.length - 1].number : 1;
-  return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}">
+  const pairs = novel.chapters.map((chapter) => `${chapterDisplay(chapter)}:${chapter.number}`).join(',');
+  const first = novel.chapters.length ? chapterDisplay(novel.chapters[0]) : 1;
+  const last = novel.chapters.length ? chapterDisplay(novel.chapters[novel.chapters.length - 1]) : 1;
+  return `<section class="dl" data-dl-block data-slug="${esc(novel.slug)}" data-total="${novel.chapters.length}" data-nums="${nums}" data-pairs="${pairs}">
     <button class="btn btn--ghost btn--sm dl__toggle" type="button" data-dl-toggle aria-expanded="false" aria-controls="dl-panel-${esc(novel.slug)}">التنزيل</button>
     <div class="dl__panel" id="dl-panel-${esc(novel.slug)}" data-dl-panel hidden>
     <div class="dl__row dl__row--all">
