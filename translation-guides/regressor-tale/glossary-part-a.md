@@ -262,3 +262,17 @@
 | Blood Yin Realm (血陰界) | عالم الدم الينّي (血陰界) | |
 | Oh Hye-seo | أو هيي-سيو | صديقة كيم يون |
 | Black Dragon Race / Sea Dragon Race | عرق التنين الأسود / عرق تنانير البحر | أسماء القادة تحمل «إيوم» (ين) |
+| Seven Esteemed Ones Of An Era (七代尊者) | مبجلو الأجيال السبعة (七代尊者) | أسماء: سواي رييونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون |
+| Blood Body | الجسد الدموي | جسم سيو هويول في يوان يو |
+| Collapsing Immortals Annihilating Heavens | إسقاط الخالدين وإفناء السماوات | ضربة سيف بوداو جانغ إيك |
+| Yellow Dragon Race | عرق التنين الأصفر | |
+| Reforming Calendar | التقويم المُصلِح | نسخة كنز الخالد يونغ سونغ، بلور ملح |
+| Surpassing Radiant Genesis Form / Golden Dawn Unfolds (金曉爲開) | هيئة النشأة للإشراق المتجاوز / الفجر الذهبي ينفتح (金曉爲開) | حركة كيم يونغ-هون |
+| Seated Detachment, Standing Oblivion | الانفصال في الجلوس، النسيان في الوقوف | مرتبة قبل تحطيم الخلاء |
+| Jo Clan / Byeokra | عشيرة جو / بيوكرا | |
+| Qi Spear Pavilion | جناح رمح التشي | |
+| Wol Bi (月比) / Wol Ha-eun (月下恩) | وول بي (月比) / وول ها-أون (月下恩) | الرمح الأول تحت السماوات وتلميذته |
+| Paired Wings Spear Technique | تقنية رمح الجناحين المقترنين | |
+| quince tree | شجرة السفرجل | |
+| Seoak Village | قرية سيواك | |
+| Sect Annihilation (滅門) | إبادة الطائفة (滅門) | |
