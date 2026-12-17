@@ -11689,6 +11689,12 @@
           "title": "أول يوم للدورة 999",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-499.json"
+        },
+        {
+          "number": 500,
+          "title": "ختام الهروب",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-500.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
