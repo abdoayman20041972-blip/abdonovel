@@ -11755,6 +11755,72 @@
           "title": "عالم الشمس والقمر (1)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-550.json"
+        },
+        {
+          "number": 329,
+          "title": "المحور (2)",
+          "date": "2026-12-16",
+          "file": "regressor-tale/ch-329.json"
+        },
+        {
+          "number": 463,
+          "title": "المكان الذي لا تُوجد فيه الأفعى (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-463.json"
+        },
+        {
+          "number": 464,
+          "title": "المكان الذي لا تُوجد فيه الأفعى (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-464.json"
+        },
+        {
+          "number": 465,
+          "title": "المكان الذي لا تُوجد فيه الأفعى (7)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-465.json"
+        },
+        {
+          "number": 466,
+          "title": "وجدته",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-466.json"
+        },
+        {
+          "number": 467,
+          "title": "اضحك فقط، ستكون أنت من يضحك",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-467.json"
+        },
+        {
+          "number": 468,
+          "title": "أول يوم للدورة الأولى، أول يوم أول يوم",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-468.json"
+        },
+        {
+          "number": 469,
+          "title": "الارتقاء إلى تحطيم النجوم",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-469.json"
+        },
+        {
+          "number": 470,
+          "title": "أول يوم للدورة 701، و",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-470.json"
+        },
+        {
+          "number": 471,
+          "title": "التنزل الإلهي (降神)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-471.json"
+        },
+        {
+          "number": 472,
+          "title": "أول يوم للدورة 998",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-472.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
