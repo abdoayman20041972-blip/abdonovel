@@ -58,7 +58,7 @@
 | Heart Tribe | قبيلة القلب | — |
 | Sea Dragon Race / Palace | تنين البحر (تنانير البحر خطأ مطبعي) | — |
 | Mystical Scaled Fish Commanding Sect | طائفة السمكة الحرشفية العجيبة | طائفة الأسماك الحرشفية الصوفية القائدة · طائفة قيادة سمك القشور السوداء · أي صيغة بـ«القشور» |
-| Extinguishing Divine Tribulating Heavens | تقنية إفناء سماوات الابتلاء الإلهية | سماوات الابتلاء الإلهي المُطفِئ (57 موضع) — مكسورة نحويًا: المُطفِئ مش مطابق لـ«سماوات» |
+| Extinguishing Divine Tribulating Heavens (滅神劫天 / 멸신겁천) | الإفناء الإلهي للمحنة السماوية · ولما النص بيقول «تقنية» صريحة: تقنية الإفناء الإلهي للمحنة السماوية | سماوات الابتلاء الإلهي المُطفِئ · المحنة الإلهية المطفئة للسماوات · تقنية إفناء سماوات الابتلاء الإلهية · إطفاء سماوات المحنة الإلهية · زوال سماوات المحنة الإلهية |
 | Zhengli (اسم) | تشنغلي | ژنغلي (80) · تشنغ لي |
 | Astral Realm | عالم النجوم | عالم الأفلاك (في سياق Astral Realm) |
 | Ultimate Pinnacle | القمة القصوى | القمة العظمى (في سياق Ultimate Pinnacle — و«الأقصيات الثلاث» مصطلح تاني) |
@@ -229,8 +229,8 @@
 - **corpse mountain blood sea** ← «جبل الجثث وبحر الدم» — ترتيب المصدر: Mountain ثم Sea
 - **entering heavens** ← «دخول السماوات» — FINAL-TABLE
 - **esteemed one (尊貴)** ← «المبجل» — FINAL-TABLE — والجمع «المبجلون»
-- **extinguishing divine tribulating heavens** ← «تقنية إفناء سماوات الابتلاء الإلهية» — المصدر: Extinguishing Divine Tribulating Heavens (240 · 427)
-- **extinguishing divine tribulating heavens technique** ← «تقنية إفناء سماوات الابتلاء الإلهية» — نفس الاسم الإنجليزي؛ «ترتيلة إفناء الظواهر» مش من المصدر
+- **extinguishing divine tribulating heavens** ← «الإفناء الإلهي للمحنة السماوية» (ولما النص يقول «تقنية»: تقنية الإفناء الإلهي للمحنة السماوية) — 滅 = إفناء، والأصل الكوري 멸신겁천
+- **extinguishing divine tribulating heavens technique** ← «تقنية الإفناء الإلهي للمحنة السماوية» — نفس الاسم الإنجليزي؛ «ترتيلة إفناء الظواهر» مش من المصدر
 - **foolish old man moves mountains** ← «العجوز الأحمق ينقل الجبال» — «ينقل» أدق من «يحرك» في المثل الصيني
 - **ghost path method** ← «أسلوب درب الأشباح» — الغالب المنشور
 - **glass avidyā advancement light** ← «ضوء التقدم اللاعلمي الزجاجي» — يحفظ «avidyā» = لاعلمي
@@ -289,4 +289,3 @@
 - **Immortal Domain:** «نطاق الخالد» للنطاق الشخصي، و«عالم الخالدين» للمكان.
 - **المبجَّل محطم السماء:** معتمدة (Heaven-Collapsing Esteemed One، فصل 490).
 - **شيزي · التنين الشامخ · الشخص الحقيقي التنين الشامخ:** معتمدين زي ما هم.
-- **معلّق:** «Extinguishing Divine Tribulating Heavens» — بانتظار الأصل الكوري.
