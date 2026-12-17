@@ -206,3 +206,82 @@
 | Hwa-ryong | هوا-ريونغ |
 | Ho-yul | هو-يول |
 | Yeon-hwa | يون-هوا |
+
+## 9) مصطلحات من فصول 633–638 (اصطياد الموقر السماوي)
+
+| الأصل | العربي | ملاحظة |
+| --- | --- | --- |
+| Heavenly King (Seven Brilliances) | ملك السماء / ملوك الإشراق السبعة | رتبة المنهي المقابلة للموقر Heavenly Venerable. |
+| Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
+| Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
+| Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
+| Tridacna Vast Cold Heavenly King | ملك السماء البرد الواسع المحارة العملاقة | «البرد الواسع» هي صيغة Vast Cold المعتمدة (7.3). |
+| Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | |
+| [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
+| Gandhara (犍陀羅) | غاندارا (犍陀羅) | «حزام» جبل سوميرو حيث يقيم الموقرون السماويون الأربعة. |
+| Heavenly Venerable Battle | معركة الموقر السماوي | |
+| Immortal Crown | التاج الخالد | دليل استدعاء الروح وقوة النزول الإلهي؛ هيئة أخرى من «الغل». |
+| shackle (on the neck) | الغل | ما يلبسه العبيد/السجناء؛ لقب سيو أون-هيون الخالد كان غلًّا. |
+| Crystal Glass Being | كائن الزجاج البلوري | اللقب الخالد لسيو أون-هيون. |
+| Immortal Registry | سجل الخوالد | مرتب حسب قوة التأثير في قدر جبل سوميرو، لا حسب السلطة. |
+| Immortal Title | اللقب الخالد | |
+| Three Great Ultimates (Black) | العظائم الثلاث (السوداء) | هيئة هيون مو: عظائم ثلاث دوارة من ثعابين سوداء. |
+| Plane of Soul | مستوى الروح | «أُغلق» في 638؛ وجهه السفلي هو الفراغ البينبعدي. |
+| Planes of Qi and Fate | مستويا التشي والقدر | الوجهان الموجودان حقًا. |
+| Void Perception | إدراك الفراغ | مصدر زيادة موهبة قبيلة القلب. |
+| Abyss (深淵) / Inner Sea / Outer Sea | الهاوية (深淵) / البحر الداخلي / البحر الخارجي | |
+| Severing Heaven | قطع السماء | يقابل نطاق زهرة التنين بمصطلحات العالم السفلي. |
+| Dragon Flower (Underworld realm) | زهرة التنين | مرحلة تجلي قبيلة القلب. |
+| Red Lotus / Prajna / Dragon Flower | اللوتس الأحمر / البراجنا / زهرة التنين | مراحل تجلي جانب العالم السفلي. |
+| Udumbara | أودومبارا | |
+| Karmic Fire | نار الكارما | |
+| Heavenly Escape | الهروب السماوي | |
+| Impermanence Sword | سيف اللاثبات | |
+| Primordial Chaos | الفوضى الأولى | قوة أُو هيون-سيوك. |
+| Underworld Ten Kings | ملوك العالم السفلي العشرة | |
+| Blade Mountain True Lord Qin Guang (刀山眞君 秦廣) | السيد الحقيقي لجبل النصال تشين غوانغ (刀山眞君 秦廣) | المقعد الثالث. |
+| Sword Tree True Lord Wu Guan (劍樹眞君 五官) | السيد الحقيقي لشجرة السيوف وو غوان (劍樹眞君 五官) | المقعد السادس. |
+| Corpse Saw True Lord Tai Shan (鋸骸眞君 泰山) | السيد الحقيقي لمنشار الجثث تاي شان (鋸骸眞君 泰山) | المقعد الثامن. |
+| Wind Path True Lord Du Shi (風途眞君 都市) | السيد الحقيقي لدرب الريح دو شي (風途眞君 都市) | المقعد العاشر. |
+| Yama True Lord Yan Luo | السيد الحقيقي ياما يان لو | القاضي الرئيسي؛ لم ينزل في 638. |
+| Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
+| Martial Melody Heavenly Lord | سيد السماء لحن القتال | المقعد السادس. |
+| White-Winged Heavenly Pegasus | البيغاسوس السماوي الأبيض الجناحين | الوحش الخالد، مشرف زهور حقل سماء الشرق. |
+| Flower Overseer | مشرف الزهور | |
+| Narayana Nature / Mahesvara Nature | طبيعة نارايانا / طبيعة ماهيشوارا | |
+| Divinity of Preservation | ألوهية الحفظ | |
+| taxidermization | التحنيط | عقوبة/اختيار جانب العالم السفلي. |
+| Akashic Records | سجلات أكاشا | أصل كل القوة القديمة. |
+| River of Scenes | نهر المشاهد | ما يدخله سيو أون-هيون في كل رجوع. |
+| Source River | نهر المنبع | طفيلي يقلّد نهر المشاهد. |
+| ancient force / Salt Crystal | القوة القديمة / بلورة الملح | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | استُعيدت في 637. |
+| Immortal Art Mahayuga | الفن الخالد ماهايوغا | الألوهية الثلاثية مضخّمة؛ يُطبَّق بضرب نقاط الدم. |
+| Cedarwood Painting | لوحة خشب الأرز | |
+| treasure vault of Yang Su-jin | خزانة كنوز يانغ سو-جين | |
+| Heavenly Lightning Banner | راية البرق السماوي | |
+| Corpse Mountain Blood Sea | بحر دم جبل الجثث | |
+| Earth Axis Heavenly Domain | النطاق السماوي لمحور الأرض | |
+| Audience Chamber | قاعة الجمهور | |
+| Radiance Hall | قاعة الإشراق | |
+| Radiance Eight Immortals | خوالد الإشراق الثمانية | |
+| Great Forest / Rain Dew / Sword Spear Heavenly Lord | سيد السماء الغابة العظيمة / ندى المطر / السيف والرمح | |
+| Palace of Radiance | قصر الإشراق | |
+| Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
+| Cedar Wood Grove | غابة خشب الأرز | |
+| Heart Tribe | قبيلة القلب | |
+| Nether Ghost Realm | عالم الأشباح السفلي | الصيغة المعتمدة. |
+| Sea Dragon Palace | قصر تنين البحر | |
+| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | |
+| Azure Tiger Saint | قديس النمر الأزرق | |
+| Impermanence Sword | سيف اللاثبات | |
+| Immortal Beast True Blood | الدم الحقيقي للوحوش الخالدة | |
+| Reapers | حاصدو العالم السفلي | |
+| Great Desolate Path | درب القفر | الصيغة المستخدمة في النص (20 موضعًا). |
+| Earth Upper Immortal | الخالد الأعلى الأرضي | |
+| Great Net Immortal | خالد الشبكة العظمى | |
+| Governing Immortal | خالد حاكم | |
+| Entering Nirvana stage | مرحلة دخول النيرفانا | |
+| Nascent Soul stage | مرحلة الروح الجنينية | |
+| Alchemical furnace / pill | أتون الخيمياء / حبة | |
+| norigae | نوريغيه | زينة كورية. |
