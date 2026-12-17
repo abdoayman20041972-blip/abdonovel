@@ -17,7 +17,7 @@
 | Great Net Immortal | خالد الشبكة العظمى | 114 مقابل 0 | اتعمل |
 | Heaven-Treading Desert | صحراء خطو السماء | 29 مقابل 0 | اتعمل |
 | Heavenly Venerable | الموقر السماوي | 1234 مقابل 0 | اتعمل |
-| Integrated Dao Domain | نطاق الطاو المندمج | 47 مقابل 0 | اتعمل |
+| Integrated Dao Domain | نطاق الداو المندمج | 47 مقابل 0 | اتعمل |
 | Interdimensional Void | الفراغ البينبعدي | 42 مقابل 23 | |
 | Nether Crossing Ship | سفينة عبور العالم السفلي | 409 مقابل 312 | الأغلبية على الصيغة الطويلة |
 | Nether Perception | إدراك العالم السفلي | 17 مقابل 4 | |
