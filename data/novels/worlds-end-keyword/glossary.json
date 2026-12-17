@@ -1,6 +1,6 @@
 {
  "novel": "worlds-end-keyword",
- "note": "قاموس «نهاية العالم: كلمتي المفتاحية أكثر بواحدة». اتعمل بعد مراجعة الفصول 1-35 مقابل نص novelphoenix الإنجليزي. الأصل الإنجليزي نفسه بيخلط terms (Spiritual/Mental power، protection/maintenance، Elite Academy/Elite School) فالقرار هنا هو الحاكم. أي فصل جديد يلتزم بالعمود العربي.",
+ "note": "قاموس «نهاية العالم: كلمتي المفتاحية أكثر بواحدة». اتعمل بعد مراجعة الفصول 1-35 مقابل نص novelphoenix الإنجليزي. الأصل الإنجليزي نفسه بيخلط terms (Spiritual/Mental power، protection/maintenance، Elite Academy/Elite School) فالقرار هنا هو الحاكم. أي فصل جديد يلتزم بالعمود العربي. اتحدّث في 17 ديسمبر 2026: اتضافت المصطلحات اللي كانت في glossary.md ومالهاش صف هنا. القائمة الحاكمة بقيت translation-guides/worlds-end-keyword/terms.md.",
  "terms": [
   {
    "en": "World's End: My Keyword is One More Than Others",
@@ -188,6 +188,182 @@
    "en": "Peacekeeping Coalition",
    "ar": "تحالف حفظ السلام",
    "note": "الأصل بيخلط Coalition وAlliance لنفس التحالف؛ العربي اسم واحد (فصل 50)."
+  },
+  {
+   "en": "Five Sects, Three Gates, Two Gangs, One Aristocratic Family",
+   "ar": "الطوائف الخمس والبوابات الثلاث والعصابتان والعائلة الأرستقراطية الواحدة",
+   "note": "الترتيب من الأعلى للأدنى، والمتن كان بيقلبه في 18 موضع."
+  },
+  {
+   "en": "Six Major Sects",
+   "ar": "الطوائف الست الكبرى"
+  },
+  {
+   "en": "Xingyu Tower",
+   "ar": "برج شينغ يو"
+  },
+  {
+   "en": "Yingchun Tower",
+   "ar": "برج ينغتشون"
+  },
+  {
+   "en": "Flying Dragon Guards",
+   "ar": "حراس التنين الطائر",
+   "note": "حرس عائلة تشيو؛ الأصل الإنجليزي بيكتبهم كمان Feilong Guards، والعربي اسم واحد."
+  },
+  {
+   "en": "Hall Master",
+   "ar": "رئيس القاعة"
+  },
+  {
+   "en": "Divine Fist Sect",
+   "ar": "طائفة القبضة الإلهية"
+  },
+  {
+   "en": "Beggar's Sect",
+   "ar": "طائفة المتسولين"
+  },
+  {
+   "en": "Blood Blade Sect",
+   "ar": "طائفة النصل الدموي"
+  },
+  {
+   "en": "Taishan Sect",
+   "ar": "طائفة تاي شان"
+  },
+  {
+   "en": "Tianshan Sect",
+   "ar": "طائفة تيانشان"
+  },
+  {
+   "en": "Xueshan Sect",
+   "ar": "طائفة شيويشان"
+  },
+  {
+   "en": "Kunlun Sect",
+   "ar": "طائفة كونلون"
+  },
+  {
+   "en": "Qiu family",
+   "ar": "عائلة تشيو",
+   "note": "عائلة زعيم عصابة الكف الحديدي (تشيو يوان لانغ)؛ «تشيو» مش «تشياو»."
+  },
+  {
+   "en": "Justice Hall",
+   "ar": "قاعة العدل"
+  },
+  {
+   "en": "Hall of Grievances",
+   "ar": "قاعة المظالم"
+  },
+  {
+   "en": "Eight Steps to Catch the Cicada",
+   "ar": "ثماني خطوات لصيد الزيز"
+  },
+  {
+   "en": "Glutton's Mark",
+   "ar": "علامة الشره",
+   "note": "تحوّل فنغ جيو لوحش الشره (47)."
+  },
+  {
+   "en": "Overlord Fist",
+   "ar": "قبضة الطاغية"
+  },
+  {
+   "en": "Iron Sand Palm",
+   "ar": "كفّ الرمل الحديدي"
+  },
+  {
+   "en": "Tongue of Discord / Tongue of Right and Wrong",
+   "ar": "لسان الفتنة",
+   "note": "اسم واحد لمهارة فنغ تشونغ مهما اختلف إملاء الأصل."
+  },
+  {
+   "en": "Lightness Skill",
+   "ar": "مهارة الخفة"
+  },
+  {
+   "en": "Broken Gold and Shattered Jade Hand",
+   "ar": "يد كسر الذهب وتحطيم اليشم"
+  },
+  {
+   "en": "old silver coins",
+   "ar": "الثعالب العتيقة"
+  },
+  {
+   "en": "digestion pill",
+   "ar": "حبة هضم",
+   "note": "حبوب فنغ جيو بعد الأكل (40)."
+  },
+  {
+   "en": "Dog-beating stick",
+   "ar": "عصا ضرب الكلاب"
+  },
+  {
+   "en": "Daoist Priest Gao",
+   "ar": "الراهب غاو",
+   "note": "صيغة نداء غاو يونغ في المتن؛ الوصف العام «راهب طاوي»."
+  },
+  {
+   "en": "principal official",
+   "ar": "المسؤول"
+  },
+  {
+   "en": "Daoist Priest",
+   "ar": "راهب طاوي"
+  },
+  {
+   "en": "Incense Master",
+   "ar": "شيخ البخور",
+   "note": "منصب في عصابة الكف الحديدي؛ المتن كان فيه «شيخ بخور»."
+  },
+  {
+   "en": "King Kong",
+   "ar": "كونغ كونغ"
+  },
+  {
+   "en": "leaderboard",
+   "ar": "لوحة الترتيب"
+  },
+  {
+   "en": "Azure Dragon Gang",
+   "ar": "عصابة التنين الأزرق"
+  },
+  {
+   "en": "Emei",
+   "ar": "إيمي"
+  },
+  {
+   "en": "Manipulation",
+   "ar": "التلاعب"
+  },
+  {
+   "en": "top ten",
+   "ar": "العشرة الأوائل"
+  },
+  {
+   "en": "meridians and acupoints",
+   "ar": "المريديانات والنقاط"
+  },
+  {
+   "en": "tael",
+   "ar": "تايل"
+  },
+  {
+   "en": "zhang",
+   "ar": "تشانغ"
+  },
+  {
+   "en": "Peacekeeping Law Protector",
+   "ar": "حامي قانون حفظ السلام"
+  },
+  {
+   "en": "Black Dog Blood",
+   "ar": "دم الكلب الأسود"
+  },
+  {
+   "en": "Huashan",
+   "ar": "هواشان"
   }
  ]
 }
