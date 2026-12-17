@@ -5542,13 +5542,11 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* وردمارك Fox|Novel: فاصل رفيع بين الكلمتين */
 .wm-sep {
   display: inline-block;
-  width: 2px;
-  height: 0.86em;
-  margin: 0 0.14em;
-  vertical-align: -0.08em;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #f28c28 0%, #4a72c4 100%);
-  -webkit-text-fill-color: initial;
+  width: 0.28em;
+  height: 1px;
+  margin: 0;
+  vertical-align: middle;
+  background: transparent;
 }
 
 /* التطبيق المثبّت: قفل السحب-للتحديث (في المتصفح العادي السكرول حر زي ما هو) */
