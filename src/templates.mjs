@@ -779,9 +779,10 @@ ${bottomNav({ active: 'downloads' })}`;
   });
 }
 
-export function chaptersPage({ site, novels, novel, stamp }) {  // أقصى رقم معروض = عدد الفصول (الترقيم المعروض متصل 1..n)
-  // أقصى رقم معروض = أقصى رقم فصل مخزّن (الترقيم بقى أرقام المصدر، مش متسلسل)
-  const maxNumber = novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 1);
+export function chaptersPage({ site, novels, novel, stamp }) {
+  // خانة الانتقال بتشتغل على أرقام الفصول المخزَّنة (أرقام المصدر، مش ترتيب)
+  const maxNumber = novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 0);
+  const minNumber = novel.chapters.reduce((min, chapter) => Math.min(min, chapter.number), maxNumber);
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap wrap--narrow">
   <a class="back-link" href="${novel.href}">${ICONS.prev}<span>${esc(novel.title)}</span></a>
@@ -790,9 +791,9 @@ export function chaptersPage({ site, novels, novel, stamp }) {  // أقصى رق
     ${metaLine({ novel })}
   </header>
   <div class="chapter-tools">
-    <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-max="${maxNumber}" novalidate>
+    <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-min="${minNumber}" data-max="${maxNumber}" novalidate>
       <label class="chapter-jump__label" for="jump-input">انتقال إلى فصل</label>
-      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${maxNumber}" placeholder="رقم الفصل">
+      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="${minNumber}" max="${maxNumber}" placeholder="رقم الفصل">
       <button class="btn btn--ghost btn--sm" type="submit">اذهب</button>
     </form>
     ${sortButton()}

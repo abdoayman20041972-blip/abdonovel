@@ -356,10 +356,11 @@
     jump.addEventListener('submit', function (event) {
       event.preventDefault();
       var max = Number(jump.getAttribute('data-max')) || 0;
+      var min = Number(jump.getAttribute('data-min')) || 0;
       var n = Math.round(Number(jumpInput && jumpInput.value));
-      if (!n || n < 1 || n > max) {
+      if (!Number.isFinite(n) || (jumpInput && jumpInput.value === '') || n < min || n > max) {
         if (jumpInput) jumpInput.setAttribute('aria-invalid', 'true');
-        jumpSay('اكتب رقم فصل من 1 إلى ' + max + '.');
+        jumpSay('اكتب رقم فصل من ' + min + ' إلى ' + max + '.');
         return;
       }
       if (!hrefs[n]) {
