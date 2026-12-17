@@ -5586,3 +5586,8 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 .page-novel .dl { gap: 0.75rem; }
 .page-novel .dl__row--all { gap: 1.1rem; }
 .page-novel .dl__toggle { font-size: 0.85rem; min-height: 34px; }
+
+/* الموبايل: فوتر الموقع بدون خط/حشو عشان المحتوى يلزق في البار السفلي (الديسكتوب زي ما هو) */
+@media (max-width: 719px) {
+  .site-foot { border-top: 0; padding: 0; margin-top: 0; }
+}
