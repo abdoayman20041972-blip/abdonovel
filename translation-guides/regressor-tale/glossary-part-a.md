@@ -365,3 +365,21 @@
 | Granny Baek (皤皤) | الجدة باك (皤皤) | باك ران = بوك هيانغ-هوا |
 | White Lotus Valley | وادي اللوتس الأبيض | |
 | Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء دوس السماء | |
+
+### §5-ح — مصطلحات 466
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Crystal Glass to Treading Sea (玻瓈蹈海成) | من الزجاج البلوري إلى دوس البحر (玻瓈蹈海成) | الفن الخالد الخاص بسيو أون-هيون |
+| Seo Eun-hyun’s Innate True Method | الطريقة الحقيقية الفطرية لسيو أون-هيون | |
+| Glass Forest (琉璃) | الغابة الزجاجية (琉璃) | |
+| Salt Sea Supreme Deity (鹹海上帝) | الإله الأعلى لبحر الملح (鹹海上帝) | تشيونغ مون-ريونغ |
+| Great Mountain Supreme Deity (太山上帝) | الإله الأعلى للجبل العظيم (太山上帝) | غواك آم |
+| gravekeeper / administrator | حارس القبر / المدير | |
+| Go (古) | غو (古/القديم) | «حلم انتهى» |
+| Black Ancient Paper | الورق الأسود القديم | |
+| Dimensional Sea | بحر الأبعاد | |
+| enormous misfortune (巨凶) | شؤم هائل (巨凶) | |
+| desecrate (凌蔑) heavenly fate (天命) | ازدراء (凌蔑) القدر السماوي (天命) | |
+| Tribulation Fire | نار البلاء | |
+| Great Desert to Dead Sea | من الصحراء الكبرى إلى البحر الميت | |
