@@ -9219,6 +9219,21 @@
           "number": 70,
           "title": "أحجية",
           "file": "worlds-end-keyword/ch-070.json"
+        },
+        {
+          "number": 71,
+          "title": "بالطبع، كان تهورا",
+          "file": "worlds-end-keyword/ch-071.json"
+        },
+        {
+          "number": 72,
+          "title": "اقتحام المخيم",
+          "file": "worlds-end-keyword/ch-072.json"
+        },
+        {
+          "number": 73,
+          "title": "لعبة القتل",
+          "file": "worlds-end-keyword/ch-073.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
@@ -13860,6 +13875,16 @@
           "file": "regressor-tale/ch-817.json"
         },
         {
+          "number": 818,
+          "title": "قصة جانبية - حرب التعاويذ وضريح الموت العظيم (1)",
+          "file": "regressor-tale/ch-818.json"
+        },
+        {
+          "number": 819,
+          "title": "قصة جانبية - حرب التعاويذ وضريح الموت العظيم (2)",
+          "file": "regressor-tale/ch-819.json"
+        },
+        {
           "number": 820,
           "title": "مصير جديد وزلزلة (1)",
           "file": "regressor-tale/ch-820.json"
@@ -13918,6 +13943,36 @@
           "number": 832,
           "title": "قصة جانبية - أن تكون تلميذ بان تا (1)",
           "file": "regressor-tale/ch-832.json"
+        },
+        {
+          "number": 833,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (2)",
+          "file": "regressor-tale/ch-833.json"
+        },
+        {
+          "number": 834,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (3)",
+          "file": "regressor-tale/ch-834.json"
+        },
+        {
+          "number": 835,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (4)",
+          "file": "regressor-tale/ch-835.json"
+        },
+        {
+          "number": 836,
+          "title": "قصة جانبية - الآثار الأسطورية (1)",
+          "file": "regressor-tale/ch-836.json"
+        },
+        {
+          "number": 837,
+          "title": "قصة جانبية - الآثار الأسطورية (2)",
+          "file": "regressor-tale/ch-837.json"
+        },
+        {
+          "number": 838,
+          "title": "قصة جانبية - الآثار الأسطورية (3)",
+          "file": "regressor-tale/ch-838.json"
         },
         {
           "number": 840,
