@@ -276,3 +276,27 @@
 | quince tree | شجرة السفرجل | |
 | Seoak Village | قرية سيواك | |
 | Sect Annihilation (滅門) | إبادة الطائفة (滅門) | |
+
+### §5-د — مصطلحات 452–454
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| One-Pattern Law Talent | موهبة النمط الواحد | مقابل «موهبة الأنماط الأربعة» |
+| Two-Pattern Law / Three-Pattern Law | قانون النمطين / قانون الأنماط الثلاثة | |
+| Council of Elders | مجلس الشيوخ | |
+| Supreme Grand Elder | الشيخ الكبير الأعلى | Grand Elder = الشيخ الكبير |
+| Entering Heavens Beyond the Path | دخول السماوات بما وراء الطريق | مرتبة تاقت إليها وول ها-أون |
+| Heart of Love (戀心) | قلب الحب (戀心) | |
+| Yeon (然 / 緣 / 戀) | يون (然/هذكاء، 緣/القدر، 戀/الشوق) | ثلاثة قلوب تُجمع في قلب الحب |
+| Vast Cold | البرد الهائل | |
+| Tridacna (硨磲) | المحارة العملاقة (硨磲) | مرجان وقوقعة |
+| Purple Soul Filling the Heavens | الروح البنفسجية تملأ السماوات | |
+| Six Harmonies Fully Blooming (六合滿開) | انسجام الوحدات الست يزهر تمامًا (六合滿開) | |
+| Heavenly Lotus Mountain | جبل اللوتس السماوي | |
+| Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
+| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل العظيم | |
+| Cheongmun Ryeong | تشيونغ مون-ريونغ | |
+| Buk Hyang-hwa | بوك هيانغ-هوا | |
+| norigae | نوريغاي | زينة كورية تقليدية |
+| Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
+| Esteemed One names | سواي رييونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
