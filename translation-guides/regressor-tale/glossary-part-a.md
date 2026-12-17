@@ -248,3 +248,17 @@
 | Operation Exorcize the Mad Lord | عملية إخراج السيد المجنون | |
 | Black Ghost Valley / Ghost Kings | وادي الأشباح السوداء / ملوك الأشباح | |
 | Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
+| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن سيو هويول السري |
+| Flower Soul Filling the Heavens | روح الزهرة تملأ السماوات | فن سيو أون-هيون (لا «أرواح الزهور») |
+| Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح الأرجوانية تملأ السماوات / ختم اليشم الأرجواني للروح | أصلهما من الدم الينّي |
+| Yuan Yu | يوان يو | |
+| Hyeon Go (玄古) | هيون غو (玄古) | الوحش الخالد للعرق البشري، إله الأسماء |
+| God of Names / Ancestor God / Giant God | إله الأسماء / الإله السلف / الإله العملاق | |
+| Yu Hao Te / Hae Nyeong / Yu Soo Ryeon | يو هاو تي / هاي نيونغ / يو سو-ريونغ | |
+| Vast Cold Heavenly Lord (廣寒) | سيد البرد الشاسع السماوي (廣寒) | حيّ في حال غيبوبة |
+| Sae Eum | ساي إيوم | كنز يو هاو تي الخالد، أول سيد مقدس لعالم الشيطان الحقيقي |
+| Serving Command Axe | فأس القيادة | |
+| Seat of Evil / Seat of Abundant Offspring (子孫衆多) | مقعد الشر / مقعد النسل الوفير (子孫衆多) | |
+| Blood Yin Realm (血陰界) | عالم الدم الينّي (血陰界) | |
+| Oh Hye-seo | أو هيي-سيو | صديقة كيم يون |
+| Black Dragon Race / Sea Dragon Race | عرق التنين الأسود / عرق تنانير البحر | أسماء القادة تحمل «إيوم» (ين) |
