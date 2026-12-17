@@ -2205,17 +2205,6 @@ body.sheet-open { overflow: hidden; }
     height: 23px;
     stroke-width: 2.3;
   }
-  .bottom-nav__item[aria-current="page"]::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background: var(--accent);
-  }
   body:not(.page-reader) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   .site-foot { padding-bottom: 2.2rem; }
   .reader-bar__chapter { display: none; }
