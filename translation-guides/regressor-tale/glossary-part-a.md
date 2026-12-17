@@ -300,3 +300,30 @@
 | norigae | نوريغاي | زينة كورية تقليدية |
 | Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
 | Esteemed One names | سواي رييونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
+
+### §5-هـ — مصطلحات 455–457
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Full Blossom (滿開花) | التفتح الكامل (滿開花) | عنوان 455 |
+| Liberation Law Talent (解放法才) | موهبة قانون التحرير (解放法才) | |
+| Seat Holder of End (終命座主) | حامل مقعد النهاية (終命座主) | |
+| Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | ملك السماء البرد الهائل المحارة العملاقة (硨磲廣寒天王) | |
+| Vast Cold Heavenly Circle | دائرة البرد الهائل السماوية | |
+| Intertwined Branches Heart Method | طريقة القلب المتشابك الأغصان | |
+| Paired Wings Dance | رقصة الجناحين المقترنين | |
+| Peach Blossom Spring | ينبوع زهر الخوخ | |
+| White-Red Wine | النبيذ الأبيض-الأحمر | نبيذ مراسم الزواج |
+| Artificial Stars | النجوم الاصطناعية | |
+| Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الخلاء | |
+| Chief Judge of the Netherworld, Nether Devil True Lord | قاضي العالم السفلي الأكبر، سيد الشياطين الحقيقي | يو هاو تي |
+| Accumulating Virtue Dharma King | ملك دارما تجميع الفضيلة | |
+| Reapers of the Underworld | حصّادو العالم السفلي | |
+| Karmic Fire | نار الكارما | |
+| Collapsing Immortals / Annihilating Heavens | إسقاط الخالدين / إفناء السماوات | ضربتا جانغ إيك |
+| Sudden Wind, Sudden Rain (不時風雨) | ريح مفاجئة، مطر مفاجئ (不時風雨) | غيونغ تشانغ |
+| Radiant Eight Immortals (光明八仙) | الخالدون الثمانية المتألقون (光明八仙) | |
+| Salt Crystal norigae | نوريغاي بلورة الملح | |
+| dream of Penglai | حلم بنغلاي | |
+| Head Realm / Astral Realm | عالم الرأس / عالم النجوم | |
+| Four Treasures Annihilating Blade | نصل إفناء الكنوز الأربعة | |
