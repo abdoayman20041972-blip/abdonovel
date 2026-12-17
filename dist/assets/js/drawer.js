@@ -151,7 +151,6 @@
     if (input) input.value = '';
     syncClear();
     render();
-    if (input) input.focus();
     // زرار رجوع الموبايل يقفل صفحة البحث من غير ما يخرج من الموقع
     try {
       if (!(window.history.state && window.history.state.foxSearch)) {
