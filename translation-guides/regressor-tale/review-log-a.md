@@ -44,7 +44,7 @@
 
 ### مصطلحات مثبتة
 - Buk Hyang-hwa = بوك هيانغ-هوا · Buk Joong-ho = بوك جونغ-هو · Byeok Mun-seong = بيوك مون-سونغ
-- Cheongmun Ryeong = تشيونغ-مون رييونغ · Cheongmun Dan = تشيونغ-مون دان · Cheongmun Jung-jin = تشيونغ-مون جونغ-جين
+- Cheongmun Ryeong = تشيونغ-مون ريونغ · Cheongmun Dan = تشيونغ-مون دان · Cheongmun Jung-jin = تشيونغ-مون جونغ-جين
 - Song Jin = سونغ جين · Byeokra = بيوكرا · Seoak = سيوآك · Heaven-Treading Desert = صحراء دوس السماء
 - Serving Command Palace = قصر القيادة (بلا إضافة؛ مطابق للمنشور) · Nether Crossing Ship = سفينة العبور إلى العالم السفلي
 - Heavenly Lightning Banner = راية البرق السماوي · Blue Sky Armor = درع السماء الأزرق · Heaven Creation Sect = طائفة خلق السماء
@@ -85,7 +85,7 @@
 - Blood, Tree, Sea = دم، شجر، بحر · Tree Sea = بحر الشجر · Eight Trigrams Spirit Absorbing Sealing Formation = تشكيل الختم الماص للروح بالمثلثات الثمانية
 - Liberation Palace = قصر التحرير (اسم آخر لقصر القيادة) · Serving Command Palace = قصر القيادة
 - Core Formation Grand Perfection = الكمال الأعظم لتكوين النواة · Nascent Soul = الروح الوليدة · Heavenly Being = الكائن السماوي
-- Cheongmun Jung-jin = تشيونغ-مون جونغ-جين · Gongmyo Ryeong = غونغ-ميو رييونغ (رئيسة القبيلة، امرأة) · Wolryang = وولريانغ
+- Cheongmun Jung-jin = تشيونغ-مون جونغ-جين · Gongmyo Ryeong = غونغ-ميو ريونغ (رئيسة القبيلة، امرأة) · Wolryang = وولريانغ
 - Buk Hyang-hwa's gift = «السيف الزجاجي العديم اللون» (Colorless Glass Sword)
 - Saber Tomb = قبر السيف · Byeokra glass burial custom = هدايا قبور زجاجية
 
@@ -102,7 +102,7 @@
 - Spell of Awakening = تعويذة الإيقاظ · upper dantian = الدانتيان العلوي · Baihui point = نقطة بايهوي · control room = غرفة التحكم
 - Great Boundary True Immortal = خالد حقيقي عظيم الحدود · Mad Lord = السيد المجنون · Beheading Punishment = عقوبة قطع الرأس
 - Byeok Clan = عشيرة بيوك · Byeok Cheon-gi = بيوك تشيون-غي · Byeok Mun-seong = بيوك مون-سونغ · Makli Clan = عشيرة ماكلي · Makli Hwang-cheon = ماكلي هوانغ-تشيون
-- Jinlu Clan = عشيرة جينلو · Jinlu Yeon-cheon = جينلو يون-تشيون (امرأة) · Gongmyo Ryeong = غونغ-ميو رييونغ (رئيسة قبيلة، امرأة)
+- Jinlu Clan = عشيرة جينلو · Jinlu Yeon-cheon = جينلو يون-تشيون (امرأة) · Gongmyo Ryeong = غونغ-ميو ريونغ (رئيسة قبيلة، امرأة)
 - Manli Min-lap = مانلي مين-لاب (سيد الشرق) · Cheongmun Sunwoo = تشيونغ-مون سون-وو (قديس النمر الأزرق) · Shengzi = شنغزي
 - Heaven-Striking Talisman = تعويذة ضرب السماء · Heaven-Sealing Talisman = تعويذة ختم السماء · Crimson Bird Talisman = تعويذة الطائر القرمزي · Transforming Demon Talisman = تعويذة تحويل الشيطان
 - Colorless Glass Sword = السيف الزجاجي عديم اللون · Spirit Path Conference = مؤتمر درب الروح · Orabeoni = أورابيوني · jiangshi = جيانغشي
