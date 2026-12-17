@@ -370,8 +370,19 @@ function statusBadge(status, { dir = false } = {}) {
   return `<span${attrs}>${label}${esc(status)}</span>`;
 }
 
+// عدّاد الترجمة: كام فصل عندنا مقابل إجمالي فصول المصدر.
+// الرقم بيتحدّث مع كل فحص دوري للمصدر (sourceChapters في data/novels.json).
+function translatedCounter(novel) {
+  if (!novel.sourceChapters) return '';
+  return `المترجم: ${novel.chapters.length} من ${novel.sourceChapters}`;
+}
+
 function novelCard({ novel, eager = false }) {
-  const meta = [chapterCount(novel.chapters.length)].map((part) => `<span>${esc(part)}</span>`);
+  // العدّاد جزء من معلومة عدد الفصول نفسها (وحدة واحدة) مش سطر مستقل
+  const countText = chapterCount(novel.chapters.length);
+  const counter = translatedCounter(novel);
+  const countUnit = counter ? `${countText} · ${counter}` : countText;
+  const meta = [`<span dir="auto">${esc(countUnit)}</span>`];
   if (novel.status) meta.push(statusBadge(novel.status));
   const tags = (novel.tags || []).join(' ');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-status="${esc(novel.status || '')}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
@@ -444,7 +455,7 @@ function downloadBlock({ novel }) {
   </section>`;
 }
 
-function metaLine({ novel, withCount = true }) {
+function metaLine({ novel, withCount = true, withCounter = true }) {
   const parts = [];
   if (withCount) {
     parts.push(novel.plannedChapters
@@ -453,6 +464,8 @@ function metaLine({ novel, withCount = true }) {
   }
   parts.push(`آخر تحديث ${formatDate(novel.updated)}`, wordCount(novel.words));
   const spans = parts.map((part) => `<span dir="auto">${esc(part)}</span>`);
+  const counter = withCounter ? translatedCounter(novel) : '';
+  if (counter) spans.push(`<span dir="auto">${esc(counter)}</span>`);
   if (novel.status) spans.push(statusBadge(novel.status, { dir: true }));
   return `<p class="meta">${spans.join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
 }
@@ -646,7 +659,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       </div>
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} · <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
-      ${metaLine({ novel, withCount: false })}
+      ${metaLine({ novel, withCount: false, withCounter: false })}
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
     </div>
   </section>
@@ -654,7 +667,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   <section class="block" aria-labelledby="chapters-title">
     <div class="block__head">
       <h2 id="chapters-title">الفصول</h2>
-      <span class="block__count">${esc(chapterCount(novel.chapters.length))}</span>
+      <span class="block__count">${esc(chapterCount(novel.chapters.length))}${translatedCounter(novel) ? ` · ${esc(translatedCounter(novel))}` : ''}</span>
     </div>
     ${downloadBlock({ novel })}
     <ol class="chapter-list">

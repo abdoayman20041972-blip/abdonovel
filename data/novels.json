@@ -18,7 +18,7 @@
         "url": "https://novelphoenix.com/novel/the-martial-unity"
       },
       "status": "مستمرة",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 4728,
@@ -121,6 +121,24 @@
           "title": "حين تتحقّق اللانهاية",
           "date": "2026-12-16",
           "file": "martial-unity/ch-4780.json"
+        },
+        {
+          "number": 4781,
+          "title": "قانون البيوندية اللانهائية",
+          "date": "2026-12-17",
+          "file": "martial-unity/ch-4781.json"
+        },
+        {
+          "number": 4782,
+          "title": "السبب الحقيقي",
+          "date": "2026-12-17",
+          "file": "martial-unity/ch-4782.json"
+        },
+        {
+          "number": 4783,
+          "title": "صراع جوهري",
+          "date": "2026-12-17",
+          "file": "martial-unity/ch-4783.json"
         }
       ],
       "synopsis": "باحث شغوف بالفنون القتالية والرياضات القتالية يجد نفسه يُبعث من جديد في عالم خيالي قائم على الفنون القتالية. وقد تحرّر من المرض الذي كان يشدّ جسده على الأرض، قرّر أن يكرّس جسده وقلبه وعقله وروحه ليصبح مقاتلًا. تابع روي في رحلته على طريقه القتالي وسط عالم من الخيال والمحن.",
@@ -130,7 +148,8 @@
         "أكشن",
         "مغامرة",
         "تناسخ"
-      ]
+      ],
+      "sourceChapters": 4783
     },
     {
       "slug": "sss-awakening",
@@ -292,7 +311,8 @@
         "للبالغين",
         "مغامرة",
         "كوميدي"
-      ]
+      ],
+      "sourceChapters": 434
     },
     {
       "slug": "nameless-extra",
@@ -311,7 +331,7 @@
         "url": "https://novelphoenix.com/novel/the-nameless-extra-i-proofread-this-world"
       },
       "status": "مستمرة",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 408,
@@ -612,6 +632,12 @@
           "title": "بأمر مَن؟",
           "date": "2026-12-15",
           "file": "nameless-extra/ch-457.json"
+        },
+        {
+          "number": 458,
+          "title": "انتهت الزيارة المجاملة",
+          "date": "2026-12-17",
+          "file": "nameless-extra/ch-458.json"
         }
       ],
       "synopsis": "ظنّ أنها مجرد تسلية أخرى ضمن عمله: أن يُدقّق رواية فانتازيا نصف مكتملة. لكنه حين استيقظ في اليوم التالي لم يكن في عالمه بعد الآن، بل داخل الحكاية… كإكسترا يمكن التخلص منه. العالم الذي يسير فيه الآن جميل وقاسٍ ومهشّ، وحبكته ناقصة، وفوقه كارثة هائلة كان البطل نفسه سيعجز عن ردّها. لا يملك إلا دهاءه وامتعاضه من هذا المصير الملتوي، فلا خيار له إلا أن يراهن بوجوده في عالم على حافة الانهيار. لكن إلى متى يستطيع إكسترا بلا اسم أن يخدع مصير رواية لم تكتمل؟ وكيف ينجو في هذا العالم الخراب؟ إذا ماتت الحكاية مات معها.\n«تبًّا للبطل. لماذا أراهن بحياتي على أحمق متعالم محكوم عليه بالسقوط أصلًا؟»\nلا منطق في أن يرمي نفسه على طريق غيره، خصوصًا وطريق كهذا مرسوم بالفشل سلفًا. لذلك سيصنع طريقه بنفسه، وإن أصرّ العالم على السير نحو الخراب فسواجهه كسورٍ يقف في وجهه.\n«دعنا ننجُ أولًا. والباقي ليحترق كما يشاء.»",
@@ -624,7 +650,8 @@
         "سحر",
         "تناسخ",
         "حياة مدرسية"
-      ]
+      ],
+      "sourceChapters": 458
     },
     {
       "slug": "cleaver-of-sin",
@@ -642,7 +669,7 @@
         "url": "https://novelphoenix.com/novel/cleaver-of-sin"
       },
       "status": "مستمرة",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 1292,
@@ -979,6 +1006,24 @@
           "title": "الدخول في وضع الخمول",
           "date": "2026-12-16",
           "file": "cleaver-of-sin/ch-1347.json"
+        },
+        {
+          "number": 1348,
+          "title": "اثنتان وعشرون ساعة",
+          "date": "2026-12-17",
+          "file": "cleaver-of-sin/ch-1348.json"
+        },
+        {
+          "number": 1349,
+          "title": "الضوء الأخضر",
+          "date": "2026-12-17",
+          "file": "cleaver-of-sin/ch-1349.json"
+        },
+        {
+          "number": 1350,
+          "title": "آزي",
+          "date": "2026-12-17",
+          "file": "cleaver-of-sin/ch-1350.json"
         }
       ],
       "synopsis": "كان إيثان يملك كل ما يمكن أن يتمناه المرء: مالًا وسعادة وسيارات فارهة وحبيبة مخلصة. لم يقاتل يومًا في حياته، ثم استيقظ فجأة في عالم آخر؛ عالم صار فيه الخراب وسفك الدماء هو القاعدة، ولا مكان فيه للضعيف. صار إيثان في جسد فتى رسب في استيقاظه مرتين، ولم تبقَ له إلا محاولة أخيرة. فهل ينجو إيثان، الذي لم يقاتل يومًا، في عالم تقع فيه المعارك والموت كل ثانية ودقيقة وساعة ويوم؟ وهل ينهض من رماد هذا العالم، أم يحترق معه؟",
@@ -988,7 +1033,8 @@
         "أكشن",
         "مغامرة",
         "خيال علمي"
-      ]
+      ],
+      "sourceChapters": 1350
     },
     {
       "slug": "extras-path",
@@ -1007,7 +1053,7 @@
         "url": "https://novelphoenix.com/novel/extras-path-the-eternal-frost-monarch"
       },
       "status": "مستمرة",
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 1,
@@ -3600,6 +3646,12 @@
           "title": "الابن المفضل للسماء",
           "date": "2026-12-15",
           "file": "extras-path/ch-432.json"
+        },
+        {
+          "number": 433,
+          "title": "لقاء سيفيرا مجددًا",
+          "date": "2026-12-17",
+          "file": "extras-path/ch-433.json"
         }
       ],
       "synopsis": "[خطأ!] [خطأ!] [خطأ!]\n[النظام لا يستطيع المزامنة مع المستخدم! الروح غير متوافقة!]\n[المستخدم لا يملك أي معرفة بالمستقبل]\n[فرص النجاة حتى النهاية...........0%!]\n[دِنغ!~]\n[النظام لا يستطيع البدء. لكن لأنك مستخدم مسكين بلا مستقبل....نشفق عليك!]\n[لذا فكل حدث تنجو منه ستُكافأ بحسب مساهمتك في المشهد! هذا كل ما نستطيع فعله من أجلك.]\n[حظًا موفقًا أيها الإكسترا!]\n\nعاش آرون حياة عادية سعيدة. لم يكن منعزلًا، ولا كانت له ماضٍ مأساوي. فلماذا كان هو من انتقل إلى عالم آخر؟ أثناء تجربته لعبة جديدة، وجد نفسه داخلها، في جسد شخصية إكسترا. وكأن هذا لم يكن كافيًا، حصل على نظام معطّل لا نفع منه، لا يمنح مكافآت إلا إذا نجا من كل مشهد. لا إرشاد، ولا تحذير، ولا معرفة باللعبة. كان هذا العالم مكتوبًا عليه الفوضى، حيث ستخوض كائنات أزلية حربًا في المستقبل القريب. أراد آرون، وصار اسمه نوح، أن يشقّ طريقه للنجاة، حتى لو عنى ذلك أن يصبح كائنًا أزليًا هو نفسه. لكن في الوقت الحالي، كانت النجاة في الأكاديمية وحدها كابوسًا كافيًا.",
@@ -3611,7 +3663,8 @@
         "رومانسي",
         "كوميدي",
         "حريم"
-      ]
+      ],
+      "sourceChapters": 433
     },
     {
       "slug": "deep-sea-embers",
@@ -8745,7 +8798,13 @@
         "غموض",
         "نفسي",
         "خارق للطبيعة"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/deep-sea-embers"
+      },
+      "sourceChapters": 851
     },
     {
       "slug": "worlds-end-keyword",
@@ -9060,6 +9119,136 @@
           "title": "اضطرابات داخلية وتهديدات خارجية",
           "date": "2026-12-16",
           "file": "worlds-end-keyword/ch-050.json"
+        },
+        {
+          "number": 51,
+          "title": "تحريك بركة ماء الربيع",
+          "file": "worlds-end-keyword/ch-051.json"
+        },
+        {
+          "number": 52,
+          "title": "جذور أذن فنغ تشي",
+          "file": "worlds-end-keyword/ch-052.json"
+        },
+        {
+          "number": 53,
+          "title": "الترقية إلى الطبقة الأولى",
+          "file": "worlds-end-keyword/ch-053.json"
+        },
+        {
+          "number": 54,
+          "title": "خطة السيد تونغ الكبرى",
+          "file": "worlds-end-keyword/ch-054.json"
+        },
+        {
+          "number": 55,
+          "title": "الحفاظ على التوازن",
+          "file": "worlds-end-keyword/ch-055.json"
+        },
+        {
+          "number": 56,
+          "title": "كارثة حقل المحاكاة",
+          "file": "worlds-end-keyword/ch-056.json"
+        },
+        {
+          "number": 57,
+          "title": "قدوة وشجاعة",
+          "file": "worlds-end-keyword/ch-057.json"
+        },
+        {
+          "number": 58,
+          "title": "شيطان سماوي يقلب العالم",
+          "file": "worlds-end-keyword/ch-058.json"
+        },
+        {
+          "number": 59,
+          "title": "الحفاظ على الحرية",
+          "file": "worlds-end-keyword/ch-059.json"
+        },
+        {
+          "number": 60,
+          "title": "الإخلاص",
+          "file": "worlds-end-keyword/ch-060.json"
+        },
+        {
+          "number": 61,
+          "title": "محصور في الزاوية",
+          "file": "worlds-end-keyword/ch-061.json"
+        },
+        {
+          "number": 62,
+          "title": "الشيطان السماوي مجموعة بائسين",
+          "file": "worlds-end-keyword/ch-062.json"
+        },
+        {
+          "number": 63,
+          "title": "فوضى هواشان",
+          "file": "worlds-end-keyword/ch-063.json"
+        },
+        {
+          "number": 64,
+          "title": "صراع المهارات",
+          "file": "worlds-end-keyword/ch-064.json"
+        },
+        {
+          "number": 65,
+          "title": "تثبيت هواشان",
+          "file": "worlds-end-keyword/ch-065.json"
+        },
+        {
+          "number": 66,
+          "title": "سيد عالم الفنون القتالية",
+          "file": "worlds-end-keyword/ch-066.json"
+        },
+        {
+          "number": 67,
+          "title": "أقوى قوة في العالم",
+          "file": "worlds-end-keyword/ch-067.json"
+        },
+        {
+          "number": 68,
+          "title": "الشر باسم الخير",
+          "file": "worlds-end-keyword/ch-068.json"
+        },
+        {
+          "number": 69,
+          "title": "فرق تسد",
+          "file": "worlds-end-keyword/ch-069.json"
+        },
+        {
+          "number": 70,
+          "title": "أحجية",
+          "file": "worlds-end-keyword/ch-070.json"
+        },
+        {
+          "number": 71,
+          "title": "بالطبع، كان تهورا",
+          "file": "worlds-end-keyword/ch-071.json"
+        },
+        {
+          "number": 72,
+          "title": "اقتحام المخيم",
+          "file": "worlds-end-keyword/ch-072.json"
+        },
+        {
+          "number": 73,
+          "title": "لعبة القتل",
+          "file": "worlds-end-keyword/ch-073.json"
+        },
+        {
+          "number": 74,
+          "title": "غرس الفكرة",
+          "file": "worlds-end-keyword/ch-074.json"
+        },
+        {
+          "number": 75,
+          "title": "بعث القديس القتالي",
+          "file": "worlds-end-keyword/ch-075.json"
+        },
+        {
+          "number": 76,
+          "title": "موهبة فنغ تشي القتالية",
+          "file": "worlds-end-keyword/ch-076.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
@@ -9070,7 +9259,13 @@
         "شيان هوان",
         "مغامرة",
         "خيال"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/worlds-end-my-keyword-is-one-more-than-others"
+      },
+      "sourceChapters": 654
     },
     {
       "slug": "regressor-tale",
@@ -11062,7 +11257,7 @@
         },
         {
           "number": 329,
-          "title": "المحور (2)",
+          "title": "المحور (3)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-329.json"
         },
@@ -12995,6 +13190,111 @@
           "file": "regressor-tale/ch-662.json"
         },
         {
+          "number": 663,
+          "title": "المسار المرتب",
+          "file": "regressor-tale/ch-663.json"
+        },
+        {
+          "number": 664,
+          "title": "درب نحو التاريخ السري",
+          "file": "regressor-tale/ch-664.json"
+        },
+        {
+          "number": 665,
+          "title": "عالم البهائم (畜生道)",
+          "file": "regressor-tale/ch-665.json"
+        },
+        {
+          "number": 666,
+          "title": "شاهد الخلود (1)",
+          "file": "regressor-tale/ch-666.json"
+        },
+        {
+          "number": 667,
+          "title": "شاهد الخلود (2)",
+          "file": "regressor-tale/ch-667.json"
+        },
+        {
+          "number": 668,
+          "title": "شاهد الخلود (3)",
+          "file": "regressor-tale/ch-668.json"
+        },
+        {
+          "number": 669,
+          "title": "شاهد الخلود (4)",
+          "file": "regressor-tale/ch-669.json"
+        },
+        {
+          "number": 670,
+          "title": "شاهد الخلود (5)",
+          "file": "regressor-tale/ch-670.json"
+        },
+        {
+          "number": 671,
+          "title": "الأم المقدسة (1)",
+          "file": "regressor-tale/ch-671.json"
+        },
+        {
+          "number": 672,
+          "title": "الأم المقدسة (2)",
+          "file": "regressor-tale/ch-672.json"
+        },
+        {
+          "number": 673,
+          "title": "الأم المقدسة (3)",
+          "file": "regressor-tale/ch-673.json"
+        },
+        {
+          "number": 674,
+          "title": "الأب المقدس، إله الجبل",
+          "file": "regressor-tale/ch-674.json"
+        },
+        {
+          "number": 675,
+          "title": "العودة الأبدية",
+          "file": "regressor-tale/ch-675.json"
+        },
+        {
+          "number": 676,
+          "title": "الوقت الذي مضى لا يعود، لكن",
+          "file": "regressor-tale/ch-676.json"
+        },
+        {
+          "number": 677,
+          "title": "تاريخ مأساوي (1)",
+          "file": "regressor-tale/ch-677.json"
+        },
+        {
+          "number": 678,
+          "title": "تاريخ مأساوي (2)",
+          "file": "regressor-tale/ch-678.json"
+        },
+        {
+          "number": 679,
+          "title": "تاريخ مأساوي (3)",
+          "file": "regressor-tale/ch-679.json"
+        },
+        {
+          "number": 680,
+          "title": "تاريخ مأساوي (4)",
+          "file": "regressor-tale/ch-680.json"
+        },
+        {
+          "number": 681,
+          "title": "رقصة إله السيف (1)",
+          "file": "regressor-tale/ch-681.json"
+        },
+        {
+          "number": 682,
+          "title": "رقصة إله السيف (2)",
+          "file": "regressor-tale/ch-682.json"
+        },
+        {
+          "number": 683,
+          "title": "رقصة إله السيف (3)",
+          "file": "regressor-tale/ch-683.json"
+        },
+        {
           "number": 684,
           "title": "رقصة إله السيف (4)",
           "file": "regressor-tale/ch-684.json"
@@ -13468,6 +13768,356 @@
           "number": 787,
           "title": "الصعود",
           "file": "regressor-tale/ch-787.json"
+        },
+        {
+          "number": 788,
+          "title": "الجمهور",
+          "file": "regressor-tale/ch-788.json"
+        },
+        {
+          "number": 789,
+          "title": "اليوم الأول من الدورة السادسة عشرة",
+          "file": "regressor-tale/ch-789.json"
+        },
+        {
+          "number": 790,
+          "title": "البطل (1)",
+          "file": "regressor-tale/ch-790.json"
+        },
+        {
+          "number": 791,
+          "title": "البطل (2)",
+          "file": "regressor-tale/ch-791.json"
+        },
+        {
+          "number": 792,
+          "title": "البطل (3)",
+          "file": "regressor-tale/ch-792.json"
+        },
+        {
+          "number": 793,
+          "title": "البطل (4)",
+          "file": "regressor-tale/ch-793.json"
+        },
+        {
+          "number": 794,
+          "title": "البطل (5)",
+          "file": "regressor-tale/ch-794.json"
+        },
+        {
+          "number": 795,
+          "title": "الفوضى الأولى (1)",
+          "file": "regressor-tale/ch-795.json"
+        },
+        {
+          "number": 796,
+          "title": "الفوضى الأولى (2)",
+          "file": "regressor-tale/ch-796.json"
+        },
+        {
+          "number": 797,
+          "title": "الفوضى الأولى (3)",
+          "file": "regressor-tale/ch-797.json"
+        },
+        {
+          "number": 798,
+          "title": "الفوضى الأولى (4)",
+          "file": "regressor-tale/ch-798.json"
+        },
+        {
+          "number": 799,
+          "title": "الفوضى الأولى (5)",
+          "file": "regressor-tale/ch-799.json"
+        },
+        {
+          "number": 800,
+          "title": "ملك المستقبل (1)",
+          "file": "regressor-tale/ch-800.json"
+        },
+        {
+          "number": 801,
+          "title": "ملك المستقبل (2)",
+          "file": "regressor-tale/ch-801.json"
+        },
+        {
+          "number": 802,
+          "title": "ملك المستقبل (3)",
+          "file": "regressor-tale/ch-802.json"
+        },
+        {
+          "number": 803,
+          "title": "ملك المستقبل (4)",
+          "file": "regressor-tale/ch-803.json"
+        },
+        {
+          "number": 804,
+          "title": "ملك المستقبل (5)",
+          "file": "regressor-tale/ch-804.json"
+        },
+        {
+          "number": 805,
+          "title": "",
+          "file": "regressor-tale/ch-805.json"
+        },
+        {
+          "number": 806,
+          "title": "",
+          "file": "regressor-tale/ch-806.json"
+        },
+        {
+          "number": 807,
+          "title": "",
+          "file": "regressor-tale/ch-807.json"
+        },
+        {
+          "number": 808,
+          "title": "",
+          "file": "regressor-tale/ch-808.json"
+        },
+        {
+          "number": 809,
+          "title": "",
+          "file": "regressor-tale/ch-809.json"
+        },
+        {
+          "number": 810,
+          "title": "",
+          "file": "regressor-tale/ch-810.json"
+        },
+        {
+          "number": 811,
+          "title": "",
+          "file": "regressor-tale/ch-811.json"
+        },
+        {
+          "number": 812,
+          "title": "",
+          "file": "regressor-tale/ch-812.json"
+        },
+        {
+          "number": 813,
+          "title": "",
+          "file": "regressor-tale/ch-813.json"
+        },
+        {
+          "number": 814,
+          "title": "",
+          "file": "regressor-tale/ch-814.json"
+        },
+        {
+          "number": 815,
+          "title": "",
+          "file": "regressor-tale/ch-815.json"
+        },
+        {
+          "number": 816,
+          "title": "",
+          "file": "regressor-tale/ch-816.json"
+        },
+        {
+          "number": 817,
+          "title": "",
+          "file": "regressor-tale/ch-817.json"
+        },
+        {
+          "number": 818,
+          "title": "قصة جانبية - حرب التعاويذ وضريح الموت العظيم (1)",
+          "file": "regressor-tale/ch-818.json"
+        },
+        {
+          "number": 819,
+          "title": "قصة جانبية - حرب التعاويذ وضريح الموت العظيم (2)",
+          "file": "regressor-tale/ch-819.json"
+        },
+        {
+          "number": 820,
+          "title": "مصير جديد وزلزلة (1)",
+          "file": "regressor-tale/ch-820.json"
+        },
+        {
+          "number": 821,
+          "title": "قصة جانبية - مصير جديد وزلزلة (2)",
+          "file": "regressor-tale/ch-821.json"
+        },
+        {
+          "number": 822,
+          "title": "قصة جانبية - مصير جديد وزلزلة (3)",
+          "file": "regressor-tale/ch-822.json"
+        },
+        {
+          "number": 823,
+          "title": "قصة جانبية - تأسيس أمة (1)",
+          "file": "regressor-tale/ch-823.json"
+        },
+        {
+          "number": 824,
+          "title": "قصة جانبية - تأسيس أمة (2)",
+          "file": "regressor-tale/ch-824.json"
+        },
+        {
+          "number": 825,
+          "title": "قصة جانبية - تأسيس أمة (3)",
+          "file": "regressor-tale/ch-825.json"
+        },
+        {
+          "number": 826,
+          "title": "قصة جانبية - تأسيس أمة (4)",
+          "file": "regressor-tale/ch-826.json"
+        },
+        {
+          "number": 828,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (1)",
+          "file": "regressor-tale/ch-828.json"
+        },
+        {
+          "number": 829,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (2)",
+          "file": "regressor-tale/ch-829.json"
+        },
+        {
+          "number": 830,
+          "title": "قصة جانبية - النطاق الذهبي الأرجواني (3)",
+          "file": "regressor-tale/ch-830.json"
+        },
+        {
+          "number": 831,
+          "title": "قصة جانبية - تلميذ بان تا",
+          "file": "regressor-tale/ch-831.json"
+        },
+        {
+          "number": 832,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (1)",
+          "file": "regressor-tale/ch-832.json"
+        },
+        {
+          "number": 833,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (2)",
+          "file": "regressor-tale/ch-833.json"
+        },
+        {
+          "number": 834,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (3)",
+          "file": "regressor-tale/ch-834.json"
+        },
+        {
+          "number": 835,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (4)",
+          "file": "regressor-tale/ch-835.json"
+        },
+        {
+          "number": 836,
+          "title": "قصة جانبية - الآثار الأسطورية (1)",
+          "file": "regressor-tale/ch-836.json"
+        },
+        {
+          "number": 837,
+          "title": "قصة جانبية - الآثار الأسطورية (2)",
+          "file": "regressor-tale/ch-837.json"
+        },
+        {
+          "number": 838,
+          "title": "قصة جانبية - الآثار الأسطورية (3)",
+          "file": "regressor-tale/ch-838.json"
+        },
+        {
+          "number": 840,
+          "title": "قصة جانبية - الأثر الأسطوري (5)",
+          "file": "regressor-tale/ch-840.json"
+        },
+        {
+          "number": 841,
+          "title": "قصة جانبية - الأثر الأسطوري (6)",
+          "file": "regressor-tale/ch-841.json"
+        },
+        {
+          "number": 842,
+          "title": "قصة جانبية - الأثر الأسطوري (7)",
+          "file": "regressor-tale/ch-842.json"
+        },
+        {
+          "number": 843,
+          "title": "قصة جانبية - الانسجام الكامل (1)",
+          "file": "regressor-tale/ch-843.json"
+        },
+        {
+          "number": 844,
+          "title": "قصة جانبية - الانسجام الكامل (2)",
+          "file": "regressor-tale/ch-844.json"
+        },
+        {
+          "number": 845,
+          "title": "قصة جانبية - الانسجام الكامل (3)",
+          "file": "regressor-tale/ch-845.json"
+        },
+        {
+          "number": 846,
+          "title": "قصة جانبية - درب التدريب الخالد (1)",
+          "file": "regressor-tale/ch-846.json"
+        },
+        {
+          "number": 847,
+          "title": "قصة جانبية - درب التدريب الخالد (2)",
+          "file": "regressor-tale/ch-847.json"
+        },
+        {
+          "number": 848,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (1)",
+          "file": "regressor-tale/ch-848.json"
+        },
+        {
+          "number": 849,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (2)",
+          "file": "regressor-tale/ch-849.json"
+        },
+        {
+          "number": 850,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (3)",
+          "file": "regressor-tale/ch-850.json"
+        },
+        {
+          "number": 851,
+          "title": "قصة جانبية - السيد السماوي للتوظيف (4)",
+          "file": "regressor-tale/ch-851.json"
+        },
+        {
+          "number": 852,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (1)",
+          "file": "regressor-tale/ch-852.json"
+        },
+        {
+          "number": 853,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (2)",
+          "file": "regressor-tale/ch-853.json"
+        },
+        {
+          "number": 854,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (3)",
+          "file": "regressor-tale/ch-854.json"
+        },
+        {
+          "number": 855,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (4)",
+          "file": "regressor-tale/ch-855.json"
+        },
+        {
+          "number": 856,
+          "title": "قصة جانبية - النجاة في الجزيرة (1)",
+          "file": "regressor-tale/ch-856.json"
+        },
+        {
+          "number": 857,
+          "title": "قصة جانبية - النجاة في الجزيرة (2)",
+          "file": "regressor-tale/ch-857.json"
+        },
+        {
+          "number": 860,
+          "title": "قصة جانبية - النجاة في الجزيرة (5)",
+          "file": "regressor-tale/ch-860.json"
+        },
+        {
+          "number": 861,
+          "title": "قصة جانبية - الخاتمة",
+          "file": "regressor-tale/ch-861.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
@@ -13481,7 +14131,13 @@
         "دراما",
         "شيانشيا",
         "سينين"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/a-regressors-tale-of-cultivation"
+      },
+      "sourceChapters": 863
     },
     {
       "slug": "sovereign-of-judgment",
@@ -13494,7 +14150,7 @@
       "excerpt": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "description": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "status": "مكتملة",
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 0,
@@ -13795,6 +14451,312 @@
           "title": "الملك",
           "date": "2026-12-16",
           "file": "sovereign-of-judgment/ch-49.json"
+        },
+        {
+          "number": 50,
+          "title": "التحقيق (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-50.json"
+        },
+        {
+          "number": 51,
+          "title": "التحقيق (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-51.json"
+        },
+        {
+          "number": 52,
+          "title": "التحقيق (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-52.json"
+        },
+        {
+          "number": 53,
+          "title": "التحقيق (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-53.json"
+        },
+        {
+          "number": 54,
+          "title": "التحقيق (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-54.json"
+        },
+        {
+          "number": 55,
+          "title": "التحقيق (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-55.json"
+        },
+        {
+          "number": 56,
+          "title": "الثورة (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-56.json"
+        },
+        {
+          "number": 57,
+          "title": "الثورة (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-57.json"
+        },
+        {
+          "number": 58,
+          "title": "الثورة (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-58.json"
+        },
+        {
+          "number": 59,
+          "title": "الثورة (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-59.json"
+        },
+        {
+          "number": 60,
+          "title": "ملك الشياطين (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-60.json"
+        },
+        {
+          "number": 61,
+          "title": "ملك الشياطين (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-61.json"
+        },
+        {
+          "number": 62,
+          "title": "ملك الشياطين (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-62.json"
+        },
+        {
+          "number": 63,
+          "title": "ملك الشياطين (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-63.json"
+        },
+        {
+          "number": 64,
+          "title": "ملك الشياطين (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-64.json"
+        },
+        {
+          "number": 65,
+          "title": "ملك الشياطين (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-65.json"
+        },
+        {
+          "number": 66,
+          "title": "قيادة ملك الشياطين",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-66.json"
+        },
+        {
+          "number": 67,
+          "title": "تقييم التقدم (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-67.json"
+        },
+        {
+          "number": 68,
+          "title": "تقييم التقدم (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-68.json"
+        },
+        {
+          "number": 69,
+          "title": "تقييم التقدم (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-69.json"
+        },
+        {
+          "number": 70,
+          "title": "تقييم التقدم (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-70.json"
+        },
+        {
+          "number": 71,
+          "title": "تقييم التقدم (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-71.json"
+        },
+        {
+          "number": 72,
+          "title": "تقييم التقدم (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-72.json"
+        },
+        {
+          "number": 73,
+          "title": "تقييم التقدم (7)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-73.json"
+        },
+        {
+          "number": 74,
+          "title": "تقييم التقدم (8)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-74.json"
+        },
+        {
+          "number": 75,
+          "title": "تقييم التقدم (9)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-75.json"
+        },
+        {
+          "number": 76,
+          "title": "تقييم التقدم (10)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-76.json"
+        },
+        {
+          "number": 77,
+          "title": "تقييم التقدم (11)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-77.json"
+        },
+        {
+          "number": 78,
+          "title": "الكراسي الموسيقية (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-78.json"
+        },
+        {
+          "number": 79,
+          "title": "الكراسي الموسيقية (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-79.json"
+        },
+        {
+          "number": 80,
+          "title": "الكراسي الموسيقية (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-80.json"
+        },
+        {
+          "number": 81,
+          "title": "الكراسي الموسيقية (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-81.json"
+        },
+        {
+          "number": 82,
+          "title": "الكراسي الموسيقية (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-82.json"
+        },
+        {
+          "number": 83,
+          "title": "الكراسي الموسيقية (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-83.json"
+        },
+        {
+          "number": 84,
+          "title": "الكراسي الموسيقية (7)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-84.json"
+        },
+        {
+          "number": 85,
+          "title": "الكراسي الموسيقية (8)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-85.json"
+        },
+        {
+          "number": 86,
+          "title": "الكراسي الموسيقية (9)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-86.json"
+        },
+        {
+          "number": 87,
+          "title": "الظهور الأول (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-87.json"
+        },
+        {
+          "number": 88,
+          "title": "الظهور الأول (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-88.json"
+        },
+        {
+          "number": 89,
+          "title": "الظهور الأول (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-89.json"
+        },
+        {
+          "number": 90,
+          "title": "القوات المستقلة (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-90.json"
+        },
+        {
+          "number": 91,
+          "title": "القوات المستقلة (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-91.json"
+        },
+        {
+          "number": 92,
+          "title": "القوات المستقلة (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-92.json"
+        },
+        {
+          "number": 93,
+          "title": "القوات المستقلة (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-93.json"
+        },
+        {
+          "number": 94,
+          "title": "القوات المستقلة (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-94.json"
+        },
+        {
+          "number": 95,
+          "title": "عند الخرائب (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-95.json"
+        },
+        {
+          "number": 96,
+          "title": "عند الخرائب (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-96.json"
+        },
+        {
+          "number": 97,
+          "title": "عند الخرائب (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-97.json"
+        },
+        {
+          "number": 98,
+          "title": "عند الخرائب (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-98.json"
+        },
+        {
+          "number": 99,
+          "title": "عند الخرائب (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-99.json"
+        },
+        {
+          "number": 100,
+          "title": "عند الخرائب (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-100.json"
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg",
@@ -13808,7 +14770,13 @@
         "مأساة",
         "خيال",
         "فنون قتالية"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/sovereign-of-judgment"
+      },
+      "sourceChapters": 211
     },
     {
       "slug": "crazy-lich",
@@ -14132,7 +15100,13 @@
         "مغامرة",
         "أكشن",
         "كوميدي"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/the-experimental-log-of-the-crazy-lich"
+      },
+      "sourceChapters": 841
     },
     {
       "slug": "primordial-wars",
@@ -14459,7 +15433,13 @@
         "كوميدي",
         "شيان هوان",
         "شرائح من الحياة"
-      ]
+      ],
+      "source": {
+        "note": "ترجمة عربية لقراءة شخصية",
+        "label": "الأصل على NovelPhoenix",
+        "url": "https://novelphoenix.com/novel/chronicles-of-primordial-wars"
+      },
+      "sourceChapters": 849
     }
   ]
 }
