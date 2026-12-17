@@ -5582,3 +5582,6 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 
 /* صفحة الفصول: خانة «انتقال إلى فصل» تبان كاملة من غير ما الكلمة تتقطع */
 .page-chapters .chapter-jump__input { flex: 1 1 auto; min-width: 5rem; padding: 0 0.4rem; font-size: 0.82rem; }
+
+/* صفحة الفصول: مربع «الأقدم أولًا» أصغر شوية */
+.page-chapters .sort-btn { height: 40px; min-height: 40px; padding: 0 0.55rem; font-size: 0.78rem; }
