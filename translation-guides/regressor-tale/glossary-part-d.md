@@ -40,8 +40,8 @@
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
 | Heavenly Venerable | الموقر السماوي | فوق الإله الأعظم. |
-| Supreme Deity | الإله الأسمى | 上帝. |
-| Innate Supreme Deity | الإله الأسمى الفطري | 先天؛ «الفطريون» مستخدمة قبل كده. |
+| Supreme Deity | الإله الأعظم | 上帝. |
+| Innate Supreme Deity | الإله الأعظم الفطري | 先天؛ «الفطريون» مستخدمة قبل كده. |
 | Governing Immortal | خالد حاكم | 9 في السماء السوداء. |
 | Imperial Venerable | الموقر الإمبراطوري | نداء العالم السفلي (زي الموقر الإمبراطوري للعجلة). |
 | Seat / Seat Holder | المقعد / حامل المقعد | |
@@ -49,17 +49,17 @@
 | Sal Tree Heavenly Venerable | الموقر السماوي لشجرة السال | يحكم الولادة. |
 | Heavenly Venerable of Void | الموقر السماوي للفراغ | |
 | Oldest One | الأقدم | الوجود صاحب [العجلة البيضاء]. |
-| Radiance Supreme Deity | الإله الأسمى للإشراق | هيوك سا (Heuk Sa). |
+| Radiance Supreme Deity | الإله الأعظم للإشعاع | هيوك سا (Heuk Sa). |
 | Sword Spear Heavenly Lord | السيد السماوي رمح السيف | يانغ جي-هوانغ. |
 | Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | |
 | Rain Dew Heavenly Lord | السيد السماوي لندى المطر | |
 | Purple Gold Heavenly Lord | الشيخ الموقر السماوي للذهب الأرجواني | المبعوث المرشد الساقط. |
-| Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأسمى للخلاء (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
-| Swallowing Heaven Supreme Deity, Hyeon Ryul | الإله الأسمى لبلع السماء، هيون ريول | 先天 Supreme Deity؛ ثقب أسود فائق. |
-| Naming Supreme Deity, Hyeon Rang | الإله الأسمى للتسمية، هيون رانغ | |
+| Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأعظم للخلاء (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
+| Swallowing Heaven Supreme Deity, Hyeon Ryul | الإله الأعظم لبلع السماء، هيون ريول | 先天 Supreme Deity؛ ثقب أسود فائق. |
+| Naming Supreme Deity, Hyeon Rang | الإله الأعظم للتسمية، هيون رانغ | |
 | Great Mountain Supreme Deity, Gwak Am | الإله الأعظم للجبل الكبير، غواك آم | |
 | True Martial Great Emperor, Hyeon Mu | الإمبراطور الأعظم للحرب الحقة، هيون مو | |
-| Liberation Supreme Deity, Bong Myeong | الإله الأسمى للتحرر، بونغ ميونغ | |
+| Liberation Supreme Deity, Bong Myeong | الإله الأعظم للتحرر، بونغ ميونغ | |
 | Heavenly Punishment Supreme Deity, Do Gon | الإله الأعظم للعقاب السماوي، دو-غون | |
 | True Ultimate Eternal Life Great Emperor, Cheon Woon | الإمبراطور الأعظم للخلود الأبدي الحق الأقصى، تشون وون | |
 | Flower Monarch, Gwan Myeong | ملك الزهور، غوان ميونغ | |
@@ -99,7 +99,7 @@
 | Interdimensional Void | الفراغ البينبعدي | |
 | Middle Realm | العالم الأوسط | |
 | Astral Realm | النطاق النجمي | |
-| Bright Cold Realm | العالم البارد المشرق | |
+| Bright Cold Realm | عالم البرد المشرق | |
 | Nether Ghost Realm | عالم الأشباح السفلي | |
 | Divine Thunder Realm (神雷界) | عالم الرعد الإلهي | |
 | Sky Island | جزيرة السماء / أرخبيل جزر السماء | |
@@ -125,7 +125,7 @@
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Flawless Mantra | تعويذة الخلو من العيب | شوف 0. |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | |
-| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | |
+| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | |
 | Impermanence Sword | سيف اللاثبات | |
 | Sun Shooting | رمي الشمس | الفن الخالد. |
@@ -162,7 +162,7 @@
 | Cedarwood Painting | لوحة خشب الأرز | |
 | Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | الأساسي. |
 | Radiance Hall | قاعة الإشعاع | |
-| Radiance Eight Immortals | خوالد الإشعاع الثمانية | |
+| Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Envoy of the Final Age of Dharma | مبعوث العصر الأخير للدارما | |
 | Underworld / God of Death / Judge / Reaper | العالم السفلي / إله الموت / قاضٍ / حاصد | |
 | Star Shattering stage Esteemed One | المبجل في مرحلة تحطيم النجوم | |
@@ -215,7 +215,7 @@
 | Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
 | Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
 | Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
-| Tridacna Vast Cold Heavenly King | ملك السماء البرد الواسع المحارة العملاقة | «البرد الواسع» هي صيغة Vast Cold المعتمدة (7.3). |
+| Tridacna Vast Cold Heavenly King | ملك السماء البرد الشاسع المحارة العملاقة | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
 | Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | |
 | [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
 | Gandhara (犍陀羅) | غاندارا (犍陀羅) | «حزام» جبل سوميرو حيث يقيم الموقرون السماويون الأربعة. |
@@ -264,7 +264,7 @@
 | Earth Axis Heavenly Domain | النطاق السماوي لمحور الأرض | |
 | Audience Chamber | قاعة الجمهور | |
 | Radiance Hall | قاعة الإشراق | |
-| Radiance Eight Immortals | خوالد الإشراق الثمانية | |
+| Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
 | Great Forest / Rain Dew / Sword Spear Heavenly Lord | سيد السماء الغابة العظيمة / ندى المطر / السيف والرمح | |
 | Palace of Radiance | قصر الإشراق | |
 | Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
@@ -272,7 +272,7 @@
 | Heart Tribe | قبيلة القلب | |
 | Nether Ghost Realm | عالم الأشباح السفلي | الصيغة المعتمدة. |
 | Sea Dragon Palace | قصر تنين البحر | |
-| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | |
+| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | |
 | Azure Tiger Saint | قديس النمر الأزرق | |
 | Impermanence Sword | سيف اللاثبات | |
 | Immortal Beast True Blood | الدم الحقيقي للوحوش الخالدة | |
@@ -309,7 +309,7 @@
 | Yin Ghost | شبح الين | الشكل الخامس. |
 | Heuk Sa (黑蛇) | هيوك سا (黑蛇) | الشكل الأخير. |
 | mianguan | التاج الإمبراطوري | قلنسوة الإمبراطور. |
-| Northern Dipper Sealing Immortal Flags | رايات مغرفة الشمال الخالدة الخاتمة | شروطها: عودة البرد الواسع؛ هزيمة موقر سماوي وتخصصه. |
+| Northern Dipper Sealing Immortal Flags | رايات مغرفة الشمال الخالدة الخاتمة | شروطها: عودة البرد الشاسع؛ هزيمة موقر سماوي وتخصصه. |
 | Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
 | Sword Spear Heavenly Lord | سيد السماء السيف والرمح | المقعد الخامس لخوالد الإشراق الثمانية. |
 | Rain Dew / Great Forest Heavenly Lord | سيد السماء ندى المطر / الغابة العظيمة | |
@@ -351,8 +351,8 @@
 | Plane of Fate | مستوى القدر | يبدأ إنتاجه من خالد الشبكة العظمى. |
 | Origin Essence | جوهر المنشأ | |
 | Origin Essence of Fate / History / Abyss | جوهر منشأ القدر / التاريخ / الهاوية | الثالث (الهاوية) عرضه العالم السفلي على سيو أون-هيون فرفض. |
-| Fate Supreme Deity (運命上帝) / Future King (未來王) | الإله الأسمى للقدر (運命上帝) / الملك المستقبلي (未來王) | صاحب القدر؛ يقف وراء قاعة الجمهور. |
-| Omniscience (全知) / Akashic Records (虛空錄) | العِلم الكلي (全知) / سجلات أكاشا (虛空錄) | = جوهر منشأ الحياة = عالم الرأس (الإله الأسمى للخلاء ميونغ وون). |
+| Fate Supreme Deity (運命上帝) / Future King (未來王) | الإله الأعظم للقدر (運命上帝) / الملك المستقبلي (未來王) | صاحب القدر؛ يقف وراء قاعة الجمهور. |
+| Omniscience (全知) / Akashic Records (虛空錄) | العِلم الكلي (全知) / سجلات أكاشا (虛空錄) | = جوهر منشأ الحياة = عالم الرأس (الإله الأعظم للخلاء ميونغ وون). |
 | Origin Lord (元君) | سيد المنشأ (元君) | رتبة Heaven-Earth Immortal Lord. |
 | Martial Pinnacle (武極) | قمة القتال (武極) | النطاق السابع من التجلي؛ بلغه هيون مو وكيم يونغ-هون فقط. |
 | Five Cruels (五残) | الخمسة القساة (五残) | آلهة أسمَون قتلوا وصُنع من رفاتهم دبوس شعر العالم السفلي. |
@@ -363,7 +363,7 @@
 | Sacred Vessel stage | مرحلة الوعاء المقدس | |
 | Vestige Liberation Immortal | الخالد المتحرر من الرفات | |
 | Madam Ghost Mother | السيدة أم الأشباح | |
-| Vast Cold Great War | حرب البرد الواسع الكبرى | |
+| Vast Cold Great War | حرب البرد الشاسع الكبرى | |
 | Rain Dew Heavenly Lord | سيد السماء ندى المطر | منفذ خوالد الإشراق الثمانية، الناجي الوحيد من الحرب. |
 | Great Forest Heavenly Lord | سيد السماء الغابة العظيمة | المقعد الأول وممثل خوالد الإشراق الثمانية. |
 | Sword Heaven (劍天) / Annihilation Advancement (滅盡) | سماء السيف (劍天) / التقدم الإفنائي (滅盡) | |
@@ -375,11 +375,11 @@
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن أوه هيي-سو عبر قوة الجبل الكبير. |
 | Corpse Mountain Blood Sea | بحر دم جبل الجثث | |
 | Splitting Heaven Mantra | تعويذة شق السماء | |
-| Vast Cold Heavenly Circle | حلقة البرد الواسع السماوية | في صدر سيو أون-هيون؛ إرادة البرد الواسع الباقية. |
+| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | في صدر سيو أون-هيون؛ إرادة البرد الشاسع الباقية. |
 | Cheongmun Ryeong / Buk Hyang-hwa | تشيونغ-مون-ريونغ / بوك هيانغ-هوا | أساتذة سيو أون-هيون. |
 | Yang Su-jin | يانغ سو-جين | سيد سيو أون-هيون. |
 | Gwak Am | غواك آم | الإله الأعظم للجبل الكبير. |
-| Bong Myeong | بونغ ميونغ | الإله الأسمى للتحرر. |
+| Bong Myeong | بونغ ميونغ | الإله الأعظم للتحرر. |
 | Blue Bird siblings: Daryeo / Soryeo | داريو / سوريو | |
 | Eternal Step / Spirit Speed | الخطوة الأبدية / السرعة الروحية | |
 | Heaven-Earth Great Net | الشبكة العظمى للسماء والأرض | |
@@ -402,7 +402,7 @@
 | Obsidian Devil Heavenly King (黑曜摩天王) | ملك السماء الشيطاني السبجّي (黑曜摩天王) | هونغ فان (洪範). |
 | Heuk Sa (黑蛇) | هيوك سا (黑蛇) | الاسم الذي يعرف به سيو أون-هيون نفسه (المراقب). |
 | Black Snake Biting Its Tail | الثعبان الأسود العاض ذيله | شعار/هوية. |
-| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | معناها الحقيقي: فن يطبع «القلب أبدي» في قلوب كل الكائنات. |
+| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | معناها الحقيقي: فن يطبع «القلب أبدي» في قلوب كل الكائنات. |
 | River of Scenes | نهر المشاهد | وريد واحد داخل [ذلك الشيء]. |
 | zeroth cycle | الدورة الصفرية | حياة سيو أون-هيون الأرضي الأصلية. |
 
@@ -451,12 +451,12 @@
 | الأصل | العربي | ملاحظة |
 | --- | --- | --- |
 | Devil God | الإله الشيطاني | لقب الإله الأعظم للجبل الكبير. |
-| Five Cruels Supreme Deities (五残) | الإلهة الأسمى الخمسة القساة (五残) | زي القاموس. |
+| Five Cruels Supreme Deities (五残) | الإلهة العظمى الخمسة القساة (五残) | زي القاموس. |
 | Decaying Corpse Realm | عالم الجثث المتعفنة | زي القاموس. |
 | Twin Flowers Reaching the Heavens | الزهرتان البالغتان السماوات | شكل من «الزجاج البلوري إلى دوس البحر»؛ اللعنة والنعمة. |
 | Great Mountain Splitting Emperor Technique | فن الإمبراطور شاق الجبل | زي القاموس. |
 | Axle Heavenly Domain (車軸) | النطاق السماوي للمحور (車軸) | الاسم «الأصلي» بعد إعادة خلق النطاق السماوي لمحور الأرض. |
-| Law of Heavenly Domain's End | قانون نهاية النطاق السماوي | قانون البرد الواسع: لا نهاية إلا ببلوغ قلوب الكائنات ذروتها. |
+| Law of Heavenly Domain's End | قانون نهاية النطاق السماوي | قانون البرد الشاسع: لا نهاية إلا ببلوغ قلوب الكائنات ذروتها. |
 | Fighting Ghost Race (鬪鬼族) | عرق الأشباح المقاتلين (鬪鬼族) | عرق غواك آم في هيئة التحول. |
 | four-white eyes (四白眼) | عيون بيضاء من أربع جهات (四白眼) | عينا غواك آم. |
 | true awakening (正覺) | الاستيقاظ الحق (正覺) | غاية غواك آم من الاستنارة التائبة. |
@@ -508,8 +508,8 @@
 | Heaven-Earth Immortal Dao | درب الخالد للسماء والأرض | نظام الإشراق في تنمية الخوالد. |
 | Salt Crystal (鹽晶) | بلورة الملح (鹽晶) | عار الموقرين السماويين مختوم داخلها في البحر الخارجي. |
 | Beast Realm (畜生道) | عالم البهائم (畜生道) | وصف الموقر السماوي لشجرة السال لجبل سوميرو. |
-| Supreme Deity Assembly | مجمع الإلهة الأسمى | حيث يُقدم من هُزم كطبق خاص. |
-| Life Supreme Deity | الإله الأسمى للحياة | المنصب الذي كانت العالم السفلي ستصل إليه. |
+| Supreme Deity Assembly | مجمع الإلهة العظمى | حيث يُقدم من هُزم كطبق خاص. |
+| Life Supreme Deity | الإله الأعظم للحياة | المنصب الذي كانت العالم السفلي ستصل إليه. |
 | Plane of Soul / Qi / Fate | مستوى الروح / التشي / القدر | تُغذيها القصص المنتشرة، فتولد طاقة الشفق. |
 | twilight true energy | طاقة الشفق الحقيقية | طاقة سيو أون-هيون الفطرية. |
 | White Immortal | الخالد الأبيض | بطل الحكاية الخرافية في القصص المنتشرة. |
@@ -524,8 +524,8 @@
 | --- | --- | --- |
 | Holy Father / Holy Father, Mountain God | الأب المقدس / الأب المقدس، إله الجبل | عنوانا 674؛ الكائن الجالس على عرش اليشم خلف قاعة الجمهور. |
 | Audience Chamber | قاعة الجمهور | حيث يراقب الملك المستقبلي. |
-| Future King / Fate Supreme Deity | الملك المستقبلي / الإله الأسمى للقدر | «الموقر الأعظم للقدر» ممنوعة؛ الشكل المعتمد «الإله الأسمى للقدر». |
-| Life Supreme Deity | الإله الأسمى للحياة | منصب العالم السفلي. |
+| Future King / Fate Supreme Deity | الملك المستقبلي / الإله الأعظم للقدر | «الموقر الأعظم للقدر» ممنوعة؛ الشكل المعتمد «الإله الأعظم للقدر». |
+| Life Supreme Deity | الإله الأعظم للحياة | منصب العالم السفلي. |
 | Emptiness Supreme Deity Myeon Woon | الموقر الأعظم للخلاء ميون وون | يشرف على نطاق السيد الخالد. |
 | Radiance Hall / Radiance Supreme Deity / Radiance Mantra | قاعة الإشعاع / الموقر الأعظم للإشعاع / الرس | «قاعة الإشراف» خطأ؛ لا تستخدمها. |
 | Radiance Ten Heavenly Lords / First Radiance Supreme Deity | سادة السماء العشرة للإشعاع / الموقر الأعظم للإشعاع الأول | |
@@ -546,7 +546,7 @@
 | Truth Manipulation | التلاعب بالحقيقة | سلطة أُو هيي-سيو. |
 | Dao of Repentant Enlightenment / Vestige Liberation Immortal | درب الاستنارة التائبة / خالدة تحرر الأثر | |
 | Splitting Heaven Mantra / Splitting Emperor Splitting Heaven / Annihilation Advancement Mu (戊) | تعويذة شق السماء / الإمبراطور الشاق شق السماء (裂帝裂天) / الفناء والتقدم مو (戊) | «مو» من السيقان السماوية العشرة. |
-| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | لا «إطفاء». |
+| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | لا «إطفاء». |
 | Corpse Mountain Blood Sea | بحر دم جبل الجثث | قوة غواك آم. |
 | Great Mountain Supreme Deity (Gwak Am) | الموقر الأعظم الجبل الكبير (غواك آم) | |
 | Sal Tree Heavenly Venerable / Heavenly Venerable of Time | السيد السماوي لشجرة السال / السيد السماوي للزمن | |

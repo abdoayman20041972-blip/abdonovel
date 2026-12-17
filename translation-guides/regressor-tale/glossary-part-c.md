@@ -35,15 +35,15 @@
 | Radiance Ten Heavens | سماوات الإشعاع العشر | اسم المنظومة اللي بيبنيها سيو أون-هيون. |
 | Radiance Hall | قاعة الإشعاع | |
 | Radiance Ten Heavenly Lords | أسياد سماوات الإشعاع العشرة | |
-| Radiance Eight Immortals | خوالد الإشعاع الثمانية | |
+| Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | فن خالد بيثبّت كل النتائج على [الفشل]. مش «رؤية» بمعنى البصر، بل الحكم. |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن أُو هي-سيو، اتحول من النخر للتوريث. |
-| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | تعويذة سيو أون-هيون. |
+| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | تعويذة سيو أون-هيون. |
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | سلطة غواك آم. |
 | Great Mountain Supreme Deity | الإله الأعظم للجبل الكبير | |
 | Devilish Path / Devilish (魔) | درب الشياطين / الشيطاني (魔) | |
 | Entering Heavens | دخول السماوات | |
-| Vast Cold Heavenly Circle | الدائرة السماوية الباردة الواسعة | |
+| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | |
 | Crystal Glass Realm | عالم الزجاج البلوري | العالم اللي بيحكمه سيو أون-هيون في النطاق ده. |
 | Glass True Fire | نار الزجاج الحقيقية | |
 | Sun Shooting (射日) | رمي الشمس (射日) | الفن الخالد اللي بلغته قبيلة إن. |

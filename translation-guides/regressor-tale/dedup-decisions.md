@@ -7,7 +7,7 @@
 | Ascension Path | طريق الصعود | 224 مقابل 1 | الصيغة الطويلة اتشالت |
 | Astral Realm | عالم الأفلاك | 79 مقابل 6 | الأغلبية ضد القاموس |
 | Black Ancient Paper | الورق القديم الأسود | 35 مقابل 0 | اتعمل |
-| Bright Cold Realm | العالم البارد المشرق | 577 مقابل 0 | اتعمل |
+| Bright Cold Realm | عالم البرد المشرق | 577 مقابل 0 | اتعمل |
 | Canvas of Myriad Forms | لوحة الأشكال والصلات الكثيرة | 361 مقابل 27 | |
 | Cheongmun Ryeong | تشيونغ-مون رييونغ | 206 مقابل 0 | اتعمل |
 | Extinguishing Divine Tribulating Heavens Technique | ترتيلة إفناء الظواهر | 84 مقابل 9 | |
@@ -32,6 +32,6 @@
 | Six Extremes | النهايات الست | 41 مقابل 29 | |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | 251 مقابل 154 | اتعمل (قرار 17 ديسمبر: «تملأ» مش «المالئة») |
 | Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | 14 مقابل 5 | |
-| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الواسع | 11 مقابل 5 | |
+| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | 11 مقابل 5 | |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | 419 مقابل 141 | |
 | norigae | نوريغي | 136 مقابل 34 و21 | المصدر norigae 221 |
