@@ -13690,6 +13690,76 @@
           "file": "regressor-tale/ch-797.json"
         },
         {
+          "number": 798,
+          "title": "الفوضى الأولى (4)",
+          "file": "regressor-tale/ch-798.json"
+        },
+        {
+          "number": 799,
+          "title": "الفوضى الأولى (5)",
+          "file": "regressor-tale/ch-799.json"
+        },
+        {
+          "number": 800,
+          "title": "ملك المستقبل (1)",
+          "file": "regressor-tale/ch-800.json"
+        },
+        {
+          "number": 801,
+          "title": "ملك المستقبل (2)",
+          "file": "regressor-tale/ch-801.json"
+        },
+        {
+          "number": 802,
+          "title": "ملك المستقبل (3)",
+          "file": "regressor-tale/ch-802.json"
+        },
+        {
+          "number": 803,
+          "title": "ملك المستقبل (4)",
+          "file": "regressor-tale/ch-803.json"
+        },
+        {
+          "number": 810,
+          "title": "",
+          "file": "regressor-tale/ch-810.json"
+        },
+        {
+          "number": 811,
+          "title": "",
+          "file": "regressor-tale/ch-811.json"
+        },
+        {
+          "number": 812,
+          "title": "",
+          "file": "regressor-tale/ch-812.json"
+        },
+        {
+          "number": 813,
+          "title": "",
+          "file": "regressor-tale/ch-813.json"
+        },
+        {
+          "number": 814,
+          "title": "",
+          "file": "regressor-tale/ch-814.json"
+        },
+        {
+          "number": 815,
+          "title": "",
+          "file": "regressor-tale/ch-815.json"
+        },
+        {
+          "number": 816,
+          "title": "",
+          "file": "regressor-tale/ch-816.json"
+        },
+        {
+          "number": 817,
+          "title": "",
+          "file": "regressor-tale/ch-817.json"
+        },
+        {
           "number": 820,
           "title": "مصير جديد وزلزلة (1)",
           "file": "regressor-tale/ch-820.json"
@@ -13743,6 +13813,11 @@
           "number": 831,
           "title": "قصة جانبية - تلميذ بان تا",
           "file": "regressor-tale/ch-831.json"
+        },
+        {
+          "number": 832,
+          "title": "قصة جانبية - أن تكون تلميذ بان تا (1)",
+          "file": "regressor-tale/ch-832.json"
         },
         {
           "number": 840,
@@ -13818,6 +13893,31 @@
           "number": 854,
           "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (3)",
           "file": "regressor-tale/ch-854.json"
+        },
+        {
+          "number": 855,
+          "title": "قصة جانبية - مكتب إدارة الظواهر الشاذة (4)",
+          "file": "regressor-tale/ch-855.json"
+        },
+        {
+          "number": 856,
+          "title": "قصة جانبية - النجاة في الجزيرة (1)",
+          "file": "regressor-tale/ch-856.json"
+        },
+        {
+          "number": 857,
+          "title": "قصة جانبية - النجاة في الجزيرة (2)",
+          "file": "regressor-tale/ch-857.json"
+        },
+        {
+          "number": 860,
+          "title": "قصة جانبية - النجاة في الجزيرة (5)",
+          "file": "regressor-tale/ch-860.json"
+        },
+        {
+          "number": 861,
+          "title": "قصة جانبية - الخاتمة",
+          "file": "regressor-tale/ch-861.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
