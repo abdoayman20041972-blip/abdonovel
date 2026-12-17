@@ -372,7 +372,7 @@
 | soul summoning (招魂) | استدعاء الروح (招魂) | |
 | Heart and Heaven Taenghwa Painting (心天幀畫) | لوحة القلب والسماء تاينغهوا (心天幀畫) | |
 | yojana | يوجانا | وحدة قياس كونية. |
-| Tainted Soul Filling the Heavens | الروح الدنسة المالئة للسماوات | فن أوه هيي-سو عبر قوة الجبل الكبير. |
+| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن أوه هيي-سو عبر قوة الجبل الكبير. |
 | Corpse Mountain Blood Sea | بحر دم جبل الجثث | |
 | Splitting Heaven Mantra | تعويذة شق السماء | |
 | Vast Cold Heavenly Circle | حلقة البرد الواسع السماوية | في صدر سيو أون-هيون؛ إرادة البرد الواسع الباقية. |

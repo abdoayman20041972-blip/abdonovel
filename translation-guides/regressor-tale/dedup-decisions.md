@@ -30,7 +30,7 @@
 | Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | 40 مقابل 0 | |
 | Seo Eun-hyun | سيو أون-هيون | 4741 مقابل 0 | اتعمل |
 | Six Extremes | النهايات الست | 41 مقابل 29 | |
-| Tainted Soul Filling the Heavens | الروح الملوثة المالئة للسماوات | 251 مقابل 154 | |
+| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | 251 مقابل 154 | اتعمل (قرار 17 ديسمبر: «تملأ» مش «المالئة») |
 | Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | 14 مقابل 5 | |
 | Vast Cold Heavenly Circle | الدائرة السماوية للبرد الواسع | 11 مقابل 5 | |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | 419 مقابل 141 | |

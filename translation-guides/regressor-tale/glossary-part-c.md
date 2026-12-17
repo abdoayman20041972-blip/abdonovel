@@ -37,7 +37,7 @@
 | Radiance Ten Heavenly Lords | أسياد سماوات الإشعاع العشرة | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | فن خالد بيثبّت كل النتائج على [الفشل]. مش «رؤية» بمعنى البصر، بل الحكم. |
-| Tainted Soul Filling the Heavens | الروح الملوثة المالئة للسماوات | فن أُو هي-سيو، اتحول من النخر للتوريث. |
+| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن أُو هي-سيو، اتحول من النخر للتوريث. |
 | Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | تعويذة سيو أون-هيون. |
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | سلطة غواك آم. |
 | Great Mountain Supreme Deity | الإله الأعظم للجبل الكبير | |
