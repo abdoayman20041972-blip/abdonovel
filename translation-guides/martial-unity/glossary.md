@@ -312,8 +312,8 @@
 | Emperor of Water | إمبراطور الماء | لقب روي، بالتعريف كل مرة. |
 | Orion Star Strand | خيط نجوم الجبار | المنطقة النجمية التي تنتمي إليها البشرية. |
 | Orion Star Alliance | تحالف نجوم الجبار | كيان أسّسه فصيل التعدديين. |
-| Universalis Mensis | الأونيفرساليس مينسيس | اسم علم، يُنقل ولا يُترجم. |
-| Key of the Universalis Mensis | مفتاح الأونيفرساليس مينسيس | اللقب الذي يظن البيوندر أنه لروي. |
+| Universalis Mensis | الوعي الكوني | قرار صاحب الموقع (17 ديسمبر 2026): يُترجم ولا يُنقل. |
+| Key of the Universalis Mensis | مفتاح الوعي الكوني | اللقب الذي يظن البيوندر أنه لروي. |
 | Virus Faction / War Faction / Pluralist Faction | فصيل الفيروس / فصيل الحرب / فصيل التعدديين | فصائل حضارة أراكاي. |
 | Arakai Web Civilization | حضارة شبكة أراكاي | |
 | Necrosperm Plague | طاعون النيكروسبيرم | |
