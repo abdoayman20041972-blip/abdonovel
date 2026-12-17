@@ -108,3 +108,73 @@
 | Great Bandit of the Underworld | قاطع طريق عالم العالم السفلي الأكبر | |
 
 تصحيحات التزام: Treading Heaven = «دوس السماء»، Beyond the Path to Heavens = «ما بعد طريق السماوات» (شكل سجل المراجعة جولة و)، مش «وطء السماء» ولا «خلف الطريق إلى السماوات».
+
+### 5-ب. إضافات من الفصول 386–429
+
+| إنجليزي | عربي | ملاحظة |
+| --- | --- | --- |
+| Six Harmonies (六合) | التناغمات الستة | مرحلة الاندماج |
+| Various Omens (庶徵) | العلامات المتعددة | القوى الإلهية الست: المطر/الشمس/الحرارة/البرد/الريح/الزمن |
+| Rain (雨) · Sun (陽) · Heat (燠) · Cold (寒) · Wind (風) · Time (時) | المطر · الشمس · الحرارة · البرد · الريح · الزمن | |
+| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الواسع | |
+| Earthly Bearings (地方) | المرتكزات الأرضية | |
+| Acceptance at Fate’s End | القبول عند نهاية القدر | الدائرة السماوية المحوّلة إلى محور |
+| Five Blessings Axes / Four-Axis Canopy | محاور البركات الخمس / مظلة المحاور الأربعة | |
+| Six Extremes (六極) | النهايات الست | Six Extremes Yin Thunder Body = جسد البرق الينّي للنهايات الست |
+| Integrated Dao Domain | نطاق الطاو المندمج | |
+| Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والطاو المندمج |
+| Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
+| Three Enclosures and Twenty-Eight Stars | الحواجز الثلاثة والنجوم الثمانية والعشرون | |
+| Seated Detachment, Standing Oblivion (座脫立亡) | جلوس التجرد ووقوف النسيان | نطاق كيم يونغ-هون |
+| Seated Detachment, Entering Hope (座脫入望) | جلوس التجرد ودخول الأمل | نطاق سيو أون-هيون؛ تغيّر عن «وقوف النسيان» في 409 |
+| Phenomena Extinguishing Mantra (滅法眞言) | ترتيلة إفناء الظواهر | تُقلب أحيانًا فتصير تقنية «تجاوز المسار» |
+| Great Mountain Splitting Emperor Technique | فن الإمبراطور شاق الجبل | المقلوب: فن الإمبراطور شاق الجبل المعكوس |
+| Accumulating Dust Forms a Mountain (積塵成山) | تكديس الغبار يشكل جبلًا | الحركة 31 من فن سيف قطع الجبل؛ ثم 32 «سيف القلب الفرعي (亞心劍)» |
+| Accumulation (積) | التراكم | اسم مؤقت لضربة في 409 |
+| Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | الحركة 25 |
+| Deep Mountain, Emerging Dao | الجبل العميق وظهور الطاو | + تقنية تطبيقية «النعمة العميقة والجبروت المشع» (恩深皎皎霸) |
+| Sunrise Emerging Peak / Creation Emerging Peak | شروق يطل على القمة / شروق الخلق | الحركة 12 |
+| Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية |
+| Heart Sword (心劍之道) | سيف القلب | Second Step Before the Throne = الخطوة الثانية أمام العرش |
+| Entering Heavens Beyond the Path Martial Arts | فنون قتال دخول السماوات تجاوز المسار | المستوى: «دخول السماوات تجاوز المسار» |
+| Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال | |
+| Star Vein / Star Vein Eye | عرق النجم / عين عرق النجم | Plane of Fate = مستوى القدر، Plane of Soul = مستوى الروح، Plane of Qi = مستوى التشي |
+| South Polar Compass (南極盤) | بوصلة القطب الجنوبي | |
+| South Polar Ritual Treasure (南極寶儀), Yeong Seung (令升) | كنز الطقس القطبي الجنوبي، يونغ سونغ | الكنز الخالد لإله الزمن؛ تجسيده = العجوز «المبجل السماوي للزمن» |
+| Heavenly Venerable of Time / God of Calendar / Owner of Time | المبجل السماوي للزمن / إله التقويم / صاحب الزمن | |
+| Reforming Calendar (改曆) / Calendar Calculations (曆數) | تقويم التعديل / حساب التقويم | سيفان إلهيان يندمجان في البوصلة |
+| Black Ancient Paper (現古紙) | الورق الأسود القديم | عقد الزمن |
+| gak (刻) | غاك | 15 دقيقة |
+| Ender (終者) | المنتهي | يُتراجع به بسلطة خادم الزمن |
+| Heavenly Craftsman | الصانع السماوي | |
+| Sacred Master | السيد المقدس | مدير عالم؛ Sacred Vessel stage = مرحلة الوعاء المقدس |
+| Esteemed One / Star Shattering stage | المبجل / مرحلة تحطيم النجوم | |
+| Quasi-Immortal / Entering Nirvana | شبه خالد / دخول النيرفانا | |
+| Vestige | البقية (ج. البقايا) | جثث/قشور الأشخاص الحقيقيين في الفراغ البيني |
+| Interdimensional Void | الفراغ البيني | |
+| Decaying Corpse Realm | عالم الجثث المتعفنة | |
+| Astral Realm (星界) / Astral Sea (星海) | عالم النجوم / بحر النجوم | |
+| Chaos Realm / Stable Realm | عالم الفوضى / العالم المستقر | Heart Tribe territory = أراضي قبيلة القلب |
+| Heart Tribe / Heaven Tribe / Earth Tribe | قبيلة القلب / قبيلة السماء / قبيلة الأرض | |
+| Wonderfully Mysterious Innate Heart Canon | قانون القلب الفطري العجيب الغامض | |
+| Entering Heavens sight | بصر دخول السماوات | |
+| Wonderfully Mysterious Fortress | حصن العجيب الغامض | Mad Lord = السيد المجنون |
+| General Seo / Black Lord | جنرال سيو / السيد الأسود | دمى السيد المجنون |
+| Nether Crossing Ship | سفينة العبور | Care Layer = طبقة الرعاية |
+| Heaven-Earth Palace | قصر السماء والأرض | Flying Immortal Platform = منصة الخالد الطائر، Void Spirit Pond = بركة روح الفراغ |
+| Concealment Grand Formation | التشكيل العظيم للإخفاء | |
+| Swiftwind Domain | نطاق الريح السريعة | |
+| Sky Island Archipelago | أرخبيل جزر السماء | Temporal Fate Island = جزيرة القدر الزمني |
+| Heaven-Treading Desert | صحراء الدوس على السماوات | |
+| Realm Annihilation Heavenly Void Formation | تشكيل الفراغ السماوي المبيد للعالم | + تشكيل تقليص الأرض المبيد للعالم |
+| Ghost Guiding Holy Mother | الأم المقدسة المرشدة للأشباح | Kang Min-hee |
+| Three Great Disasters (災殃) | الكوارث الثلاث العظمى | السيد المجنون، الأم الشبحيّة، شيطان السيف |
+| Two Evils | الشرّان | العرق البشري + عرق الأشباح المقاتلة؛ Asura Race = عرق الأسورا |
+| Colorless Sword Ghost / Sword Devil / Formless Sword Devil (無形劍魔) | شبح السيف اللاشكلي / شيطان السيف / شيطان السيف اللاشكلي | ألقاب سيو أون-هيون |
+| Chief Judge of the Netherworld / Reaper | القاضي الأكبر للعالم السفلي / الحصاد | |
+| Heavenly Lotus Fruit | ثمرة اللوتس السماوية | |
+| Cedar Wood Grove (杉木叢) | غابة خشب الأرز | |
+| norigae | نوريغيه | حلية كورية |
+| Indra’s Net | شبكة إندرا | |
+
+تصحيحات التزام (386–429): «يانغ سو-جين» لا «ليانغ سو-جين»؛ «الروح الأرجوانية المملوءة بالسماوات» (لا «الروح الملوثة») لسيو هويول، و«روح ملوثة» وصفًا عامًا فقط؛ «المبجل» لمستوى تحطيم النجوم و«السيد المقدس» لمدير العالم.
