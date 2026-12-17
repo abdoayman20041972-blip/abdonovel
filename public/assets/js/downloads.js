@@ -407,7 +407,7 @@
 
     function run(nums) {
       if (!nums.length) return;
-      startBtn.disabled = true;
+      if (startBtn) startBtn.disabled = true;
       paintAll();
       if (bar) bar.hidden = false;
       if (fill) fill.style.width = '0%';
@@ -419,7 +419,7 @@
       });
       job.promise.then(function (state) {
         job = null;
-        startBtn.disabled = false;
+        if (startBtn) startBtn.disabled = false;
         if (bar) bar.hidden = true;
         if (fill) fill.style.width = '0%';
         return refresh().then(function () {
@@ -658,10 +658,25 @@
     });
   }
 
+  // صفحة الفصول مالهاش بلوك تنزيل: بنشغّل نفس المنطق على عنصر وهمي عشان
+  // صفوف الفصول تتعلّم «منزّل» والفلتر يشتغل.
+  function markPageRows() {
+    var slug = document.body.getAttribute('data-slug') || '';
+    if (!slug) return;
+    var rows = document.querySelectorAll('.chapter-list a.chapter-row[data-id]');
+    if (!rows.length || !document.querySelector('[data-chapter-act]')) return;
+    var stub = document.createElement('div');
+    stub.setAttribute('data-dl-block', '');
+    stub.setAttribute('data-slug', slug);
+    stub.setAttribute('data-total', String(rows.length));
+    initBlock(stub);
+  }
+
   function init() {
     bindFilter();
     var blocks = document.querySelectorAll('[data-dl-block]');
     for (var i = 0; i < blocks.length; i++) initBlock(blocks[i]);
+    if (!blocks.length) markPageRows();
     renderPage();
   }
 

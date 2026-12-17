@@ -807,7 +807,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `الفصول — ${novel.title} · ${site}`,
     description: `كل فصول رواية ${novel.title}.`,
-    bodyClass: 'page-chapters', main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
+    bodyClass: 'page-chapters', bodyAttrs: `data-slug="${esc(novel.slug)}"`, main, scripts: ['downloads.js', 'comments.js', 'site.js'], stamp, novels,
     siteName: site, url: novel.chaptersHref,
   });
 }
