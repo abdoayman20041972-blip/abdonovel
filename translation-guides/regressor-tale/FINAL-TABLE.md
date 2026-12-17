@@ -22,3 +22,12 @@
 | Shaking (Golden Shaking Bird / Quaking Lightning Body) | المرتجف | المرتجج |
 | Radiance | الإشعاع | الإشراق (في سياق Radiance) |
 | Brilliance | الإشراق | الإشعاع (في سياق Brilliance) |
+
+| Beyond the Path (of the Heavens) | ما بعد الطريق إلى السماء | ما بعد درب السماء · ما بعد طريق السماوات · بما وراء الطريق · ما وراء الدرب · وراء الدرب |
+| Entering Heavens | دخول السماوات (زي ما هو) | خطو السماء |
+| Entering Heavens Beyond the Path | دخول السماوات ما بعد الطريق إلى السماء | — |
+| Three Heavens Beyond the Path | السماوات الثلاث ما بعد الطريق إلى السماء | — |
+| Hidden Heavens Beyond the Path | السماوات المخفية ما بعد الطريق إلى السماء | — |
+| Surpassing Path (越道) | تجاوز المسار — **مصطلح مستقل** | ممنوع خلطه بـBeyond the Path |
+| Heart Tribe | قبيلة القلب | — |
+| Sea Dragon Race / Palace | تنانين البحر (تنانير البحر خطأ مطبعي) | — |

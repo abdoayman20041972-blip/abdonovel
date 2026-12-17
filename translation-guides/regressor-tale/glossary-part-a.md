@@ -14,9 +14,9 @@
 | Spiritual Energy Star | نجم الطاقة الروحية | |
 | Azure Dragon / White Tiger / Black Turtle / Red Vermillion | التنين الأزرق / النمر الأبيض / السلحفاة السوداء / الطائر القرمزي | الكوكبات الأربع. |
 | Supreme Palace / Purple Forbidden / Heavenly Market Enclosure | حظيرة القصر الأعظم / حظيرة الحظر الأرجواني / حظيرة السوق السماوي | الحظائر الثلاث. |
-| Beyond the Path to Heaven | ما بعد درب السماء | |
+| Beyond the Path to Heaven | ما بعد الطريق إلى السماء | الصيغة المعتمدة 17 ديسمبر 2026. أي صيغة تانية للجزء ده ملغية. |
 | Ultimate Pinnacle | القمة العظمى | |
-| heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما بعد درب السماء». |
+| heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما بعد الطريق إلى السماء». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
 | Hidden Consciousness Technique | تقنية الوعي المخفي | |
@@ -107,7 +107,7 @@
 | All-Heavens Sword | سيف كل السماوات | |
 | Great Bandit of the Underworld | قاطع طريق عالم العالم السفلي الأكبر | |
 
-تصحيحات التزام: Treading Heaven = «دوس السماء»، Beyond the Path to Heavens = «ما بعد طريق السماوات» (شكل سجل المراجعة جولة و)، مش «وطء السماء» ولا «خلف الطريق إلى السماوات».
+تصحيحات التزام: Treading Heaven = «دوس السماء»، Beyond the Path to Heavens = «ما بعد الطريق إلى السماء» (قرار 17 ديسمبر 2026). الصيغ الملغية: «ما بعد درب السماء» · «ما بعد طريق السماوات» · «تجاوز المسار» · «بما وراء الطريق» · «ما وراء الدرب» · «وراء الدرب». ومش «وطء السماء» ولا «خلف الطريق إلى السماوات».
 
 ### 5-ب. إضافات من الفصول 386–429
 
@@ -134,9 +134,9 @@
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | الحركة 25 |
 | Deep Mountain, Emerging Dao | الجبل العميق وظهور الطاو | + تقنية تطبيقية «النعمة العميقة والجبروت المشع» (恩深皎皎霸) |
 | Sunrise Emerging Peak / Creation Emerging Peak | شروق يطل على القمة / شروق الخلق | الحركة 12 |
-| Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية |
+| Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية. **مصطلح مستقل، متخلطش بينه وبين Beyond the Path** (اللي بقت «ما بعد الطريق إلى السماء»). |
 | Heart Sword (心劍之道) | سيف القلب | Second Step Before the Throne = الخطوة الثانية أمام العرش |
-| Entering Heavens Beyond the Path Martial Arts | فنون قتال دخول السماوات تجاوز المسار | المستوى: «دخول السماوات تجاوز المسار» |
+| Entering Heavens Beyond the Path Martial Arts | فنون قتال دخول السماوات ما بعد الطريق إلى السماء | المستوى: «دخول السماوات ما بعد الطريق إلى السماء»؛ الجزء «Beyond the Path» بصيغته المعتمدة |
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال | |
 | Star Vein / Star Vein Eye | عرق النجم / عين عرق النجم | Plane of Fate = مستوى القدر، Plane of Soul = مستوى الروح، Plane of Qi = مستوى التشي |
 | South Polar Compass (南極盤) | بوصلة القطب الجنوبي | |
@@ -250,7 +250,7 @@
 | Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن سيو هويول السري |
 | Flower Soul Filling the Heavens | روح الزهرة تملأ السماوات | فن سيو أون-هيون (لا «أرواح الزهور») |
-| Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح البنفسجية تملأ السماوات / ختم اليشم البنفسجي للروح | أصلهما من الدم الينّي |
+| Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح البنفسجية تملأ السماوات / ختم اليشم الأرجواني للروح | أصلهما من الدم الينّي |
 | Yuan Yu | يوان يو | |
 | Hyeon Go (玄古) | هيون غو (玄古) | الوحش الخالد للعرق البشري، إله الأسماء |
 | God of Names / Ancestor God / Giant God | إله الأسماء / الإله السلف / الإله العملاق | |
@@ -261,7 +261,7 @@
 | Seat of Evil / Seat of Abundant Offspring (子孫衆多) | مقعد الشر / مقعد النسل الوفير (子孫衆多) | |
 | Blood Yin Realm (血陰界) | عالم الدم الينّي (血陰界) | |
 | Oh Hye-seo | أُو هي-سيو | صديقة كيم يون |
-| Black Dragon Race / Sea Dragon Race | عرق التنين الأسود / عرق تنانير البحر | أسماء القادة تحمل «إيوم» (ين) |
+| Black Dragon Race / Sea Dragon Race | عرق التنين الأسود / عرق تنانين البحر | أسماء القادة تحمل «إيوم» (ين) |
 | Seven Esteemed Ones Of An Era (七代尊者) | مبجلو الأجيال السبعة (七代尊者) | أسماء: سواي ريونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون |
 | Blood Body | الجسد الدموي | جسم سيو هويول في يوان يو |
 | Collapsing Immortals Annihilating Heavens | إسقاط الخالدين وإفناء السماوات | ضربة سيف بوداو جانغ إيك |
@@ -285,7 +285,7 @@
 | Two-Pattern Law / Three-Pattern Law | قانون النمطين / قانون الأنماط الثلاثة | |
 | Council of Elders | مجلس الشيوخ | |
 | Supreme Grand Elder | الشيخ الكبير الأعلى | Grand Elder = الشيخ الكبير |
-| Entering Heavens Beyond the Path | دخول السماوات بما وراء الطريق | مرتبة تاقت إليها وول ها-أون |
+| Entering Heavens Beyond the Path | دخول السماوات ما بعد الطريق إلى السماء | مرتبة تاقت إليها وول ها-أون |
 | Heart of Love (戀心) | قلب الحب (戀心) | |
 | Yeon (然 / 緣 / 戀) | يون (然/هذكاء، 緣/القدر، 戀/الشوق) | ثلاثة قلوب تُجمع في قلب الحب |
 | Vast Cold | البرد الهائل | |
