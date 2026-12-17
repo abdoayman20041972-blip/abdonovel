@@ -11647,6 +11647,12 @@
           "title": "البحر المقدس (3)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-478.json"
+        },
+        {
+          "number": 479,
+          "title": "البحر المقدس (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-479.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
