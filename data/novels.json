@@ -11203,6 +11203,48 @@
           "title": "انحناء في السجود (2)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-405.json"
+        },
+        {
+          "number": 480,
+          "title": "قوة الجليل",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-480.json"
+        },
+        {
+          "number": 481,
+          "title": "الإله المقيّد (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-481.json"
+        },
+        {
+          "number": 482,
+          "title": "الإله المقيّد (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-482.json"
+        },
+        {
+          "number": 483,
+          "title": "الإله المقيّد (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-483.json"
+        },
+        {
+          "number": 484,
+          "title": "الخالي (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-484.json"
+        },
+        {
+          "number": 485,
+          "title": "الخالي (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-485.json"
+        },
+        {
+          "number": 486,
+          "title": "الخالي (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-486.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
