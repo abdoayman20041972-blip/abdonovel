@@ -5600,3 +5600,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
 .drawer__top { padding-block-end: 16px; }
 .drawer__brand { transform: scale(1.4); transform-origin: left top; }
+
+/* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
+@media (max-width: 480px) {
+  .site-head { gap: 6px; }
+  .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
+  .site-head .brand__name { font-size: 1.2rem; line-height: 40px; letter-spacing: 0; }
+}
