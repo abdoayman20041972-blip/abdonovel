@@ -22,3 +22,6 @@
 - 137–186: منشور على main (مترجم تاني). شغلي المكرر عليهم (137/138/139/143) موجود على فرع translate/regressor-b2 ومش هيُدمج.
 - 287–300 و330–379: للمترجم التاني.
 - 380–429: بلوكي الحالي (قاعدة البلوك كوميت ce4e46a7d6 على translate/regressor-b2). **مكتمل: كل الفصول 380–429 مترجمة ومنشورة ومدفوعة على الفرع** (آخر فصل 429، الكوميت 9b4930d7). التالي بعد إقرار الأب: 430–479.
+- 430–479: بلوكي الحالي على translate/regressor-b2. **430 منشور** (كوميت dd4bff28، «هي (2)»، 298 فقرة). التالي: 431 «هي (3)».
+  - تنبيه لوجستي: clone الريبو صار ثقيل جدًا (1.7GB). الطريقة الشغالة: `git clone --depth 1 --filter=blob:none --sparse` ثم `git sparse-checkout set data tools translation-guides`.
+  - ملف التوكن: `tools vault write-file --key password --name "GITHUB_TOKEN abdonovel"` يكتب الملف في الـworkspace box على `/home/sandbox/.vault/github-token-abdonovel-77d8e4/password` (مش في tools box).
