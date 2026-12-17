@@ -229,3 +229,22 @@
 | Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
 | Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
 | Golden Divine | الذهبي الإلهي | لقب يانغ سو-جين |
+| Integrated Dao Domain / Heart Essence Domain | نطاق الطاو المندمج / نطاق جوهر القلب | |
+| Pinnacle / Three Flowers Gather at the Summit / Five Energies Converging to the Origin | القمة / تجمع الزهور الثلاث في القمة / تلاقي الطاقات الخمس في الأصل | مراتب قبل التجلي |
+| Treading Heavens / Tribulating Heavens | دوس السماوات / تعذيب السماوات | المرتبتان الثانية والثالثة من التجلي |
+| Heart Demon Tribulation (心魔劫) | محنة شياطين القلب (心魔劫) | من مرحلة الاندماج في الكمال الأعظم |
+| Heart Heavenly Demon | شيطان القلب السماوي | |
+| Great Yin Soul (大陰魂) | الروح الينّية العظمى (大陰魂) | وراء منع تقدم زراعي الاندماج |
+| Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
+| Immortal Seat (仙座) | مقعد خالد (仙座) | عرض الوجود الغامض في 439 |
+| Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب دائرة البرد الشاسع السماوية / المحكمة | |
+| Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
+| Sukhavati | سوخافاتي | يراه غيونغ تشانغ ويو يون |
+| Realm Annihilation Ground-Shrinking Formation | تشكيل تقليص الأرض المبيد للعالم | في قلعة العجيب الغامض |
+| Yeon's Play | مسرحية يون | تُنشَّط عبر قانون القلب الفطري العجيب الغامض |
+| Gliding Technique of the Demon Race | تقنية انزلاق عرق الشياطين | |
+| Celestial Energy Calculation Device | جهاز حساب الطاقة السماوية | صنعه السيد المجنون |
+| World Shield Force | قوة درع العالم | حاجز أبعاد عالم البرد المشرق |
+| Operation Exorcize the Mad Lord | عملية إخراج السيد المجنون | |
+| Black Ghost Valley / Ghost Kings | وادي الأشباح السوداء / ملوك الأشباح | |
+| Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
