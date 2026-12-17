@@ -185,10 +185,13 @@
 | Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | الملك السماوي للبرد الشاسع تريداكنا | بلا فاصلة: العنوان واحد مش عنوان + اسم معطوف. و«البرد الشاسع» هي صيغة Vast Cold في الجزء ج. |
 | Hand / Eye / Heart Commands | أوامر اليد / أوامر العين / أوامر القلب | المصدر Hand Commands وEye Commands وHeart Commands. |
 | Retribution (應報) | الجزاء | المصدر Retribution. |
-| Retribution of Causality | جزاء السببية | المصدر فيه Causality، لكن الجمع ده مش موثّق حرفيًا في المصدر — محتاج تأكيد المترجم على الإنجليزي. |
+| Causality Retribution (因果應報) | جزاء السببية | نص المصدر في ف539: «Also known as Causality Retribution». مفيش «Retribution of Causality» ولا «Causality» لوحده في الفصل. |
 | Mandala (曼陀羅) | الماندالا | زي المصدر. |
 | the Undying (不死) | الذي لا يموت | «الخالد» محجوزة لـImmortal، فالصيغة الوصفية بتفرّق بينهم. |
 | the Wheel (軌) | العجلة | المصدر: Heaven, Earth, Heart, and Wheel. |
 | Upper Immortal (上仙) | الخالد الأعلى (ج. الخوالد العليا) | المصدر Upper Immortal؛ و«الخالد الحقيقي» لـTrue Immortal في الجزء ج. |
+
+
+**تنبيه — مصطلح مختلف:** ‏`Causality Induction (因果誘導)` سلطة تانية خالص (بتاعة جيون ميونغ-هون)، مش جزاء السببية. أول ظهور ليها في المصدر ف664 و692 و714 و718 و790 (يعني عندنا 663+). الاقتراح لما المدى ده يترجم: «استدراج السببية» — مش مثبت، محتاج قرار وقتها.
 
 **قاعدة:** الملك السماوي = Heavenly King (天王)، والسيد السماوي = Heavenly Lord. المصدر بيخلطهم مرة واحدة في تريداكنا؛ العربي بيثبت «الملك السماوي» لأن الهانجا 天王.
