@@ -276,3 +276,76 @@
 | quince tree | شجرة السفرجل | |
 | Seoak Village | قرية سيواك | |
 | Sect Annihilation (滅門) | إبادة الطائفة (滅門) | |
+
+### §5-د — مصطلحات 452–454
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| One-Pattern Law Talent | موهبة النمط الواحد | مقابل «موهبة الأنماط الأربعة» |
+| Two-Pattern Law / Three-Pattern Law | قانون النمطين / قانون الأنماط الثلاثة | |
+| Council of Elders | مجلس الشيوخ | |
+| Supreme Grand Elder | الشيخ الكبير الأعلى | Grand Elder = الشيخ الكبير |
+| Entering Heavens Beyond the Path | دخول السماوات بما وراء الطريق | مرتبة تاقت إليها وول ها-أون |
+| Heart of Love (戀心) | قلب الحب (戀心) | |
+| Yeon (然 / 緣 / 戀) | يون (然/هذكاء، 緣/القدر، 戀/الشوق) | ثلاثة قلوب تُجمع في قلب الحب |
+| Vast Cold | البرد الهائل | |
+| Tridacna (硨磲) | المحارة العملاقة (硨磲) | مرجان وقوقعة |
+| Purple Soul Filling the Heavens | الروح البنفسجية تملأ السماوات | |
+| Six Harmonies Fully Blooming (六合滿開) | انسجام الوحدات الست يزهر تمامًا (六合滿開) | |
+| Heavenly Lotus Mountain | جبل اللوتس السماوي | |
+| Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
+| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل العظيم | |
+| Cheongmun Ryeong | تشيونغ مون-ريونغ | |
+| Buk Hyang-hwa | بوك هيانغ-هوا | |
+| norigae | نوريغاي | زينة كورية تقليدية |
+| Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
+| Esteemed One names | سواي رييونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
+
+### §5-هـ — مصطلحات 455–457
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Full Blossom (滿開花) | التفتح الكامل (滿開花) | عنوان 455 |
+| Liberation Law Talent (解放法才) | موهبة قانون التحرير (解放法才) | |
+| Seat Holder of End (終命座主) | حامل مقعد النهاية (終命座主) | |
+| Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | ملك السماء البرد الهائل المحارة العملاقة (硨磲廣寒天王) | |
+| Vast Cold Heavenly Circle | دائرة البرد الهائل السماوية | |
+| Intertwined Branches Heart Method | طريقة القلب المتشابك الأغصان | |
+| Paired Wings Dance | رقصة الجناحين المقترنين | |
+| Peach Blossom Spring | ينبوع زهر الخوخ | |
+| White-Red Wine | النبيذ الأبيض-الأحمر | نبيذ مراسم الزواج |
+| Artificial Stars | النجوم الاصطناعية | |
+| Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الخلاء | |
+| Chief Judge of the Netherworld, Nether Devil True Lord | قاضي العالم السفلي الأكبر، سيد الشياطين الحقيقي | يو هاو تي |
+| Accumulating Virtue Dharma King | ملك دارما تجميع الفضيلة | |
+| Reapers of the Underworld | حصّادو العالم السفلي | |
+| Karmic Fire | نار الكارما | |
+| Collapsing Immortals / Annihilating Heavens | إسقاط الخالدين / إفناء السماوات | ضربتا جانغ إيك |
+| Sudden Wind, Sudden Rain (不時風雨) | ريح مفاجئة، مطر مفاجئ (不時風雨) | غيونغ تشانغ |
+| Radiant Eight Immortals (光明八仙) | الخالدون الثمانية المتألقون (光明八仙) | |
+| Salt Crystal norigae | نوريغاي بلورة الملح | |
+| dream of Penglai | حلم بنغلاي | |
+| Head Realm / Astral Realm | عالم الرأس / عالم النجوم | |
+| Four Treasures Annihilating Blade | نصل إفناء الكنوز الأربعة | |
+
+### §5-و — مصطلحات 458–460
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Twin-Head | ذو الرأسين | أفعى، محظية الشي هو |
+| Three Powers (三強) of the Continent | القوى الثلاث (三強) في القارة | سونوو، ريونغ، شي هو |
+| Rising Cloud Saint (漲雲子) | قديس السحاب الصاعد (漲雲子) | تشيونغ مون سونوو |
+| Salt Sea Master (鹹海子) | سيد البحر الملحي (鹹海子) | تشيونغ مون-ريونغ |
+| Heavenly Chess Piece (天棋子) | قطعة الشطرنج السماوية (天棋子) | لقب الشي هو |
+| Heaven-Treading Desert | صحراء دوس السماء | |
+| Manli (万里) | مانلي (万里) | تحالف قبائل شرقية |
+| Myeonrin Tribe | قبيلة ميونرين | |
+| Makli Clan | عشيرة ماكلي | |
+| Five Elements Body Tempering | تقوية الجسد بالعناصر الخمسة | |
+| sexagenary cycle (60 years) | دورة ستين سنة | وحدة قياس الطاقة الداخلية |
+| Heavenly Silkworm Controlling Ghost Art | فن دودة القز السماوية المسخّرة للأشباح | ابتكره سيو أون-هيون |
+| Formless Sword | السيف بلا شكل | |
+| Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد الفنون القتالية | |
+| Cheon-saek City | مدينة تشيون-سيك | في بيوكرا |
+| Sacred Vessel / Entering Nirvana | الوعاء المقدس / دخول النيرفانا | مرتبتان |
+| Ascension Forest / Ascension Island | غابة الصعود / جزيرة الصعود | بعد هبوط الجزيرة |
