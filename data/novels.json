@@ -12217,6 +12217,114 @@
           "title": "عائلة سيو ران (2)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-507.json"
+        },
+        {
+          "number": 369,
+          "title": "يد بيد (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-369.json"
+        },
+        {
+          "number": 370,
+          "title": "يد بيد (7)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-370.json"
+        },
+        {
+          "number": 371,
+          "title": "عند البحر (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-371.json"
+        },
+        {
+          "number": 372,
+          "title": "عند البحر (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-372.json"
+        },
+        {
+          "number": 373,
+          "title": "عند البحر (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-373.json"
+        },
+        {
+          "number": 374,
+          "title": "عند البحر (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-374.json"
+        },
+        {
+          "number": 375,
+          "title": "عند البحر (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-375.json"
+        },
+        {
+          "number": 376,
+          "title": "عند البحر (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-376.json"
+        },
+        {
+          "number": 377,
+          "title": "مع الجميع (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-377.json"
+        },
+        {
+          "number": 378,
+          "title": "مع الجميع (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-378.json"
+        },
+        {
+          "number": 379,
+          "title": "مع الجميع (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-379.json"
+        },
+        {
+          "number": 520,
+          "title": "أصل سيو هويول (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-520.json"
+        },
+        {
+          "number": 521,
+          "title": "أصل سيو هويول (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-521.json"
+        },
+        {
+          "number": 522,
+          "title": "أصل سيو هويول (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-522.json"
+        },
+        {
+          "number": 523,
+          "title": "أصل سيو هويول (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-523.json"
+        },
+        {
+          "number": 524,
+          "title": "ذكريات سيو هويول (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-524.json"
+        },
+        {
+          "number": 525,
+          "title": "ذكريات سيو هويول (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-525.json"
+        },
+        {
+          "number": 526,
+          "title": "ذكريات سيو هويول (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-526.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
