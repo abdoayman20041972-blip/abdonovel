@@ -551,7 +551,7 @@
 | Great Mountain Supreme Deity (Gwak Am) | الموقر الأعظم الجبل الكبير (غواك آم) | |
 | Sal Tree Heavenly Venerable / Heavenly Venerable of Time | السيد السماوي لشجرة السال / السيد السماوي للزمن | |
 | Nether Crossing Ship / Song Jin (淞津) / Song Gil | سفينة العبور السفلي / سونغ جين / سونغ غيل | سونغ جين: النسخة الأصلية، ميناء نهر العبور. |
-| Black Ghost Valley | وادي الشبح الأسود | طريق نهر العالم السفلي إلى عالم الرأس. |
+| Black Ghost Valley | وادي الأشباح السوداء | طريق نهر العالم السفلي إلى عالم الرأس. |
 | Wheel / Wheel of Starlight / Black Snake Biting Its Tail | العجلة / عجلة نور النجوم / الأفعى السوداء التي تعض ذيلها | الثانية والثالثة هيئتا العجلة والرس. |
 | Ego-Preservation | حفظ الأنا | سلطة قدر الأوبسيديان. |
 | Origin Essence | جوهر المنشأ | منشأ قانون يحكم دربًا خالدًا. |
