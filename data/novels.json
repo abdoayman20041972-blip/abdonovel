@@ -13950,7 +13950,7 @@
       "excerpt": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "description": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "status": "مكتملة",
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 0,
@@ -14251,6 +14251,162 @@
           "title": "الملك",
           "date": "2026-12-16",
           "file": "sovereign-of-judgment/ch-49.json"
+        },
+        {
+          "number": 51,
+          "title": "التحقيق (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-51.json"
+        },
+        {
+          "number": 50,
+          "title": "التحقيق (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-50.json"
+        },
+        {
+          "number": 52,
+          "title": "التحقيق (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-52.json"
+        },
+        {
+          "number": 53,
+          "title": "التحقيق (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-53.json"
+        },
+        {
+          "number": 54,
+          "title": "التحقيق (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-54.json"
+        },
+        {
+          "number": 55,
+          "title": "التحقيق (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-55.json"
+        },
+        {
+          "number": 56,
+          "title": "الثورة (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-56.json"
+        },
+        {
+          "number": 57,
+          "title": "الثورة (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-57.json"
+        },
+        {
+          "number": 58,
+          "title": "الثورة (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-58.json"
+        },
+        {
+          "number": 59,
+          "title": "الثورة (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-59.json"
+        },
+        {
+          "number": 60,
+          "title": "ملك الشياطين (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-60.json"
+        },
+        {
+          "number": 61,
+          "title": "ملك الشياطين (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-61.json"
+        },
+        {
+          "number": 62,
+          "title": "ملك الشياطين (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-62.json"
+        },
+        {
+          "number": 63,
+          "title": "ملك الشياطين (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-63.json"
+        },
+        {
+          "number": 64,
+          "title": "ملك الشياطين (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-64.json"
+        },
+        {
+          "number": 65,
+          "title": "ملك الشياطين (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-65.json"
+        },
+        {
+          "number": 66,
+          "title": "قيادة ملك الشياطين",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-66.json"
+        },
+        {
+          "number": 67,
+          "title": "تقييم التقدم (1)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-67.json"
+        },
+        {
+          "number": 68,
+          "title": "تقييم التقدم (2)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-68.json"
+        },
+        {
+          "number": 69,
+          "title": "تقييم التقدم (3)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-69.json"
+        },
+        {
+          "number": 70,
+          "title": "تقييم التقدم (4)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-70.json"
+        },
+        {
+          "number": 71,
+          "title": "تقييم التقدم (5)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-71.json"
+        },
+        {
+          "number": 72,
+          "title": "تقييم التقدم (6)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-72.json"
+        },
+        {
+          "number": 73,
+          "title": "تقييم التقدم (7)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-73.json"
+        },
+        {
+          "number": 74,
+          "title": "تقييم التقدم (8)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-74.json"
+        },
+        {
+          "number": 75,
+          "title": "تقييم التقدم (9)",
+          "date": "2026-12-17",
+          "file": "sovereign-of-judgment/ch-75.json"
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg",
