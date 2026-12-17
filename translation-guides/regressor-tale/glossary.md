@@ -88,7 +88,7 @@
 - **Shrinking Earth Technique** = «تقنية تقليص الأرض».
 - **Entering Nirvana stage** = «مرحلة دخول النيرفانا»؛ **True Devil Realm** = «عالم الشياطين الحقيقي».
 - **Ender (End Fate Person)** = «مُنهي القدر»؛ **Three Thousand Worlds** = «العوالم الثلاثة آلاف».
-- **Heart Tribe** = «قبيلة القلب»؛ **Mystical Scaled Fish Commanding Sect** = «طائفة الأسماك الحرشفية الصوفية القائدة».
+- **Heart Tribe** = «قبيلة القلب»؛ **Mystical Scaled Fish Commanding Sect** = «طائفة السمكة الحرشفية العجيبة».
 - **Heavenly Lightning Banner** = «راية البرق السماوي»؛ **Flying Immortal Platform** = «منصة الخالد الطائر».
 - **Black Ghost Valley** = «وادي الأشباح السوداء»؛ **Golden Divine Heavenly Thunder Sect** = «طائفة الرعد السماوي الذهبي الإلهي»؛ **Heavenly Human Island** = «جزيرة الإنسان السماوي».
 - الوحوش الخالدة السبعة: التنين الأسود · النمر الأعلى · البِنغ الأزرق · طاووس الطلاء اللامع · السلحفاة السوداء شبح الين · قرد الشياطين مدمّر الجبال · الحصان المجنح السماوي الأبيض الأجنحة.
