@@ -567,3 +567,73 @@
 | Pearl Jade Heavenly Lord | السيد السماوي لليشم اللؤلؤي | نظير يانغ جي-هوانغ في خوالد الإشعاع الثمانية. |
 | Heaven Wing Race / Yang Clan | عرق الجناح السماوي / عشيرة يانغ | |
 | Golden Body / Silver Basket / Agate / Lapis Lazuli / Obsidian | الجسد الذهبي / السلة الفضية / العقيق / اللازورد / الأوبسيديان | أجيال المنهيين وأسماء ملوك السماء. |
+
+## 16) مصطلحات من فصول 810–819 (العودة إلى الأرض / عشيرة ماكلي / حرب التعاويذ)
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Vairambha Wind | ريح فايرامبا | |
+| Heavenly Domain | النطاق السماوي | |
+| Enders / Neo-Enders | المنهون / المنهون الجدد | |
+| Absolute of Miracle / Absolute Fragment | مطلق المعجزة / الشظية المطلقة | |
+| Gestation World | عالم التخلق | |
+| Tue Emperor / True Emperor | إمبراطور توي / الإمبراطور الحقيقي | |
+| Emptiness Sword | سيف الخلاء | |
+| Heart Tribe / Plane of Soul | قبيلة القلب / مستوى الروح | |
+| Requiem Filling the Heavens | قداس تملأ السماوات | |
+| Nirvana Tranquility | سكون النيرفانا | |
+| [Human Bridle] | [لجام البشر] | الفن الخالد الذي يقيّد قوة العائدين على الأرض. |
+| Northern Dipper Sealing Immortal Flag | راية ختم الشمال الخالدة | |
+| Earth Surpassing Path | درب تجاوز الأرض | |
+| Audience Chamber | قاعة الجمهور | ومعه العروش الثلاثة: عرش اللهب / عرش الكريستال / عرش الظلام. |
+| Akashic Records | سجلات أكاشا | |
+| Gate God | إله البوابة | |
+| Anomalous Phenomena Management Bureau | مكتب إدارة الظواهر الشاذة | من النطاق السابق، متكرر هنا. |
+| Cuttlefish Game | لعبة الحبار | |
+| Makli Clan | عشيرة ماكلي | والخطان: خط ماكلي سيوكيونغ (البيت الرئيسي) وخط ماكلي ليانشان (الفرع). |
+| Yanguo / Penglai Star | يانغو / نجم بينغلاي | وعالم الرأس هو الاسم القديم لنجم بينغلاي. |
+| Extreme Ghost Path Body | جسد درب الأشباح الأقصى | |
+| Ascension Gate / Ascension Path | بوابة الصعود / درب الصعود | |
+| Naming Dao Conferring Gods Canon | قانون درب التسمية لمنح الألوهية | طريقة عائلة التسمية. |
+| Pacifying Myriad Demons Under the Heavens Survey | سِجل ترويض الشياطين تحت السماوات | الطريقة الكونفوشية. |
+| Canvas of Myriad Forms and Star Genesis | لوحة الأشكال التي لا تُحصى وخلق النجوم | طريقة الشامان. |
+| Non-Immortal Family Methods | طرق العائلات غير الخالدة | |
+| social authority | السلطة الاجتماعية | أساس الطريقة الكونفوشية. |
+| Great Demon Pacifying Heaven Formation | تشكيل كبت الشياطين العظام للسماء | وصغيره: تشكيل كبت الشياطين الصغار للسماء. |
+| Demon Beast Inducement | استمالة وحوش الشياطين | «التحريض» مرفوض في النص. |
+| Name-Sealing Talisman | تعويذة ختم الاسم | |
+| Talisman War | حرب التعاويذ | و«ضريح الموت العظيم لحرب التعاويذ» اسم البطولة. |
+| duel → Talisman War | ديول (في الحوار فقط) ثم «حرب التعاويذ» | «ديول» كلمة من عالم الأرض، تبقى في كلام ماكلي هيون-آه. |
+| Blue-Eyes Sea Dragon | تنين البحر الأزرق العينين | |
+| Great Sea Thousand-Li Tide | مدّ البحر ألف لي | |
+| Makli Badger | ماكلي غرير | الراكون الذي يصر أنه غرير. |
+| Makli Cheop-ja / Makli Bi-yeol | ماكلي تشوب-جا / ماكلي بي-يول | اسما الجاسوس والواعد؛ المعنى الضمني (جاسوس/دنيء) لا يُشرح في النص. |
+| Qi Gathering | جمع التشي | مستوى أدنى من صقل التشي. |
+
+### الأسماء في النطاق 810–819
+
+| الاسم | العربي المعتمد |
+|---|---|
+| Seo Eun-hyun | سيو أون-هيون |
+| Kang Min-hee | كانغ مين-هي |
+| Ji Hwa | جي هوا |
+| Kim Yeon | كيم يون |
+| Kim Young-hoon | كيم يونغ-هون |
+| Oh Hyun-seok | أُو هيون-سيوك |
+| Oh Hye-seo | أُو هي-سيو |
+| Jeon Myeong-hoon | جون ميونغ-هون |
+| Jeon Myeong-cheol | جون ميونغ-تشول |
+| Cheong-mun | تشيونغ-مون |
+| Bong Hwa | بونغ هوا |
+| Cheon Woon | تشيون وون |
+| Wol Ryeong | وول-ريونغ |
+| Yang Hwe | يانغ هواي |
+| Hong Fan | هونغ فان |
+| Makli Cheon-sa | ماكلي تشيون-سا |
+| Makli Hyun-ah (Lee Hyun-ah) | ماكلي هيون-آه (لي هيون-آه) |
+| Makli Hweol | ماكلي هوول |
+| Makli Hye-seo | ماكلي هي-سيو |
+| Makli Hong / Makli Nobi / Makli Yu-chi / Makli Yoeo / Makli Young-guchi | ماكلي هونغ / ماكلي نوبي / ماكلي يو-تشي / ماكلي يويو / ماكلي يونغ-غوتشي |
+| Lee Seo-ah / Park Sung-hyun / Ahn Geum / Ahn Gyeong / Jegal Mikhail / Kim Shin-ju | لي سو-آه / بارك سونغ-هيون / آن غوم / آن غيونغ / جيغال ميخائيل / كيم شين-جو |
+| Jin Young-hoon / Jin Myeong-hoon | جين يونغ-هون / جين ميونغ-هون |
+| Gongmyo Min-hee | غونغمويو مين-هي |
