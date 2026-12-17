@@ -53,7 +53,7 @@
 | Sword Spear Heavenly Lord | السيد السماوي رمح السيف | يانغ جي-هوانغ. |
 | Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | |
 | Rain Dew Heavenly Lord | السيد السماوي لندى المطر | |
-| Purple Gold Heavenly Lord | الشيخ الموقر السماوي للذهب الأرجواني | المبعوث المرشد الساقط. |
+| Purple Gold Heavenly Lord | السيد السماوي للذهب الأرجواني | المبعوث المرشد الساقط؛ Heavenly Lord = «السيد السماوي» مش «الموقر». |
 | Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأعظم للخلاء (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
 | Swallowing Heaven Supreme Deity, Hyeon Ryul | الإله الأعظم لبلع السماء، هيون ريول | 先天 Supreme Deity؛ ثقب أسود فائق. |
 | Naming Supreme Deity, Hyeon Rang | الإله الأعظم للتسمية، هيون رانغ | |
@@ -436,8 +436,8 @@
 | Ten Great Hells | الجحيمات العشرة الكبرى | كل جحيم نطاق سماوي بذاته. |
 | Flesh / Blood / Bone / Breath / Soul Restoring Flower | زهرة إعادة اللحم / الدم / العظم / النفس / الروح | إحياء الطائر الذهبي المرتجف. |
 | Southern Heavenly Venerable True Ultimate | الموقر السماوي الجنوبي الحق الأقصى | الموقر السماوي الجنوبي (صيغة مؤقتة). |
-| Serving Command (奉命), Bong Myeong's Immortal Title | بونغ ميونغ (القيادة) | اللقب الخالد؛ الاسم الحقيقي غونغ ميو تشيون-سايك. |
-| Gongmyo Cheon-saek (孔卯 千色) | غونغ ميو تشيون-سايك (孔卯 千色) | أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق. |
+| Serving Command (奉命), Bong Myeong's Immortal Title | بونغ ميونغ (القيادة) | اللقب الخالد؛ الاسم الحقيقي غونغ-ميو تشيون-سايك. |
+| Gongmyo Cheon-saek (孔卯 千色) | غونغ-ميو تشيون-سايك (孔卯 千色) | أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق. |
 | Ra Cheon | را تشيون | اللقب الخالد الذي طرحه غواك آم. |
 | Yang Hwe (陽輝) | يانغ هوي (陽輝) | الاسم الذي حاول أول التسمية منحه للموقر الإمبراطوري، فردّه. |
 | Guide (引導) | المرشد | من يقود المنهي إلى قدره؛ مقدَّر لهم الموت دائمًا. |
@@ -593,7 +593,7 @@
 | Makli Clan | عشيرة ماكلي | والخطان: خط ماكلي سيوكيونغ (البيت الرئيسي) وخط ماكلي ليانشان (الفرع). |
 | Yanguo / Penglai Star | يانغو / نجم بينغلاي | وعالم الرأس هو الاسم القديم لنجم بينغلاي. |
 | Extreme Ghost Path Body | جسد درب الأشباح الأقصى | |
-| Ascension Gate / Ascension Path | بوابة الصعود / درب الصعود | |
+| Ascension Gate / Ascension Path | بوابة الصعود / طريق الصعود | «درب الصعود» ممنوعة (قرار 17 ديسمبر). |
 | Naming Dao Conferring Gods Canon | قانون درب التسمية لمنح الألوهية | طريقة عائلة التسمية. |
 | Pacifying Myriad Demons Under the Heavens Survey | سِجل ترويض الشياطين تحت السماوات | الطريقة الكونفوشية. |
 | Canvas of Myriad Forms and Star Genesis | لوحة الأشكال التي لا تُحصى وخلق النجوم | طريقة الشامان. |
@@ -637,4 +637,3 @@
 | Lee Seo-ah / Park Sung-hyun / Ahn Geum / Ahn Gyeong / Jegal Mikhail / Kim Shin-ju | لي سو-آه / بارك سونغ-هيون / آن غوم / آن غيونغ / جيغال ميخائيل / كيم شين-جو |
 | Jin Young-hoon / Jin Myeong-hoon | جين يونغ-هون / جين ميونغ-هون |
 | Gongmyo Min-hee | غونغمويو مين-هي |
-
