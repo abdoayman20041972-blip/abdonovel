@@ -445,3 +445,4 @@
 - النهايات العظمى الثلاث (三極) / التايجي (太極): «حين يتحد التايجي، تدور النهايات العظمى الثلاث» — عديم اللون (無色) + الأسود (黑色).
 | Cheongmun Dan / Cheongmun Jeon | تشيونغ-مون دان / تشيونغ-مون جونغ | من قبيلة تشيونغ-مون؛ «جيون» ممنوعة |
 | Daoist Seo | الداوي سيو | «الطاوي سيو» ممنوعة |
+| Azure Ghost Valley | وادي الأشباح الأزرق | كيان مستقل عن Black Ghost Valley (116: «the legacy of the Azure Ghost Valley» مقابل «Black Ghost Valley's notorious formation»). |
