@@ -5607,3 +5607,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
 .drawer__top { padding-block-end: 16px; }
 .drawer__brand { transform: scale(1.4); transform-origin: left top; }
+
+/* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
+.drawer__top { padding-block-end: 16px; }
+.drawer__brand { transform: scale(1.4); transform-origin: left top; }
