@@ -269,6 +269,10 @@
   document.querySelectorAll('[data-drawer-close]').forEach(function (button) {
     button.addEventListener('click', closeDrawer);
   });
+  // أي دوسة بره لوحة البحث (على الخلفية) تقفلها زي الدراور
+  document.querySelectorAll('[data-search-close]').forEach(function (button) {
+    button.addEventListener('click', function () { closeSearch(); });
+  });
   // فخ التركيز: Tab جوه اللوحة بيلف على عناصرها بدل ما يطلع للصفحة اللي وراها
   if (overlay) {
     overlay.addEventListener('keydown', function (event) {
