@@ -517,3 +517,53 @@
 | Entering / Treading / Punishing Heaven | دخول السماء / دوس السماء / معاقبة السماء | الأشكال الثلاثة. |
 | Transcending Peaks | تجاوز القمم | الحركة الأولى من فن سيف قطع الجبل. |
 | Candle Dragon / Candle Shadow | تنين الشمعة / ظل الشمعة | الوحش الخالد الذي يتجلى في الحركة 36. |
+
+## 16. مصطلحات الفصول 669–683
+
+| الاسم | الترجمة المعتمدة | ملاحظات |
+| --- | --- | --- |
+| Holy Father / Holy Father, Mountain God | الأب المقدس / الأب المقدس، إله الجبل | عنوانا 674؛ الكائن الجالس على عرش اليشم خلف قاعة الجمهور. |
+| Audience Chamber | قاعة الجمهور | حيث يراقب الملك المستقبلي. |
+| Future King / Fate Supreme Deity | الملك المستقبلي / الإله الأسمى للقدر | «الموقر الأعظم للقدر» ممنوعة؛ الشكل المعتمد «الإله الأسمى للقدر». |
+| Life Supreme Deity | الإله الأسمى للحياة | منصب العالم السفلي. |
+| Emptiness Supreme Deity Myeon Woon | الموقر الأعظم للخلاء ميون وون | يشرف على نطاق السيد الخالد. |
+| Radiance Hall / Radiance Supreme Deity / Radiance Mantra | قاعة الإشعاع / الموقر الأعظم للإشعاع / الرس | «قاعة الإشراف» خطأ؛ لا تستخدمها. |
+| Radiance Ten Heavenly Lords / First Radiance Supreme Deity | سادة السماء العشرة للإشعاع / الموقر الأعظم للإشعاع الأول | |
+| Sword Spear Heavenly Lord (Yang Ji-hwang) | السيد السماوي الرمح السيف (يانغ جي-هوانغ) | اسم طفولتها «هوي» (輝)؛ عرق الجناح السماوي، عشيرة يانغ. |
+| Yang Hwe (楊回) | يانغ هوي | الاسم الذي ينادي به هونغ فان العالم السفلي. |
+| Tainted / Purple / Flower Soul Filling the Heavens | الروح الملوثة تملأ السماوات / الروح البنفسجية تملأ السماوات / الروح الزهرية تملأ السماوات | |
+| Seven Emotions (joy, anger, sorrow, love, hatred, desire, pleasure) | المشاعر السبعة (الفرح، الغضب، الحزن، الحب، الكراهية، الرغبة، اللذة) | تقابل الألوهية الثلاثية. |
+| Brahma / Narayana / Mahesvara Nature | طبيعة براهما / نارايانا / ماهيشوارا | الخلق / الحفظ / التدمير. |
+| pure spirit / Yang Pitch cultivation | الطيف النقي / تنمية يانغ بيتش | الطيف النقي: روح لم تخضع للتقمص. |
+| Celestial Lord Incense Burning spell | تعويذة حرق البخور للسيد السماوي | نقل القلوب/القدر بين شخصين بثمن. |
+| Primordial Chaos | الفوضى البدئية | سلطة أُو هيون-سيوك. |
+| Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج بلا لون / النار الحقة الزجاجية / الطاووس الزجاجي | |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات التي لا تُحصى | |
+| Surpassing Radiant Genesis Form | هيئة نشأة الإشراق المتجاوزة | تقنية كيم يونغ-هون النهائية. |
+| Azure Wing Heavenly Shatter / Azure Tiger Saint | تحطيم السماء بالجناح الأزرق / قديس النمر الأزرق | |
+| Sea Dragon Palace / Sea Dragon King Seo Hweol | قصر تنين البحر / ملك تنين البحر سيو هويول | |
+| taenghwa / Asura | تاينغهوا / أسورا | تاينغهوا أُو هيي-سيو: ثلاثة رؤوس وستة أذرع. |
+| Truth Manipulation | التلاعب بالحقيقة | سلطة أُو هيي-سيو. |
+| Dao of Repentant Enlightenment / Vestige Liberation Immortal | درب الاستنارة التائبة / خالدة تحرر الأثر | |
+| Splitting Heaven Mantra / Splitting Emperor Splitting Heaven / Annihilation Advancement Mu (戊) | تعويذة شق السماء / الإمبراطور الشاق شق السماء (裂帝裂天) / الفناء والتقدم مو (戊) | «مو» من السيقان السماوية العشرة. |
+| Phenomena Extinguishing Mantra | تعويذة إفناء الظواهر | لا «إطفاء». |
+| Corpse Mountain Blood Sea | بحر دم جبل الجثث | قوة غواك آم. |
+| Great Mountain Supreme Deity (Gwak Am) | الموقر الأعظم الجبل الكبير (غواك آم) | |
+| Sal Tree Heavenly Venerable / Heavenly Venerable of Time | السيد السماوي لشجرة السال / السيد السماوي للزمن | |
+| Nether Crossing Ship / Song Jin (淞津) / Song Gil | سفينة العبور السفلي / سونغ جين / سونغ غيل | سونغ جين: النسخة الأصلية، ميناء نهر العبور. |
+| Black Ghost Valley | وادي الشبح الأسود | طريق نهر العالم السفلي إلى عالم الرأس. |
+| Wheel / Wheel of Starlight / Black Snake Biting Its Tail | العجلة / عجلة نور النجوم / الأفعى السوداء التي تعض ذيلها | الثانية والثالثة هيئتا العجلة والرس. |
+| Ego-Preservation | حفظ الأنا | سلطة قدر الأوبسيديان. |
+| Origin Essence | جوهر المنشأ | منشأ قانون يحكم دربًا خالدًا. |
+| History Induction (歷史誘導) | استدراج التاريخ (歷史誘導) | قياسًا على استدراج السببية. |
+| Causality Arrangement | ترتيب السببية | سلطة العجلة. |
+| Governing Immortal / Immortal Lord / Upper Immortal / Great Net Immortal | خالد حاكم / سيد خالد / الخالد الأعلى / خالد الشبكة العظمى | |
+| Immortal Beast King / Shaman Family Methods | ملك الوحوش الخالدة / طرق عائلة الشامان | |
+| Seven Brilliance (Great Thousand World) | الإشراق السباعي | المطلق الثالث، أصل أرواح المنهيين. |
+| Udumbara / Dragon Flower / Third Step Before the Throne / Severing Heaven | أودومبارا / زهرة التنين / الخطوة الثالثة قبل العرش / قطع السماء | أسماء النطاق نفسه. |
+| Sword God Dance (劍神舞) | رقصة إله السيف (劍神舞) | مشتقة من هيئة سيف قطع السماء. |
+| paper flower | زهرة ورقية | نظام القوة الجديد الذي خلقه سيو أون-هيون. |
+| Biyiniao (Paired Wings Bird) | بييي نياو (طائر الجناحين المتزاوجين) | أغنية عرق الجناح السماوي. |
+| Pearl Jade Heavenly Lord | السيد السماوي لليشم اللؤلؤي | نظير يانغ جي-هوانغ في خوالد الإشعاع الثمانية. |
+| Heaven Wing Race / Yang Clan | عرق الجناح السماوي / عشيرة يانغ | |
+| Golden Body / Silver Basket / Agate / Lapis Lazuli / Obsidian | الجسد الذهبي / السلة الفضية / العقيق / اللازورد / الأوبسيديان | أجيال المنهيين وأسماء ملوك السماء. |
