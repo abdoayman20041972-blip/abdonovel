@@ -250,7 +250,7 @@
 | Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن سيو هويول السري |
 | Flower Soul Filling the Heavens | روح الزهرة تملأ السماوات | فن سيو أون-هيون (لا «أرواح الزهور») |
-| Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح الأرجوانية تملأ السماوات / ختم اليشم الأرجواني للروح | أصلهما من الدم الينّي |
+| Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح البنفسجية تملأ السماوات / ختم اليشم البنفسجي للروح | أصلهما من الدم الينّي |
 | Yuan Yu | يوان يو | |
 | Hyeon Go (玄古) | هيون غو (玄古) | الوحش الخالد للعرق البشري، إله الأسماء |
 | God of Names / Ancestor God / Giant God | إله الأسماء / الإله السلف / الإله العملاق | |
