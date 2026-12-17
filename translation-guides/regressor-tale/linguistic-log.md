@@ -6661,7 +6661,7 @@
 
 ### أسئلة — اتحسمت (18 ديسمبر)
 1. **لوحة الأشكال والصلات:** المعتمد «لوحة الأشكال والصلات الكثيرة» («myriad» = الكثيرة، والغالب المنشور 435 مقابل صفر لـ«المتنوعة»). اتحدّث القاموس: FINAL-TABLE · glossary · part-a · part-b · part-d · forbidden-forms. «المتنوعة» بقت ممنوعة.
-2. **مبجل مسقط السماوات = Heaven-Collapsing Esteemed One**، مش لقب تاني: المصدر ف188 («the strike of the Heaven-Collapsing Esteemed One») وف196 («a remnant of the Heaven-Collapsing Esteemed One») وف203 («The Heaven-Collapsing Esteemed One manifested from Yu Hwa's strike»)، ونفس الاسم في 490 «مبجل محطم السماء جانغ إيك». الاتنين لقب واحد بصيغتين (21 مقابل 13). **متوحّدش** لحد ما القرار يجي؛ المعتمد المسجّل في FINAL-TABLE «المبجل محطم السماء».
+2. **مبجل مسقط السماوات = Heaven-Collapsing Esteemed One**، مش لقب تاني: المصدر ف188 («the strike of the Heaven-Collapsing Esteemed One») وف196 («a remnant of the Heaven-Collapsing Esteemed One») وف203 («The Heaven-Collapsing Esteemed One manifested from Yu Hwa's strike»)، ونفس الاسم في 490 «مبجل محطم السماء جانغ إيك». الاتنين لقب واحد بصيغتين (21 مقابل 13). **اتوحّد على «المبجل محطم السماء»** في 21 موضعًا (188 · 196 · 197 · 202 · 203 · 205 · 206 · 213 · 221)، وصفر «مسقط السماوات» في المدى.
 3. **الغو الغامض الغريب** = Mysterious Bizarre Gu Technique (ف208)، و«Bizarre» في المصدر، فالصيغة مطابقة. سُجّل في glossary §7.22.
 4. **سفينة الأوامر:** المختصر مقبول (المصدر Serving Command Ark، والمختصر مستخدم في الكتاب كله).
 5. **برج الشيطان الخالد** = Immortal Demon Tower (ف193). سُجّل في glossary §7.22 كاسم مكان معتمد.
