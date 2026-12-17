@@ -199,3 +199,64 @@
 | Yang Su-jin | يانغ سو-جين | |
 | Hong Su-ryeong | هونغ سو-رييونغ | |
 | Seo Ran | سيو ران | |
+
+## 8. إضافات الفصول 480–580 (قوس برج المحاولات)
+
+المصطلحات دي اعتمدها صاحب الموقع في 17 ديسمبر 2026 بعد مراجعة وكيل الاتساق، وبعضها كان مستخدمًا قبل كده في الفصول المنشورة.
+
+| الإنجليزي | العربي المعتمد | ملاحظة |
+|---|---|---|
+| Esteemed One (尊貴) | الجليل (ج. الجلّة) | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «جليل السقوط»، «جليل التحطيم»، «جليل السماء»، «جليل الأشباح». |
+| Tower of Trials | برج المحاولات | «الابتلاء» محجوزة للـHeavenly Tribulation. |
+| Reaper (of the Netherworld / of the Underworld) | حاصد العالم السفلي (ج. الحصدة) | صيغة واحدة تغطي الاثنين. |
+| Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصفاء السماوي العظيم / نجم الغيوم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
+| Heavenly Inner / Outer Diagram Great Star | النجم العظيم للرسم السماوي الداخلي / الخارجي | |
+| Crystal Glass to Treading Sea (Star) | الزجاج البلوري إلى (نجم) دوس البحر | «دوس» زي صحراء دوس السماء، مش «عبور». |
+| Sword Sea / Avīci Hell / Mysterious Bizarre / Wind-Painting / Heavenly Shatter Star Body | جسد نجم بحر السيف / جسد نجم جحيم أفيتشي / جسد نجم العجيب الغريب / جسد نجم رسم الريح / جسد نجم تحطيم السماوات | صيغة «جسد نجم X». |
+| Sword Spear Heavenly Lord | السيد السماوي رمح السيف | المقعد الخامس من خوالد الإشعاع الثمانية. |
+| Sub-Heart Sword | سيف القلب الباطن | |
+| Transcending Mountain Ridge Embedment | تجاوز حيد الجبل والطمر | «الحيد» زي «الحيد المنساب». |
+| Bound God | الإله المقيّد | عنوان الفصول 481–483. |
+| Origin Star | نجم الأصل | |
+| Combat Technique Form | شكل التقنية القتالية | |
+| winged garments | ثياب مجنّحة | تحول «حلقات» نجوم الأصل عند الضغط في شكل التقنية القتالية. |
+| Full Body Sword Draw | سحب السيف بكامل الجسد | |
+| All-Heavens (Sword) | (سيف) كل السماوات | |
+| Thunder Bee (雷蜂) | نحلة البرق (雷蜂) | وملكتها «ملكة نحل البرق». |
+| Thunder Corpse / Thunder Peng / Thunder Bear (雷尸/雷鵬/雷熊) | جثة برق / بنغ برقي / دب برقي | سادة الطوابق 96–98. |
+| Lightning Sacred Sea | بحر البرق المقدس | |
+| Ancient Force Realm / Purple Gold Realm | عالم القوة القديمة / عالم الذهب الأرجواني | زي القواميس. |
+| Great Desolate Path (洪荒道) | درب الخراب العظيم (洪荒道) | كنز خالد، مخرج طوارئ للعوالم. |
+| Myriad Realms emergency exit | مخرج طوارئ العوالم التي لا تُحصى | |
+| Heavenly Craftsman / Owner of Heavenly Punishment | الصانع السماوي / مالك العقاب السماوي | |
+| Thunder Bird Golden Shaking Sect | طائفة الطائر الذهبي المرتجف البرقي | |
+| Golden Shaking Bird | الطائر الذهبي المرتجف | |
+| Immortal Talent (仙才) | الموهبة الخالدية (仙才) | |
+| Great Net Immortal | خالد عظيم الشبكة | زي «خالد إلهي عظيم الشبكة» في الجزء ب. |
+| Great Immortal (大仙) | خالد عظيم (大仙) | |
+| Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
+| Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |
+| Three Heavens Beyond the Path | السماوات الثلاث ما وراء الدرب | |
+| Three Flowers Wuji | الزهور الثلاث واللاحد | |
+| Land and Will Dual Cultivation | الزراعة المزدوجة للأرض والإرادة | |
+| Tribulating Heavens | سماوات الابتلاء | زي الجزء ب. |
+| Void Shattering | تحطيم الفراغ | |
+| Great Nature | الطبيعة العظمى | |
+| dharma form | شكل دارما | |
+| Sumeru Sword Dance / Sumeru | رقصة سيف سوميرو / سوميرو | الحركة 33 من فن سيف قطع الجبل. |
+| Tree Halberd | رمح الشجرة | فن بايك وون. |
+| Heavenly Black Banner (天玄旗) / Earthly Yellow Banner (地黃幡) | الراية السوداء السماوية (天玄旗) / الراية الصفراء الأرضية (地黃幡) | |
+| Heaven Earth Twin Banner | راية السماء والأرض التوأم | |
+| Thunderous Roar Rebuking Non-Human | زئير الرعد الموبّخ لغير البشر | |
+| Great Sea Heavenly Lord (大海天君) | السيد السماوي للبحر العظيم (大海天君) | المقعد السابع من خوالد الإشعاع الثمانية. |
+| Navy Light (藍光) | الضوء النيلي (藍光) | |
+| White Jade Pavilion | جناح اليشم الأبيض | مقر السيد المقدس بايك وون. |
+| Ice Age (氷河期) | العصر الجليدي (氷河期) | |
+| Extinguishing Divine Tribulating Heavens | سماوات الابتلاء الإلهي المُطفِئ | زي الجزء ب. |
+| miangun / mianguan | ميانغون (تاج) | |
+| Golden Divine / Golden Divine Yang Su-jin | الإله الذهبي / الإله الذهبي يانغ سو-جين | |
+| Blood Yin | بلود-ين | اسم منقول، زي المنشور في 581+. |
+| Yeong Seung | يونغ سونغ | كنز الطقس القطبي الجنوبي. |
+| Various Omens (Immortal Art) | الفن الخالد «الفأل المتنوع» | |
+
+**أسماء جديدة (480–483):** غيو وول-جين (Gyu Wol-jin، جليل فتح السماء) · وي مو-تشيون (Wi Mu-cheon، جليل إغراق البحر) · غيو وي (Gyo Wi، جليل المد الأحمر) · يوك جيونغ (Yuk Jeung، جليل البحر المالح) · سا ها (Sa Ha، جليل النبض العظيم) · أو مو (Oh Mu، جليل الضباب الأسود) · تاي تشوك (Tae Cheok، جليل الجرف العنيف) · يو أون (Yo Un، جليل طلب النجوم) · هام راك (Ham Rak، جليل دوس السماء) · غوي رو (Gwi Ro، جليل السماء الآمنة) · غيك غوانغ (Geuk Gwang، جليل ذبح السماء) · جين وول-رييونغ (Jin Wol-ryeong، جليل السماء الأخيرة) · هاي لين (Hae Lin، السيد المقدس) · جا إيم (Ja Eum).
