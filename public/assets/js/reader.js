@@ -272,6 +272,21 @@
   bindChips('btn-chips', 'data-btn', 'btn');
   bindChips('text-chips', 'data-text', 'text');
 
+  // قفل النسخ/التحديد بره نص الفصل (في التطبيق المثبّت بس) — JS بدل CSS عشان السكرول ما يتأثرش
+  (function () {
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (!standalone) return;
+    function allowed(node) {
+      return !!(node && node.closest && node.closest('.prose, input, textarea, [contenteditable], .cform'));
+    }
+    document.addEventListener('selectstart', function (event) {
+      if (!allowed(event.target)) event.preventDefault();
+    }, true);
+    document.addEventListener('copy', function (event) {
+      if (!allowed(event.target)) event.preventDefault();
+    }, true);
+  })();
+
   /* ---------- أوضاع القراءة الأربعة ---------- */
 
   var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
