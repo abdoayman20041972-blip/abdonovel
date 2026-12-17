@@ -77,3 +77,34 @@
 - الحوار بين `"..."` والأفكار بين «...» زي المنشور 0–27.
 - «سيد الغابة» و«أيها الأكبر» و«داوست سيو» صيغ المناداة المعتمدة.
 - أسماء منازل النجوم بتتكتب بالعربي فقط بعد أول ذكر.
+
+## 5. بلوك 380–429 (ملح / مع الجميع)
+
+| إنجليزي | عربي | ملاحظة |
+| --- | --- | --- |
+| Penglai Island / Penglai Kingdom | جزيرة بنغلاي / مملكة بنغلاي | 蓬萊 |
+| Wuji Religious Order | الطائفة الدينية ووجي | cult leader = قائد الطائفة |
+| demon spirit (yaoguai) | روح شيطانية (ج. أرواح شيطانية) | متميزة عن «وحش شيطاني» = demon beast |
+| Salt Mountain | جبل الملح | مركز التشكيل |
+| Taiyi Village / Little Yi Village | قرية تاييي / قرية يي الصغيرة | 太乙村 |
+| Yuk Rin / Yuk Yo / Yuk Ung | يوك رين / يوك يو / يوك أونغ | يوك يو أميرة، يوك أونغ سيد قصر تنين أزهار الكرز |
+| Jin Ma-yeol | جين ما-يول | نسل عشيرة جين |
+| Baek Rin | بيك رين | شامان يدعي رؤية الأشباح |
+| Hon Won (Tae Won) | هون وون | المصدر يسميه Tae Won في 381 وHon Won في 380؛ وُحّد على «هون وون» |
+| Nolbu / Heungbu | نولبو / هيونغبو | حكاية شعبية كورية |
+| Kongjwi and Patjwi | كونغجوي وباتجوي | حكاية شعبية كورية |
+| Governing Dragon Palace | قصر التنين الحاكم | Wi Jeong Sea Domain = إقليم بحر وي جيونغ |
+| Cherry Blossom Dragon Island / Palace / Sea Domain | جزيرة / قصر / إقليم تنين أزهار الكرز | |
+| Deep Sea Island | جزيرة البحر العميق | |
+| Sea Dragon True Blood | دم التنين البحري الحقيقي | |
+| Dragon Form Disguise Method | طريقة تنكر شكل التنين | |
+| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | Seo Hweol |
+| Purple Soul Filling the Heavens | الروح البنفسجية تملأ السماوات | |
+| King of Demon Spirits | ملك أرواح الشياطين | |
+| Heavenly Being Pill | حبة الكائن السماوي | |
+| jiangshi demon spirit / water ghost demon spirit | روح الجيانغشي الشيطانية / روح الماء الشيطانية | |
+| Azure Spirit Starlight Quintessence Great Method | طريقة الجوهر العظيم لنور روح اللازورد | أول ظهور بالاسم في هذا المدى |
+| All-Heavens Sword | سيف كل السماوات | |
+| Great Bandit of the Underworld | قاطع طريق عالم العالم السفلي الأكبر | |
+
+تصحيحات التزام: Treading Heaven = «دوس السماء»، Beyond the Path to Heavens = «ما بعد طريق السماوات» (شكل سجل المراجعة جولة و)، مش «وطء السماء» ولا «خلف الطريق إلى السماوات».

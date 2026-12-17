@@ -9084,7 +9084,7 @@
       "excerpt": "في الطريق إلى ورشة عمل الشركة، سقطنا في عالم من الخالدين الممارسين للزراعة ونحن لا نزال في السيارة. فمن كان لديه جذور روحية وقدرات فريدة دُعي إلى الانضمام إلى طوائف الزراعة، وعاش في رخاء. أما أنا، الذي لا جذور روحية لديه ولا قدرات خاصة، فعشت كإنسان عادي خمسين سنة، مستسلمًا للقدر حتى موتي. هذا ما ظننته. حتى تراجعت.",
       "description": "في الطريق إلى ورشة عمل الشركة، سقطنا في عالم من الخالدين الممارسين للزراعة ونحن لا نزال في السيارة. فمن كان لديه جذور روحية وقدرات فريدة دُعي إلى الانضمام إلى طوائف الزراعة، وعاش في رخاء. أما أنا، الذي لا جذور روحية لديه ولا قدرات خاصة، فعشت كإنسان عادي خمسين سنة، مستسلمًا للقدر حتى موتي. هذا ما ظننته. حتى تراجعت.",
       "status": "مكتملة",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "chapters": [
         {
           "number": 0,
@@ -10983,6 +10983,150 @@
           "file": "regressor-tale/ch-329.json"
         },
         {
+          "number": 380,
+          "title": "مع الجميع (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-380.json"
+        },
+        {
+          "number": 381,
+          "title": "مع الجميع (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-381.json"
+        },
+        {
+          "number": 382,
+          "title": "مع الجميع (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-382.json"
+        },
+        {
+          "number": 383,
+          "title": "ملح (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-383.json"
+        },
+        {
+          "number": 384,
+          "title": "ملح (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-384.json"
+        },
+        {
+          "number": 385,
+          "title": "ملح (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-385.json"
+        },
+        {
+          "number": 386,
+          "title": "ملح (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-386.json"
+        },
+        {
+          "number": 387,
+          "title": "ملح (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-387.json"
+        },
+        {
+          "number": 388,
+          "title": "ملح (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-388.json"
+        },
+        {
+          "number": 389,
+          "title": "شراب (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-389.json"
+        },
+        {
+          "number": 390,
+          "title": "شراب (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-390.json"
+        },
+        {
+          "number": 391,
+          "title": "شراب (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-391.json"
+        },
+        {
+          "number": 392,
+          "title": "شراب (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-392.json"
+        },
+        {
+          "number": 393,
+          "title": "شراب (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-393.json"
+        },
+        {
+          "number": 394,
+          "title": "شراب (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-394.json"
+        },
+        {
+          "number": 395,
+          "title": "شراب (7)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-395.json"
+        },
+        {
+          "number": 396,
+          "title": "مع الريح (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-396.json"
+        },
+        {
+          "number": 397,
+          "title": "مع الريح (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-397.json"
+        },
+        {
+          "number": 398,
+          "title": "مع الريح (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-398.json"
+        },
+        {
+          "number": 399,
+          "title": "مع الريح (4)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-399.json"
+        },
+        {
+          "number": 400,
+          "title": "مع الريح (5)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-400.json"
+        },
+        {
+          "number": 401,
+          "title": "مع الريح (6)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-401.json"
+        },
+        {
+          "number": 402,
+          "title": "مع الريح (7)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-402.json"
+        },
+        {
+          "number": 404,
+          "title": "انحناء في السجود (1)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-404.json"
+        },
+        {
           "number": 581,
           "title": "اصطياد ضوء الشمس (1)",
           "date": "2026-12-16",
@@ -11053,6 +11197,12 @@
           "title": "جبل سوميرو (5)",
           "date": "2026-12-16",
           "file": "regressor-tale/ch-592.json"
+        },
+        {
+          "number": 405,
+          "title": "انحناء في السجود (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-405.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg",
