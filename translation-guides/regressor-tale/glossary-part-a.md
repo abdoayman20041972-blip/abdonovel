@@ -214,3 +214,18 @@
 | Sacred Master Baek Woon | السيد المقدس بايك وون | يمنح ألقاب المبجلين |
 | Oh Hyun-seok | أو هيون-سيوك | |
 | Hong Su-ryeong / Song Jin | هونغ سو-ريونغ / سونغ جين | |
+| Source River / Fate Realm (運界) | نهر المنبع / عالم القدر (運界) | نطاق الجليل السماوي للزمن |
+| Heavenly Venerable of Time | الجليل السماوي للزمن | صاحب نهر المنبع؛ كنزه الخالد يونغ سونغ |
+| Flower Realm / Eastern Heaven Flower Field | عالم الزهور / حقل زهور السماء الشرقية | |
+| Nether Perception | الإدراك الشباحي | يستشعر أطراف العالم السفلي |
+| Within Heavens Star / Within Heavens Esteemed One | نجم داخل السماوات / المبجل داخل السماوات | منحة بايك وون لسيو أون-هيون |
+| Sacred Vessel stage | مرحلة الوعاء المقدس | مستوى السيد المقدس |
+| Karmic Fire | نار الكارما | |
+| Extinguishing Realm Demonic Curse Banner (滅界妖魔呪旛) | راية لعنة الشياطين المبيدة للعالم (滅界妖魔呪旛) | تطوّر رايتَي اللعنة |
+| Five Elements Blood Curse Banner / Black Ghost Curse Banner | راية لعنة الدم بالعناصر الخمسة / راية لعنة الشبح الأسود | |
+| Ascending Lightning Curse Banner | راية لعنة البرق الصاعد | من فنون يانغ سو-جين الشيطانية |
+| Lofty Dragon | التنين الرفيع | |
+| 21-headed Ghost King | ملك الأشباح ذو الـ21 رأسًا | |
+| Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
+| Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
+| Golden Divine | الذهبي الإلهي | لقب يانغ سو-جين |

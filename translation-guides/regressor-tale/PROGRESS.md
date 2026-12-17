@@ -27,3 +27,4 @@
   - ملف التوكن: `tools vault write-file --key password --name "GITHUB_TOKEN abdonovel"` يكتب الملف في الـworkspace box على `/home/sandbox/.vault/github-token-abdonovel-77d8e4/password` (مش في tools box).
 - 431 «هي (3)» منشور (47db8d94)، 432 «هي (4)» منشور (6d0c8926).
 - مسار الفصول الناقصة 443–448 (أبلغ به الأب من المترجم الآخر): novelbin.cc، النمط `https://novelbin.cc/book/a-regressor-s-tale-of-cultivation/chapter-<n>`. يعمل لـ442 لكنه يحدّ الطلبات (429)؛ طلب واحد كل دقيقة أو أبطأ، أو المتصفح السحابي. لا يوجد slug list؛ الجلب بالرقم. عند الأخذ من المرآة: تأكد أن المحتوى يواصل ما قبله وما بعده، وسجّل الرابط في review-log-a مثل 211، ورقّم الفصول متصلة بلا فراغ.
+- 433 «هي (5)» 180 فقرة (661bfc2b)، 434 «هي (6)» 236 فقرة (fef92be9)، 435 «هي (7)» 200 فقرة (f731b8a4).
