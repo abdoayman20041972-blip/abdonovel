@@ -128,9 +128,18 @@
     var slug = body.getAttribute('data-slug') || '';
     if (!slug) return;
 
+    function chapterLabel(num) {
+      var value = String(num === undefined || num === null ? '' : num).trim();
+      if (!value) return '';
+      return value === '0' ? 'المقدمة' : 'الفصل ' + value;
+    }
+
     function apply(entry) {
-      if (!entry || !entry.chapter) return;
-      cta.textContent = 'أكمل القراءة';
+      if (!entry) return;
+      var label = chapterLabel(entry.chapter);
+      if (!label) return;
+      // الرقم اللي على الزرار هو رقم الفصل الحقيقي (نفس رقم المسار)، مش ترتيب
+      cta.textContent = 'أكمل القراءة · ' + label;
       cta.href = entry.href || '/novel/' + slug + '/' + entry.chapter + '/';
       cta.hidden = false;
       if (start) start.hidden = true;
