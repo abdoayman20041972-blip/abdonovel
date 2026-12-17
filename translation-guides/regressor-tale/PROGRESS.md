@@ -347,3 +347,400 @@
 الفصول المنجزة: 709، 710، 711، 712، 713، 714، 719، 720، 721، 722، 723، 724، 725، 726، 727، 728، 729، 730، 731، 732، 733.
 (715–718 محذوفة: إعادة رفع مكررة للفصول 711–714، ولا ملفات لها.)
 كل فصل: عدد الفقرات مطابق للمصدر المنظف، وكل إعادات بناء OCR مسجلة في القسم الخاص بالفصل أعلاه.
+
+## بلوك 734–757 — تكملة القصة الأساسية (مترجم)
+
+### 734 — إعادات بناء من OCR بايظ
+
+- `Itis` / `it is` / `Itis` (كلمة ملتصقة) في ف21، 42، 109، 125، 127، 240، 257 → «إنه»
+- ف21: `Hyeon Rang hows in the torrent` → «يعوي هيون رانغ»
+- ف27: `Hyeon Go (ZX)` (كود) → «هيون غو»
+- ف29: `A Fleeting Spring Dream (—5%&%)` → «حلم ربيع عابر»
+- ف39: `Adliteral fleeting instant` → «لحظة عابرة حرفيًا»
+- ف51/57/80/96/102/104/118/130/144/206/208/210/297: علامات الحوار `+: ` / `+ ` / `. :` / `© :` / `+:` (تلف) → وُحّدت إلى `:: … ::`
+- ف65: `[Galt]` → «[تس!]»؛ ف145: `[dt]` → «[تس]»؛ ف241: `[17]` → «[تس]»
+- ف120: `eyes of Sun and Moon (E53)` (كود) → «عينا الشمس والقمر»
+- ف133: `God of Humans` → «إله البشر»
+- ف238: `‘This…I have to block it with the Wheel!”` → وُحّدت علامات الاقتباس
+- ف251: `a certain “past’` → «ماضيًا»
+- ف267: `'In that dream…` (اقتباس مفرد غير مغلق، والسطر التالي سرد) → «في ذلك الحلم…» بأقواس داخلية
+- ف319–320: `Zero Wing (£2)` / `Nameless (44) One Fist (—%5)` (أكواد) → «جناح الصفر» / «بلا اسم، لكمة واحدة»
+- ف326: `Tsuaaaaah—` → «تسواااااه—»
+
+### 735 — إعادات بناء من OCR بايظ
+
+- `itis` (ملتصقة) في ف12، 19، 70، 237، 325 → «إنه»
+- ف5/23/35/83/159/186/205/224/234/238/255/346: علامات حوار مكسورة (`.: ` / `© ` / `+ ` / `“..2”`) → وُحّدت إلى `:: … ::` أو `"…"`
+- ف20: `, who can resonate…` (سطر مبتور البداية) → «أنا، الذي يستطيع التردد…»
+- ف26: `hard to get fid of` → «التخلص منهم صعبًا»
+- ف27/38: `wil allow` / `stil has not` → «سنسمح» / «لم يُستأصل بعد»
+- ف61: `Kuughh…Yeon-aht` → «كوووغ…يون-آه»
+- ف79: `Se` (شظية سطر) → «سِ»
+- ف86: `“circuit’` → «الدائرة»
+- ف116: `.:PHENOMENAEXTINGUISHINGMANTRA::` (ملتصقة) → `::تعويذة إطفاء الظواهر::`
+- ف127: `Filling the Heavens Torch Candie` → «شمعة الشعلة التي تملأ السماوات»
+- ف135: `Jjeok, jjeojeojecjeok!` → «جيوك، جيوجوجيكجيوك!»
+- ف169: `God-Killing Spear. (#3818)` (كود) → حُذف
+- ف282–287: `taenghwa` / `tanghwa` / `Taenghwa` (تهجئات مختلفة) → «تينغهوا»
+- ف309: `ENDER:` (شظية) → «منهٍ:»
+- ف352: `Silver Nameless Heavenly King (REESE TE)` (كود) → «الملك السماوي الفضي بلا اسم»
+- عنوان الفصل في titles.json كان فيه مربعات فارغة («الملك السماوي ■ ■ ■ ■») → صُحّح إلى «الملك السماوي الفضي بلا اسم» وأُعيد بناء الملف
+
+### 736 — إعادات بناء من OCR بايظ
+
+- `itis` في ف52 → «إنه»
+- ف3/54/67/69/75/84/120/123: علامات حوار مكسورة (`: :` / `::` / سطور مدموجة) → وُحّدت
+- ف19: `leave suspicion that…harbors treason` → أُعيدت الصياغة «قد يترك ذلك شكًا في أن…»
+- ف36: `Thirty-Three Heavenly Resplendent Treasure Immortals` → «الخالدون الكنوز المتألقون الثلاثة والثلاثون السماويون»
+- ف65: `haven’t heard your detailed plans` (بلا فاعل) → «لم أسمع خططكم»
+- ف67: `There’s that too. But we have our own tasks` (سطر مدموج مع حوارين) → فُصل إلى حوارين
+- ف72: `what about me…2` → «ماذا عني…؟»
+- ف74: `His Majesty the Supreme Deity` → «جلالة المبجل السماوي»
+- ف84: `“…S0, what are you going to do?”` → «…إذن، ماذا ستفعلون؟»
+- ف102: `[look up at the sky.` (قوس غير مغلق، فعل مقلوب) → «أنظر إلى السماء.»
+- ف136: `‘So what remains is…` (اقتباس مفرد غير مغلق) → «فما يبقى هو…»
+
+### 737 — إعادات بناء من OCR بايظ
+
+- ف8: `the Radiance Eight immortals` (حرف صغير) → «الخالدون الثمانية للإشراق»
+- ف12: `retums` / `1, too, recover` → «تعود» / «وأنا أيضًا أستعيد»
+- ف14: `First… need to do something about my race…parrot.’` (فاعل محذوف واقتباس مفرد) → «أولًا…يجب أن أفعل شيئًا بشأن عرقي…» بأقواس داخلية
+- ف15: `left without undoing t` → «دون إلغاء ذلك»
+- ف23: `J` (شظية) → «تِس»
+- ف34: `Primordial Chaos (RT)` (كود) → «الفوضى الأولى»
+- ف43/74/100: `“The power of the Immortal Beast True Blood…is flowing into me.”` / `“I will gift you a happy life once more.’` / `‘So what remains is…` → وُحّدت علامات الاقتباس
+- ف53: `:: Huuuuuu… ©` (رمز غريب) → `:: هووووو… ::`
+- ف56: `candie fire` → «نار الشمعة»
+- ف62: `llusion-type` → «وهمية»
+- ف63: `“Additionally…` (بلا إغلاق) → أُغلق
+- ف68: `\..Someday.` → «…يومًا ما.»
+- ف73: `Mount Sumer` → «جبل سوميرو»
+- ف105: `I’l have five teachers` → «سيكون لديّ خمسة معلمين»
+- ف14 (سطر 62 في المصدر): ملاحظة المؤلف الأصلية `[Author’s Note: …]` → **حُذفت** من المصدر المنظّف ومن الترجمة بناءً على تعليمات المنسّق (كل الملاحظات تُشال: TL Notes وEditor Notes وAuthor’s Note)، فعدد الفقرات 127 في الاثنين
+
+### 738 — إعادات بناء من OCR بايظ
+
+- المصدر كان فيه سطر ملاحظة مترجم `[TL/N: Lightning Roar Valley uses the same Hangul as Jeon Myeong-hoon’s name.]` → حُذف من المصدر المنظّف ومن الترجمة (عدد الفقرات 113 في الاثنين)
+- ف13: `t’s dangerous.’` → «إنه خطير.»
+- ف36: `“Yang Su-jin… mean, do you not resent me?”` (فاعل محذوف) → «يانغ سو-جين…أعني، ألا تحقد عليّ؟»
+- ف55: `“teachings’` → «تعاليم»
+- ف60: `‘Something like the Golden Divine…’` → وُحّدت علامات الاقتباس
+- ف67–68: `Thunder Resonance Valley (EZ &)` / `Lightning Resonance Valley (E85)` / `Lightning Roar Valley (184)` (أكواد) → حُذفت
+- ف74/80: `11, as the Owner of the Seat of Heavenly Punishment, command…` / `::1…Seo Eun-hyun, command…` → «أنا، بصفتي مالك مقعد عقاب السماء، آمر…» / «أنا…سيو أون-هيون، آمر…»
+- ف86/88/94: `Lightning Sea (5)` / `Sword Mountain (LL)` / `Lightning Sword High Person (gE A)` (أكواد) → حُذفت
+- ف100: `spring up lie bamboo shoots after rain` → «كالخيزران بعد المطر»
+- ف109: `the wisdom that flows from—` (جملة مبتورة) → «الحكمة المتدفقة»
+- ف111: `—0 Immortal Beast King!` → «—أيها الملك الخالد للوحوش!»
+
+### 739 — إعادات بناء من OCR بايظ
+
+- `itis` (ملتصقة) في ف27، 109، 111، 150، 177، 205 → «إنه/إنها»
+- `Oh Hyeon-seok` (تهجئة مختلفة) في ف75، 111 → «أُو هيون-سيوك»
+- ف39: `Ill allow you` → «سأسمح لك»
+- ف60: `let’s all ive there together` → «لنعش كلنا هناك معًا»
+- ف62: `How about “A house where…”` (اقتباس بلا إغلاق) → أُغلق
+- ف69: `“Puhahal”` → «بوههاها!»
+- ف110/123/136: `a single first` / `his single first` (first بدل fist) → «قبضة/لكمة واحدة»
+- ف143: `Nirvana (E28)` (كود) → حُذف
+- ف160: `dream appearances (RE)` (كود) → حُذف
+- ف169: `*..0 Mount Sumeru.` → «…يا جبل سوميرو.»
+- ف171: `“Grant me this one request.’` → وُحّدت علامات الاقتباس
+- ف176: `Her willis faint` → «إرادتها خافتة»
+- ف180: `little by iitle` → «شيئًا فشيئًا»
+- ف196: `they wil all be eradicated` → «ستُستأصل»
+- ف152/170: `Mount Sumer` → «جبل سوميرو»
+- ف42/55/204: `Kang Min- hee` / `Oh Hyun- seok` (شرطة تكسر الاسم) → «كانغ مين-هي» / «أُو هيون-سيوك»
+
+### 740 — إعادات بناء من OCR بايظ
+
+- ف24: `itis exactly` → «إنه بالضبط»
+- ف40/78: `"...50 even if it's an attack..."` / `"...50 you killed them?"` (`50` بدل «إذن») → «…إذن حتى لو…» / «…إذن أنت قتلتيه؟»
+- ف12/15/16/18/22/25/38/39/41/50/62: علامات اقتباس مفردة/مقلوبة داخل الشروط (`“strength'` / `'take the attacks…"` / `“three Supreme Deities’` / `'in sequence"...`) → وُحّدت إلى «…»
+- ف49: `“Troublesome.’` → «مزعج.»
+- ف59: `“The powers don't blend well` (بلا إغلاق) → أُغلق
+- ف72: `'Radiance Daoist Hall’` → «قاعة الإشراق الداوية»
+- ف79: `“previous life’` → وُحّدت
+- ف96/98: `'Sword-White,’` / `“dislikes’` → وُحّدت
+- ف103: `high as f to hit me` → «كأنها ستضربني»
+- ف63: `the immortal Beast King` (حرف صغير) → «ملك الوحوش الخالد»
+
+### 741 — إعادات بناء من OCR بايظ
+
+- المصدر كان فيه سطرا ملاحظة مترجم (`[TL: It's a pun of the Lightning God Flow Sect…]` و`[TL: Pun of Mount Hua Sect and Heavenly Demon Divine Cult.]`) → حُذفا من المصدر المنظّف ومن الترجمة (148 فقرة في الاثنين)
+- ف4/7/10/14/20/26/88/141: علامات اقتباس مقلوبة/مفردة (`“Full of worries…’` / `“scolding’` / `"A house…"` / `‘Sword-White is just in pain…"`) → وُحّدت
+- ف22: سطر مدموج (سرد + حوار) → فُصل إلى سطرين؟ لا: أُبقي سطرًا واحدًا مطابقًا للمصدر بصياغة «…فاغفر لهذه الروح السوداء غير المستحقة.»
+- ف35: `Ushering Brightness Star (58852)` (كود) → حُذف
+- ف44: `Brightness Mountain (BLL)` (كود) → حُذف
+- ف52: `Shining Valley (3%)` (كود) → «وادي الإشراق»
+- ف56: `tiny baby squirrels grow! at him` → «سنجابًا صغيرًا ينمو»
+- ف65/67: `Brain-Kidney Flow` / `Volcanic Sect` / `Heavenly Horse Divine Cult` (تلاعب كلمات في أسماء طوائف) → «تيار الكلية الدماغية» / «طائفة البركان» / «طائفة الحصان السماوي الإلهية» (أُبقيت حرفيًا لأنها نكات أسماء)
+- ف79: `itis a talisman` → «إنه تميمة»
+- ف100: `immediately afterward` (حرف صغير) → «مباشرة بعد ذلك»
+- ف104: `"Kuaaaaaaaaght"` (بلا إغلاق) → أُغلق
+
+### 742 — إعادات بناء من OCR بايظ
+
+- ف1/2/6: `return to thee` (صياغة مشوهة؛ السياق: يجرّهم إلى جسده ويعيد بعثهم) → «الإرجاع إليّ» / «أرجعتهم إلى جسدي»
+- ف2: `If 1 just temporarily send them` (رقم بدل حرف) → «لو أرسلتهم»
+- ف30: `::lhavecausedyoutrouble.::` (ملتصقة) → `::لقد سببت لك مشكلة.::`
+- ف36: `Wol Woon (F%/Moon Cloud)` / `Immortal Dao of Moonlight (B3)` (أكواد) → حُذفت
+- ف61: `‘The Sacred Vessel…personally taking me as their disciple.’` (اقتباس مفرد بلا فتح) → «…بنفسه.» بأقواس داخلية
+- ف74: `on` (شظية) → «أوه»؛ ف89: `ow` → «أو»
+- ف56: `Stil, realizing` → «ومع ذلك، فإدراكها»
+- ف77: `I'l take all three` → «سآخذ الثلاثة»
+- ف90: `grow just lie you` / `things ike iron powder` → «ينمون مثلك تمامًا» / «أشياء كمسحوق الحديد»
+- ف95: `filed with a sense of superiority` → «مليئين بشعور التفوق»
+- ف97: `"Seo Gyeong!t"` → «سيو كيونغ!»
+- ف110: `“Why in the world...2 Why..2` → «لماذا في العالم…؟ لماذا…؟»
+
+### 743 — إعادات بناء من OCR بايظ
+
+- ف4: `the heavens" natural colors` → «ألوان السماء الطبيعية»
+- ف5: `'Keok...keheoek...!` → «كوك…كهوك…!»
+- ف8/14/15/16: `itis` / `it is` (ملتصقة) → «إنه»
+- ف10/13/22/36/70/82: `...2"` / `...!?"` (رقم بدل علامة استفهام) → صُححت
+- ف42: `glass swords jut outt` → «سيوف زجاجية»
+- ف44: `'l can exert influence whenever I wish"` → «أستطيع ممارسة التأثير متى شئت»
+- ف54: `Amitayus Buddha (E2262)` (كود) → «بوذا أميتايوس»
+- ف55/53: `“God of Light'` → «إله النور»
+- ف64/66/68: `“Mountain Divine Spirit'` → «روح الجبل الإلهي»
+- ف76: `Good, s0 not all` → «جيد، إذن ليس كل»
+- ف82: `tis a divine rank` → «إنه مرتبة إلهية»
+- ف104: `a Governing immortal` (حرف صغير) → «خالد حاكم»
+- ف110: `but 1 am not like that` (رقم بدل ضمير) → «لكنني لست كذلك»
+- ف114: `You've walked well into it’` → «لقد مشيتِ في الفخ جيدًا.»
+- ف144: `I want to ip out his spirit` → «أقتلع روحه»
+- ف163: `...that, even they will not notice.’` (اقتباس مفرد غير مغلق) → «…لن يلاحظوه.» بأقواس داخلية
+- ف175: `"P-Power...2"` → «ق-قوة…؟»
+- ف182/184: `In a den of snakes...I too have no choice but to become a snake."` → «في وكر أفاعي…أنا أيضًا لا خيار لي إلا أن أصير أفعى.»
+
+### 744 — إعادات بناء من OCR بايظ
+
+- ف2: `Heroic Star Realm (£5)` (كود) → «عالم الروح البطولية»
+- ف7: `itis not.` → «ليس كذلك.»
+- ف35: `"If my descendant becomes the next Sword Spear…"` (اقتباس بلا إغلاق) → «…الخالدين الحقيقيين.» بأقواس داخلية
+- ف37: `can aim for the Seat, surpass Heavenly Dao Envoys` (اقتباس مفتوح) → أُغلق
+- ف41: `"Moonlight Supreme Deity Wol Woon,` (اقتباس بلا إغلاق) → أُغلق
+- ف56: حواران في سطر واحد في المصدر → أُبقي سطرًا واحدًا مطابقًا للمصدر
+- ف63: `Return to Youth (REE)` (كود) → «العودة إلى الشباب»
+- ف66: `Youth Samsara Sword Method (£88 S57)` (كود) → «طريقة سيف تناسخ الشباب»
+- ف107: `executor Rain Dew Heavenly Lord` → «المنفذ، المبجل السماوي لندى المطر»
+- ف108: `“Is that 50.2"` → «أهذا كذلك…؟»
+- ف136: `Why...1?` → «لماذا…؟!»
+- ف151: `0...` (شظية) → «آه…»
+- ف171: `courtesy name 'Ryeong (%)'` / `'Wol Ryeong (54)'` (أكواد) → «ريونغ» / «وول ريونغ»
+- عنوان الفصل في titles.json: «الإله الشرير (1)» — مطابق للمصدر، لا تغيير
+
+### 745 — إعادات بناء من OCR بايظ
+
+- المصدر كان فيه سطر ملاحظة محرر `[Editor: Mudras are symbolic/ritual gestures, such as hand seals.]` → حُذف من المصدر المنظّف ومن الترجمة (161 فقرة في الاثنين)
+- ف4/5: `its sheer size` / `it sails upon` / `it possesses` (حرف صغير في بداية الجملة) → صُححت في الترجمة
+- ف24: `“Perhaps not merely a Heaven Immortal…ugh. Better not think of it."` → وُحّدت علامات الاقتباس
+- ف32: `: 1, the Moonlight Immortal Wol Woon, grant my blessing…` (رقم بدل ضمير + أقواس مكسورة) → `:: أنا، الخالد القمري وول وون، أمنح بركتي… ::`
+- ف39/57/79/90: اقتباسات غير مغلقة أو مفردة → وُحّدت إلى «…»
+- ف57: `Back Geom` → «بايك غيوم»
+- ف70: `“Wol Ah’` (اقتباس مقلوب) → «وول آه»
+- ف101 (المحذوف): ملاحظة المحرر — انظر أعلاه
+- ف106: `Ju Ho` → «جو هو»
+- ف130: `special strengthening’` → «التقوية الخاصة»
+- ف152: `"Ah, aaaaaagh! Kuaaaaaaaght"` → أُغلق الاقتباس
+- عنوان الفصل في titles.json: «الإله الشرير (2)» — مطابق للمصدر
+
+### 746 — إعادات بناء من OCR بايظ
+
+- ف3/14/45/47/74/114/132/135/159/184: `itis` / `it is` (ملتصقة) → «إنه/إنها»
+- ف6: `why does something troublesome have to happen…?'` → وُحّدت علامات الاقتباس
+- ف17/50: `"...50 be it."` / `she finches` → «…فليكن.» / «ترتجف»
+- ف21: `Mu (1) sector` / `Sacred Light (EE)` (أكواد) → «قطاع مو» / «النور المقدس»
+- ف27: `puzziement` → «بحيرة»
+- ف34: `"Being able to use a massive lump…"` → وُحّدت
+- ف37: `...only a degraded version.’` (اقتباس مفرد غير مفتوح) → «…لكن نسخة أدنى.» بأقواس داخلية
+- ف57: `[DONOTINTERFERE mm]` (ملتصقة + شظية) → «[لا تتدخلوا]»
+- ف76: `(Guaaaaaaaaagh!!t]` → «[غواااااااغ!!]»
+- ف95: `"Sword (8), Dao (&)...!"` (أكواد) → «سيف، داو…!»
+- ف110/176: `[Wol Ahtit Why met? …]` / `[Become! One with me! Wol Ah!tt]` (شظايا ملتصقة) → «[وول آه!! لماذا أنا؟…]» / «[…وول آه!!]»
+- ف71: `[Wol Ati]` → «[وول آه]»
+- ف123: `[Wol Aht I love you! …]` → «[وول آه! أنا أحبك!…]»
+- ف172: `“connection’` → «الاتصال»
+- ف199: `“Sacred Radiance’` → «الإشراق المقدس»
+- ف206: `Ugh, uuuuugh...good` → أُعيدت الصياغة
+- عنوان الفصل في titles.json: «الإله الشرير (3)» — مطابق للمصدر
+
+### 747 — إعادات بناء من OCR بايظ
+
+- ف20: `Lightning Sword Palace (B2/E)` / `Wii Society (#igi&)` / `Thunder Resonance Valley (%& 4)` (أكواد) → حُذفت
+- ف25: `Lighting Sword Palace` → «قصر سيف البرق»
+- ف28: `a fierce glare` (كلمة إنجليزية داخل الترجمة) → «نظرة حادة»
+- ف46/63/200/229: `it is not a full strike` / `(it's an ambush!)` / `it feels like a dream` / `it's just when` (حرف صغير وأقواس خاطئة) → صُححت
+- ف61/179: `ow` / `on` (شظايا) → «أو» / «أوه»
+- ف72: `massive lid- ike thing` → «شيء هائل كغطاء»
+- ف84: `will be supp—` (سطر مبتور) → «فسيُكبت هذا الشغب—»
+- ف96/149: `Jjeoooooongt` (بلا تعجب) → «جييوووووونغت»
+- ف131: `“I can. Because I'm a genius."` → وُحّدت
+- ف141/230: `Mu Geon` (تهجئة مختلفة) → «مو غيوم»
+- ف143: `Middle Realm like hooking into a ring` → أُعيدت الصياغة
+- ف153: حواران في سطر واحد في المصدر → أُبقي سطرًا واحدًا مطابقًا
+- ف157: `who itis` → «من هو»
+- ف162: `Heuk Sa's power` → «قوة هيوك سا»
+- ف165: `you are also depra—` (كلمة مبتورة) → «منحلة—»
+- ف166: `“Galt”` → «تس!»
+- ف178/180: `I it succeeds` / `Myeon Woon` → «إن نجح» / «ميون وون»
+- ف190/213: `Shiver!` / `Hweeeeee—` → «رعشة!» / «هوييييي—»
+- ف193: `“Annihilation Advancement."` → «تقدم الإفناء.»
+- ف203: `“"J-Just now..."` (اقتباس مزدوج) → أُصلح
+- ف217/218: `Surpassing Radiant Heavenly Killing Method` → «طريقة قتل الإشراق المتجاوزة السماوية»
+- ف225: `Half-Human, Half-Spider Race` → «عرق نصف الإنسان ونصف العنكبوت»
+- عنوان الفصل في titles.json: «الإله الشرير (4)» — مطابق للمصدر
+
+### 748 — إعادات بناء من OCR بايظ
+
+- ف16: `Half-Human, Have-Spider Race` → «نصف الإنسان ونصف العنكبوت»
+- ف31: `a halberd (#;)` (كود) → «هلبَردًا»
+- ف39: `Yu Hwa (i##&/Oil Painting)` (كود) → «يو هوا»
+- ف57/59: `Blooming (B37)` / `Heart Dao Blooming (1:i&R37)` (أكواد) → «الإزهار» / «إزهار داو القلب»
+- ف66–72: `Blooming (Bd7£)` / `Life Flower (£53)` / `Flower Bed (18)` / `Flower Garden (3M)` / `Flower Mountain ( LL)` / `Flower Sea (3)` / `Seven Brilliances (£3)` (أكواد) → حُذفت
+- ف74: `Flower Immortal (2 fll)` / `Brilliance King (Z)` (أكواد) → «خالد الزهور» / «ملك الإشراق»
+- ف92/95: `Mortal Race (FL)` / `mortals (J, A)` (أكواد) → حُذفت
+- ف99: `glasses (£82)` (كود) → «نظارة»
+- ف139: `oo` (شظية) → «أوه»
+- ف140: `ifting him up` → «رافعة إياه»
+- ف143: `inwardly, he thinks` (حرف صغير) → «داخليًا، يظن»
+- ف10: `Yu Hwal` (تهجئة مشوهة) → «يو هوال»
+- ف114: `Trampling Heaven Esteemed One Ham Rak` → «الموقر الداس للسماء هام راك»
+- ف125: `royal of the Fighting Ghost Race with seven horns` → «ملكية من عرق الأشباح المقاتلة بسبعة قرون»
+- ف127: `I'l be taking` → «سآخذ»
+- عنوان الفصل في titles.json: «الإله الشرير (5)» — مطابق للمصدر
+
+### 749 — إعادات بناء من OCR بايظ
+
+- المصدر كان فيه سطر ملاحظة مترجم `[TL/N: Same Hangul but different Hanja from Yuan Li's method.]` → حُذف من المصدر المنظف ومن الترجمة (155 فقرة في الاثنين)
+- ف15/19/129: `itis` (ملتصقة) → «إنه»
+- ف12: `a secret of deification (i4£)` (كود) → حُذف
+- ف44/80: `on` / `oi` (شظايا) → «أوه» / «أوي»
+- ف64: `“Ill first pretend…` → «سأتظاهر أولًا…»
+- ف71: `lips forming the shape of “pa,’` → «شكل «با»»
+- ف86: `“This is my racial trait. Try blocking it.` (بلا إغلاق) → أُغلق
+- ف101: كلمة إنجليزية تركتها سهوًا في الترجمة → صُححت إلى «لينكراه كليًا كـ«أصل مختلف»»
+- ف115: `Noble Blood True Sea Radiance Body (EMEEHE)` (كود) → حُذف
+- ف123: `the character for body (5)` → «حرف الجسد»
+- ف127/128: `Noble Blood True Sea Radiance (EEE)` / `True Sea Radiance (E86)` (أكواد) → حُذفت
+- ف133: اقتباس غير مغلق في بداية السطر → «…»
+- ف143: `Salt Sea (&:)` (كود) → «بحر الملح»
+- عنوان الفصل في titles.json: «النور والملح (1)» — مطابق للمصدر
+
+### 750 — إعادات بناء من OCR بايظ
+
+- ف8/9: `or)` / `oo` (شظايا) → «أو» / «أوه»
+- ف26/29/36: `in place of Jun Jae` / `Grand Cultivator Association Leader` → أُعيدت الصياغة
+- ف35: `Vast Cold Realm, Earth Tribe, True Dragon Alliance territory.` (جملة ملتصقة بسطر الحوار قبله) → أُبقيت في موضعها مطابقة للمصدر
+- ف41/46/47: `itis` / `[itis a great ghost aaaaaaaah!!!]` → «إنه/إنها»
+- ف58: `Kuaaaagh!!l` → «كوااااغ!!»
+- ف66: `'the existence whose name must not be spoken."` → وُحّدت
+- ف73: `itis “laughter’.` → «إنه «ضحك».»
+- ف75/76/80: أقواس الحوار `:+` / `: :` / `: 1` / `:+..` مكسورة → وُحّدت إلى `:: … ::`
+- ف82: `an Eul (Z) grade...a top-tier Eul (Z) grade` (كود) → «درجة «إيول»…من أعلى درجة «إيول»»
+- ف94: `"..Isn'tit far too obvious?"` → «…أليس ذلك واضحًا أكثر من اللازم؟»
+- ف109: `Gwam Am` → «غواك آم»
+- ف117: `"..1 will not go to you.` (رقم بدل ضمير) → «…لن آتي إليك.»
+- ف126/127: `Mount Sumer` / `itis a plan` → «جبل سوميرو» / «إنها خطة»
+- ف138: `haven't 12"` → «أليس كذلك؟»
+- ف141: `“llusion arts!` → «فنون الوهم!»
+- عنوان الفصل في titles.json: «النور والملح (2)» — مطابق للمصدر
+
+### 751 — إعادات بناء من OCR بايظ
+
+- ف5: `“…’m learning it for the first time.` (حرف مقطوع) → «…أعرفه الآن أول مرة.»
+- ف17: `how pitifult` → «كم هذا مؤسف!»
+- ف18: `I see..”0` (شظية) → أُصلحت
+- ف19: `nor returned to thee` → «ولم تُرجع إليّ»
+- ف26: `“I.without knowing anything` → «أنا…دون أن أعرف شيئًا»
+- ف31: `“I am sorry. ..was the ugly one.’` → «أنا آسفة. …أنا كنت القبيحة.»
+- ف34: `tis so shameful… cannot stay still` (حرفان مقطوعان) → «إنه مخزٍ لدرجة…لا أستطيع البقاء ساكنة.»
+- ف37: `“…will help you.”` → «…سأساعدك.»
+- ف47: `beginning to fill` (جملة مبتورة) → «في الامتلاء»
+- ف76: `your abilities wil rise` → «سترتفع قدراتكم»
+- ف79: `Mu Geomn` → «مو غيوم»
+- ف92: `lies are…heott!` → «الكذب…هيوت!»
+- ف94: `Heheook` → «هيهوووك»
+- عنوان الفصل في titles.json: «النور والملح (3)» — مطابق للمصدر
+
+### 752 — إعادات بناء من OCR بايظ
+
+- المصدر كان فيه سطر ملاحظة مترجم `[TL/N: Mu Geom’s name can mean Swordless.]` → حُذف من المصدر المنظف ومن الترجمة (219 فقرة في الاثنين)
+- ف3: `backwater Middle Realm village head` → أُعيدت الصياغة
+- ف36/66/134/140/156/168/176: `‘Right, Seo Gyeong’s words are right…` / `…Senior Brother Mu Geom will lose. Overwhelmingly.”` / `‘That one called Do Ryeok…` (اقتباسات مفردة أو غير مغلقة) → وُحّدت إلى «…»
+- ف82: `Cold Dao Swordless Cage()` (قوس فارغ) → «قفص بلا سيوف للداو البارد»
+- ف86: `ice swords (K)` (كود) → «السيوف الجليدية»
+- ف90: `Transparent Winter Sword Barrier (7)` (كود) → حُذف
+- ف99/100: `Immortal Art (1).` / `Sunlight (PE).` (أكواد) → «الفن الخالد.» / «ضوء الشمس.»
+- ف101: `the basic Immortal Art Various Omens` → «الفن الخالد الأساسي «الظواهر المتنوعة»»
+- ف125: `shall I show you what happens if you wag your tongue the wrong` (جملة مبتورة) → أُكملت بالسياق دون إضافة معنى
+- ف128: `“…1?”` → «…؟»
+- ف161: `Sacred Dao Methods()` (قوس فارغ) → «أساليب الداو المقدس»
+- ف199: `drag seo Gyeong` → «جرّ سيو كيونغ»
+- ف215: `Great Mountain Splitting Emperor Technique` → «تقنية الإمبراطور الشاق للجبل العظيم»
+- عنوان الفصل في titles.json: «النور والملح (4)» — مطابق للمصدر
+
+### 753 — إعادات بناء من OCR بايظ
+
+- ف22/24/26/30/53/55/61: أفكار مفتوحة باقتباس واحد غير مغلق (`‘If you exceed light speed…` / `‘I’ll go faster.’` / `‘From the future to the past.’` / `‘I will sever the connection.’`) → وُحّدت إلى «…»
+- ف37: `If I was in the late Four-Axis stage` → «لو كنت في أواخر مرحلة المحاور الأربعة»
+- ف48: `Island of Taiji Great Dust Within Fierce Winds (S)` (كود) → حُذف
+- ف104/135/139/149/151/153: حوارات بلغة القلب بشرطة مفردة (`-It has been a long time…` / `-…Have` / `you obtained the answer?` سطر مقطوع) → وُحّدت وأُعيد ربط السطر المقطوع
+- ف160: `Heon Jin` → «هون جين»
+- ف130: `ancestor Yeon Wei` → «الجد يون وي»
+- ف182: `Yang Su-jin could appear 50 times` → أُبقيت كما هي (تقدير زمني في النص)
+- ف207: `Just how in the world did you…manifest…` (اقتباس غير مغلق) → أُغلق
+- ف221/223: `fellow distinguished ones` → أُعيدت الصياغة
+- عنوان الفصل في titles.json: «النور والملح (5)» — مطابق للمصدر
+
+### 754 — إعادات بناء من OCR بايظ
+
+- ف9: `from Bright Cold () to Vast Cold ()` (أقواس فارغة) → «من البرد الساطع إلى فاست كولد»
+- ف11: `under the name Daeg Gang` → «باسم داي غانغ»
+- ف13/16/18/20/22/26/28/30/32/34/36/38/40/42/44/46/48/50/52/54/56/58/60/62/64/66/68/70/72/74/76/78/80/82/84/86/88/90/92: أرقام أسطر مكررة في المصدر (فاصل أسطر داخل الجمل) → حُفظت كأسطر مستقلة مطابقة للمصدر
+- ف21/22: `Thunder Mountain, and` / `mutters.` (جملة مشقوقة على سطرين) → أُبقيت مطابقة
+- ف43: `Everlasting Sword Spear` → «رمح السيف الأبدي»
+- ف74: `time of the essence` → «الوقت جوهري»
+- ف111: `their ‘great senior-the very situation` (اقتباس غير مغلق) → «الأخ الأكبر الكبير»
+- ف113: `under the name Daeg Gang` → «داي غانغ»
+- عنوان الفصل في titles.json: «النور والملح (6)» — مطابق للمصدر
+
+### 755 — إعادات بناء من OCR بايظ
+- ص187: «..Itis not…meaningless.» → «"…إنه ليس…بلا معنى."» (التصاق it is).
+- ص189: «itis the head of the Colorless Faction» → «إنه رئيس الفصيل عديم اللون» (نفس الالتصاق).
+- ص223: «itis a Heavenly Circle.» → «إنها دائرة سماوية.»
+- ص203: اسم تاي ريوغ مكتوب Tae Ryeok في المصدر مع ريونغ/ريوك في السطور المجاورة؛ وحّدته «تاي ريوغ» كما في 719 وما قبلها.
+- ص183–185: أسماء غوك غوانغ/غيو ريون مكتوبة Gyu Ryeon وGeuk Gwang وGyu Ryeon في مواضع متجاورة؛ وحّدتها «غوك غوانغ» و«غيو ريون» حسب السياق.
+- ص201: سطر «oo» شظية OCR من صيحة ألم؛ نُقلت «أوه».
+- ص240: «[17]» بقايا رقم صفحة/حاشية داخل المصدر؛ نُقلت «[تس]» كصوت تنفّس مقطوع، وحُذف الرقم.
+- ص245: «[You insane cultist bastards…1!]» → «[أيها الأوغاد المتعصبون الدنيئون…!]» (حذف «1» الشاذة).
+- ص259: علامة تنصيص مفردة غير مغلقة في المصدر «‘Something…is coming…”»؛ ضُبطت ككلام داخلي «"شيء…قادم…"».
+- ص204: سطر «Standing up from their place.» ناقص الفاعل في المصدر؛ نُقل «واقفين من مكانهم.».
+
+### 756 — إعادات بناء من OCR بايظ
+- ص12: «oi» شظية OCR لصيحة؛ نُقلت «أوه!».
+- ص20: «ow» شظية أخرى؛ نُقلت «أوو…».
+- ص34: «Filling the Heavens Sword Rain…?» → «[مطر سيف يملأ السماوات…؟]».
+- ص75: «222″» بقايا رموز مشوّهة لصيحة وول ريونغ؛ نُقلت «آآآه!».
+- ص88: «[.1]» بقايا رقم داخل قوس؛ نُقلت «[…]».
+- ص115: «AR”» شظية مشوّهة لصيحة؛ نُقلت «آآآه!».
+- ص172: اسم النطاق في المصدر مشوّه: «Bright Sword Spear Star Rain World (¢838/S2mts)»؛ حُذف الكود، وبقي «عالم مطر نجوم رمح السيف الساطع».
+- ص253–254: «Eighty Quadrillion Lightning-Tipped Spear» وفن «Entering Heavens Beyond the Path» نُقلا كما هما مع تصحيح «Quadrillion» إلى «كوادريليون».
+- ص172/…: «Marital Arts» (خطأ مطبعي في المصدر عن «Martial») → «الفنون القتالية».
+- ص311: ضمير المصدر يخلط بين سيو كيونغ مذكرًا ومؤنثًا («with all her strength»)؛ وحّدته مذكرًا «بكل قوته» حسب السياق.
+- أسماء: «Hon Jin» → «هون جين»، «Gyu Ryeon» → «غيو ريون»، «Gyo Yeom» → «غيو ييوم»، «Baek Jin» → «بايك جين»؛ وحّدت الإملاء مع ما سبق في 719–755.
+- علامات تنصيص غير مغلقة في المصدر (ص7، ص9، ص80، ص82، ص96، ص100، ص104، ص120، ص127، ص136، ص360، ص369): ضُبطت كلها ككلام مباشر أو داخلي مغلق.
+
+### 757 — إعادات بناء من OCR بايظ
+- ص26: «ll have long held deep discussions» → «[أجريت منذ زمن مناقشات عميقة…]» (سقوط حرف البداية).
+- ص55: «Ll have been foolish. I am sorry.» → «[لقد كنت أحمق. أنا آسف.]».
+- ص31: «itis the heart.» → «[إنه القلب.]» (التصاق it is).
+- ص58: «My method is what spreads the Vast Cold Heavenly Circle most quickly» → «طريقتي هي التي تنشر دائرة السماء الشاسعة الباردة أسرع من غيرها» (نطاق البرد الساطع بقي باسمه في السطور الأخرى).
+- ص66: «Ah, 1 too have heard much» → «آه، أنا أيضًا سمعت كثيرًا» (الرقم 1 بدل I).
+- ص36: «Nonsense, you say…2» → «[هراء، تقول…؟]»؛ و«2» في ص73 وص101 وص83 بقايا علامة استفهام مشوّهة، ضُبطت «؟».
+- ص77: «Ah, he…llo.*» → «آه، م…رحبًا.» (نجمة OCR زائدة).
+- ص116: «Iet’s explore» → «لنستكشف» (I بدل l).
+- ص125: «..What are you, Wol Ryeong?”» → «"..ما أنتِ، وول ريونغ؟"» (علامة تنصيص مفتوحة بلا بداية كلام).
+- ص8/49/50: علامات تنصيص و«t» زائدة في نهايات الأسطر («!t»، «!t??»، «!tt») حُذفت.
+- أسماء: «Hae Jin» زوجة غيو ييوم تُرجمت «هاي جين»، و«Hae Lin» السيد المقدس «هاي لين» (شخصان مختلفان)؛ «Xiezhi» → «شيه-تشي»؛ «Baek Geom» → «بايك غيوم»؛ «Gyo Yeom» → «غيو ييوم».
