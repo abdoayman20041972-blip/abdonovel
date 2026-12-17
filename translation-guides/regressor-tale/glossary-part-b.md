@@ -236,7 +236,7 @@
 | Great Immortal (大仙) | خالد عظيم (大仙) | |
 | Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
 | Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |
-| Three Heavens Beyond the Path | السماوات الثلاث ما بعد الطريق إلى السماء | |
+| Three Heavens Beyond the Path | السماوات الثلاث ما وراء الدرب | |
 | Three Flowers Wuji | الزهور الثلاث واللاحد | |
 | Land and Will Dual Cultivation | الزراعة المزدوجة للأرض والإرادة | |
 | Tribulating Heavens | سماوات الابتلاء | زي الجزء ب. |
