@@ -349,3 +349,19 @@
 | Cheon-saek City | مدينة تشيون-سيك | في بيوكرا |
 | Sacred Vessel / Entering Nirvana | الوعاء المقدس / دخول النيرفانا | مرتبتان |
 | Ascension Forest / Ascension Island | غابة الصعود / جزيرة الصعود | بعد هبوط الجزيرة |
+
+### §5-ز — مصطلحات 464–465
+
+| الأصل | العربية | ملاحظات |
+| --- | --- | --- |
+| Immortal Arts / Immortal Cultivation | الفنون الخالدة / الزراعة الخالدة | «الزراعة الخالدة نفسها فن خالد لأحدهم» |
+| Six primal forms of the heart | الأشكال البدائية الستة للقلب | المطر، الضياء، الحرارة، البرد، الريح، الزمن |
+| Rain 雨 / Sunlight 陽 / Heat 燠 / Cold 寒 / Wind 風 / Time 時 | المطر (雨) / الضياء (陽) / الحرارة (燠) / البرد (寒) / الريح (風) / الزمن (時) | |
+| Clearing 霽 / Cloudiness 蒙 / Want of Connection 驛 / Crossing 克 / Outer Diagram 悔 / Inner Diagram 貞 | الصحو (霽) / الغيم (蒙) / الحاجة إلى الصلة (驛) / العبور (克) / الرسم الخارجي (悔) / الرسم الداخلي (貞) | فن العرافة |
+| Divination 卜筮 | العرافة (卜筮) | |
+| Various Omens 庶徵 / Examination of Doubts 稽疑 / Five Epochs, Three Spirits 五紀三靈 / Eight Paths, One Extreme 八道一極 | العلامات المتنوعة (庶徵) / فحص الشكوك (稽疑) / الخمسة عصور والأرواح الثلاثة (五紀三靈) / المسارات الثمانية والقطب الواحد (八道一極) | الفنون الخالدة الأربعة |
+| Five Affairs 五事 / Ten Heavenly Stems | الأمور الخمسة (五事) / السوق السماوية العشرة | |
+| Minor / Middle / Great Boundary | الحد الأدنى / الأوسط / الأعظم | |
+| Granny Baek (皤皤) | الجدة باك (皤皤) | باك ران = بوك هيانغ-هوا |
+| White Lotus Valley | وادي اللوتس الأبيض | |
+| Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء دوس السماء | |
