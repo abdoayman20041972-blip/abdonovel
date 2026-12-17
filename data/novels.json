@@ -9234,6 +9234,21 @@
           "number": 73,
           "title": "لعبة القتل",
           "file": "worlds-end-keyword/ch-073.json"
+        },
+        {
+          "number": 74,
+          "title": "غرس الفكرة",
+          "file": "worlds-end-keyword/ch-074.json"
+        },
+        {
+          "number": 75,
+          "title": "بعث القديس القتالي",
+          "file": "worlds-end-keyword/ch-075.json"
+        },
+        {
+          "number": 76,
+          "title": "موهبة فنغ تشي القتالية",
+          "file": "worlds-end-keyword/ch-076.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
@@ -13833,6 +13848,36 @@
           "number": 803,
           "title": "ملك المستقبل (4)",
           "file": "regressor-tale/ch-803.json"
+        },
+        {
+          "number": 804,
+          "title": "ملك المستقبل (5)",
+          "file": "regressor-tale/ch-804.json"
+        },
+        {
+          "number": 805,
+          "title": "",
+          "file": "regressor-tale/ch-805.json"
+        },
+        {
+          "number": 806,
+          "title": "",
+          "file": "regressor-tale/ch-806.json"
+        },
+        {
+          "number": 807,
+          "title": "",
+          "file": "regressor-tale/ch-807.json"
+        },
+        {
+          "number": 808,
+          "title": "",
+          "file": "regressor-tale/ch-808.json"
+        },
+        {
+          "number": 809,
+          "title": "",
+          "file": "regressor-tale/ch-809.json"
         },
         {
           "number": 810,
