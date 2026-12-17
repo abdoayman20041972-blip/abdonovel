@@ -989,19 +989,16 @@ function chapterSheet({ novel, chapter }) {
     <span class="sheet__grip" aria-hidden="true"></span>
     <div class="sheet__top">
       <a class="sheet__novel" href="${novel.href}">${ICONS.back}<span>${esc(novel.title)}</span></a>
-      <button class="icon-btn" type="button" id="sheet-settings" aria-label="إعدادات القراءة">${ICONS.gear}</button>
       <button class="icon-btn" type="button" id="sheet-close" aria-label="إغلاق فهرس الفصول">${ICONS.close}</button>
     </div>
     <div class="sheet__tools">
       <form class="sheet__jump" id="sheet-jump-form" novalidate>
         <label for="sheet-jump">انتقال إلى فصل</label>
-        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.reduce((max, chapter) => Math.max(max, chapter.number), 1)}" id="sheet-jump" placeholder="رقم الفصل">
+        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.length}" id="sheet-jump" placeholder="رقم الفصل">
         <button class="sheet__go" type="submit">اذهب</button>
       </form>
-      ${sortButton({ compact: true })}
     </div>
     <div class="sheet__list" id="sheet-list"></div>
-    <a class="sheet__all" href="${novel.chaptersHref}">صفحة الفصول كاملة</a>
   </div>
 </div>
 ${sheetIndexJson({ novel, chapter })}`;
