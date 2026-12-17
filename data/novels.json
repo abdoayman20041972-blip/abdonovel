@@ -10482,6 +10482,18 @@
           "title": "شراب (1)",
           "date": "2026-12-17",
           "file": "regressor-tale/ch-389.json"
+        },
+        {
+          "number": 390,
+          "title": "شراب (2)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-390.json"
+        },
+        {
+          "number": 391,
+          "title": "شراب (3)",
+          "date": "2026-12-17",
+          "file": "regressor-tale/ch-391.json"
         }
       ],
       "cover": "/covers/regressor-tale.jpg"
