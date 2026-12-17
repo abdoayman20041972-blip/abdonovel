@@ -647,3 +647,6 @@
 | Torch Candle Heavenly Lord / Heavenly Void Furnace (天空爐) | السيد السماوي لشمعة الجذوة / فرن الفراغ السماوي (天空爐) | يُعرف أيضًا بأتون السيد السماوي (天公爐)؛ كنز خالد في عالم الرأس يتحكم به الإشراق. |
 | Emptiness Supreme Deity Myeon Woon | الموقر الأعظم للفراغ ميون وون | يشرف على نطاق السيد الخالد. |
 | Emptiness Sword | سيف الفراغ | «سيف الخلاء» ممنوعة. |
+| norigae | نوريغي | زينة كورية. |
+| Tainted / Purple / Flower Soul Filling the Heavens | الروح الملوثة تملأ السماوات / الروح البنفسجية تملأ السماوات / الروح الزهرية المالئة للسماوات | |
+| Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج عديم اللون / نار الزجاج الحقيقية / الطاووس الزجاجي | |

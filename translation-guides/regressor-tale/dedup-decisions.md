@@ -35,3 +35,4 @@
 | Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | 11 مقابل 5 | |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | 419 مقابل 141 | |
 | norigae | نوريغي | 136 مقابل 34 و21 | المصدر norigae 221 |
+| Integrated Dao Domain | نطاق الداو المندمج | 47 مقابل 0 | اتعمل |
