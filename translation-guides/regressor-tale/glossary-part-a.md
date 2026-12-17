@@ -199,3 +199,33 @@
 | gayageum | كاياغوم | آلة وترية كورية |
 | Gyeong Chang | غيونغ تشانغ | شيخ عرق الصغار، نائب قائد المجلس الأعلى |
 | Wonderfully Mysterious Fortress | **قلعة العجيب الغامض** | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
+| Ryeo Hwa (麗花) | رييو هوا | عرق الزهور والنبات، نائبة قائد المجلس الأعلى بعد غيونغ تشانغ |
+| Jae Hu | جاي هو | المحارب الأعظم في عرق القرد القزم |
+| Dok Young | دوك يونغ | الشيخ الأكبر في عرق الفطر الضئيل |
+| Yu Yeon | يو يون | الأقوى في عرق قشرة الجمبري |
+| River Bend | منعطف النهر | تجلي غيونغ تشانغ: «الريح المفاجئة والمطر المفاجئ» |
+| Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
+| out-of-standard dharma treasure | كنز دارما خارج المعيار | مستوى المحاور الأربعة وما فوق |
+| Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات المتنوعة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
+| Extinguishing Divine Tribulating Heavens Technique | ترتيلة إفناء الظواهر | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
+| Bright Cold Realm | عالم البرد المشرق | لا «اللامع» |
+| Daoist Seo | الطاوي سيو | الصيغة المنشورة |
+| Black Ancient Paper | الورق القديم الأسود | |
+| Sacred Master Baek Woon | السيد المقدس بايك وون | يمنح ألقاب المبجلين |
+| Oh Hyun-seok | أو هيون-سيوك | |
+| Hong Su-ryeong / Song Jin | هونغ سو-ريونغ / سونغ جين | |
+| Source River / Fate Realm (運界) | نهر المنبع / عالم القدر (運界) | نطاق الجليل السماوي للزمن |
+| Heavenly Venerable of Time | الجليل السماوي للزمن | صاحب نهر المنبع؛ كنزه الخالد يونغ سونغ |
+| Flower Realm / Eastern Heaven Flower Field | عالم الزهور / حقل زهور السماء الشرقية | |
+| Nether Perception | الإدراك الشباحي | يستشعر أطراف العالم السفلي |
+| Within Heavens Star / Within Heavens Esteemed One | نجم داخل السماوات / المبجل داخل السماوات | منحة بايك وون لسيو أون-هيون |
+| Sacred Vessel stage | مرحلة الوعاء المقدس | مستوى السيد المقدس |
+| Karmic Fire | نار الكارما | |
+| Extinguishing Realm Demonic Curse Banner (滅界妖魔呪旛) | راية لعنة الشياطين المبيدة للعالم (滅界妖魔呪旛) | تطوّر رايتَي اللعنة |
+| Five Elements Blood Curse Banner / Black Ghost Curse Banner | راية لعنة الدم بالعناصر الخمسة / راية لعنة الشبح الأسود | |
+| Ascending Lightning Curse Banner | راية لعنة البرق الصاعد | من فنون يانغ سو-جين الشيطانية |
+| Lofty Dragon | التنين الرفيع | |
+| 21-headed Ghost King | ملك الأشباح ذو الـ21 رأسًا | |
+| Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
+| Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
+| Golden Divine | الذهبي الإلهي | لقب يانغ سو-جين |
