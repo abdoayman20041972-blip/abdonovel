@@ -13,7 +13,7 @@
 | Yu Hwi / Yeo Hwi | يو هوي / يوو هوي | التمييز مقصود (الجزء ج): يو هوي = Yu Hwi، يوو هوي = Yeo Hwi. |
 | Azure Tiger Saint | قديس النمر الأزرق | مش «الأزرق السماوي»؛ المصدر Azure Tiger Saint. |
 | Four-Axis stage | مرحلة المحاور الأربعة | زي الجزء ب/ج. |
-| Great Mountain Splitting Emperor (Technique) | تقنية الإمبراطور شاقّ الجبل العظيم | «شاقّ» من الشقّ مش الشقاء (glossary.md 7.15). |
+| Great Mountain Splitting Emperor (Technique) | تقنية الإمبراطور شاقّ الجبل الكبير | «شاقّ» من الشقّ مش الشقاء (glossary.md 7.15). |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
 | Seated Detachment, Entering Hope | جلوس التجرد ودخول الأمل | صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم. |
 | First Step Before the Throne | الخطوة الأولى قبل العرش | «أمام العرش» مرفوضة (glossary.md). |
@@ -39,7 +39,7 @@
 
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
-| Heavenly Venerable | الموقر السماوي | فوق الإله الأسمى. |
+| Heavenly Venerable | الموقر السماوي | فوق الإله الأعظم. |
 | Supreme Deity | الإله الأسمى | 上帝. |
 | Innate Supreme Deity | الإله الأسمى الفطري | 先天؛ «الفطريون» مستخدمة قبل كده. |
 | Governing Immortal | خالد حاكم | 9 في السماء السوداء. |
@@ -130,7 +130,7 @@
 | Impermanence Sword | سيف اللاثبات | |
 | Sun Shooting | رمي الشمس | الفن الخالد. |
 | Heavenly Escape | الهروب السماوي | انتحار + نطاق النقاء. |
-| Great Mountain Splitting Emperor Technique | تقنية الإمبراطور شاقّ الجبل العظيم | |
+| Great Mountain Splitting Emperor Technique | تقنية الإمبراطور شاقّ الجبل الكبير | |
 | Splitting Heaven Mantra | تعويذة شق السماء | فن غواك آم. |
 | Sword-Guided Star Rain | مطر النجوم المسدد بالسيف | |
 | Great Desolate Path | درب القفر العظيم | |
@@ -454,7 +454,7 @@
 | Five Cruels Supreme Deities (五残) | الإلهة الأسمى الخمسة القساة (五残) | زي القاموس. |
 | Decaying Corpse Realm | عالم الجثث المتعفنة | زي القاموس. |
 | Twin Flowers Reaching the Heavens | الزهرتان البالغتان السماوات | شكل من «الزجاج البلوري إلى دوس البحر»؛ اللعنة والنعمة. |
-| Great Mountain Splitting Emperor Technique | تقنية الإمبراطور شاقّ الجبل العظيم | زي القاموس. |
+| Great Mountain Splitting Emperor Technique | تقنية الإمبراطور شاقّ الجبل الكبير | زي القاموس. |
 | Axle Heavenly Domain (車軸) | النطاق السماوي للمحور (車軸) | الاسم «الأصلي» بعد إعادة خلق النطاق السماوي لمحور الأرض. |
 | Law of Heavenly Domain's End | قانون نهاية النطاق السماوي | قانون البرد الواسع: لا نهاية إلا ببلوغ قلوب الكائنات ذروتها. |
 | Fighting Ghost Race (鬪鬼族) | عرق الأشباح المقاتلين (鬪鬼族) | عرق غواك آم في هيئة التحول. |

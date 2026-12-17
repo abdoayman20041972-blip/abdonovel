@@ -174,7 +174,7 @@
 | Chief Judge of the Netherworld / Reaper | القاضي الأكبر للعالم السفلي / الحصاد | |
 | Heavenly Lotus Fruit | ثمرة اللوتس السماوية | |
 | Cedar Wood Grove (杉木叢) | غابة خشب الأرز | |
-| norigae | نوريغيه | حلية كورية |
+| norigae | نوريغي | حلية كورية؛ المصدر norigae (221). |
 | Indra’s Net | شبكة إندرا | |
 
 تصحيحات التزام (386–429): «يانغ سو-جين» لا «ليانغ سو-جين»؛ «الروح الأرجوانية المملوءة بالسماوات» (لا «الروح الملوثة») لسيو هويول، و«روح ملوثة» وصفًا عامًا فقط؛ «المبجل» لمستوى تحطيم النجوم و«السيد المقدس» لمدير العالم.
@@ -294,10 +294,10 @@
 | Six Harmonies Fully Blooming (六合滿開) | انسجام الوحدات الست يزهر تمامًا (六合滿開) | |
 | Heavenly Lotus Mountain | جبل اللوتس السماوي | |
 | Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
-| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل العظيم | |
+| Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل الكبير | |
 | Cheongmun Ryeong | تشيونغ-مون-ريونغ | |
 | Buk Hyang-hwa | بوك هيانغ-هوا | |
-| norigae | نوريغاي | زينة كورية تقليدية |
+| norigae | نوريغي | زينة كورية تقليدية؛ «النوريغاي» اتشالت (47 موضع). |
 | Kim Young-hoon / Yu Hao Te | كيم يونغ-هون / يو هاو تي | |
 | Esteemed One names | سواي ريونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون | مبجلو الأجيال السبعة |
 
@@ -323,7 +323,7 @@
 | Collapsing Immortals / Annihilating Heavens | إسقاط الخالدين / إفناء السماوات | ضربتا جانغ إيك |
 | Sudden Wind, Sudden Rain (不時風雨) | ريح مفاجئة، مطر مفاجئ (不時風雨) | غيونغ تشانغ |
 | Radiant Eight Immortals (光明八仙) | الخالدون الثمانية المتألقون (光明八仙) | |
-| Salt Crystal norigae | نوريغاي بلورة الملح | |
+| Salt Crystal norigae | نوريغي بلورة الملح | |
 | dream of Penglai | حلم بنغلاي | |
 | Head Realm / Astral Realm | عالم الرأس / عالم النجوم | |
 | Four Treasures Annihilating Blade | نصل إفناء الكنوز الأربعة | |
