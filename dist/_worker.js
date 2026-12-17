@@ -168,7 +168,8 @@ function redirectUri(url) {
 // الأدمن هو اللي داخل بكلمة السر وبس. حساب جوجل قارئ دايمًا، حتى لو بريده في أي قائمة.
 // (ADMIN_EMAILS اتشال عن قصد: قائمة بريدات كانت هتخلي أي حساب جوجل ياخد إشراف.)
 function isAdmin(user) {
-  return Boolean(user && user.uid === PASSWORD_UID);
+  // صاحب الموقع: جلسة الباسورد، أو حساب جوجل اللي إيمهيله = ADMIN_EMAIL
+  return Boolean(user) && (user.uid === PASSWORD_UID || user.role === 'admin');
 }
 
 // مفاتيح جوجل العامة بتتغير ببطء — بنكاشها في الذاكرة ساعة، وبنعيد الجلب مرة لو الـkid مش موجود.
@@ -638,11 +639,13 @@ async function currentUser(env, session) {
   if (!Number.isInteger(id) || id <= 0) return null;
   const row = await env.DB.prepare('SELECT id, name, email, role FROM users WHERE id = ?1').bind(id).first();
   if (!row) return null;
+  const ownerEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const isOwner = Boolean(ownerEmail) && String(row.email || '').trim().toLowerCase() === ownerEmail;
   return {
     uid: String(row.id),
     name: cleanName(row.name) || String(row.email || '').split('@')[0],
     email: String(row.email || ''),
-    role: 'reader',
+    role: isOwner || row.role === 'admin' ? 'admin' : 'reader',
   };
 }
 
