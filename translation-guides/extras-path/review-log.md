@@ -2039,3 +2039,4 @@
 | 229/16–17 | المصدر فقرتين — سِيب | «She was none other than.» / «Lyria Sunweave.» |
 | 231/4–5 | المصدر فقرتين — سِيب | «She was none other than.» / «Arisha Willow.» |
 | 275/88–89 | التكرار في المصدر — سِيب | «Noah stared at the fallen tree before looking down at his sword.» / «Noah stared at the fallen tree for a moment before lowering his gaze to the sword in his hand.» |
+| 317/163–164 | التكرار في المصدر — سِيب | نفس سطر «He gave Akari a respectful bow…» مكرر مرتين في الأصل (329 و331) |
