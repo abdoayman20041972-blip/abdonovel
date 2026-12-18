@@ -2040,3 +2040,15 @@
 | 231/4–5 | المصدر فقرتين — سِيب | «She was none other than.» / «Arisha Willow.» |
 | 275/88–89 | التكرار في المصدر — سِيب | «Noah stared at the fallen tree before looking down at his sword.» / «Noah stared at the fallen tree for a moment before lowering his gaze to the sword in his hand.» |
 | 317/163–164 | التكرار في المصدر — سِيب | نفس سطر «He gave Akari a respectful bow…» مكرر مرتين في الأصل (329 و331) |
+
+---
+
+## بنود وكيل الترقيم (341–350)
+
+| الموضع | الحكم |
+|---|---|
+| 346/7 | **اتصلح**: «هذا القهوة» ← «هذه القهوة» (المصدر this coffee is pretty good). |
+| 350/16 | **اتصلح**: «ولوّحت لوحة خفيفة» ← «ولوّحت تلويحة خفيفة» (المصدر gave a subtle wave). |
+| 344/77 | **اتصلح**: «تنهيدة، العنوني!!» ← «تنهيدة، تبًا لي!!» (المصدر Sigh, curse me!!). |
+| 348/9 | **مفيش تغيير**: المصدر نفسه بيقول «Moonlight, Illusions, Dreams, **Spirits**, Cycles» — «الأرواح» صح. |
+| 346/100 | **مفيش تغيير**: ملاحظة المؤلف في المصدر نفسها فيها بنود فاضية («3(i). Magic Castle:» / «3(ii). Spacecraft:»). العربي ناقل الشكل. |
