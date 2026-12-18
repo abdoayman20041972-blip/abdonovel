@@ -1,5 +1,8 @@
 # قاموس مصطلحات — حكاية المتراجع (A Regressor's Tale of Cultivation)
 
+> **قاعدة إلزامية:** أي صف جديد يتأكد الأول إن الاسم الإنجليزي مش موجود في القاموس قبل كده — **الصف الموجود هو الحكم مش الجديد**. الفحص الآلي: `node scripts/check-glossary-conflicts.mjs` (بيرجع فشل لو فيه تعارض).
+
+
 - الأصل: <https://novelphoenix.net/a-regressors-tale-of-cultivation.html> — 861 فصل على المصدر.
 - المنشور عندنا وقت بناء القاموس: 28 فصلًا (0–27)، عنوان الفصل 0 «مقدمة».
 - المصدر اللي اتبنى عليه القاموس: الفصول الإنجليزية 1–27 من novelphoenix + الملفات المترجمة في `data/novels/regressor-tale/` (كل مصطلح هنا مأخوذ حرفيًا من نص منشور، مش مخترع).
@@ -41,7 +44,7 @@
 | الإنجليزي | العربي المعتمد |
 |---|---|
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال |
-| Record of Gazing Cultivation and Exceeding Martial Arts | «سجل تأمل الزراعة وتجاوز فنون القتال» |
+| Record of Gazing Cultivation and Exceeding Martial Arts | سجل التأمل في الزراعة وتجاوز فنون القتال |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل |
 | Demon-Slaying True Sword | تقنية سيف قتل الشياطين الحقيقية |
 | Sword Silk | خيوط السيف |
