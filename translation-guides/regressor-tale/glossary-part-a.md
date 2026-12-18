@@ -15,7 +15,9 @@
 | Azure Dragon / White Tiger / Black Turtle / Red Vermillion | التنين الأزرق / النمر الأبيض / السلحفاة السوداء / الطائر القرمزي | الكوكبات الأربع. |
 | Supreme Palace / Purple Forbidden / Heavenly Market Enclosure | حظيرة القصر الأعظم / حظيرة الحظر الأرجواني / حظيرة السوق السماوي | الحظائر الثلاث. |
 | Beyond the Path to Heaven | ما وراء الدرب | الصيغة المعتمدة 18 ديسمبر 2026: «ما وراء الدرب» في أي تركيب. «ما بعد الطريق إلى السماء» ملغية. |
-| Ultimate Pinnacle | القمة القصوى | |
+| Ultimate Pinnacle | قمم الغاية | القمة القصوى · القمة العظمى |
+| Five Surpassing Paths to Cultivation | خمسة مسارات تجاوز للزراعة | خمسة دروب متفوقة للزراعة · خمسة طرق متفوقة للزراعة |
+| Earth/Water/Fire/Wood/Metal Surpassing Path | مسار تجاوز الأرض/الماء/النار/الخشب/المعدن | طريق الأرض المتفوق · درب الأرض المتفوق · أي «متفوق» مكان «تجاوز» |
 | heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما وراء الدرب». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
