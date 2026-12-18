@@ -14,9 +14,9 @@
 | Spiritual Energy Star | نجم الطاقة الروحية | |
 | Azure Dragon / White Tiger / Black Turtle / Red Vermillion | التنين الأزرق / النمر الأبيض / السلحفاة السوداء / الطائر القرمزي | الكوكبات الأربع. |
 | Supreme Palace / Purple Forbidden / Heavenly Market Enclosure | حظيرة القصر الأعظم / حظيرة الحظر الأرجواني / حظيرة السوق السماوي | الحظائر الثلاث. |
-| Beyond the Path to Heaven | ما بعد الطريق إلى السماء | الصيغة المعتمدة 17 ديسمبر 2026. أي صيغة تانية للجزء ده ملغية. |
+| Beyond the Path to Heaven | ما وراء الدرب | الصيغة المعتمدة 18 ديسمبر 2026: «ما وراء الدرب» في أي تركيب. «ما بعد الطريق إلى السماء» ملغية. |
 | Ultimate Pinnacle | القمة القصوى | |
-| heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما بعد الطريق إلى السماء». |
+| heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما وراء الدرب». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
 | Hidden Consciousness Technique | تقنية الوعي المخفي | |
@@ -107,7 +107,7 @@
 | All-Heavens Sword | سيف كل السماوات | |
 | Great Bandit of the Underworld | قاطع طريق عالم العالم السفلي الأكبر | |
 
-تصحيحات التزام: Treading Heaven = «خطو السماء»، Beyond the Path to Heavens = «ما بعد الطريق إلى السماء» (قرار 17 ديسمبر 2026). الصيغ الملغية: «ما بعد درب السماء» · «ما بعد طريق السماوات» · «تجاوز المسار» · «بما وراء الطريق» · «ما وراء الدرب» · «وراء الدرب». ومش «وطء السماء» ولا «خلف الطريق إلى السماوات».
+تصحيحات التزام: Treading Heaven = «خطو السماء»، Beyond the Path to Heavens = «ما وراء الدرب» (قرار 18 ديسمبر 2026، في أي تركيب). الصيغ الملغية: «ما بعد الطريق إلى السماء» · «ما بعد درب السماء» · «ما بعد طريق السماوات» · «تجاوز المسار» · «بما وراء الطريق» · «وراء الدرب» · «وراء الطريق». ومش «وطء السماء» ولا «خلف الطريق إلى السماوات».
 
 ### 5-ب. إضافات من الفصول 386–429
 
@@ -134,9 +134,9 @@
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | الحركة 25 |
 | Deep Mountain, Emerging Dao | الجبل العميق وظهور الطاو | + تقنية تطبيقية «النعمة العميقة والجبروت المشع» (恩深皎皎霸) |
 | Sunrise Emerging Peak / Creation Emerging Peak | شروق يطل على القمة / شروق الخلق | الحركة 12 |
-| Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية. **مصطلح مستقل، متخلطش بينه وبين Beyond the Path** (اللي بقت «ما بعد الطريق إلى السماء»). |
+| Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية. **مصطلح مستقل، متخلطش بينه وبين Beyond the Path** (اللي بقت «ما وراء الدرب»). |
 | Heart Sword (心劍之道) | سيف القلب | Second Step Before the Throne = الخطوة الثانية أمام العرش |
-| Entering Heavens Beyond the Path Martial Arts | فنون قتال دخول السماوات ما بعد الطريق إلى السماء | المستوى: «دخول السماوات ما بعد الطريق إلى السماء»؛ الجزء «Beyond the Path» بصيغته المعتمدة |
+| Entering Heavens Beyond the Path Martial Arts | فنون قتال دخول السماوات ما وراء الدرب | المستوى: «دخول السماوات ما وراء الدرب»؛ الجزء «Beyond the Path» بصيغته المعتمدة |
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال | |
 | Star Vein / Star Vein Eye | عرق النجم / عين عرق النجم | Plane of Fate = مستوى القدر، Plane of Soul = مستوى الروح، Plane of Qi = مستوى التشي |
 | South Polar Compass (南極盤) | بوصلة القطب الجنوبي | |
@@ -285,7 +285,7 @@
 | Two-Pattern Law / Three-Pattern Law | قانون النمطين / قانون الأنماط الثلاثة | |
 | Council of Elders | مجلس الشيوخ | |
 | Supreme Grand Elder | الشيخ الكبير الأعلى | Grand Elder = الشيخ الكبير |
-| Entering Heavens Beyond the Path | دخول السماوات ما بعد الطريق إلى السماء | مرتبة تاقت إليها وول ها-أون |
+| Entering Heavens Beyond the Path | دخول السماوات ما وراء الدرب | مرتبة تاقت إليها وول ها-أون |
 | Heart of Love (戀心) | قلب الحب (戀心) | |
 | Yeon (然 / 緣 / 戀) | يون (然/هذكاء، 緣/القدر، 戀/الشوق) | ثلاثة قلوب تُجمع في قلب الحب |
 | Vast Cold | البرد الشاسع | |
