@@ -5663,3 +5663,19 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
   border-radius: 50%;
   cursor: pointer;
 }
+
+/* ===== تنقّل بين الصفحات: انتقال قصير بدل الفراغ الأبيض =====
+   View Transitions بين المستندات (كروم 126+). المتصفحات اللي مش بتدعمها
+   بتعمل التنقل العادي زي ما هو، والروابط نفسها مابتتغيرش. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
