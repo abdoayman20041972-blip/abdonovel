@@ -73,6 +73,35 @@
   document.addEventListener('pointercancel', clearPress, { passive: true });
   window.addEventListener('pagehide', clearPress);
 
+  // prerender لروابط الشريط السفلي بس: القواعد بتتبني من الشريط نفسه (مصدر واحد)،
+  // فلو تاب اتشال أو اتغيّر بيسقط تلقائيًا، والصفحة الحالية مستثناة دايمًا.
+  // كروم بيدعم إدخال قواعد speculation rules بعد التحميل عن طريق عنصر script.
+  function prerenderNav() {
+    if (!document.querySelector('.bottom-nav')) return;
+    var here = location.pathname.replace(/index\.html$/, '');
+    var seen = Object.create(null);
+    var urls = [];
+    var links = document.querySelectorAll('.bottom-nav a[href]');
+    for (var i = 0; i < links.length; i += 1) {
+      var url;
+      try { url = new URL(links[i].href, location.href); } catch (error) { continue; }
+      if (url.origin !== location.origin) continue;
+      if (url.pathname.indexOf('/assets/') === 0) continue;
+      if (url.pathname === here) continue;
+      if (seen[url.pathname]) continue;
+      seen[url.pathname] = 1;
+      urls.push(url.pathname);
+    }
+    if (!urls.length) return;
+    var rules = { prerender: [{ source: 'list', urls: urls, eagerness: 'immediate' }] };
+    var script = document.createElement('script');
+    script.type = 'speculationrules';
+    script.textContent = JSON.stringify(rules);
+    document.head.appendChild(script);
+  }
+
+  prerenderNav();
+
   // بعد ما الصفحة تخلص تحميلها: جهّز تابات التنقل عشان أول ضغطة تبقى فورية
   function warmNav() {
     var links = document.querySelectorAll('.bottom-nav a[href]');

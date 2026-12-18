@@ -268,6 +268,21 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   await fs.writeFile(path.join(dist, 'offline-manifest.json'), JSON.stringify({ stamp, pages: offlinePages, assets: offlineAssets }, null, 1), 'utf8');
   console.log(`  offline-manifest.json ${offlinePages.length} صفحة، ${offlineAssets.length} غلاف`);
 
+  // حماية: قواعد الـprerender بتتبني من روابط الشريط السفلي، فلازم كل رابط فيه
+  // يكون عنده صفحة مبنية فعلاً. لو تاب اتكسر أو اتشال، البناء بيفشل بدل ما
+  // الموقع يبعت المستخدم لصفحة 404.
+  const homeHtml = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const navHrefs = [...homeHtml.matchAll(/<a class="bottom-nav__item" href="([^"]+)"/g)].map((m) => m[1]);
+  const missingNavPages = [];
+  for (const href of new Set(navHrefs)) {
+    const rel = href.replace(/^\//, '').replace(/\/$/, '');
+    const file = path.join(dist, rel, 'index.html');
+    if (!existsSync(rel ? file : path.join(dist, 'index.html'))) missingNavPages.push(href);
+  }
+  if (missingNavPages.length) {
+    throw new Error(`روابط الشريط السفلي من غير صفحات مبنية: ${missingNavPages.join(' ')}`);
+  }
+
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
   console.log(`تم البناء: ${novels.length} رواية، ${chapterTotal} فصل، ${wordTotal} كلمة`);
