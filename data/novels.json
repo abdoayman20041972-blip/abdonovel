@@ -14934,7 +14934,7 @@
         },
         {
           "number": 115,
-          "title": "هجوم استباقي (5)",
+          "title": "هجوم استباقي (6)",
           "date": "2026-12-18",
           "file": "sovereign-of-judgment/ch-115.json"
         },
@@ -14943,6 +14943,12 @@
           "title": "قوات فضائية من الأرض (1)",
           "date": "2026-12-18",
           "file": "sovereign-of-judgment/ch-116.json"
+        },
+        {
+          "number": 117,
+          "title": "قوات فضائية من الأرض (2)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-117.json"
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg",
