@@ -14264,7 +14264,7 @@
       "excerpt": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "description": "عبقري في القتال.\n\nفي الصف السادس، قتل تشوي هيوك شخصًا. ثم وعد أمه أنه لن يقاتل مرة أخرى أبدًا. فقضى أيام دراسته يتعرض للتنمر ويحدّق في النافذة بلا هدف.\n\nوفي يوم من الأيام، ظهر خاتم في منتصف فصله.\n\nتشوي هيوك، الآن طالب في الثانوية قضى حياته كلها يكفّر عن ذنوبه، وجد نفسه أمام قرار: أن يقتل أو يُقتل.",
       "status": "مكتملة",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "chapters": [
         {
           "number": 0,
@@ -14871,6 +14871,78 @@
           "title": "عند الخرائب (6)",
           "date": "2026-12-17",
           "file": "sovereign-of-judgment/ch-100.json"
+        },
+        {
+          "number": 101,
+          "title": "شخص ما (1)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-101.json"
+        },
+        {
+          "number": 102,
+          "title": "شخص ما (2)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-102.json"
+        },
+        {
+          "number": 103,
+          "title": "شخص ما (3)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-103.json"
+        },
+        {
+          "number": 104,
+          "title": "شخص ما (4)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-104.json"
+        },
+        {
+          "number": 105,
+          "title": "شخص ما (5)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-105.json"
+        },
+        {
+          "number": 106,
+          "title": "بداية جديدة",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-106.json"
+        },
+        {
+          "number": 107,
+          "title": "أرض جديدة، عصر جديد (1)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-107.json"
+        },
+        {
+          "number": 108,
+          "title": "أرض جديدة، عصر جديد (2)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-108.json"
+        },
+        {
+          "number": 109,
+          "title": "أرض جديدة، عصر جديد (3)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-109.json"
+        },
+        {
+          "number": 110,
+          "title": "هجوم استباقي (1)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-110.json"
+        },
+        {
+          "number": 111,
+          "title": "هجوم استباقي (2)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-111.json"
+        },
+        {
+          "number": 112,
+          "title": "هجوم استباقي (3)",
+          "date": "2026-12-18",
+          "file": "sovereign-of-judgment/ch-112.json"
         }
       ],
       "cover": "/covers/sovereign-of-judgment.jpg",
