@@ -1,0 +1,41 @@
+{
+  "cleaver-of-sin": {
+    "comma-in-quote": 6
+  },
+  "deep-sea-embers": {
+    "ellipsis-two-dots": 6
+  },
+  "extras-path": {
+    "space-before-punct": 1,
+    "comma-in-quote": 49,
+    "ellipsis-two-dots": 56,
+    "double-punct": 5
+  },
+  "martial-unity": {
+    "comma-in-quote": 103
+  },
+  "nameless-extra": {
+    "comma-in-quote": 221,
+    "ellipsis-two-dots": 1,
+    "double-hyphen": 6,
+    "ellipsis-three-dots": 3
+  },
+  "regressor-tale": {
+    "no-space-after-punct": 1,
+    "comma-in-quote": 2,
+    "space-before-punct": 36,
+    "double-punct": 1,
+    "ellipsis-three-dots": 1
+  },
+  "sovereign-of-judgment": {
+    "ellipsis-three-dots": 2234,
+    "double-punct": 14,
+    "ellipsis-four-dots": 25,
+    "space-before-punct": 12,
+    "comma-in-quote": 7,
+    "ellipsis-two-dots": 5
+  },
+  "sss-awakening": {
+    "comma-in-quote": 98
+  }
+}
