@@ -237,7 +237,7 @@
 | Karmic Fire | نار الكارما | |
 | Heavenly Escape | الهروب السماوي | |
 | Impermanence Sword | سيف اللاثبات | |
-| Primordial Chaos | الفوضى البدئية | قوة أُو هيون-سيوك. |
+| Primordial Chaos | الفوضى الأولى | قوة أُو هيون-سيوك. |
 | Underworld Ten Kings | ملوك العالم السفلي العشرة | |
 | Blade Mountain True Lord Qin Guang (刀山眞君 秦廣) | السيد الحقيقي لجبل النصال تشين غوانغ (刀山眞君 秦廣) | المقعد الثالث. |
 | Sword Tree True Lord Wu Guan (劍樹眞君 五官) | السيد الحقيقي لشجرة السيوف وو غوان (劍樹眞君 五官) | المقعد السادس. |
@@ -535,7 +535,7 @@
 | Brahma / Narayana / Mahesvara Nature | طبيعة براهما / نارايانا / ماهيشوارا | الخلق / الحفظ / التدمير. |
 | pure spirit / Yang Pitch cultivation | الطيف النقي / تنمية يانغ بيتش | الطيف النقي: روح لم تخضع للتقمص. |
 | Celestial Lord Incense Burning spell | تعويذة حرق البخور للسيد السماوي | نقل القلوب/القدر بين شخصين بثمن. |
-| Primordial Chaos | الفوضى البدئية | سلطة أُو هيون-سيوك. |
+| Primordial Chaos | الفوضى الأولى | سلطة أُو هيون-سيوك. |
 | Colorless Glass Sword / Glass True Fire / Glass Peacock | سيف الزجاج عديم اللون / نار الزجاج الحقيقية / الطاووس الزجاجي | |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Surpassing Radiant Genesis Form | هيئة نشأة الإشراق المتجاوزة | تقنية كيم يونغ-هون النهائية. |
