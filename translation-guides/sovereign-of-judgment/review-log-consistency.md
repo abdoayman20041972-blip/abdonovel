@@ -627,3 +627,13 @@
 - 35: «قلب تروسـي» ← «تروسي» (ططويل جوّه الكلمة).
 
 مصطلحات متحققة: جيش اللهب = Flame Army · هيوك اللهب = Flame-Hyuk · درع الوحش = monster armor · 1+1=2.5 / 1+1=1.7 · المستهلكات = Consumables · المرتبة 71 = 71st in the alliance ranking.
+
+### 5.75 الفصل 180 — تصحيحان
+
+العنوان «الخطوط الأمامية (3)» = Frontlines (3) ✓. العربي قُرئ كامل (132 فقرة) وقُوبل بالمصدر في 36–48 و84–100.
+
+- 34: «فكلمات صوت الظلام طعنوها كخنجر» ← «طعنت قلبها كخنجر» (Dark-Sound's words stabbed at her heart like a dagger).
+- 90: «كجدول تحت حرف يتجنب الدش المفاجئ» ← «تحت حرف جبلي» (like a stream below a ridge).
+
+ملاحظة: 40–41 «يا مؤخرة!» / «مؤخرة وحش» = "butthole" / "Monster butthole" — سِبها زي ما هي (أول شتيمة لشيرو، والنبرة مقصودة).
+مصطلحات متحققة: الدراغونيك = Dragonic · مقدس قبيلة إيل / الأرض المقدسة = the El Tribe's sanctum / Holy Land · بارهالوليون / زهيو / نيو واشنطن = Barhaloleun / Zhiyu / New Washington · 5000 نخبة = 5,000 elites · حارس الأرض المقدسة = Guardian of the Holy Land.
