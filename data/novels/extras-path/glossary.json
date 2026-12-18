@@ -1,302 +1,310 @@
 {
- "novel": "extras-path",
- "note": "قرار صاحب الحساب: Extra = إكسترا (مش «غريب» — Extra هنا شخصية ثانوية). اسم الرواية العربي: «درب الإكسترا: ملك الصقيع الأبدي». نواة الوحش = نواة المانا: نفس العنصر، والأصل بيستخدم التعبيرين.",
- "terms": [
-  {
-   "en": "Extra's Path: The Eternal Frost Monarch",
-   "ar": "درب الإكسترا: ملك الصقيع الأبدي"
-  },
-  {
-   "en": "Noah",
-   "ar": "نوح"
-  },
-  {
-   "en": "Damien",
-   "ar": "داميان"
-  },
-  {
-   "en": "hazel eyes",
-   "ar": "عينان بندقيتان"
-  },
-  {
-   "en": "Lyria",
-   "ar": "ليريا"
-  },
-  {
-   "en": "Emma",
-   "ar": "إيما"
-  },
-  {
-   "en": "Arisha",
-   "ar": "أريشا"
-  },
-  {
-   "en": "Leonard",
-   "ar": "ليونارد"
-  },
-  {
-   "en": "Kaelan",
-   "ar": "كايلان"
-  },
-  {
-   "en": "Morgana",
-   "ar": "مورغانا"
-  },
-  {
-   "en": "Victor",
-   "ar": "فيكتور"
-  },
-  {
-   "en": "Lucia",
-   "ar": "لوسيا"
-  },
-  {
-   "en": "Atticus",
-   "ar": "أتيكوس"
-  },
-  {
-   "en": "Oakhaven City",
-   "ar": "مدينة أوكهافن"
-  },
-  {
-   "en": "academy",
-   "ar": "الأكاديمية"
-  },
-  {
-   "en": "Class A-1 / A-2 / B-1 / B-2",
-   "ar": "الصف A-1 / A-2 / B-1 / B-2"
-  },
-  {
-   "en": "instructor",
-   "ar": "المدرب"
-  },
-  {
-   "en": "instructor (female)",
-   "ar": "المدربة"
-  },
-  {
-   "en": "field trip",
-   "ar": "الرحلة الميدانية"
-  },
-  {
-   "en": "teleportation gates",
-   "ar": "بوابات الانتقال"
-  },
-  {
-   "en": "teleportation gateway station",
-   "ar": "محطة بوابة الانتقال"
-  },
-  {
-   "en": "mana formations",
-   "ar": "تشكيلات المانا"
-  },
-  {
-   "en": "storage ring",
-   "ar": "خاتم التخزين"
-  },
-  {
-   "en": "monsters",
-   "ar": "الوحوش"
-  },
-  {
-   "en": "Extra",
-   "ar": "إكسترا"
-  },
-  {
-   "en": "Marina",
-   "ar": "مارينا"
-  },
-  {
-   "en": "Empire of Baelgor",
-   "ar": "إمبراطورية بايلغور"
-  },
-  {
-   "en": "Baelgor",
-   "ar": "بايلغور"
-  },
-  {
-   "en": "demons",
-   "ar": "الشياطين"
-  },
-  {
-   "en": "elf",
-   "ar": "إلف"
-  },
-  {
-   "en": "bloodbath",
-   "ar": "مذبحة"
-  },
-  {
-   "en": "hood",
-   "ar": "قلنسوة"
-  },
-  {
-   "en": "VR",
-   "ar": "الواقع الافتراضي"
-  },
-  {
-   "en": "vertical slit eyes",
-   "ar": "عينان بشقّين عموديين"
-  },
-  {
-   "en": "dungeon",
-   "ar": "دنجن"
-  },
-  {
-   "en": "amethyst eyes",
-   "ar": "عينان جمشتيتان"
-  },
-  {
-   "en": "Crythos",
-   "ar": "كريثوس"
-  },
-  {
-   "en": "Navor",
-   "ar": "نافور"
-  },
-  {
-   "en": "Silvercrest Residences",
-   "ar": "مساكن سيلفركريست"
-  },
-  {
-   "en": "Novaris City",
-   "ar": "مدينة نوفاريس"
-  },
-  {
-   "en": "Ironfist (guild)",
-   "ar": "قبضة الحديد"
-  },
-  {
-   "en": "Cedric Winston",
-   "ar": "سيدريك وينستون"
-  },
-  {
-   "en": "Duke Eldritch",
-   "ar": "دوق إلدريتش"
-  },
-  {
-   "en": "Odyssey of Eternal Gods' War",
-   "ar": "أوديسة حرب الآلهة الأبدية"
-  },
-  {
-   "en": "dantian",
-   "ar": "دانتيان"
-  },
-  {
-   "en": "status window",
-   "ar": "نافذة الحالة"
-  },
-  {
-   "en": "Dormant Core",
-   "ar": "النواة الخاملة"
-  },
-  {
-   "en": "Awakened rank",
-   "ar": "رتبة المستيقظين"
-  },
-  {
-   "en": "Refined Core",
-   "ar": "النواة المصفّاة"
-  },
-  {
-   "en": "innate ability",
-   "ar": "القدرة الفطرية"
-  },
-  {
-   "en": "Ice Creation",
-   "ar": "تكوين الجليد"
-  },
-  {
-   "en": "Ice Shard",
-   "ar": "شظية جليدية"
-  },
-  {
-   "en": "Frost Bind",
-   "ar": "قيد الصقيع"
-  },
-  {
-   "en": "Edward",
-   "ar": "إدوارد"
-  },
-  {
-   "en": "Richard",
-   "ar": "ريتشارد"
-  },
-  {
-   "en": "Tetsu",
-   "ar": "تيتسو"
-  },
-  {
-   "en": "Rhea",
-   "ar": "ريا"
-  },
-  {
-   "en": "Goran",
-   "ar": "جوران"
-  },
-  {
-   "en": "Mary Turner",
-   "ar": "ماري تيرنر"
-  },
-  {
-   "en": "House Beaufort / Count Beaufort",
-   "ar": "بيت بوفورت / الكونت بوفورت"
-  },
-  {
-   "en": "Mark Borgermus",
-   "ar": "مارك بورغيرموس"
-  },
-  {
-   "en": "Amisha Ludrix",
-   "ar": "أميشا لودريكس"
-  },
-  {
-   "en": "Elijah Noctis",
-   "ar": "إليجا نوكتيس"
-  },
-  {
-   "en": "Isaac Newtella",
-   "ar": "إسحاق نيوتيلا"
-  },
-  {
-   "en": "Nova points",
-   "ar": "نقاط نوفا"
-  },
-  {
-   "en": "Heroes Association",
-   "ar": "رابطة الأبطال"
-  },
-  {
-   "en": "Adventurers Guild",
-   "ar": "نقابة المغامرين"
-  },
-  {
-   "en": "Sovereign Core",
-   "ar": "نواة السيادة"
-  },
-  {
-   "en": "Marina Lumineth",
-   "ar": "مارينا لومينيث"
-  },
-  {
-   "en": "Ragnar",
-   "ar": "ريغنار"
-  },
-  {
-   "en": "Dravin",
-   "ar": "درافن"
-  },
-  {
-   "en": "Petrick",
-   "ar": "بتريك"
-  },
-  {
-   "en": "salamander",
-   "ar": "سلمندر"
-  },
-  {
-   "en": "Malrick Valtherion",
-   "ar": "مالريك فالثيرون"
-  }
- ]
+  "novel": "extras-path",
+  "note": "قرار صاحب الحساب: Extra = إكسترا (مش «غريب» — Extra هنا شخصية ثانوية). اسم الرواية العربي: «درب الإكسترا: ملك الصقيع الأبدي». نواة الوحش = نواة المانا: نفس العنصر، والأصل بيستخدم التعبيرين.",
+  "terms": [
+    {
+      "en": "Extra's Path: The Eternal Frost Monarch",
+      "ar": "درب الإكسترا: ملك الصقيع الأبدي"
+    },
+    {
+      "en": "Noah",
+      "ar": "نوح"
+    },
+    {
+      "en": "Damien",
+      "ar": "داميان"
+    },
+    {
+      "en": "hazel eyes",
+      "ar": "عينان بندقيتان"
+    },
+    {
+      "en": "Lyria",
+      "ar": "ليريا"
+    },
+    {
+      "en": "Emma",
+      "ar": "إيما"
+    },
+    {
+      "en": "Arisha",
+      "ar": "أريشا"
+    },
+    {
+      "en": "Leonard",
+      "ar": "ليونارد"
+    },
+    {
+      "en": "Kaelan",
+      "ar": "كايلان"
+    },
+    {
+      "en": "Morgana",
+      "ar": "مورغانا"
+    },
+    {
+      "en": "Victor",
+      "ar": "فيكتور"
+    },
+    {
+      "en": "Lucia",
+      "ar": "لوسيا"
+    },
+    {
+      "en": "Atticus",
+      "ar": "أتيكوس"
+    },
+    {
+      "en": "Oakhaven City",
+      "ar": "مدينة أوكهافن"
+    },
+    {
+      "en": "academy",
+      "ar": "الأكاديمية"
+    },
+    {
+      "en": "Class A-1 / A-2 / B-1 / B-2",
+      "ar": "الصف A-1 / A-2 / B-1 / B-2"
+    },
+    {
+      "en": "instructor",
+      "ar": "المدرب"
+    },
+    {
+      "en": "instructor (female)",
+      "ar": "المدربة"
+    },
+    {
+      "en": "field trip",
+      "ar": "الرحلة الميدانية"
+    },
+    {
+      "en": "teleportation gates",
+      "ar": "بوابات الانتقال"
+    },
+    {
+      "en": "teleportation gateway station",
+      "ar": "محطة بوابة الانتقال"
+    },
+    {
+      "en": "mana formations",
+      "ar": "تشكيلات المانا"
+    },
+    {
+      "en": "storage ring",
+      "ar": "خاتم التخزين"
+    },
+    {
+      "en": "monsters",
+      "ar": "الوحوش"
+    },
+    {
+      "en": "Extra",
+      "ar": "إكسترا"
+    },
+    {
+      "en": "Marina",
+      "ar": "مارينا"
+    },
+    {
+      "en": "Empire of Baelgor",
+      "ar": "إمبراطورية بايلغور"
+    },
+    {
+      "en": "Baelgor",
+      "ar": "بايلغور"
+    },
+    {
+      "en": "demons",
+      "ar": "الشياطين"
+    },
+    {
+      "en": "elf",
+      "ar": "إلف"
+    },
+    {
+      "en": "bloodbath",
+      "ar": "مذبحة"
+    },
+    {
+      "en": "hood",
+      "ar": "قلنسوة"
+    },
+    {
+      "en": "VR",
+      "ar": "الواقع الافتراضي"
+    },
+    {
+      "en": "vertical slit eyes",
+      "ar": "عينان بشقّين عموديين"
+    },
+    {
+      "en": "dungeon",
+      "ar": "دنجن"
+    },
+    {
+      "en": "amethyst eyes",
+      "ar": "عينان جمشتيتان"
+    },
+    {
+      "en": "Crythos",
+      "ar": "كريثوس"
+    },
+    {
+      "en": "Navor",
+      "ar": "نافور"
+    },
+    {
+      "en": "Silvercrest Residences",
+      "ar": "مساكن سيلفركريست"
+    },
+    {
+      "en": "Novaris City",
+      "ar": "مدينة نوفاريس"
+    },
+    {
+      "en": "Ironfist (guild)",
+      "ar": "قبضة الحديد"
+    },
+    {
+      "en": "Cedric Winston",
+      "ar": "سيدريك وينستون"
+    },
+    {
+      "en": "Duke Eldritch",
+      "ar": "دوق إلدريتش"
+    },
+    {
+      "en": "Odyssey of Eternal Gods' War",
+      "ar": "أوديسة حرب الآلهة الأبدية"
+    },
+    {
+      "en": "dantian",
+      "ar": "دانتيان"
+    },
+    {
+      "en": "status window",
+      "ar": "نافذة الحالة"
+    },
+    {
+      "en": "Dormant Core",
+      "ar": "النواة الخاملة"
+    },
+    {
+      "en": "Awakened rank",
+      "ar": "رتبة المستيقظين"
+    },
+    {
+      "en": "Refined Core",
+      "ar": "النواة المصفّاة"
+    },
+    {
+      "en": "innate ability",
+      "ar": "القدرة الفطرية"
+    },
+    {
+      "en": "Ice Creation",
+      "ar": "تكوين الجليد"
+    },
+    {
+      "en": "Ice Shard",
+      "ar": "شظية جليدية"
+    },
+    {
+      "en": "Frost Bind",
+      "ar": "قيد الصقيع"
+    },
+    {
+      "en": "Edward",
+      "ar": "إدوارد"
+    },
+    {
+      "en": "Richard",
+      "ar": "ريتشارد"
+    },
+    {
+      "en": "Tetsu",
+      "ar": "تيتسو"
+    },
+    {
+      "en": "Rhea",
+      "ar": "ريا"
+    },
+    {
+      "en": "Goran",
+      "ar": "جوران"
+    },
+    {
+      "en": "Mary Turner",
+      "ar": "ماري تيرنر"
+    },
+    {
+      "en": "House Beaufort / Count Beaufort",
+      "ar": "بيت بوفورت / الكونت بوفورت"
+    },
+    {
+      "en": "Mark Borgermus",
+      "ar": "مارك بورغيرموس"
+    },
+    {
+      "en": "Amisha Ludrix",
+      "ar": "أميشا لودريكس"
+    },
+    {
+      "en": "Elijah Noctis",
+      "ar": "إليجا نوكتيس"
+    },
+    {
+      "en": "Isaac Newtella",
+      "ar": "إسحاق نيوتيلا"
+    },
+    {
+      "en": "Nova points",
+      "ar": "نقاط نوفا"
+    },
+    {
+      "en": "Heroes Association",
+      "ar": "رابطة الأبطال"
+    },
+    {
+      "en": "Adventurers Guild",
+      "ar": "نقابة المغامرين"
+    },
+    {
+      "en": "Sovereign Core",
+      "ar": "نواة السيادة"
+    },
+    {
+      "en": "Marina Lumineth",
+      "ar": "مارينا لومينيث"
+    },
+    {
+      "en": "Ragnar",
+      "ar": "ريغنار"
+    },
+    {
+      "en": "Dravin",
+      "ar": "درافن"
+    },
+    {
+      "en": "Petrick",
+      "ar": "بتريك"
+    },
+    {
+      "en": "salamander",
+      "ar": "سلمندر"
+    },
+    {
+      "en": "Malrick Valtherion",
+      "ar": "مالريك فالثيرون"
+    },
+    {
+      "en": "Lunar Elves",
+      "ar": "إلف القمر"
+    },
+    {
+      "en": "Moon Elves",
+      "ar": "إلف البدر"
+    }
+  ]
 }
