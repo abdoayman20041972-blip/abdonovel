@@ -23,13 +23,20 @@ function splitBlocks(text) {
 
 const selectorOf = (block) => block.slice(0, block.indexOf('{')).trim();
 
+// مكوّنات صفحات تانية (القارئ/الإعدادات/التعليقات/الإشراف/الدرج) مش محتاجة في أول شاشة،
+// وكانت بتتسحب مع أي قاعدة فيها .cover أو .account جواها.
+const OFF_SCREEN = /\.(panel|reader|settings|comments|admin|drawer|search-|set__|chapters|chapter-|toc)/;
+
 function keep(block) {
   const sel = selectorOf(block);
   if (sel.startsWith('@font-face')) return false;
+  if (OFF_SCREEN.test(sel)) return false;
   return WHITELIST.test(sel);
 }
 
-export function criticalCss(css) {
+export function criticalCss(source) {
+  // التعليقات بتتشال الأول: كانت بتخلي القواعد اللي بعدها تتقرا كأنها جزء من التعليق
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
   const kept = [];
   for (const block of splitBlocks(css)) {
     const sel = selectorOf(block);
