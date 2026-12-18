@@ -1,8 +1,8 @@
 # حالة الترجمة — سيّد الحُكم
 
 **آخر تحديث:** 18 ديسمبر 2026
-**آخر فصل مترجم:** 125. **الفصل التالي:** 126.
-**الباقي:** 126 → 209 + «كلمة المؤلف» (تُنشر كـ`ch-210.json`).
+**آخر فصل مترجم:** 126. **الفصل التالي:** 127.
+**الباقي:** 127 → 209 + «كلمة المؤلف» (تُنشر كـ`ch-210.json`).
 
 ## خريطة المصدر (اتأكدت منها بالعنوان جوه الصفحة)
 `https://novelphoenix.com/novel/sovereign-of-judgment/chapter-<N+1>` = الفصل `<N>`.
@@ -13,6 +13,7 @@
 - `/workspace/work/mk.py <N> "<العنوان>"` بيبني `out/ch-<N>.json` من `out/<N>.txt` ويقارن عدد الفقرات بالمصدر.
 - النشر: `cp out/ch-<N>.json /downloads/ && node tools/publish/publish.mjs sovereign-of-judgment '[[<N>,"ch-<N>"]]'`.
 - الاستنساخ للشغل: `/workspace/pub` (sparse: data + tools + translation-guides + src). الـpush بـ`GIT_ASKPASS=/tmp/askpass.sh`.
+- **مؤجل:** محاولة مصدر بديل لمشاهد كلام نارسي `<>` في 119 و122 و123 (محاولة واحدة لكل فصل، من غير تخمين) — بعد ما الترجمة تخلص.
 - **مهم:** وكلاء تانيين بيدفعوا على `main` (مراجعات روايات تانية). قبل كل push: `git fetch origin main && git merge origin/main -m "merge: main قبل الدفع"` وبعدها `git push`. الـ`rebase` بيفشل على `data/novels.json` (فهرس مشترك) فاستخدم merge. لو حصل تعارض في `novels.json`: `git checkout origin/main -- data/novels.json` وبعدها أعِد النشر بـ`publish.mjs` وهو بيعيد توليد الفهرس صح.
 
 ## قواعد ثابتة اتطبقت
