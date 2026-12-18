@@ -2258,7 +2258,7 @@ button, input, select, textarea, a { font: inherit; }
 .site-nav a:active,
 .bottom-nav__item:active { outline: none; background: none; }
 
-/* (جولة 4) قرار المالك: صفحة الرواية كلها متوسّطة — الهيرو بس، الأقسام تحته يمين */
+/* (جولة 4): صفحة الرواية كلها متوسّطة — الهيرو بس، الأقسام تحته يمين */
 .hero__body { text-align: center; }
 .hero .meta { justify-content: center; }
 .hero__source { text-align: center; }

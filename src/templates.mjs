@@ -215,7 +215,7 @@ function monoLetter(title) {
   return letters[0] || '؟';
 }
 
-// (قرار المالك، جولة 4) الأفاتار: حرف واحد في كل مكان بعد شيل «ال»
+// (جولة 4) الأفاتار: حرف واحد في كل مكان بعد شيل «ال»
 function badgeInitial(title) {
   return monoLetter(title);
 }
