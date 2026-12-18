@@ -203,6 +203,7 @@ function bottomNav({ active }) {
 
 function siteFoot({ site: _site }) {
   return `<footer class="site-foot">
+  <p class="site-foot__link"><a href="/docs/novels-dashboard.html">لوحة متابعة الروايات</a></p>
 </footer>`;
 }
 
