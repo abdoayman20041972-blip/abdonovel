@@ -37,6 +37,7 @@
 | Tyrian Abnomar | تايريان أبنومار | 83 | 795 | ابن القبطان دنكان الأكبر، قبطان «ضباب البحر» وزعيم قراصنة البحار الشمالية |
 | Nilu | نيلو | 161 | 33 | — |
 | Gomona | غيمونا | 5 | 52 | إلهة العاصفة (معبودة) |
+| Maiden of Tranquility | عذراء السكينة | 1 | 1 | 153 | الوجه الآخر لغيمونا، في المقدس تحت الأرض — تمييز عقائدي صريح في المصدر (`the “goddess” in the underground sanctuary was the other side of Gomona – it should be called the “Maiden of Tranquility”`). **ممنوع توحيدها مع «إلهة العاصفة».** |
 | Martha | مارثا | 296 | 80 | — |
 | Cristo Babelli | كريستو بابيلي | 303 | 15 | قبطان «الأوبسيديان» |
 | Belazov | بيلازوف | 314 | 66 | «الجنرال بيلازوف» |
