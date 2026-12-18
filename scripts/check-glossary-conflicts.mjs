@@ -79,7 +79,13 @@ function collect() {
   return rows;
 }
 
-function findConflicts(rows) {
+function findConflicts(allRows) {
+  const out = [];
+  const novels = [...new Set(allRows.map((r) => r.novel))];
+  for (const nv of novels) out.push(...findConflictsOne(allRows.filter((r) => r.novel === nv)));
+  return out;
+}
+function findConflictsOne(rows) {
   const out = [];
   const byEn = new Map(), byAr = new Map();
   const push = (m, k, r) => { if (!m.has(k)) m.set(k, new Map()); m.get(k).set(r.file + ':' + r.line, r); };

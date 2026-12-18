@@ -8,30 +8,6 @@
    "reason": "نفس المصطلح، صف تاني مضاف له «(Morgana)» كتمييز."
   },
   {
-   "novel": "cleaver-of-sin",
-   "kind": "EN→AR",
-   "key": "great elders",
-   "reason": "صف جدول تصحيح (قبل/بعد) مش صف مصطلح — الپارسر قرأ عمود غلط."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "EN→AR",
-   "key": "curse",
-   "reason": "تعريف/تنكير — «لعنة» و«اللعنة»."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "EN→AR",
-   "key": "mana",
-   "reason": "تعريف/تنكير — «مانا» و«المانا»."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "EN→AR",
-   "key": "rank",
-   "reason": "تعريف/تنكير — «رتبة» و«الرتبة» نفس المصطلح في سياقين."
-  },
-  {
    "novel": "deep-sea-embers",
    "kind": "AR→EN",
    "key": "البلوط الابيض",
@@ -70,12 +46,6 @@
   {
    "novel": "cleaver-of-sin",
    "kind": "AR→EN",
-   "key": "رتبه",
-   "reason": "rank / Life Rank — العربي واحد 69؛ الفرق في الإنجليزي."
-  },
-  {
-   "novel": "cleaver-of-sin",
-   "kind": "AR→EN",
    "key": "نازارك",
    "reason": "Nazark / Nazak — العربي ثابت 11."
   },
@@ -88,26 +58,8 @@
   {
    "novel": "crazy-lich",
    "kind": "AR→EN",
-   "key": "الحرس الامبراطوري",
-   "reason": "Imperial Guard / Guards — العربي ثابت 1."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "AR→EN",
-   "key": "العالم السفلي",
-   "reason": "Underground World / underworld — العربي ثابت 243."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "AR→EN",
    "key": "اله الموت اير",
    "reason": "Death God Ayer / God of Death Ayer — العربي ثابت 7."
-  },
-  {
-   "novel": "crazy-lich",
-   "kind": "AR→EN",
-   "key": "تعويذه",
-   "reason": "Spell / Enchant — العربي ثابت 80."
   },
   {
    "novel": "deep-sea-embers",
@@ -122,24 +74,6 @@
    "reason": "Storm Cathedral / Cathedral of the Storm — العربي ثابت 102."
   },
   {
-   "novel": "extras-path",
-   "kind": "AR→EN",
-   "key": "خاتم التخزين",
-   "reason": "storage ring / space ring — نفس العنصر."
-  },
-  {
-   "novel": "extras-path",
-   "kind": "AR→EN",
-   "key": "داميان",
-   "reason": "Damien / Damian — إملاء إنجليزي. العربي ثابت 1714."
-  },
-  {
-   "novel": "martial-unity",
-   "kind": "AR→EN",
-   "key": "المسوول",
-   "reason": "Administrator / principal official — نفس العربي 12."
-  },
-  {
    "novel": "martial-unity",
    "kind": "AR→EN",
    "key": "بيوندر",
@@ -150,12 +84,6 @@
    "kind": "AR→EN",
    "key": "جراب جلد",
    "reason": "animal skin bag / hide bag — العربي ثابت 9."
-  },
-  {
-   "novel": "regressor-tale",
-   "kind": "AR→EN",
-   "key": "الذي لا يموت",
-   "reason": "the Undying / Undying One — العربي ثابت 18."
   },
   {
    "novel": "regressor-tale",

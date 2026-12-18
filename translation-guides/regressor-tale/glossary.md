@@ -44,7 +44,7 @@
 | الإنجليزي | العربي المعتمد |
 |---|---|
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال |
-| Record of Gazing Cultivation and Exceeding Martial Arts | «سجل تأمل الزراعة وتجاوز فنون القتال» |
+| Record of Gazing Cultivation and Exceeding Martial Arts | سجل التأمل في الزراعة وتجاوز فنون القتال |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل |
 | Demon-Slaying True Sword | تقنية سيف قتل الشياطين الحقيقية |
 | Sword Silk | خيوط السيف |

@@ -155,7 +155,7 @@
 | Gene Potential | الإمكانات الجينية | زي القاموس. |
 | Species Rank | رتبة النوع | |
 | Mid Rank Species | نوع من الرتبة المتوسطة | |
-| High Rank Species | نوع من الرتبة العليا | |
+| High Rank Species | من الرتبة العليا | |
 | Hard Difficulty | الصعوبة القاسية | نمط التسمية: سهلة/عادية/قاسية/الجحيم. |
 | Hell Difficulty | صعوبة الجحيم | |
 | Terracotta Gate Keepers | حرّاس بوابة التيراكوتا | |
@@ -234,7 +234,7 @@
 | Lotus position | وضعية اللوتس | |
 | maze | المتاهة | |
 | earthen walls | الجدران الترابية | |
-| High Rank Species | نوع من الرتبة العليا | |
+| High Rank Species | من الرتبة العليا | |
 
 ## مصطلحات 414-415 (التطور وتعاويذ الشفاء)
 
