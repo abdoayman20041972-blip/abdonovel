@@ -5671,7 +5671,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 160ms;
+  animation-duration: 110ms;
   animation-timing-function: ease-out;
 }
 
@@ -5679,3 +5679,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }
+
+/* استجابة اللمس: التاب بيتلوّن في نفس لحظة اللمس (مش بعد الـclick) */
+.bottom-nav__item.is-pressing {
+  color: var(--accent);
+  background: var(--accent-wash);
+}
+.bottom-nav__item.is-pressing svg { width: 23px; height: 23px; stroke-width: 2.3; }
