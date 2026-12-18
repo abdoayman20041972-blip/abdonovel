@@ -157,6 +157,7 @@ ${searchIndex(novels)}
 <script src="/assets/js/account.js?v=${stamp}"></script>
 <script src="/assets/js/prefs.js?v=${stamp}"></script>
 <script src="/assets/js/drawer.js?v=${stamp}"></script>
+<script src="/assets/js/no-menu.js?v=${stamp}"></script>
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>
@@ -1133,7 +1134,7 @@ ${readerPanel({ novel, chapter: { ...chapter, prev, next }, label })}`;
     bodyClass: 'page-reader',
     bodyAttrs: `data-slug="${esc(novel.slug)}" data-novel="${esc(novel.title)}" data-chapter="${chapter.number}" data-minutes="${chapter.minutes}" data-label="${esc(label)}"`,
     main: readerHead,
-    scripts: ['downloads.js', 'reader.js', 'comments.js'],
+    scripts: ['downloads.js', 'highlight-core.js', 'reader.js', 'comments.js'],
     stamp,
     novels,
     siteName: site, url: chapter.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'article',

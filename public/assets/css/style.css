@@ -5618,3 +5618,46 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 /* شريط التنقل في صفحة الفصل: من غير خطوط فوقه أو تحته، ومسافة فوقه وتحته نص اللي كانت */
 .rhead__nav--bottom { border-top: 0; padding-top: 0; margin: 16px auto 1px; }
 .reader-main .comments__head { border-top: 0; padding-top: 0.8rem; }
+
+/* القارئ: النص لازم يتحدد ويتظلل عادي — منع تحديد عناصر التحكم مايورّثش هنا */
+.prose, .prose * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.prose mark.hl { cursor: pointer; }
+
+/* شريط إجراءات التظليل: نسخ / حذف */
+.hl-actions {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  z-index: 70;
+}
+.hl-actions__btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hl-actions__close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
