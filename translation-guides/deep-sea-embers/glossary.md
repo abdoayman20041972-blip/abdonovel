@@ -237,6 +237,8 @@
 
 **القاعدة:** المصدر لما يقول `Zhou Ming` → «تشو مينغ». أي موضع في العربي فيه «دنكان» وأصله `Zhou Ming` = خطأ.
 
+**الخلاصة في سطر:** دنكان أبنومار = صاحب الجسد الأصلي، مات · تشو مينغ = الروح اللي سكنت جسده.
+
 **الأصل (الحجة من النص نفسه):**
 - **604/6:** `This body was inhabited by a soul called Zhou Ming, just as the souls named Pland and Frost occupied his other incarnations. With the passage of time, Duncan had adapted and assimilated…`
 - **613/39:** `The original Duncan Abnomar was no longer amongst the living. His presence had evaporated, and in the vessel that once housed his mighty essence now dwelt a spirit named Zhou Ming.`
