@@ -407,3 +407,10 @@
 - 127: «جسد الوحش من أعلى رتبة» ← «جسد وحش من أعلى رتبة».
 
 مصطلحات متحققة من المصدر: سيف القَسَم = Sword of Vow · بصمة تشوي هيوك = Choi Hyuk's Imprint · رتبة الفناء = demise rank · الجامحين = Berserkers · قبيلة كوندل = Kundle Tribe.
+
+### 5.51 الفصل 156 — تصحيحان
+
+- العنوان: «عودة منتظرة على طريق المجد» ← «عودة منتصرة على طريق المجد» (المصدر: Triumphant Return at the Road to Glory؛ «منتظرة» مش في الأصل).
+- 57: «{... خمب. من يقدر من...}» ← «{... خمب. ومَن يُبجّل مَن...}» (Khmp. Who's valuing who...).
+
+مصطلحات متحققة: طريق المجد = Road of Glory · الدماغ = the Brain · صوت الظلام = Dark-Sound · اللهب الجهنمي = Flame-Hell (جناح أعلى، غير «سماء اللهب» = Flame-Sky) · التنين الإلهي ليفياثان = God Dragon Leviathan · مطر اللهب = Flame-Rain · الكاهور كابكونات = Kahur Kabkuns · الحد البالي = Rotten Border · عنقودا شابلي ولانيكيا الأعظم = Shapley and Laniakea Superclusters.
