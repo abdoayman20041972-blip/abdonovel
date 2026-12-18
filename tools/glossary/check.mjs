@@ -4,11 +4,33 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+// استثناءات موثّقة: أزواج مقصودة مش تعارض. كل استثناء لازم يذكر السبب.
+const ALLOWED = [
+  {
+    slug: 'martial-unity',
+    arabic: 'بيوندر',
+    english: ['Beyonder', 'Beyondness'],
+    reason:
+      'بند القاموس: Beyondness = «بيوندر» زي Beyonder، والاتنين من نفس الجذر ومقصود إنهم بنفس الكلمة العربية. المتن: «بيوندر» 310 موضع، «بيوندنس» 0.',
+  },
+];
+
 const root = process.cwd();
 const novelsDir = path.join(root, 'data', 'novels');
 
 const norm = (value) => value.replace(/[،,]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const contained = (a, b) => a.includes(b) || b.includes(a);
+
+function isAllowed(slug, kind, term, values) {
+  return ALLOWED.some((rule) => {
+    if (rule.slug !== slug) return false;
+    if (kind === 'same-arabic') {
+      if (norm(rule.arabic) !== norm(term)) return false;
+      return values.every((value) => rule.english.some((en) => norm(en) === norm(value)));
+    }
+    return false;
+  });
+}
 
 const slugs = (await fs.readdir(novelsDir, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
@@ -47,13 +69,17 @@ for (const slug of slugs) {
     if (ars.size < 2) continue;
     const list = [...ars].sort();
     const onlyAliases = list.every((a) => list.every((b) => a === b || contained(norm(a), norm(b))));
-    if (!onlyAliases) conflicts.push({ slug, kind: 'same-english', term: en, values: list });
+    if (!onlyAliases && !isAllowed(slug, 'same-english', en, list)) {
+      conflicts.push({ slug, kind: 'same-english', term: en, values: list });
+    }
   }
   for (const [ar, ens] of arToEn) {
     if (ens.size < 2) continue;
     const list = [...ens].sort();
     const onlyAliases = list.every((a) => list.every((b) => a === b || contained(norm(a), norm(b))));
-    if (!onlyAliases) conflicts.push({ slug, kind: 'same-arabic', term: ar, values: list });
+    if (!onlyAliases && !isAllowed(slug, 'same-arabic', ar, list)) {
+      conflicts.push({ slug, kind: 'same-arabic', term: ar, values: list });
+    }
   }
 }
 
