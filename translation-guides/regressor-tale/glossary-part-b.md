@@ -50,7 +50,7 @@
 | Mountain Lord’s Soaring Flight | طيران سادة الجبال | من القاموس الأساسي |
 | Ghost Immortal Kui Devilish Secrets | أسرار الشبح الخالد كوي الشيطانية | أسلوب بي يول/سيو لي |
 | Six Extremes Yin Thunder Body | جسد رعد الين ذي الأطراف الستة | سبع مراحل؛ رموز الأطراف: الموت العنيف (橫死)، المرض، الهم، الفقر، الشر، الضعف |
-| Taiji Quaking Lightning Body | جسد البرق المرتجف للتايجي | أسلوب طائفة الرعد السماوي الذهبي الإلهي |
+| Taiji Quaking Lightning Body | جسد البرق المرتجف للتايجي | أسلوب طائفة الرعد السماوي الإلهي الذهبي |
 | Purple Yang Madness Devilish Art | فن يانغ الأرجواني الشيطاني للجنون | |
 | Expending Soul True Devil Method | أسلوب الشيطان الحقيقي المُنفِد للروح | |
 | Yama Hidden Inheritance Will | إرادة الإرث الخفي لياما | |
@@ -86,7 +86,7 @@
 | Grand Tomb Domain | نطاق القبر العظيم | |
 | Method Repository | خزانة الأساليب | |
 | Human Race Grand Alliance | التحالف البشري الأعظم | |
-| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | |
+| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | |
 | Azure Heaven Creation Sect | طائفة خلق السماء اللازوردية | |
 | Mystical Scaled Fish Commanding Sect | طائفة السمكة الحرشفية العجيبة | |
 | Yin Soul Ghost Sect | طائفة شبح الروح الين | |
