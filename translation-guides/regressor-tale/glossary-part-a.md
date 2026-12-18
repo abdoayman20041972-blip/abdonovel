@@ -124,7 +124,7 @@
 | Five Blessings Axes / Four-Axis Canopy | محاور البركات الخمس / مظلة المحاور الأربعة | |
 | Six Extremes (六極) | الأطراف الستة | Six Extremes Yin Thunder Body = جسد البرق الينّي للنهايات الست |
 | Integrated Dao Domain | نطاق الداو المندمج | |
-| Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والطاو المندمج |
+| Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والداو المندمج |
 | Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
 | Three Enclosures and Twenty-Eight Stars | الحواجز الثلاثة والنجوم الثمانية والعشرون | |
 | Seated Detachment, Standing Oblivion (座脫立亡) | جلوس التجرد ووقوف النسيان | نطاق كيم يونغ-هون |
@@ -134,7 +134,7 @@
 | Accumulating Dust Forms a Mountain (積塵成山) | تكديس الغبار يشكل جبلًا | الحركة 31 من فن سيف قطع الجبل؛ ثم 32 «سيف القلب الفرعي (亞心劍)» |
 | Accumulation (積) | التراكم | اسم مؤقت لضربة في 409 |
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | الحركة 25 |
-| Deep Mountain, Emerging Dao | الجبل العميق وظهور الطاو | + تقنية تطبيقية «النعمة العميقة والجبروت المشع» (恩深皎皎霸) |
+| Deep Mountain, Emerging Dao | الجبل العميق وظهور الداو | + تقنية تطبيقية «النعمة العميقة والجبروت المشع» (恩深皎皎霸) |
 | Sunrise Emerging Peak / Creation Emerging Peak | شروق يطل على القمة / شروق الخلق | الحركة 12 |
 | Surpassing Path (越道) | تجاوز المسار | الاسم النهائي لإرادة السيف الخيطية. **مصطلح مستقل، متخلطش بينه وبين Beyond the Path** (اللي بقت «ما وراء الدرب»). |
 | Heart Sword (心劍之道) | سيف القلب | Second Step Before the Throne = الخطوة الثانية أمام العرش |
