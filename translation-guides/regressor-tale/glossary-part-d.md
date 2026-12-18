@@ -14,7 +14,7 @@
 | Azure Tiger Saint | قديس النمر الأزرق | مش «الأزرق السماوي»؛ المصدر Azure Tiger Saint. |
 | Four-Axis stage | مرحلة المحاور الأربعة | زي الجزء ب/ج. |
 | Great Mountain Splitting Emperor (Technique) | فن الإمبراطور شاق الجبل | «شاقّ» من الشقّ مش الشقاء (glossary.md 7.15). |
-| Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
+| Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
 | Seated Detachment, Entering Hope | جلوس التجرد ودخول الأمل | صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم. |
 | First Step Before the Throne | الخطوة الأولى قبل العرش | «أمام العرش» مرفوضة (glossary.md). |
 | Flawless Mantra | تعويذة الخلو من العيب | **موحّد بقرار المنسّق** (flawless = بلا عيب). صيغة «الخلو من النقص» مرفوضة، واتعمل تصحيح على كل فصول 593–617. |
@@ -60,7 +60,7 @@
 | Great Mountain Supreme Deity, Gwak Am | الإله الأعظم للجبل الكبير، غواك آم | |
 | True Martial Great Emperor, Hyeon Mu | الإمبراطور الأعظم للحرب الحقة، هيون مو | |
 | Liberation Supreme Deity, Bong Myeong | الإله الأعظم للتحرر، بونغ ميونغ | |
-| Heavenly Punishment Supreme Deity, Do Gon | الإله الأعظم للعقاب السماوي، دو-غون | |
+| Heavenly Punishment Supreme Deity, Do Gon | الإله الأعظم لعقاب السماوات، دو-غون | |
 | True Ultimate Eternal Life Great Emperor, Cheon Woon | الإمبراطور الأعظم للخلود الأبدي الحق الأقصى، تشون وون | |
 | Flower Monarch, Gwan Myeong | ملك الزهور، غوان ميونغ | |
 | Netherworld Queen Mother | أم ملكة العالم السفلي | الموقر السماوي الغربي. |
@@ -124,7 +124,7 @@
 | Causality Induction | استدراج السببية | |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Flawless Mantra | تعويذة الخلو من العيب | شوف 0. |
-| Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | |
+| Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | |
 | Impermanence Sword | سيف اللاثبات | |
@@ -160,7 +160,7 @@
 | Azure Spirit Mountain | جبل روح اللازورد | |
 | Liberation Peach Garden Village | قرية بستان الخوخ للتحرر | |
 | Cedarwood Painting | لوحة خشب الأرز | |
-| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | الأساسي. |
+| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الأساسي. |
 | Radiance Hall | قاعة الإشراق | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Envoy of the Final Age of Dharma | مبعوث العصر الأخير للدارما | |
@@ -215,7 +215,7 @@
 | Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
 | Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
 | Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
-| Tridacna Vast Cold Heavenly King | ملك السماء البرد الشاسع المحارة العملاقة | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
+| Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
 | Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | |
 | [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
 | Gandhara (犍陀羅) | غاندارا (犍陀羅) | «حزام» جبل سوميرو حيث يقيم الموقرون السماويون الأربعة. |
@@ -349,8 +349,7 @@
 | fortune and virtue | الحظ والفضيلة | |
 | destiny / Fate (運命) | المصير / القدر | |
 | Plane of Fate | مستوى القدر | يبدأ إنتاجه من خالد الشبكة العظمى. |
-| Origin Essence | جوهر المنشأ | |
-| Origin Essence of Fate / History / Abyss | جوهر منشأ القدر / التاريخ / الهاوية | الثالث (الهاوية) عرضه العالم السفلي على سيو أون-هيون فرفض. |
+| Origin Essence of Fate / History / Abyss | جوهر الأصل للقدر / للتاريخ / للهاوية | الثالث (الهاوية) عرضه العالم السفلي على سيو أون-هيون فرفض. |
 | Fate Supreme Deity (運命上帝) / Future King (未來王) | الإله الأعظم للقدر (運命上帝) / الملك المستقبلي (未來王) | صاحب القدر؛ يقف وراء قاعة الجمهور. |
 | Omniscience (全知) / Akashic Records (虛空錄) | العِلم الكلي (全知) / سجلات أكاشا (虛空錄) | = جوهر منشأ الحياة = عالم الرأس (الإله الأعظم للخلاء ميونغ وون). |
 | Origin Lord (元君) | سيد المنشأ (元君) | رتبة Heaven-Earth Immortal Lord. |
@@ -422,7 +421,6 @@
 | Undying (不滅) | الذي لا يموت (不滅) | زي Undying (不死) في القاموس الأساسي. |
 | Shedding (脫) | الطرح (脫) | اسم آخر للسرعة الخلائية عند هيون مو؛ مختلف عن طرح السماء (脫天). |
 | Heavenly Spirits (天罡) / Earthly Fiends (地煞) | الأرواح السماوية (天罡) / الأرواح الأرضية (地煞) | صيغة نطاق خالد الشبكة العظمى؛ 36 / 72 دمجًا حدًّا أدنى. |
-| Origin Essence (根源性) | جوهر المنشأ | زي القاموس؛ غاية صيغة خالد الشبكة العظمى. |
 | Origin Source (根源所) | منبع الأصل | زي القاموس الأساسي. |
 | wish-fulfilling jewel (cintamani) | الجوهرة المتمنية (تشنتماني) | تشبيه جوهر المنشأ. |
 | imoogi (이무기) | إيموغي | أفعى تهدف إلى عض الجوهرة المتمنية. |
@@ -464,7 +462,7 @@
 | Owner of Fate | مالك القدر | صاحب القدر. |
 | Ganges's Sands | رمال الغانج | عدد لا يُحصى. |
 | Bright Cold Realm | عالم البرد المشرق | زي القاموس. |
-| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | الذهبي الإلهي. |
+| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الذهبي الإلهي. |
 | Jang Ik | جانغ إيك | سيد مريدي عالم البرد المشرق. |
 | way of mountain spirits / Mountain God | طريق أرواح الجبل / إله الجبل | مبارزة الجبلين: من بلغ قمته الأعلى. |
 
@@ -553,7 +551,6 @@
 | Black Ghost Valley | وادي الأشباح السوداء | طريق نهر العالم السفلي إلى عالم الرأس. |
 | Wheel / Wheel of Starlight / Black Snake Biting Its Tail | العجلة / عجلة نور النجوم / الأفعى السوداء التي تعض ذيلها | الثانية والثالثة هيئتا العجلة والرس. |
 | Ego-Preservation | حفظ الأنا | سلطة قدر الأوبسيديان. |
-| Origin Essence | جوهر المنشأ | منشأ قانون يحكم دربًا خالدًا. |
 | History Induction (歷史誘導) | استدراج التاريخ (歷史誘導) | قياسًا على استدراج السببية. |
 | Causality Arrangement | ترتيب السببية | سلطة العجلة. |
 | Governing Immortal / Immortal Lord / Upper Immortal / Great Net Immortal | خالد حاكم / سيد خالد / الخالد الأعلى / خالد الشبكة العظمى | |
@@ -583,7 +580,7 @@
 | Nirvana Tranquility | سكون النيرفانا | |
 | [Human Bridle] | [لجام البشر] | الفن الخالد الذي يقيّد قوة العائدين على الأرض. |
 | Northern Dipper Sealing Immortal Flag | راية ختم الشمال الخالدة | |
-| Earth Surpassing Path | درب تجاوز الأرض | |
+| Earth Surpassing Path | مسار تجاوز الأرض | «مسار تجاوز» معتمد من الشريك (18 ديسمبر). |
 | Audience Chamber | قاعة الجمهور | ومعه العروش الثلاثة: عرش اللهب / عرش الكريستال / عرش الظلام. |
 | Akashic Records | سجلات أكاشا | |
 | Gate God | إله البوابة | |
