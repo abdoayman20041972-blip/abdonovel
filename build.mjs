@@ -255,6 +255,22 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
   console.log(`  sitemap.xml ${sitemapUrls.length} رابط`);
 
+  // مانيفست الأوفلاين: الصفحات العامة اللي الـservice worker بيحضّرها وقت التثبيت
+  // عشان التنقّل (المكتبة/التحديثات/الرواية/قايمة الفصول) يشتغل من غير نت من أول مرة.
+  // مفيش فصول هنا (بتتحمّل بالتنزيل) ومفيش أي مسار /api.
+  const offlinePages = ['/', '/updates/', '/favorites/', '/downloads/'];
+  const offlineAssets = [];
+  for (const novel of novels) {
+    offlinePages.push(novel.href, novel.chaptersHref);
+    // أغلفة المكتبة المصغّرة (اللي على الكارت) عشان المكتبة تبان كاملة أوفلاين
+    for (const ext of ['jpg', 'webp', 'avif']) {
+      const relative = path.join('covers', 'thumbs', `${novel.slug}.${ext}`);
+      if (existsSync(path.join(publicDir, relative))) offlineAssets.push('/' + relative.split(path.sep).join('/'));
+    }
+  }
+  await fs.writeFile(path.join(dist, 'offline-manifest.json'), JSON.stringify({ stamp, pages: offlinePages, assets: offlineAssets }, null, 1), 'utf8');
+  console.log(`  offline-manifest.json ${offlinePages.length} صفحة، ${offlineAssets.length} غلاف`);
+
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
   console.log(`تم البناء: ${novels.length} رواية، ${chapterTotal} فصل، ${wordTotal} كلمة`);
