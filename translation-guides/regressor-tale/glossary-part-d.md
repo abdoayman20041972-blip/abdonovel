@@ -14,7 +14,7 @@
 | Azure Tiger Saint | قديس النمر الأزرق | مش «الأزرق السماوي»؛ المصدر Azure Tiger Saint. |
 | Four-Axis stage | مرحلة المحاور الأربعة | زي الجزء ب/ج. |
 | Great Mountain Splitting Emperor (Technique) | فن الإمبراطور شاق الجبل | «شاقّ» من الشقّ مش الشقاء (glossary.md 7.15). |
-| Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
+| Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | صيغة `glossary.md` الأخيرة، مش «ترتيلة إفناء الظواهر». |
 | Seated Detachment, Entering Hope | جلوس التجرد ودخول الأمل | صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم. |
 | First Step Before the Throne | الخطوة الأولى قبل العرش | «أمام العرش» مرفوضة (glossary.md). |
 | Flawless Mantra | تعويذة الخلو من العيب | **موحّد بقرار المنسّق** (flawless = بلا عيب). صيغة «الخلو من النقص» مرفوضة، واتعمل تصحيح على كل فصول 593–617. |
@@ -124,7 +124,7 @@
 | Causality Induction | استدراج السببية | |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | |
 | Flawless Mantra | تعويذة الخلو من العيب | شوف 0. |
-| Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | |
+| Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | |
 | Impermanence Sword | سيف اللاثبات | |
@@ -160,7 +160,7 @@
 | Azure Spirit Mountain | جبل روح اللازورد | |
 | Liberation Peach Garden Village | قرية بستان الخوخ للتحرر | |
 | Cedarwood Painting | لوحة خشب الأرز | |
-| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | الأساسي. |
+| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الأساسي. |
 | Radiance Hall | قاعة الإشراق | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Envoy of the Final Age of Dharma | مبعوث العصر الأخير للدارما | |
@@ -215,7 +215,7 @@
 | Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
 | Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
 | Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
-| Tridacna Vast Cold Heavenly King | ملك السماء البرد الشاسع المحارة العملاقة | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
+| Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
 | Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | |
 | [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
 | Gandhara (犍陀羅) | غاندارا (犍陀羅) | «حزام» جبل سوميرو حيث يقيم الموقرون السماويون الأربعة. |
@@ -464,7 +464,7 @@
 | Owner of Fate | مالك القدر | صاحب القدر. |
 | Ganges's Sands | رمال الغانج | عدد لا يُحصى. |
 | Bright Cold Realm | عالم البرد المشرق | زي القاموس. |
-| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الذهبي الإلهي | الذهبي الإلهي. |
+| Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الذهبي الإلهي. |
 | Jang Ik | جانغ إيك | سيد مريدي عالم البرد المشرق. |
 | way of mountain spirits / Mountain God | طريق أرواح الجبل / إله الجبل | مبارزة الجبلين: من بلغ قمته الأعلى. |
 
@@ -583,7 +583,7 @@
 | Nirvana Tranquility | سكون النيرفانا | |
 | [Human Bridle] | [لجام البشر] | الفن الخالد الذي يقيّد قوة العائدين على الأرض. |
 | Northern Dipper Sealing Immortal Flag | راية ختم الشمال الخالدة | |
-| Earth Surpassing Path | درب تجاوز الأرض | |
+| Earth Surpassing Path | مسار تجاوز الأرض | «مسار تجاوز» معتمد من الشريك (18 ديسمبر). |
 | Audience Chamber | قاعة الجمهور | ومعه العروش الثلاثة: عرش اللهب / عرش الكريستال / عرش الظلام. |
 | Akashic Records | سجلات أكاشا | |
 | Gate God | إله البوابة | |
