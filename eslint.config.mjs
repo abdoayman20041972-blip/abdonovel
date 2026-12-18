@@ -3,7 +3,7 @@
 import globals from 'globals';
 
 const COMMON = {
-  'no-unused-vars': ['error', { args: 'after-used', caughtErrors: 'none', varsIgnorePattern: '^_' }],
+  'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_', caughtErrors: 'none', varsIgnorePattern: '^_' }],
   'no-empty': ['error', { allowEmptyCatch: true }],
   'no-undef': 'error',
   'no-redeclare': 'error',

@@ -111,8 +111,6 @@
 
   var lastFocus = null;
 
-  var navSearch = document.querySelector('[data-nav-search]');
-  var navPrev = null;
 
   // اسم المستخدم في الدراور: نفس الاسم المحفوظ (اللي بيستخدمه التعليقات)
   function paintName() {
