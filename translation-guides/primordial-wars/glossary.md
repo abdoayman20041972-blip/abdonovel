@@ -1,5 +1,8 @@
 # قاموس مصطلحات — سجلّات الحروب الأولى (CHRONICLES OF PRIMORDIAL WARS)
 
+> **قاعدة إلزامية:** أي صف جديد يتأكد الأول إن الاسم الإنجليزي مش موجود في القاموس قبل كده — **الصف الموجود هو الحكم مش الجديد**. الفحص الآلي: `node scripts/check-glossary-conflicts.mjs` (بيرجع فشل لو فيه تعارض).
+
+
 - الأصل: <https://novelphoenix.net/chronicles-of-primordial-wars.html> (الـ.com بيرجع 403)
 - نص الفصل: `div#chapter-content`، صفحة الفصل على `/chronicles-of-primordial-wars/chapter-<رقم>-<slug>.html`
 - عندنا: 21 ملف (المقدمة + الفصول 1-20)، والهدف 50 ملف (يعني الفصول 21-49).

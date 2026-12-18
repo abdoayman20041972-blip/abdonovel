@@ -1,5 +1,8 @@
 # قاموس مصطلحات — سجلّات الليتش المجنون (The Experimental Log of the Crazy Lich)
 
+> **قاعدة إلزامية:** أي صف جديد يتأكد الأول إن الاسم الإنجليزي مش موجود في القاموس قبل كده — **الصف الموجود هو الحكم مش الجديد**. الفحص الآلي: `node scripts/check-glossary-conflicts.mjs` (بيرجع فشل لو فيه تعارض).
+
+
 - الأصل: <https://novelphoenix.net/the-experimental-log-of-the-crazy-lich.html>
 - صيغة رابط الفصل: `https://novelphoenix.net/the-experimental-log-of-the-crazy-lich/chapter-<N>.html`
 - الفصول المترجمة عند بداية العمل: 1–20 (فبراير 2026 وما قبلها). آخر فصل متاح على المصدر: 841 + ملاحق.
