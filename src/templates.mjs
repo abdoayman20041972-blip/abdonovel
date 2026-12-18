@@ -147,6 +147,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
 </style>
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
+${speculationRules(url)}
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
 <body class="${bodyClass}" data-stamp="${stamp}"${BUILD_COMMIT ? ` data-commit="${esc(BUILD_COMMIT)}"` : ''}${bodyAttrs ? ' ' + bodyAttrs : ''}>
@@ -163,6 +164,20 @@ ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).j
 </body>
 </html>
 `;
+}
+
+
+// prerender لروابط التنقل السفلية بس (مش أي رابط تاني) — أول ما المستخدم يلمس
+// التاب، الصفحة بتكون جاهزة في الخلفية والتنقل بيبقى فوري. الصفحة الحالية مستثناة.
+const NAV_PRERENDER_PATHS = ['/', '/downloads/', '/favorites/', '/updates/'];
+
+function speculationRules(currentUrl) {
+  let here = '/';
+  try { here = new URL(currentUrl || 'https://x/', 'https://x/').pathname; } catch { here = '/'; }
+  const urls = NAV_PRERENDER_PATHS.filter((p) => p !== here);
+  if (!urls.length) return '';
+  const rules = { prerender: [{ source: 'list', urls, eagerness: 'moderate' }] };
+  return `<script type="speculationrules">${JSON.stringify(rules)}</script>`;
 }
 
 const WM_SEP = '<i class="wm-sep" aria-hidden="true"></i>';
