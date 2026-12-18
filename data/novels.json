@@ -18,7 +18,7 @@
         "url": "https://novelphoenix.com/novel/the-martial-unity"
       },
       "status": "مستمرة",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "chapters": [
         {
           "number": 4728,
@@ -139,6 +139,24 @@
           "title": "صراع جوهري",
           "date": "2026-12-17",
           "file": "martial-unity/ch-4783.json"
+        },
+        {
+          "number": 4784,
+          "title": "منظور الوعي الكوني",
+          "date": "2026-12-18",
+          "file": "martial-unity/ch-4784.json"
+        },
+        {
+          "number": 4785,
+          "title": "جولة تدمير",
+          "date": "2026-12-18",
+          "file": "martial-unity/ch-4785.json"
+        },
+        {
+          "number": 4786,
+          "title": "ضجيج",
+          "date": "2026-12-18",
+          "file": "martial-unity/ch-4786.json"
         }
       ],
       "synopsis": "باحث شغوف بالفنون القتالية والرياضات القتالية يجد نفسه يُبعث من جديد في عالم خيالي قائم على الفنون القتالية. وقد تحرّر من المرض الذي كان يشدّ جسده على الأرض، قرّر أن يكرّس جسده وقلبه وعقله وروحه ليصبح مقاتلًا. تابع روي في رحلته على طريقه القتالي وسط عالم من الخيال والمحن.",
@@ -149,7 +167,8 @@
         "مغامرة",
         "تناسخ"
       ],
-      "sourceChapters": 4783
+      "sourceChapters": 4786,
+      "chapters_count": 23
     },
     {
       "slug": "sss-awakening",
