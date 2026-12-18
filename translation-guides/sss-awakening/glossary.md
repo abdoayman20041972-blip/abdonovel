@@ -1,5 +1,8 @@
 # قاموس مصطلحات — استيقاظ SSS: أول ساحر أسطوري (SSS Awakening: I am the First Legendary Mage)
 
+> **قاعدة إلزامية:** أي صف جديد يتأكد الأول إن الاسم الإنجليزي مش موجود في القاموس قبل كده — **الصف الموجود هو الحكم مش الجديد**. الفحص الآلي: `node scripts/check-glossary-conflicts.mjs` (بيرجع فشل لو فيه تعارض).
+
+
 - الأصل: <https://novelphoenix.com/novel/sss-awakening-i-am-the-first-legendary-mage>
 - الفصول المترجمة والمنشورة: 430 «حركة إرث المنحدرين»
 - حالة الأصل وقت المراجعة: آخر فصل منشور 430، فالترجمة على حافة الأصل. مفيش فصول قادمة معروفة.
@@ -152,7 +155,7 @@
 | Gene Potential | الإمكانات الجينية | زي القاموس. |
 | Species Rank | رتبة النوع | |
 | Mid Rank Species | نوع من الرتبة المتوسطة | |
-| High Rank Species | نوع من الرتبة العليا | |
+| High Rank Species | من الرتبة العليا | |
 | Hard Difficulty | الصعوبة القاسية | نمط التسمية: سهلة/عادية/قاسية/الجحيم. |
 | Hell Difficulty | صعوبة الجحيم | |
 | Terracotta Gate Keepers | حرّاس بوابة التيراكوتا | |
@@ -231,7 +234,7 @@
 | Lotus position | وضعية اللوتس | |
 | maze | المتاهة | |
 | earthen walls | الجدران الترابية | |
-| High Rank Species | نوع من الرتبة العليا | |
+| High Rank Species | من الرتبة العليا | |
 
 ## مصطلحات 414-415 (التطور وتعاويذ الشفاء)
 
