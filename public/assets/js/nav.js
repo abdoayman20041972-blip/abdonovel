@@ -42,4 +42,34 @@
   document.addEventListener('touchstart', fromEvent, { passive: true });
   document.addEventListener('pointerdown', fromEvent, { passive: true });
   document.addEventListener('focusin', fromEvent);
+
+  // استجابة فورية في نفس لحظة اللمس: الحالة النشطة تظهر على التاب قبل أي تنقل
+  function clearPress() {
+    var pressed = document.querySelectorAll('.bottom-nav__item.is-pressing');
+    for (var i = 0; i < pressed.length; i += 1) pressed[i].classList.remove('is-pressing');
+  }
+
+  function markTap() {
+    try { sessionStorage.setItem('fox.tap', String(Date.now())); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  document.addEventListener('pointerdown', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var item = target.closest('.bottom-nav a[href], .bottom-nav button');
+    if (!item) return;
+    markTap();
+    item.classList.add('is-pressing');
+  }, { passive: true });
+
+  document.addEventListener('touchstart', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    if (!target.closest('.bottom-nav')) return;
+    markTap();
+  }, { passive: true });
+
+  document.addEventListener('pointerup', clearPress, { passive: true });
+  document.addEventListener('pointercancel', clearPress, { passive: true });
+  window.addEventListener('pagehide', clearPress);
 })();
