@@ -72,4 +72,16 @@
   document.addEventListener('pointerup', clearPress, { passive: true });
   document.addEventListener('pointercancel', clearPress, { passive: true });
   window.addEventListener('pagehide', clearPress);
+
+  // بعد ما الصفحة تخلص تحميلها: جهّز تابات التنقل عشان أول ضغطة تبقى فورية
+  function warmNav() {
+    var links = document.querySelectorAll('.bottom-nav a[href]');
+    for (var i = 0; i < links.length; i += 1) prefetch(links[i]);
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(warmNav, 350);
+  } else {
+    window.addEventListener('load', function () { setTimeout(warmNav, 350); });
+  }
 })();
