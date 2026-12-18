@@ -283,6 +283,18 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
     throw new Error(`روابط الشريط السفلي من غير صفحات مبنية: ${missingNavPages.join(' ')}`);
   }
 
+  // الـcritical CSS في الـhead هو <style> inline، والـCSP لازم يذكر الـhash بتاعه
+  // وإلا المتصفح بيرفضه بصمت. البناء بيحسبه ويحطه في _headers بدل العنصر النائب.
+  const pageForHash = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const styleMatch = pageForHash.match(/<style>([\s\S]*?)<\/style>/);
+  if (styleMatch) {
+    const hash = 'sha256-' + crypto.createHash('sha256').update(styleMatch[1], 'utf8').digest('base64');
+    const headersPath = path.join(dist, '_headers');
+    const headersText = await fs.readFile(headersPath, 'utf8');
+    await fs.writeFile(headersPath, headersText.replace('__CRITICAL_STYLE_HASH__', `'${hash}'`), 'utf8');
+    console.log(`  critical CSS hash ${hash.slice(0, 20)}…`);
+  }
+
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
   console.log(`تم البناء: ${novels.length} رواية، ${chapterTotal} فصل، ${wordTotal} كلمة`);

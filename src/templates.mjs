@@ -126,7 +126,6 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <meta property="og:image:alt" content="${esc(siteName)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6">
-<link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
@@ -147,19 +146,20 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
 </style>
 <link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
+<link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
 <body class="${bodyClass}" data-stamp="${stamp}"${BUILD_COMMIT ? ` data-commit="${esc(BUILD_COMMIT)}"` : ''}${bodyAttrs ? ' ' + bodyAttrs : ''}>
 ${main}
 ${searchOverlay(siteName)}
 ${searchIndex(novels)}
-<script src="/assets/js/sw-reg.js?v=${stamp}"></script>
-<script src="/assets/js/account.js?v=${stamp}"></script>
-<script src="/assets/js/prefs.js?v=${stamp}"></script>
-<script src="/assets/js/drawer.js?v=${stamp}"></script>
-<script src="/assets/js/no-menu.js?v=${stamp}"></script>
-<script src="/assets/js/nav.js?v=${stamp}"></script>
-${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
+<script src="/assets/js/sw-reg.js?v=${stamp}" defer></script>
+<script src="/assets/js/account.js?v=${stamp}" defer></script>
+<script src="/assets/js/prefs.js?v=${stamp}" defer></script>
+<script src="/assets/js/drawer.js?v=${stamp}" defer></script>
+<script src="/assets/js/no-menu.js?v=${stamp}" defer></script>
+<script src="/assets/js/nav.js?v=${stamp}" defer></script>
+${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -519,7 +519,7 @@ function statusControl() {
 export function libraryPage({ site, tagline, novels, stamp }) {
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
-    ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
+    ${novels.map((novel, index) => novelCard({ novel, eager: index < 1 })).join('\n    ')}
   </ol>`
     : '<div class="empty"><p>مفيش روايات هنا لسه.</p></div>';
   const main = `${siteHead({ site, active: 'library' })}
