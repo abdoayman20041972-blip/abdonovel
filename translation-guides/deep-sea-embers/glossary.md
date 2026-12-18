@@ -87,6 +87,7 @@
 | the Annihilators | أتباع الفناء | 318 | 63 | — |
 | the Enders | مبشرو النهاية | 185 | 21 | — |
 | the Leviathan Queen | الليفياثان | 277 | 35 | «ملكة الليفياثان» |
+| the World Creation / the Creation of the World | **خلق العالم** | 40 | 117 | الكيان المضيء في سماء الليل. **ممنوع:** «شمس الخلق» (18 موضعًا اتحوّلوا 18 ديسمبر 2026). أتأكد من الأصل: فصل 40 `the Creation of the World continued to shine down` · فصل 51 `the dim glow from the “World Creation” in the sky` — نفس الكيان اللي بينوّر السما، مش «شمس» |
 | Anomaly 099 | الشاذّ 099 | 4 | 48 | — |
 
 ## 6. فروست / الصقيع — القرار المعتمد (مسجّل، ممنوع إعادة السؤال)
