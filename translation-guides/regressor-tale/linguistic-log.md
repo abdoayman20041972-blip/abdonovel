@@ -7506,3 +7506,10 @@ ch-285: المصدر 96 فقرة مقتبسة والعربي 94، والمطاب
 ### 18 ديسمبر — Record of Gazing Cultivation and Exceeding Martial Arts
 
 1. **الصيغة المعتمدة: «سجل التأمل في الزراعة وتجاوز فنون القتال»** — 25 موضع في المتن. الصف القديم في glossary.md كان بدون «في» وبلا تعريف وصفر في المتن، فاتوحّد.
+
+### 18 ديسمبر — «Four Heavenly Venerables»: إلغاء اعتماد «المبجل السماوى»
+
+1. **الحكم: «الموقر السماوى».** المصدر ف233 على wetriedtls: `The Six Supreme Deities and the Four Heavenly Venerables` و`Just hearing about the six Supreme Deities and the four Heavenly Venerables`. فئة واحدة اسمها Heavenly Venerables — مفيش "Heavenly Esteemed Ones" في الأصل.
+2. **اتصلح:** 7 مواضع «المبجلين السماوىين» ← «الموقرين السماوىين» في 233 (3) · 517 · 571 · 587 · 592. صفر متبقي.
+3. **اتلغى:** الصف في FINAL-TABLE (دفعة دقة 230–243) اللي كان بيعتمد «المبجلون السماوىون الأربعة» ويمنع «الموقرون السماوىون الأربعة» — اتعكس، ومعاه ملاحظة بالسبب.
+4. **ملاحظة:** «المبجل» يفضل معتمد لـ Esteemed One (尊貴) — رتبة تانية، مش السماوى.
