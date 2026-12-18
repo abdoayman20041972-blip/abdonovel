@@ -281,3 +281,8 @@
 - `glossary-part-a.md` (صف 18): نفس التعديل، وزاد صفين: Five Surpassing Paths to Cultivation وEarth/Water/Fire/Wood/Metal Surpassing Path.
 - `forbidden-forms.md`: زاد أربع صفوف (قمم الغاية · مسارات تجاوز · مسار تجاوز العنصر · بووم!).
 - `data/novels/regressor-tale`: 46 + 10 موضع Ultimate Pinnacle اتوحدوا، و22 موضع Surpassing Path، و82 «بوم!» ← «بووم!».
+
+## 18 ديسمبر — دفعة الدقة 264–273: بادئة Serving Command + شرطة هيانغ-هوا
+- `forbidden-forms.md`: 6 صفوف جديدة (بادئة `Serving Command` = «القيادة» · `Liberation` = «التحرر» · «هيانغ-هوا» بالشرطة · المرصد الفلكى · طقوس النجوم · النصل المتجاوز المختصر).
+- `FINAL-TABLE.md`: صفوف قصر/سفينة/ختم القيادة زادت الصيغ الممنوعة، و«بادئة Serving Command = القيادة بس».
+- `data/novels/regressor-tale`: 15 «قصر خدمة الأوامر» ← «قصر القيادة» (789، 790) · 3 «هيانغ هوا» ← «هيانغ-هوا» (777، 781) · 1 «ختم التحرير» ← «ختم التحرر» (497).
