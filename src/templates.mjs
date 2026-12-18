@@ -98,6 +98,13 @@ function searchOverlay(siteName) {
 
 // بصمة الكوميت اللي اتبنى منها الموقع، بتتحط في كل صفحة كـdata-commit.
 // build.mjs بيظبطها مرة واحدة قبل البناء؛ لو اتبنت نسخة من غير git بتفضل فاضية والسمة مش بتظهر.
+// الـCSS اللازم لأول شاشة، بيتحسب في البناء ويتحط inline في الـhead
+const CRITICAL_PAGES = new Set(['/', '/downloads/', '/favorites/', '/updates/']);
+let CRITICAL_CSS = '';
+export function setCriticalCss(value) {
+  CRITICAL_CSS = String(value || '');
+}
+
 let BUILD_COMMIT = '';
 export function setBuildCommit(value) {
   BUILD_COMMIT = String(value || '').trim();
@@ -144,8 +151,13 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 .rhead{display:block}
 .rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
+${CRITICAL_PAGES.has(url) ? CRITICAL_CSS : ''}
 </style>
-<link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">
+${CRITICAL_PAGES.has(url)
+  ? `<link rel="preload" as="style" href="/assets/css/style.css?v=${stamp}">
+<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>`
+  : `<link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">`}
+<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>

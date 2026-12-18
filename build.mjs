@@ -9,7 +9,8 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, setBuildCommit, setCriticalCss, SITE_ORIGIN } from './src/templates.mjs';
+import { criticalCss } from './scripts/critical.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -197,6 +198,7 @@ async function main() {
   const model = { site, tagline, novels };
   const commit = await computeCommit();
   setBuildCommit(commit);
+  setCriticalCss(criticalCss(await fs.readFile(path.join(publicDir, 'assets/css/style.css'), 'utf8')));
   const stamp = await computeStamp();
   model.commit = commit;
   const allowedUrls = novels.filter((novel) => novel.source).map((novel) => novel.source.url);
