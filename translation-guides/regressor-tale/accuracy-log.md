@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-465
-- الفصول المتبقية: 396
+- آخر فصل مكتمل: ch-466
+- الفصول المتبقية: 395
 
 ## ملاحظات المنهج
 
@@ -2689,3 +2689,8 @@
 - **اكتمال**: كل المتن موجود (EN327 في ف329). Author's Note (EN328) غير مترجم عمدًا. **3 أسطر صائدة «"…"»** (ف168، ف245، ف253) — **بنود مفتوحة، لم يُحذف شيء**. ملاحظة المصدر: سطر TL الكوري (EN234) غير مترجم (سياسة).
 - **دقة**: **خطأ شخص**: مشهد أُو هيون-سيوك كُتب بضمير المتكلم («وأنا أقرقع لساني…أصفع…فأفزعها») وهو غائب في المصدر → صُحّح إلى الغائب (ف25) · «السوق السماوية العشرة» (Ten Heavenly Stems) → «الجذوع السماوية العشرة» (ف115).
 - مصطلحات: Immortal Art Various Omens = «العلامات المتنوعة» (庶徵) · Examination of Doubts = «فحص الشكوك» (稽疑) · Divination = «العرافة» (卜筮) · Rain/Clearing/Cloudiness/Want of Connection/Crossing/Inner Diagram/Outer Diagram = «المطر 雨 · الصحو 霽 · الغيم 蒙 · الحاجة إلى الصلة 驛 · العبور 克 · الرسم الداخلي 貞 · الرسم الخارجي 悔» · Five Epochs, Three Spirits = «الخمسة عصور، الأرواح الثلاثة» (五紀三靈) · Eight Paths, One Extreme = «المسارات الثمانية، القطب الواحد» (八道一極) · Nine Palaces = «القصور التسعة» · Five Affairs = «الأمور الخمسة» (五事) · Ten Heavenly Stems = «الجذوع السماوية العشرة» · Demon King of the Heaven-Treading Desert = «ملك الشياطين في صحراء خطو السماء» · Granny Baek = «الجدة باك» (皤皤) · ground-shrinking technique = «تقنية تقليص الأرض» · White Lotus Valley = «وادي اللوتس الأبيض».
+
+### إضافة ch-466 «وجدته» (654 نص / 663 ترجمة)
+- **اكتمال**: كل المتن موجود (EN531 في ف539). سطرا TL (EN530 وEN594) غير مترجمين عمدًا. **11 سطرًا زائدًا** (ف142، 150، 243، 254 «"…!"»، 307، 358، 414، 445، 446، 615 «"…!"»، 625 «"…!"») — **بنود مفتوحة، لم يُحذف شيء**.
+- **دقة**: توحيد «بيك رين» → **«باك رين»** (ف71، ف138؛ ف74 كان صحيحًا) · «وكاربة وروح شيطانية» (carp) → «وسمكة كارب وروح شيطانية» (ف75) · «الهدية التي تلقيها من المعلم» → «التي تلقيتها» (ف646).
+- مصطلحات: Hidden Light = «النور الخفي» · Prince Consort = «قرين الملكة» · Yuk Yo = «يوك يو» · Baek Rin = «باك رين» · Crown Prince = «ولي العهد» · mahjong = «ماهجونغ» · Six Great Sects of the Human Race = «الطوائف الست الكبرى لجنس البشر» · Go = «غو» (古/القديم) · Ancient Force Realm = «عالم القوة القديمة» · Dimensional Sea = «بحر الأبعاد» · Integrated Dao Domain = «نطاق الداو المدمج» · Great Desert to Dead Sea = «من الصحراء الكبرى إلى البحر الميت» · Crystal Glass to Treading Sea = «من الزجاج البلوري إلى دوس البحر» (玻瓈蹈海成) · Glass Forest = «الغابة الزجاجية» · Salt Sea Supreme Deity = «الإله الأعظم لبحر الملح» (鹹海上帝) · Great Mountain Supreme Deity = «الإله الأعظم للجبل الكبير» (太山上帝) · gravekeeper = «حارس القبر» · Yin Soul Ghost Incantation = «تعويذة شبح الروح الينية» · White Orchid Blessing Incantation = «تعويذة بركة الأوركيد الأبيض» · Black Blood Tears Flower = «زهرة دموع الدم الأسود» · Silica Earth Great Wall Practice = «تمرين سور الأرض السيليكية العظيم» · Devil Legion Terracotta Scroll = «لفافة جيش الشياطين الطيني» · Six Extremes Yin Thunder Body = «جسد برق يين للحدود الستة» · Azure Spirit Starlight Quintessence Great Method = «طريقة الجوهر العظيم لنور روح اللازورد» · Great Mountain Splitting Emperor Technique = «فن الإمبراطور شاق الجبل» · Thousand Lusters to Forest Sea = «من الألف لمعان إلى بحر الغابة».
