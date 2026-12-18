@@ -9405,6 +9405,30 @@
           "title": "تحول طبيعي",
           "date": "2026-12-18",
           "file": "worlds-end-keyword/ch-095.json"
+        },
+        {
+          "number": 96,
+          "title": "شركة الخير بلا حدود",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-096.json"
+        },
+        {
+          "number": 97,
+          "title": "تسعير شفاف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-097.json"
+        },
+        {
+          "number": 98,
+          "title": "أتريد أن تأكل؟ بدّل بالولاء",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-098.json"
+        },
+        {
+          "number": 99,
+          "title": "تجسيد للولاء",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-099.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
