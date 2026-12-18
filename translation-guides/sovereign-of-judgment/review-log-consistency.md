@@ -523,3 +523,13 @@
 - 90 و114: «قلب تروسها يخض» ← «ينبض» (her gear heart beating / began to beat madly).
 
 مصطلحات متحققة: حلم الكون العظيم = Dream of the Great Universe · دم العنقاء = Phoenix Blood · حلوى قنبلة نووية = nuclear bomb candy · عنقود العذراء = Virgo Cluster · قوة أفق الحدث / قوة الأفق = Event Horizon Troop / Horizon Troop · الدمية شيرو = Puppet Shiro · قلب التروس = gear heart · الجدوى العبثية = Futility (مصير تشو يونغجين، نطاق 500 متر) · حارس تشو يونغجين = Chu Youngjin's Guard.
+
+### 5.64 الفصل 169 — تصحيحات (3)
+
+العنوان «حسابات كلٍّ منهم (2)» = Each's Calculations (2) ✓. العربي قُرئ كامل (115 فقرة) وقُوبل بالمصدر في 4–12 و64–72 و104–120.
+
+- 66: «هل استمتعت بانقامك؟» ← «بانتقامك» (Did you enjoy your revenge?).
+- 106: «صرت مطر اللهب على أسنانها وزمجرت» ← «زمجرت مطر اللهب وهي تعض على أسنانها» (Flame-Rain gritted her teeth and growled؛ «صرت» كانت تلتبس بـ«صِرْت» بعد شل الشدّة).
+- 114: «بالنسبة لأنثى من الجناح المشتعل، أي نعم» ← «بالنسبة لكلبة من قبيلة الجناح المشتعل، هذا صحيح» (For a Flame Wing bitch, that is — الكلمة في الأصل جارحة، والترجمة كانت مخففة).
+
+مصطلحات متحققة: كوكب المحيط الأزرق = Blue Ocean Planet · صحراء الرمل الزجاجي الأزرق = blue sand desert · تشو هيونغ = Chu hyung (لقب) · اللهب الجهنمي = Flame-Hell.
