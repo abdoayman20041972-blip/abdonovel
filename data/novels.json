@@ -9321,6 +9321,36 @@
           "title": "حضارة بلا مستقبل",
           "date": "2026-12-18",
           "file": "worlds-end-keyword/ch-081.json"
+        },
+        {
+          "number": 82,
+          "title": "حماية الخيانة",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-082.json"
+        },
+        {
+          "number": 83,
+          "title": "انقسام الطبقات",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-083.json"
+        },
+        {
+          "number": 84,
+          "title": "فنغ تشونغ الحقيقي والمزيف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-084.json"
+        },
+        {
+          "number": 85,
+          "title": "استثمار",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-085.json"
+        },
+        {
+          "number": 86,
+          "title": "نظام الاختبار الدوري",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-086.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
