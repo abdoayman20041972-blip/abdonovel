@@ -471,3 +471,11 @@
 - 69: «كلمات تشوي هيوك طعنوهم كالخناجر» ← «طعنتهم كالخناجر» (كلمات = جمع مؤنث).
 
 مصطلحات متحققة: سماء واحدة = One Sky (صودا) · ليوشا = Lyosha (أليكسي) · فليتش = Flitch (قبيلة الضوء المرقط) · الضوء الشظية / ضوء الظفر = Fragment Light / Fingernail Light · حق نقل موارد من درجة A+/S+ = A+/S+ rank resource transfer right · قوة مستقلة من درجة B = B rank independent troop · حلقة الميلاد الثاني / لعبة العرش = Ring of Rebirth / Throne Game · باي جينمان = Bae Jinman · ليا = Leah.
+
+### 5.58 الفصل 163 — تصحيح واحد
+
+العنوان «تجمّع وتفرّق (3)» = Gathering and Scattering (3) ✓. العربي قُرئ كامل (105 فقرة) وقُوبل بالمصدر في 4–26 و44–60 و78–111 (تغطية كاملة).
+
+- 79: «لأنها لم تُجتح قبلًا» ← «لأنها لم تُجتَح من قبل» (because they haven't been invaded before).
+
+مصطلحات متحققة: ميكاس = Mechas (قبيلة الروح المدرعة؛ 35 موضعًا بنفس التهجئة) · دموع النهر الجليدي = Glacier Tears · فضاء صفري مطلق = absolute zero space · جريء كالنحاس = as bold as brass · رمز الدرع الأزرق = blue shield symbol · عش الملكة = queen's nest.
