@@ -21,7 +21,7 @@
 | heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما وراء الدرب». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
-| Hidden Consciousness Technique | تقنية الوعي المخفي | |
+| Hidden Consciousness Technique | تقنية الوعي الخفي | تقنية الوعي المخفي (ممنوعة من 18 ديسمبر — «الخفي» هي الغالبة في الكتاب: 195 مقابل 102) |
 | Surpassing Radiant Saber | سيف الإشراق المتجاوز | الصيغة المنشورة في 0–27. |
 | Formless Sword | السيف بلا شكل | |
 | Lightning Predicting Eye | عين توقّع البرق | |
