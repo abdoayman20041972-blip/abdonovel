@@ -453,3 +453,14 @@
 | Supervisor's Factory · World of Incubation | مصنع المشرف · عالم الاحتضان | |
 
 **سايب بقصد:** «رهبانية X» مقابل «طائفة X» لنفس التنظيم (15/8 و28/6) — المصدر نفسه بيتنقل بين `Religious Order` و`Sect`، فالصيغتين مصدرهما واحد ومش موحّدهم.
+
+## قصر القيادة / قصر التحرر (توحيد 18 ديسمبر)
+
+| الإنجليزي | المعتمد | الممنوع |
+|---|---|---|
+| Serving Command Palace | قصر القيادة (382) | — |
+| Serving Command Seal | ختم القيادة (109) | ختم الأوامر (19) |
+| Liberation Palace | قصر التحرر (26) | قصر التحرير (13) |
+
+القاعدة: `Liberation` = **«التحرر»** دايمًا (زي `Liberation Law` = «قانون التحرر» و`Liberation Supreme Deity` = «الإله الأعظم للتحرر»)؛ و«التحرير» ممنوع.
+`Serving Command Palace with the Serving Command Seal is also called Liberation Palace` — نفس القصر باسمين، والاتنين متسجلين.
