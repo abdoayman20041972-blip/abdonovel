@@ -13,7 +13,7 @@
 - `/workspace/work/mk.py <N> "<العنوان>"` بيبني `out/ch-<N>.json` من `out/<N>.txt` ويقارن عدد الفقرات بالمصدر.
 - النشر: `cp out/ch-<N>.json /downloads/ && node tools/publish/publish.mjs sovereign-of-judgment '[[<N>,"ch-<N>"]]'`.
 - الاستنساخ للشغل: `/workspace/pub` (sparse: data + tools + translation-guides + src). الـpush بـ`GIT_ASKPASS=/tmp/askpass.sh`.
-- **مهم:** وكلاء تانيين بيدفعوا على `main` (مراجعات روايات تانية). قبل كل push: `git fetch origin main && git rebase origin/main` وبعدها `git push`. من غير كده الـpush بيترفض.
+- **مهم:** وكلاء تانيين بيدفعوا على `main` (مراجعات روايات تانية). قبل كل push: `git fetch origin main && git merge origin/main -m "merge: main قبل الدفع"` وبعدها `git push`. الـ`rebase` بيفشل على `data/novels.json` (فهرس مشترك) فاستخدم merge. لو حصل تعارض في `novels.json`: `git checkout origin/main -- data/novels.json` وبعدها أعِد النشر بـ`publish.mjs` وهو بيعيد توليد الفهرس صح.
 
 ## قواعد ثابتة اتطبقت
 - حوار `"..."` · أفكار `«...»` · رسائل النظام والبث `{...}` · أرقام غربية · فقرة = فقرة المصدر.
