@@ -158,6 +158,7 @@ ${searchIndex(novels)}
 <script src="/assets/js/prefs.js?v=${stamp}"></script>
 <script src="/assets/js/drawer.js?v=${stamp}"></script>
 <script src="/assets/js/no-menu.js?v=${stamp}"></script>
+<script src="/assets/js/nav.js?v=${stamp}"></script>
 ${scripts.map((src) => `<script src="/assets/js/${src}?v=${stamp}"></script>`).join('\n')}
 </body>
 </html>
