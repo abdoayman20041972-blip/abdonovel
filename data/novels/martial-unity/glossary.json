@@ -1,6 +1,6 @@
 {
  "novel": "martial-unity",
- "note": "Beyonder = بيوندر · Beyondness = بيوندر (ممنوع «البيوندية») · metaphysical = الماوريا.",
+ "note": "Beyonder (الكائن/الرتبة) = بيوندر · Beyondness (المبدأ المجرد واسم قانون البيوندية اللانهائية) = البيوندية — دول مش بديلين لبعض · metaphysical = الماوريا.",
  "terms": [
   {
    "en": "Beyonder",
@@ -8,7 +8,7 @@
   },
   {
    "en": "Beyondness",
-   "ar": "بيوندر"
+   "ar": "البيوندية"
   },
   {
    "en": "Verse",
@@ -85,6 +85,70 @@
   {
    "en": "Necrosperm",
    "ar": "النيكروسبيرم"
+  },
+  {
+   "en": "Necrosperm Plague",
+   "ar": "طاعون النيكروسبيرم"
+  },
+  {
+   "en": "Necrospermic Agricultural model",
+   "ar": "النموذج الزراعي للنيكروسبيرم"
+  },
+  {
+   "en": "Governor",
+   "ar": "الحاكم"
+  },
+  {
+   "en": "Beyondnought / Beyondnoughts",
+   "ar": "البيوندناوت"
+  },
+  {
+   "en": "Fortrix 3.116",
+   "ar": "فورتريكس 3.116"
+  },
+  {
+   "en": "Law of Infinite Beyondness",
+   "ar": "قانون البيوندية اللانهائية"
+  },
+  {
+   "en": "Circles of Infinity",
+   "ar": "دوائر اللانهاية"
+  },
+  {
+   "en": "Circle of Infinity",
+   "ar": "دائرة اللانهاية"
+  },
+  {
+   "en": "Primordial Instinct",
+   "ar": "الغريزة القديمة"
+  },
+  {
+   "en": "Armor of Flowing Wisdom",
+   "ar": "درع الحكمة المنسابة"
+  },
+  {
+   "en": "God's Hammer",
+   "ar": "مطرقة الإله"
+  },
+  {
+   "en": "neutronite",
+   "ar": "النيوترونيت"
+  },
+  {
+   "en": "naga",
+   "ar": "الناغا"
+  },
+  {
+   "en": "esoteric matter",
+   "ar": "المادة الباطنية"
+  },
+  {
+   "en": "cosmic deadlock",
+   "ar": "الجمود الكوني"
+  },
+  {
+   "en": "Administrative Impunity",
+   "ar": "الحصانة الإدارية"
   }
  ]
 }

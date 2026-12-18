@@ -90,7 +90,9 @@
     if (card && value && link) {
       var scope = card.getAttribute('data-novel') || '';
       if (!scope || saved.slug === scope) {
-        value.textContent = (scope ? '' : saved.title + ' · ') + saved.label + ' — ' + saved.percent + '%';
+        // الفاصل بين الفصل والنسبة «·» مش «—»: الشرطة كانت بتفضل معلّقة في آخر
+        // السطر على الموبايل وبتشبه «١» جنب زر «أكمل»
+        value.textContent = (scope ? '' : saved.title + ' · ') + saved.label + ' · ' + saved.percent + '%';
         link.href = saved.href;
         var bar = document.getElementById('resume-bar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, saved.percent)) + '%';
@@ -268,7 +270,11 @@
         if (visible) shown += 1;
       });
 
-      items.slice().sort(compare).forEach(function (item) { grid.appendChild(item); });
+      // الترتيب بيتغيّر بس لو النتيجة مختلفة فعلًا: إعادة لصق كل كارت في الشجرة
+      // كل مرة (حتى وهي مرتّبة) بتعمل إعادة رسم كاملة للشبكة = رعشة/وميض عند الفتح
+      var ordered = items.slice().sort(compare);
+      var sameOrder = ordered.every(function (item, index) { return grid.children[index] === item; });
+      if (!sameOrder) ordered.forEach(function (item) { grid.appendChild(item); });
 
       if (countLabel) {
         countLabel.textContent = novelCountText(shown);

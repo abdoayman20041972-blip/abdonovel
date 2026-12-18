@@ -157,9 +157,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--bar-h) + 8px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+/* مفيش scroll-behavior: smooth عام: كان بيخلّي كل قفزة/رجوع للمكان تتحرك بحركة
+   انزلاقية على الموبايل، وده اللي كان بيتحس كاهتزاز مع التنقّل. الحركة الفورية أنضف. */
 
 body {
   margin: 0;
@@ -2172,9 +2171,10 @@ body.sheet-open { overflow: hidden; }
     height: calc(58px + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
+    /* خلفية صلبة من غير backdrop-filter: الشفافية + البلور كانت بتعيد رسم الشريط
+       كل فريم مع التمرير (اهتزاز/تشويش على الموبايل)، والمحتوى كان بيبان مقطوع تحته. */
     background: var(--paper);
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: blur(12px);
+    box-shadow: 0 -6px 18px -14px rgba(0, 0, 0, 0.35);
   }
   .bottom-nav__item {
     position: relative;
@@ -2188,13 +2188,16 @@ body.sheet-open { overflow: hidden; }
     background: none;
     color: var(--ink-3);
     font-family: var(--font-ui);
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
-  .bottom-nav__item svg { width: 21px; height: 21px; }
+  .bottom-nav__item svg { width: 22px; height: 22px; }
+  /* لمسة واضحة تحت الصباع: من غيرها الضغط على تاب مش بيبان إنه اتسجّل */
+  .bottom-nav__item:active { background: var(--accent-wash); }
   /* التاب النشط: لون أغمق + وزن أعلى + شرطة فوق + أيقونة أسمك */
   .bottom-nav__item[aria-current="page"] {
     color: var(--accent);
@@ -2255,8 +2258,8 @@ body.sheet-open { overflow: hidden; }
 button, input, select, textarea, a { font: inherit; }
 .site-nav a:focus:not(:focus-visible),
 .bottom-nav__item:focus:not(:focus-visible),
-.site-nav a:active,
-.bottom-nav__item:active { outline: none; background: none; }
+.site-nav a:active { outline: none; background: none; }
+.bottom-nav__item:active { background: var(--accent-wash); }
 
 /* (جولة 4): صفحة الرواية كلها متوسّطة — الهيرو بس، الأقسام تحته يمين */
 .hero__body { text-align: center; }
@@ -4499,10 +4502,11 @@ html, body { overflow-x: hidden; }
 .rhead__brand { flex-direction: column; gap: 0.05rem; }
 .rhead__mark { width: 30px; height: 30px; }
 
-/* خمس تابات في الشريط السفلي */
+/* تابات الشريط السفلي: الليبل والأيقونة بمقاس مقروء وملموس */
 @media (max-width: 719px) {
-  .bottom-nav__item { font-size: 0.62rem; }
-  .bottom-nav__item svg { width: 20px; height: 20px; }
+  .bottom-nav__item { font-size: 0.7rem; }
+  .bottom-nav__item svg { width: 22px; height: 22px; }
+  .bottom-nav__item[aria-current="page"] svg { width: 24px; height: 24px; }
 }
 
 /* أزرار لوحة القارئ أصغر (32px) عشان اللوحة تبقى أخف على الموبايل */
@@ -5062,7 +5066,10 @@ html, body { overflow-x: hidden; }
 }
 
 /* PWA: تحديد النص مقفول على الأزرار بس — السكرول حر تمامًا */
-button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select: none; user-select: none; }
+button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
+.site-head a, .rhead a, .novel-card, .novel-card__title, .chapter-list a, .drawer__nav a {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
 
 /* ===== الأكسنت المختار: البلوك النهائي الملزم (بعد كل البلوكات القديمة) ===== */
 .panel,
@@ -5604,14 +5611,55 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle { -webkit-user-select
 /* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
 @media (max-width: 480px) {
   .site-head { gap: 4px; }
-  .site-head .brand__logo { width: 36px; height: 36px; }
+  /* المقاس الأصلي قبل تعديل 17 ديسمبر: اللوجو 50px والاسم 1.2rem — رجعنا للمقاس ده */
+  .site-head .brand__logo { width: 50px; height: 50px; }
   .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
   .site-head .brand__name { font-size: 1.2rem; line-height: 40px; letter-spacing: 0; }
-}
-@media (max-width: 360px) {
-  .site-head .brand__name { font-size: 1.1rem; }
 }
 
 /* شريط التنقل في صفحة الفصل: من غير خطوط فوقه أو تحته، ومسافة فوقه وتحته نص اللي كانت */
 .rhead__nav--bottom { border-top: 0; padding-top: 0; margin: 16px auto 1px; }
 .reader-main .comments__head { border-top: 0; padding-top: 0.8rem; }
+
+/* القارئ: النص لازم يتحدد ويتظلل عادي — منع تحديد عناصر التحكم مايورّثش هنا */
+.prose, .prose * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.prose mark.hl { cursor: pointer; }
+
+/* شريط إجراءات التظليل: نسخ / حذف */
+.hl-actions {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  z-index: 70;
+}
+.hl-actions__btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hl-actions__close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
