@@ -515,3 +515,11 @@
 العنوان «تجمّع وتفرّق (7)» = Gathering and Scattering (7) ✓. العربي قُرئ كامل (124 فقرة) وقُوبل بالمصدر في 4–8 و46–50 و78–96 و104–116. لا تصحيحات لازمة.
 
 مصطلحات متحققة: سيد الجنة كاميلا = Sovereign of Paradise Camilla (مشرف الدراغونيك، قائد الفالكيريات) · تشوي مييون = Choi Miyeon (33 موضعًا) · المشرف ريتشارد = Overseer Richard · مدينة الآلات = Machine City · قبيلة الروح المدرعة = Armored Soul Tribe · نقطة انعطاف المصير = fate's turning point · مرحلة الإتقان = proficiency stage.
+
+### 5.63 الفصل 168 — تصحيحان
+
+العنوان «حسابات كلٍّ منهم (1)» = Each's Calculations (1) ✓. العربي قُرئ كامل (126 فقرة) وقُوبل بالمصدر في 10–24 و40–46 و55–60 و72–80 و104–118.
+
+- 90 و114: «قلب تروسها يخض» ← «ينبض» (her gear heart beating / began to beat madly).
+
+مصطلحات متحققة: حلم الكون العظيم = Dream of the Great Universe · دم العنقاء = Phoenix Blood · حلوى قنبلة نووية = nuclear bomb candy · عنقود العذراء = Virgo Cluster · قوة أفق الحدث / قوة الأفق = Event Horizon Troop / Horizon Troop · الدمية شيرو = Puppet Shiro · قلب التروس = gear heart · الجدوى العبثية = Futility (مصير تشو يونغجين، نطاق 500 متر) · حارس تشو يونغجين = Chu Youngjin's Guard.
