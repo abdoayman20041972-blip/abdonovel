@@ -216,7 +216,7 @@
     var armedTimer = 0;
     var haveSet = {};
     var staleNums = [];
-    var countMode = 'all';
+    var _countMode = 'all';
 
     function setMeta(text) { if (metaEl) metaEl.textContent = text; }
 
@@ -231,7 +231,7 @@
     function realOf(shown) {
       return Object.prototype.hasOwnProperty.call(pairs, shown) ? pairs[shown] : shown;
     }
-    function shownOf(real) {
+    function _shownOf(real) {
       var keys = Object.keys(pairs);
       for (var i = 0; i < keys.length; i++) {
         if (pairs[keys[i]] === real) return Number(keys[i]);
@@ -467,7 +467,7 @@
       countWrap.addEventListener('click', function (event) {
         var button = event.target.closest('button[data-dl-count]');
         if (!button) return;
-        countMode = button.getAttribute('data-dl-count');
+        _countMode = button.getAttribute('data-dl-count');
         if (customInput) customInput.value = '';
         countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
           other.setAttribute('aria-pressed', String(other === button));

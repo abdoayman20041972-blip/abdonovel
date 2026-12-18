@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, novelCount, chapterCount, wordCount, isolateBrackets, renderInline } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline } from './format.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
@@ -172,7 +172,7 @@ function themeButton() {
 </button>`;
 }
 
-function siteHead({ site, active, burger = false, headSearch = false }) {
+function siteHead({ site, active: _active, burger: _burger = false, headSearch: _headSearch = false }) {
   // التلات خطوط (الدراور) + أيقونة البحث على جنب، واللوجو والوردمارك في نص الهيدر بالظبط
   return `<header class="site-head">
   <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
@@ -201,7 +201,7 @@ function bottomNav({ active }) {
 </nav>`;
 }
 
-function siteFoot({ site }) {
+function siteFoot({ site: _site }) {
   return `<footer class="site-foot">
 </footer>`;
 }
@@ -346,7 +346,7 @@ function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
 }
 
 // على الكارت: سطرين بس، ومن غير رسايل النظام اللي في أول النبذة
-function cardExcerpt(novel) {
+function _cardExcerpt(novel) {
   return String(novel.excerpt || '')
     .split('\n')
     .map((line) => line.trim())
@@ -494,7 +494,7 @@ function tagFilters(novels) {
   </div>`;
 }
 
-function sortControl() {
+function _sortControl() {
   return `<div class="filter-group">
       <h2 class="genres__title">الترتيب</h2>
       <label class="sort">
@@ -520,7 +520,6 @@ function statusControl() {
 }
 
 export function libraryPage({ site, tagline, novels, stamp }) {
-  const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
     ${novels.map((novel, index) => novelCard({ novel, eager: index < 2 })).join('\n    ')}
@@ -572,7 +571,6 @@ function latestChapters(novels) {
 
 export function updatesPage({ site, novels, today, stamp }) {
   const rows = latestChapters(novels);
-  const totalChapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const groups = [];
   for (const row of rows) {
     const last = groups[groups.length - 1];

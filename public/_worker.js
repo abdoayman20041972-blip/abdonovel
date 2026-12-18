@@ -454,7 +454,7 @@ async function fontDataUri(env, path) {
 
 /* ---------- صفحة الدخول ---------- */
 
-function loginCss(kufi, latin, logo) {
+function loginCss(kufi, latin, _logo) {
   return `
 @font-face{font-family:"Kufi";src:url(${kufi}) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Brand";src:url(${latin}) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E}

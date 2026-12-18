@@ -204,7 +204,7 @@
     });
   }
 
-  function highlight(text, query) {
+  function _highlight(text, query) {
     if (!query) return esc(text);
     var source = normalizeWithMap(text);
     var at = source.text.indexOf(normalize(query));
@@ -231,7 +231,7 @@
     var sortSelect = document.getElementById('sort');
     var countLabel = document.getElementById('list-count');
     var emptyState = document.getElementById('list-empty');
-    var collator = typeof Intl !== 'undefined' && Intl.Collator ? new Intl.Collator('ar') : null;
+    var _collator = typeof Intl !== 'undefined' && Intl.Collator ? new Intl.Collator('ar') : null;
 
     var params = new URLSearchParams(window.location.search);
     var state = {
