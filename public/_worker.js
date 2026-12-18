@@ -937,6 +937,16 @@ async function proxyComments(request, env, user) {
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }
 
+
+/* صفحات التنقل السفلية: نفس روابط الشريط، ومسموح لكروم يعمل لها prerender.
+   أي صفحة تانية (فصول/روايات) بتفضل private, no-store. */
+const PRERENDER_PATHS = new Set([
+  '/', '/index.html',
+  '/downloads/', '/downloads/index.html',
+  '/favorites/', '/favorites/index.html',
+  '/updates/', '/updates/index.html',
+]);
+
 /* ---------- سياسة الخصوصية (عامة) ---------- */
 // جوجل بتطلب رابط سياسة خصوصية شغّال عشان تنشر تطبيق OAuth، فالصفحة دي برّه القفل.
 // النص النهائي بيتكتب بعد موافقة صاحب الموقع — اللي هنا نسخة مؤقتة بتوصّف اللي الكود بيعمله فعلًا.
@@ -1259,7 +1269,10 @@ export default {
     if (publicReading) headers.delete('x-robots-tag');
     else headers.set('x-robots-tag', 'noindex, nofollow, noarchive, nosnippet');
     if (!path.startsWith('/assets/')) {
-      headers.set('cache-control', 'private, no-store');
+      // صفحات التنقل الأربعة بس بتخرج من no-store عشان كروم يقدر يعمل prerender
+      // (كروم بيرفض prerender لأي مستند بـno-store). لسه private ولسه بتتأكد من
+      // السيرفر في كل تنقل (no-cache)، فمفيش كاش مشترك ومفيش محتوى قديم.
+      headers.set('cache-control', PRERENDER_PATHS.has(path) ? 'private, no-cache' : 'private, no-store');
     }
     return new Response(response.body, { status: response.status, headers });
   },
