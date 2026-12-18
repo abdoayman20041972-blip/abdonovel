@@ -204,9 +204,6 @@ async function main() {
   await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(dist, { recursive: true });
   await fs.cp(publicDir, dist, { recursive: true });
-  // لوحة متابعة الروايات: الملفات بتتحرر في docs/ وبتتنشر تحت /docs/
-  const docsDir = path.join(root, 'docs');
-  if (existsSync(docsDir)) await fs.cp(docsDir, path.join(dist, 'docs'), { recursive: true });
 
   const written = [];
   const today = new Date().toISOString().slice(0, 10);

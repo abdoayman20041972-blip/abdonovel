@@ -202,12 +202,6 @@ function bottomNav({ active }) {
 </nav>`;
 }
 
-function siteFoot({ site: _site }) {
-  return `<footer class="site-foot">
-  <p class="site-foot__link"><a href="/docs/novels-dashboard.html">لوحة متابعة الروايات</a></p>
-</footer>`;
-}
-
 // شارة الغلاف المصغّر: حرفين من اسم الرواية بعد «ال» عشان كل رواية تبقى مميزة
 // حرف واحد للغلاف الكبير (جوّه دايرة)، وحرفين للأفاتار المصغّر
 function monoLetter(title) {
@@ -543,7 +537,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
     <p class="empty__title">مفيش روايات في النوع ده</p>
   </div>
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
 
   return shell({
@@ -601,7 +594,6 @@ export function updatesPage({ site, novels, today, stamp }) {
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'updates' })}`;
 
   return shell({
@@ -678,7 +670,6 @@ export function novelPage({ site, novels, novel, stamp }) {
 
   ${similarBlock({ novel, novels })}
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
 
   return shell({
@@ -699,7 +690,6 @@ export function notFoundPage({ site, novels = [], stamp }) {
     <a class="btn btn--primary" href="/">كل الروايات</a>
   </div>
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: '' })}`;
 
   return shell({
@@ -742,7 +732,6 @@ export function settingsPage({ site, novels, stamp }) {
     <a class="btn btn--primary" href="/">رجوع للموقع</a>
   </div>
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: '' })}`;
 
   return shell({
@@ -761,7 +750,6 @@ export function favoritesPage({ site, novels, stamp }) {
   </header>
   <ul class="novel-grid" id="fav-list"></ul>
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'favorites' })}`;
 
   return shell({
@@ -781,7 +769,6 @@ export function downloadsPage({ site, novels, stamp }) {
   <p class="dlpage__note" id="dlpage-note" hidden></p>
   <div class="dlpage" id="dlpage"></div>
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'downloads' })}`;
 
   return shell({
@@ -817,7 +804,6 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   </ol>
   ${similarBlock({ novel, novels })}
 </main>
-${siteFoot({ site })}
 ${bottomNav({ active: 'library' })}`;
 
   return shell({
