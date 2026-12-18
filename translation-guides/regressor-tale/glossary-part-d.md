@@ -583,7 +583,7 @@
 | Nirvana Tranquility | سكون النيرفانا | |
 | [Human Bridle] | [لجام البشر] | الفن الخالد الذي يقيّد قوة العائدين على الأرض. |
 | Northern Dipper Sealing Immortal Flag | راية ختم الشمال الخالدة | |
-| Earth Surpassing Path | درب تجاوز الأرض | |
+| Earth Surpassing Path | مسار تجاوز الأرض | «مسار تجاوز» معتمد من الشريك (18 ديسمبر). |
 | Audience Chamber | قاعة الجمهور | ومعه العروش الثلاثة: عرش اللهب / عرش الكريستال / عرش الظلام. |
 | Akashic Records | سجلات أكاشا | |
 | Gate God | إله البوابة | |
