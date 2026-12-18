@@ -13,8 +13,10 @@ const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/style.css',
   '/assets/js/site.js',
+  '/assets/js/no-menu.js',
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
+  '/assets/js/highlight-core.js',
   '/assets/js/comments.js',
   '/assets/js/theme-init.js',
   '/assets/fonts/naskh-regular.woff2',
