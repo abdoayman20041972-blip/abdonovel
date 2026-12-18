@@ -380,8 +380,7 @@ function translatedCounter(novel) {
 function novelCard({ novel, eager = false }) {
   // العدّاد جزء من معلومة عدد الفصول نفسها (وحدة واحدة) مش سطر مستقل
   const countText = chapterCount(novel.chapters.length);
-  const counter = translatedCounter(novel);
-  const countUnit = counter ? `${countText} · ${counter}` : countText;
+  const countUnit = countText;
   const meta = [`<span dir="auto">${esc(countUnit)}</span>`];
   if (novel.status) meta.push(statusBadge(novel.status));
   const tags = (novel.tags || []).join(' ');
@@ -657,6 +656,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       </div>
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} · <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
+      ${translatedCounter(novel) ? `<p class="hero__source hero__translated" dir="auto">${esc(translatedCounter(novel))}</p>` : ''}
       ${metaLine({ novel, withCount: false, withCounter: false })}
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
     </div>
@@ -665,7 +665,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   <section class="block" aria-labelledby="chapters-title">
     <div class="block__head">
       <h2 id="chapters-title">الفصول</h2>
-      <span class="block__count">${esc(chapterCount(novel.chapters.length))}${translatedCounter(novel) ? ` · ${esc(translatedCounter(novel))}` : ''}</span>
+      <span class="block__count">${esc(chapterCount(novel.chapters.length))}</span>
     </div>
     ${downloadBlock({ novel })}
     <ol class="chapter-list">
