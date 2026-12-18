@@ -464,3 +464,12 @@
 
 القاعدة: `Liberation` = **«التحرر»** دايمًا (زي `Liberation Law` = «قانون التحرر» و`Liberation Supreme Deity` = «الإله الأعظم للتحرر»)؛ و«التحرير» ممنوع.
 `Serving Command Palace with the Serving Command Seal is also called Liberation Palace` — نفس القصر باسمين، والاتنين متسجلين.
+
+## كتاب أصل الصمود للعناصر الخمسة (توحيد 18 ديسمبر)
+
+| الإنجليزي | المعتمد | الممنوع |
+|---|---|---|
+| Five Elements Enduring Origin Scripture | كتاب أصل الصمود للعناصر الخمسة (32) | كتاب أصل العناصر الخمسة الخالد (8) |
+
+المصدر (ف152): `tasked with endurance, healing power, and regenerative ability` و`divided into five separate methods` — فـ`Enduring` = «الصمود» جزء من الاسم ومش زينة. الصيغة الممنوعة كانت شايلة «الخالد» (مش في المصدر) وضايعة «الصمود».
+**مراحل تشكيل النواة (المتن متسق، مفيش تغيير):** المبكرة (6) · الوسطى (2) · المتأخرة (5) · الكمال الأعظم (25) — كلها «لتشكيل النواة» مش «لتكوين النواة» (صفر للأخيرة).
