@@ -1,154 +1,154 @@
 {
-  "novel": "martial-unity",
-  "note": "Beyonder = بيوندر · Beyondness = بيوندر (ممنوع «البيوندية») · metaphysical = الماوريا.",
-  "terms": [
-    {
-      "en": "Beyonder",
-      "ar": "بيوندر"
-    },
-    {
-      "en": "Beyondness",
-      "ar": "البيوندية"
-    },
-    {
-      "en": "Verse",
-      "ar": "الفيرس"
-    },
-    {
-      "en": "Governance",
-      "ar": "الحكم"
-    },
-    {
-      "en": "Administrator",
-      "ar": "المسؤول"
-    },
-    {
-      "en": "Phenomenology",
-      "ar": "الظاهراتية"
-    },
-    {
-      "en": "Meta-Null Chamber",
-      "ar": "حجرة العدم البيوندي"
-    },
-    {
-      "en": "Martialverse",
-      "ar": "الكون القتالي"
-    },
-    {
-      "en": "Transcendent impunity",
-      "ar": "الحصانة المتسامية"
-    },
-    {
-      "en": "Zero-Point Null Bridge",
-      "ar": "جسر العدم الصفري"
-    },
-    {
-      "en": "Planet Abyss",
-      "ar": "كوكب الهاوية"
-    },
-    {
-      "en": "Eye of Prophecy",
-      "ar": "عين النبوة"
-    },
-    {
-      "en": "First Law of Water",
-      "ar": "القانون الأول للماء"
-    },
-    {
-      "en": "Apostachian Star Federation",
-      "ar": "اتحاد أبستاكيا النجمي"
-    },
-    {
-      "en": "EON",
-      "ar": "إيون"
-    },
-    {
-      "en": "Carus-Orens-Lalus",
-      "ar": "كاروس-أورينس-لالوس"
-    },
-    {
-      "en": "Misas-Ares-Cormus",
-      "ar": "ميساس-آريس-كورمس"
-    },
-    {
-      "en": "Ria",
-      "ar": "ريا"
-    },
-    {
-      "en": "Runark",
-      "ar": "رونارك"
-    },
-    {
-      "en": "Universalis Mensis",
-      "ar": "الوعي الكوني"
-    },
-    {
-      "en": "Necrosperm",
-      "ar": "النيكروسبيرم"
-    },
-    {
-      "en": "Necrosperm Plague",
-      "ar": "طاعون النيكروسبيرم"
-    },
-    {
-      "en": "Necrospermic Agricultural model",
-      "ar": "النموذج الزراعي للنيكروسبيرم"
-    },
-    {
-      "en": "Governor",
-      "ar": "الحاكم"
-    },
-    {
-      "en": "Beyondnought / Beyondnoughts",
-      "ar": "البيوندناوت"
-    },
-    {
-      "en": "Fortrix 3.116",
-      "ar": "فورتريكس 3.116"
-    },
-    {
-      "en": "Law of Infinite Beyondness",
-      "ar": "قانون البيوندية اللانهائية"
-    },
-    {
-      "en": "Circles of Infinity",
-      "ar": "دوائر اللانهاية"
-    },
-    {
-      "en": "Circle of Infinity",
-      "ar": "دائرة اللانهاية"
-    },
-    {
-      "en": "Primordial Instinct",
-      "ar": "الغريزة القديمة"
-    },
-    {
-      "en": "Armor of Flowing Wisdom",
-      "ar": "درع الحكمة المنسابة"
-    },
-    {
-      "en": "God's Hammer",
-      "ar": "مطرقة الإله"
-    },
-    {
-      "en": "neutronite",
-      "ar": "النيوترونيت"
-    },
-    {
-      "en": "naga",
-      "ar": "الناغا"
-    },
-    {
-      "en": "esoteric matter",
-      "ar": "مادة باطنية"
-    },
-    {
-      "en": "cosmic deadlock",
-      "ar": "الجمود الكوني"
-    },
-    {
-      "en": "Administrative Impunity",
-      "ar": "الحصانة الإدارية"
-    }
-  ]
+ "novel": "martial-unity",
+ "note": "Beyonder = بيوندر · Beyondness = بيوندر (ممنوع «البيوندية») · metaphysical = الماوريا.",
+ "terms": [
+  {
+   "en": "Beyonder",
+   "ar": "بيوندر"
+  },
+  {
+   "en": "Beyondness",
+   "ar": "بيوندر"
+  },
+  {
+   "en": "Verse",
+   "ar": "الفيرس"
+  },
+  {
+   "en": "Governance",
+   "ar": "الحكم"
+  },
+  {
+   "en": "Administrator",
+   "ar": "المسؤول"
+  },
+  {
+   "en": "Phenomenology",
+   "ar": "الظاهراتية"
+  },
+  {
+   "en": "Meta-Null Chamber",
+   "ar": "حجرة العدم البيوندي"
+  },
+  {
+   "en": "Martialverse",
+   "ar": "الكون القتالي"
+  },
+  {
+   "en": "Transcendent impunity",
+   "ar": "الحصانة المتسامية"
+  },
+  {
+   "en": "Zero-Point Null Bridge",
+   "ar": "جسر العدم الصفري"
+  },
+  {
+   "en": "Planet Abyss",
+   "ar": "كوكب الهاوية"
+  },
+  {
+   "en": "Eye of Prophecy",
+   "ar": "عين النبوة"
+  },
+  {
+   "en": "First Law of Water",
+   "ar": "القانون الأول للماء"
+  },
+  {
+   "en": "Apostachian Star Federation",
+   "ar": "اتحاد أبستاكيا النجمي"
+  },
+  {
+   "en": "EON",
+   "ar": "إيون"
+  },
+  {
+   "en": "Carus-Orens-Lalus",
+   "ar": "كاروس-أورينس-لالوس"
+  },
+  {
+   "en": "Misas-Ares-Cormus",
+   "ar": "ميساس-آريس-كورمس"
+  },
+  {
+   "en": "Ria",
+   "ar": "ريا"
+  },
+  {
+   "en": "Runark",
+   "ar": "رونارك"
+  },
+  {
+   "en": "Universalis Mensis",
+   "ar": "الوعي الكوني"
+  },
+  {
+   "en": "Necrosperm",
+   "ar": "النيكروسبيرم"
+  },
+  {
+   "en": "Necrosperm Plague",
+   "ar": "طاعون النيكروسبيرم"
+  },
+  {
+   "en": "Necrospermic Agricultural model",
+   "ar": "النموذج الزراعي للنيكروسبيرم"
+  },
+  {
+   "en": "Governor",
+   "ar": "الحاكم"
+  },
+  {
+   "en": "Beyondnought / Beyondnoughts",
+   "ar": "البيوندناوت"
+  },
+  {
+   "en": "Fortrix 3.116",
+   "ar": "فورتريكس 3.116"
+  },
+  {
+   "en": "Law of Infinite Beyondness",
+   "ar": "قانون البيوندية اللانهائية"
+  },
+  {
+   "en": "Circles of Infinity",
+   "ar": "دوائر اللانهاية"
+  },
+  {
+   "en": "Circle of Infinity",
+   "ar": "دائرة اللانهاية"
+  },
+  {
+   "en": "Primordial Instinct",
+   "ar": "الغريزة القديمة"
+  },
+  {
+   "en": "Armor of Flowing Wisdom",
+   "ar": "درع الحكمة المنسابة"
+  },
+  {
+   "en": "God's Hammer",
+   "ar": "مطرقة الإله"
+  },
+  {
+   "en": "neutronite",
+   "ar": "النيوترونيت"
+  },
+  {
+   "en": "naga",
+   "ar": "الناغا"
+  },
+  {
+   "en": "esoteric matter",
+   "ar": "مادة باطنية"
+  },
+  {
+   "en": "cosmic deadlock",
+   "ar": "الجمود الكوني"
+  },
+  {
+   "en": "Administrative Impunity",
+   "ar": "الحصانة الإدارية"
+  }
+ ]
 }
