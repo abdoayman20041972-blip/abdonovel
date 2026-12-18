@@ -162,6 +162,7 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -2168,8 +2169,8 @@ body.sheet-open { overflow: hidden; }
     inset-inline: 0;
     bottom: 0;
     z-index: 50;
-    height: calc(58px + env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(58px + max(env(safe-area-inset-bottom), 10px));
+    padding-bottom: max(env(safe-area-inset-bottom), 10px);
     border-top: 1px solid var(--line);
     /* خلفية صلبة من غير backdrop-filter: الشفافية + البلور كانت بتعيد رسم الشريط
        كل فريم مع التمرير (اهتزاز/تشويش على الموبايل)، والمحتوى كان بيبان مقطوع تحته. */
@@ -2208,7 +2209,7 @@ body.sheet-open { overflow: hidden; }
     height: 23px;
     stroke-width: 2.3;
   }
-  body:not(.page-reader) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
   .site-foot { padding-bottom: 2.2rem; }
   .reader-bar__chapter { display: none; }
 }
@@ -5686,3 +5687,15 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
   background: var(--accent-wash);
 }
 .bottom-nav__item.is-pressing svg { width: 23px; height: 23px; stroke-width: 2.3; }
+
+/* الوضع المثبّت (standalone): نفس مساحة الشريط الآمنة — شريط الجيستشرز في أندرويد
+   بيغطي آخر 10px من غير ما يبلّغ عنها كـinset في بعض الأجهزة. */
+@media (display-mode: standalone) {
+  @media (max-width: 719px) {
+    .bottom-nav {
+      height: calc(58px + max(env(safe-area-inset-bottom), 10px));
+      padding-bottom: max(env(safe-area-inset-bottom), 10px);
+    }
+    body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
+  }
+}
