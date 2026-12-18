@@ -509,3 +509,9 @@
 - 55: «الكونيب» ← «الكيونيب» (keunib — التهجئة الموحّدة).
 
 مصطلحات متحققة: الضوء الأبيض (حسن النية) = white light (goodwill) · الضوء الأصفر/الذهبي (إرادة التضحية) = yellow/golden light (sacrificial will) · الضوء الأسود (العداء) = black light (hostility) · عيونه المميزة = Eyes of Distinction · القمران الهلالان (عيون) = crescent moons.
+
+### 5.62 الفصل 167 — مراجعة بلا تصحيحات
+
+العنوان «تجمّع وتفرّق (7)» = Gathering and Scattering (7) ✓. العربي قُرئ كامل (124 فقرة) وقُوبل بالمصدر في 4–8 و46–50 و78–96 و104–116. لا تصحيحات لازمة.
+
+مصطلحات متحققة: سيد الجنة كاميلا = Sovereign of Paradise Camilla (مشرف الدراغونيك، قائد الفالكيريات) · تشوي مييون = Choi Miyeon (33 موضعًا) · المشرف ريتشارد = Overseer Richard · مدينة الآلات = Machine City · قبيلة الروح المدرعة = Armored Soul Tribe · نقطة انعطاف المصير = fate's turning point · مرحلة الإتقان = proficiency stage.
