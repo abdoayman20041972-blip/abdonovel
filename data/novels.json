@@ -9429,6 +9429,36 @@
           "title": "تجسيد للولاء",
           "date": "2026-12-18",
           "file": "worlds-end-keyword/ch-099.json"
+        },
+        {
+          "number": 100,
+          "title": "السماء تغطي الأرض",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-100.json"
+        },
+        {
+          "number": 101,
+          "title": "أنا أيضًا تغيرت",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-101.json"
+        },
+        {
+          "number": 102,
+          "title": "الطيب يُستضعف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-102.json"
+        },
+        {
+          "number": 103,
+          "title": "من يعرف واقعه فهو الحكيم",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-103.json"
+        },
+        {
+          "number": 104,
+          "title": "القتل المضاد",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-104.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
