@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-466
-- الفصول المتبقية: 395
+- آخر فصل مكتمل: ch-467
+- الفصول المتبقية: 394
 
 ## ملاحظات المنهج
 
@@ -2694,3 +2694,8 @@
 - **اكتمال**: كل المتن موجود (EN531 في ف539). سطرا TL (EN530 وEN594) غير مترجمين عمدًا. **11 سطرًا زائدًا** (ف142، 150، 243، 254 «"…!"»، 307، 358، 414، 445، 446، 615 «"…!"»، 625 «"…!"») — **بنود مفتوحة، لم يُحذف شيء**.
 - **دقة**: توحيد «بيك رين» → **«باك رين»** (ف71، ف138؛ ف74 كان صحيحًا) · «وكاربة وروح شيطانية» (carp) → «وسمكة كارب وروح شيطانية» (ف75) · «الهدية التي تلقيها من المعلم» → «التي تلقيتها» (ف646).
 - مصطلحات: Hidden Light = «النور الخفي» · Prince Consort = «قرين الملكة» · Yuk Yo = «يوك يو» · Baek Rin = «باك رين» · Crown Prince = «ولي العهد» · mahjong = «ماهجونغ» · Six Great Sects of the Human Race = «الطوائف الست الكبرى لجنس البشر» · Go = «غو» (古/القديم) · Ancient Force Realm = «عالم القوة القديمة» · Dimensional Sea = «بحر الأبعاد» · Integrated Dao Domain = «نطاق الداو المدمج» · Great Desert to Dead Sea = «من الصحراء الكبرى إلى البحر الميت» · Crystal Glass to Treading Sea = «من الزجاج البلوري إلى دوس البحر» (玻瓈蹈海成) · Glass Forest = «الغابة الزجاجية» · Salt Sea Supreme Deity = «الإله الأعظم لبحر الملح» (鹹海上帝) · Great Mountain Supreme Deity = «الإله الأعظم للجبل الكبير» (太山上帝) · gravekeeper = «حارس القبر» · Yin Soul Ghost Incantation = «تعويذة شبح الروح الينية» · White Orchid Blessing Incantation = «تعويذة بركة الأوركيد الأبيض» · Black Blood Tears Flower = «زهرة دموع الدم الأسود» · Silica Earth Great Wall Practice = «تمرين سور الأرض السيليكية العظيم» · Devil Legion Terracotta Scroll = «لفافة جيش الشياطين الطيني» · Six Extremes Yin Thunder Body = «جسد برق يين للحدود الستة» · Azure Spirit Starlight Quintessence Great Method = «طريقة الجوهر العظيم لنور روح اللازورد» · Great Mountain Splitting Emperor Technique = «فن الإمبراطور شاق الجبل» · Thousand Lusters to Forest Sea = «من الألف لمعان إلى بحر الغابة».
+
+### إضافة ch-467 «اضحك. أنت وحدك من سيضحك» (251 نص / 251 ترجمة — محاذاة 1:1)
+- **اكتمال**: مطابق تمامًا (ف105 و132 إزاحة محاذاة فقط، لا زيادات ولا نقص).
+- **دقة**: «زهرة أسطر صينية» (ترجمة حرفية خاطئة لـ China aster) → **«زهرة الأستر الصينية»** (ف153).
+- مصطلحات: Liberation Law Talent = «موهبة قانون التحرر» · Saint (聖子) = «قديس» · Word Spirit = «روح الكلمة» (言靈) · Thirty-Third Heaven = «السماء الثالثة والثلاثين» · Pseudo-Ender Liberation Law Talent = «موهبة قانون التحرر شبه-المنهي» · Purple Soul Filling the Heavens = «الروح البنفسجية تملأ السماوات» · Bone Armor Treasured Origin Art = «فن الأصل الجوهري لدرع العظم» · China aster = «زهرة الأستر الصينية» · Interdimensional Void = «الفراغ بين الأبعاد» · Middle Realms = «العوالم الوسطى» · True Devil Realm = «عالم الشياطين الحقيقي» · Vestiges = «البقايا» · Yeong Seung = «يونغ سيونغ» · Yeon Wei = «يون وي».
