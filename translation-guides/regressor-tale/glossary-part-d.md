@@ -60,7 +60,7 @@
 | Great Mountain Supreme Deity, Gwak Am | الإله الأعظم للجبل الكبير، غواك آم | |
 | True Martial Great Emperor, Hyeon Mu | الإمبراطور الأعظم للحرب الحقة، هيون مو | |
 | Liberation Supreme Deity, Bong Myeong | الإله الأعظم للتحرر، بونغ ميونغ | |
-| Heavenly Punishment Supreme Deity, Do Gon | الإله الأعظم للعقاب السماوي، دو-غون | |
+| Heavenly Punishment Supreme Deity, Do Gon | الإله الأعظم لعقاب السماوات، دو-غون | |
 | True Ultimate Eternal Life Great Emperor, Cheon Woon | الإمبراطور الأعظم للخلود الأبدي الحق الأقصى، تشون وون | |
 | Flower Monarch, Gwan Myeong | ملك الزهور، غوان ميونغ | |
 | Netherworld Queen Mother | أم ملكة العالم السفلي | الموقر السماوي الغربي. |
