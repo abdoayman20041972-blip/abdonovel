@@ -8860,7 +8860,7 @@
       "excerpt": "في عالم تعتمد فيه النجاة على الانتصار في ساحة معركة غريبة، يُمنح المحاربون كلمة مفتاحية حاسمة تحدد مصيرهم.\n\nوبسمات تنمو بسرعة حين تتوافق مع كلمتهم المفتاحية، يحصلون على قدرات فوق بشرية.\n\nلكن إن انهارت شخصيتهم، ضعفوا. وفي عالم يشبه نهاية العالم، مهارات التمثيل هي الأهم.\n\nالتمثيل هو القوت والمجد والامتياز والحياة. انضم إلى المعركة واكتشف المعنى الحقيقي للشجاعة والمكر والاستقامة وأكثر.",
       "description": "في عالم تعتمد فيه النجاة على الانتصار في ساحة معركة غريبة، يُمنح المحاربون كلمة مفتاحية حاسمة تحدد مصيرهم.\n\nوبسمات تنمو بسرعة حين تتوافق مع كلمتهم المفتاحية، يحصلون على قدرات فوق بشرية.\n\nلكن إن انهارت شخصيتهم، ضعفوا. وفي عالم يشبه نهاية العالم، مهارات التمثيل هي الأهم.\n\nالتمثيل هو القوت والمجد والامتياز والحياة. انضم إلى المعركة واكتشف المعنى الحقيقي للشجاعة والمكر والاستقامة وأكثر.",
       "status": "مكتملة",
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "chapters": [
         {
           "number": 1,
@@ -9291,6 +9291,174 @@
           "number": 76,
           "title": "موهبة فنغ تشي القتالية",
           "file": "worlds-end-keyword/ch-076.json"
+        },
+        {
+          "number": 77,
+          "title": "لا خطة تُترك بلا تدبير",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-077.json"
+        },
+        {
+          "number": 78,
+          "title": "العودة إلى الواقع",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-078.json"
+        },
+        {
+          "number": 79,
+          "title": "يبدو أنني أصبحت عدوًا للجميع",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-079.json"
+        },
+        {
+          "number": 80,
+          "title": "محاكاة",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-080.json"
+        },
+        {
+          "number": 81,
+          "title": "حضارة بلا مستقبل",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-081.json"
+        },
+        {
+          "number": 82,
+          "title": "حماية الخيانة",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-082.json"
+        },
+        {
+          "number": 83,
+          "title": "انقسام الطبقات",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-083.json"
+        },
+        {
+          "number": 84,
+          "title": "فنغ تشونغ الحقيقي والمزيف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-084.json"
+        },
+        {
+          "number": 85,
+          "title": "استثمار",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-085.json"
+        },
+        {
+          "number": 86,
+          "title": "نظام الاختبار الدوري",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-086.json"
+        },
+        {
+          "number": 87,
+          "title": "ستة أشخاص، ثلاث مجموعات",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-087.json"
+        },
+        {
+          "number": 88,
+          "title": "مثال سلبي",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-088.json"
+        },
+        {
+          "number": 89,
+          "title": "دخول حقل المحاكاة مرة أخرى",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-089.json"
+        },
+        {
+          "number": 90,
+          "title": "التجارة واللطف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-090.json"
+        },
+        {
+          "number": 91,
+          "title": "بيع بالإجبار",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-091.json"
+        },
+        {
+          "number": 92,
+          "title": "صادق",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-092.json"
+        },
+        {
+          "number": 93,
+          "title": "من يقلدني يهلك",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-093.json"
+        },
+        {
+          "number": 94,
+          "title": "الأخ هو، المحسن الكبير",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-094.json"
+        },
+        {
+          "number": 95,
+          "title": "تحول طبيعي",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-095.json"
+        },
+        {
+          "number": 96,
+          "title": "شركة الخير بلا حدود",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-096.json"
+        },
+        {
+          "number": 97,
+          "title": "تسعير شفاف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-097.json"
+        },
+        {
+          "number": 98,
+          "title": "أتريد أن تأكل؟ بدّل بالولاء",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-098.json"
+        },
+        {
+          "number": 99,
+          "title": "تجسيد للولاء",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-099.json"
+        },
+        {
+          "number": 100,
+          "title": "السماء تغطي الأرض",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-100.json"
+        },
+        {
+          "number": 101,
+          "title": "أنا أيضًا تغيرت",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-101.json"
+        },
+        {
+          "number": 102,
+          "title": "الطيب يُستضعف",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-102.json"
+        },
+        {
+          "number": 103,
+          "title": "من يعرف واقعه فهو الحكيم",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-103.json"
+        },
+        {
+          "number": 104,
+          "title": "القتل المضاد",
+          "date": "2026-12-18",
+          "file": "worlds-end-keyword/ch-104.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
