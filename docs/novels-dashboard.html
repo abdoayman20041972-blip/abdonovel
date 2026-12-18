@@ -4,58 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>داش بورد روايات FoxNovel</title>
-<style>
-@font-face{font-family:"Naskh";src:url("/assets/fonts/naskh-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Naskh";src:url("/assets/fonts/naskh-bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Kufi";src:url("/assets/fonts/kufi-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Kufi";src:url("/assets/fonts/kufi-bold.woff2") format("woff2");font-weight:700;font-display:swap}
-:root{--paper:#f7f1e6;--surface:#fffdf8;--ink:#221e19;--ink-2:#5d5446;--line:#e3d8c5;--accent:#8d4b2c;--accent-wash:#f4e7da;--done:#b3261e;--done-wash:#fbe6e4;--now:#1a5fb4;--neutral:#f1e9db;--font-body:"Naskh","Noto Naskh Arabic",system-ui,serif;--font-ui:"Kufi","Noto Kufi Arabic",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-h1{font-family:var(--font-ui);font-size:28px;margin:0 0 6px}
-.meta{color:var(--ink-2);font-size:14px;margin:0 0 4px}
-.lead{color:var(--ink-2);font-size:16px;margin:12px 0 0;max-width:62ch}
-section{margin-top:36px}
-h2{font-family:var(--font-ui);font-size:20px;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h2 .sub{display:block;font-family:var(--font-body);font-size:13px;color:var(--ink-2);font-weight:400;margin-top:2px}
-p{max-width:70ch}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-thead th{font-family:var(--font-ui);font-size:12.5px;color:var(--ink-2);font-weight:400;padding-bottom:8px}
-tbody th{font-weight:700}
-.nm{display:block}
-.sub2{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400}
-.slug{display:block;font-size:11.5px;color:var(--ink-2);opacity:.8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:end;margin-top:2px}
-.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-family:var(--font-ui);font-size:12.5px;white-space:nowrap}
-.st-now{background:var(--now);color:#fff}
-.st-daily{background:var(--accent-wash);color:var(--accent)}
-.st-done{background:var(--done-wash);color:var(--done)}
-.st-later{background:var(--neutral);color:var(--ink-2)}
-.count b{font-weight:700}
-.pct{display:block;font-weight:700}
-.meter{display:block;height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px;direction:rtl;min-width:72px}
-.meter span{display:block;height:100%;background:var(--accent);border-radius:999px}
-.note{margin-top:14px;padding:12px 16px;background:var(--accent-wash);border-radius:10px;font-size:15px;color:var(--ink)}
-.note b{font-family:var(--font-ui);font-size:13px;display:block;margin-bottom:2px;color:var(--accent)}
-.plain{margin-top:12px;color:var(--ink-2);font-size:15px}
-ol,ul{margin:12px 0 0;padding-inline-start:22px}
-li{margin:6px 0}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--surface);padding:1px 5px;border-radius:5px}
-footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
-@media (max-width:767px){
-  .wrap{padding:20px 16px 48px}
-  h1{font-size:23px}
-  thead{display:none}
-  tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
-  tbody th,tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:0;padding:3px 0}
-  tbody th{display:block;padding-bottom:6px}
-  tbody td::before{content:attr(data-label);color:var(--ink-2);font-size:12.5px;flex:0 0 auto}
-  tbody td>*{text-align:end}
-  .meter{width:96px;margin-inline-start:auto}
-  .slug{text-align:end}
-}
-</style>
+<link rel="stylesheet" href="/docs/novels-dashboard.css">
 </head>
 <body>
 <div class="wrap">
@@ -80,17 +29,17 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:v
 </section>
 <section><h2>الفصول<span class="sub">المنشور هو عدد الفصول في data/novels.json. الإجمالي هو عدد فصول الرواية على NovelPhoenix وقت المسح، والنسبة محسوبة من الرقمين.</span></h2>
 <table><thead><tr><th>الرواية</th><th>الفصول</th><th>النسبة</th><th>المدى</th><th>آخر كوميت</th></tr></thead><tbody>
-<tr><th scope="row"><span class="nm">سيّد الحُكم</span><span class="slug">sovereign-of-judgment</span></th><td data-label="الفصول" class="count"><b>211</b> من 211</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span style="width:100%"></span></span></td><td data-label="المدى">من 0 لـ 210<span class="sub2">211 مدخل: المقدمة + 209 فصل + كلمة المؤلف</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 8:18 ص</span><span class="slug">9f13525b</span></td></tr>
-<tr><th scope="row"><span class="nm">ساطور الخطيئة</span><span class="sub2">ساطور الخطيئة: سيّاف الفجر</span><span class="slug">cleaver-of-sin</span></th><td data-label="الفصول" class="count"><b>64</b> من 1,354</td><td data-label="النسبة"><span class="pct">4.7%</span><span class="meter"><span style="width:4.7%"></span></span></td><td data-label="المدى">من 0 لـ 1354<span class="sub2">ناقص: من 1 لـ 1291</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 4:21 ص</span><span class="slug">644484f4</span></td></tr>
-<tr><th scope="row"><span class="nm">حكايات العائد</span><span class="sub2">حكايات العائد في طريق الصقل الخالد</span><span class="slug">regressor-tale</span></th><td data-label="الفصول" class="count"><b>862</b> من 862</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span style="width:100%"></span></span></td><td data-label="المدى">من 0 لـ 861<span class="sub2">862 مدخل: المقدمة + 861 فصل</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 10:04 ص</span><span class="slug">30220ed2</span></td></tr>
-<tr><th scope="row"><span class="nm">استيقاظ الرتب (SSS)</span><span class="sub2">استيقاظ رتبة SSS: أول ساحر أسطوري</span><span class="slug">sss-awakening</span></th><td data-label="الفصول" class="count"><b>22</b> من 434</td><td data-label="النسبة"><span class="pct">5.1%</span><span class="meter"><span style="width:5.1%"></span></span></td><td data-label="المدى">من 413 لـ 434</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
-<tr><th scope="row"><span class="nm">درب الإكسترا</span><span class="sub2">درب الإكسترا: عاهل الصقيع الأبدي</span><span class="slug">extras-path</span></th><td data-label="الفصول" class="count"><b>434</b> من 434</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span style="width:100%"></span></span></td><td data-label="المدى">من 1 لـ 434</td><td data-label="آخر كوميت"><span>18 ديسمبر · 2:09 ص</span><span class="slug">9a0b3089</span></td></tr>
-<tr><th scope="row"><span class="nm">الإكسترا المجهول</span><span class="sub2">الإكسترا المجهول: مُدقّق هذا العالم</span><span class="slug">nameless-extra</span></th><td data-label="الفصول" class="count"><b>51</b> من 458</td><td data-label="النسبة"><span class="pct">11.1%</span><span class="meter"><span style="width:11.1%"></span></span></td><td data-label="المدى">من 408 لـ 458</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
-<tr><th scope="row"><span class="nm">الوحدة القتالية</span><span class="slug">martial-unity</span></th><td data-label="الفصول" class="count"><b>20</b> من 4,783</td><td data-label="النسبة"><span class="pct">0.4%</span><span class="meter"><span style="width:0.4%"></span></span></td><td data-label="المدى">من 4728 لـ 4783<span class="sub2">ناقص: من 4739 لـ 4774</span></td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
-<tr><th scope="row"><span class="nm">جمر أعماق البحار</span><span class="sub2">جمر أعماق البحار</span><span class="slug">deep-sea-embers</span></th><td data-label="الفصول" class="count"><b>851</b> من 851</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span style="width:100%"></span></span></td><td data-label="المدى">من 1 لـ 851</td><td data-label="آخر كوميت"><span>18 ديسمبر · 10:52 ص</span><span class="slug">aff87b92</span></td></tr>
-<tr><th scope="row"><span class="nm">نهاية العالم (الكلمة المفتاحية)</span><span class="sub2">نهاية العالم: لديّ كلمة مفتاحية إضافية</span><span class="slug">worlds-end-keyword</span></th><td data-label="الفصول" class="count"><b>76</b> من 654</td><td data-label="النسبة"><span class="pct">11.6%</span><span class="meter"><span style="width:11.6%"></span></span></td><td data-label="المدى">من 1 لـ 76</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
-<tr><th scope="row"><span class="nm">الليتش المجنون</span><span class="sub2">سجلّ تجارب الليتش المجنون</span><span class="slug">crazy-lich</span></th><td data-label="الفصول" class="count"><b>50</b> من 841</td><td data-label="النسبة"><span class="pct">5.9%</span><span class="meter"><span style="width:5.9%"></span></span></td><td data-label="المدى">من 1 لـ 50</td><td data-label="آخر كوميت"><span>18 ديسمبر · 8:32 ص</span><span class="slug">9dfe01e0</span></td></tr>
-<tr><th scope="row"><span class="nm">الحروب الأولى</span><span class="sub2">سجلّات الحروب البدائية</span><span class="slug">primordial-wars</span></th><td data-label="الفصول" class="count"><b>50</b> من 849</td><td data-label="النسبة"><span class="pct">5.9%</span><span class="meter"><span style="width:5.9%"></span></span></td><td data-label="المدى">من 0 لـ 49</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
+<tr><th scope="row"><span class="nm">سيّد الحُكم</span><span class="slug">sovereign-of-judgment</span></th><td data-label="الفصول" class="count"><b>211</b> من 211</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span class="w100"></span></span></td><td data-label="المدى">من 0 لـ 210<span class="sub2">211 مدخل: المقدمة + 209 فصل + كلمة المؤلف</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 8:18 ص</span><span class="slug">9f13525b</span></td></tr>
+<tr><th scope="row"><span class="nm">ساطور الخطيئة</span><span class="sub2">ساطور الخطيئة: سيّاف الفجر</span><span class="slug">cleaver-of-sin</span></th><td data-label="الفصول" class="count"><b>64</b> من 1,354</td><td data-label="النسبة"><span class="pct">4.7%</span><span class="meter"><span class="w47"></span></span></td><td data-label="المدى">من 0 لـ 1354<span class="sub2">ناقص: من 1 لـ 1291</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 4:21 ص</span><span class="slug">644484f4</span></td></tr>
+<tr><th scope="row"><span class="nm">حكايات العائد</span><span class="sub2">حكايات العائد في طريق الصقل الخالد</span><span class="slug">regressor-tale</span></th><td data-label="الفصول" class="count"><b>862</b> من 862</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span class="w100"></span></span></td><td data-label="المدى">من 0 لـ 861<span class="sub2">862 مدخل: المقدمة + 861 فصل</span></td><td data-label="آخر كوميت"><span>18 ديسمبر · 10:04 ص</span><span class="slug">30220ed2</span></td></tr>
+<tr><th scope="row"><span class="nm">استيقاظ الرتب (SSS)</span><span class="sub2">استيقاظ رتبة SSS: أول ساحر أسطوري</span><span class="slug">sss-awakening</span></th><td data-label="الفصول" class="count"><b>22</b> من 434</td><td data-label="النسبة"><span class="pct">5.1%</span><span class="meter"><span class="w51"></span></span></td><td data-label="المدى">من 413 لـ 434</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
+<tr><th scope="row"><span class="nm">درب الإكسترا</span><span class="sub2">درب الإكسترا: عاهل الصقيع الأبدي</span><span class="slug">extras-path</span></th><td data-label="الفصول" class="count"><b>434</b> من 434</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span class="w100"></span></span></td><td data-label="المدى">من 1 لـ 434</td><td data-label="آخر كوميت"><span>18 ديسمبر · 2:09 ص</span><span class="slug">9a0b3089</span></td></tr>
+<tr><th scope="row"><span class="nm">الإكسترا المجهول</span><span class="sub2">الإكسترا المجهول: مُدقّق هذا العالم</span><span class="slug">nameless-extra</span></th><td data-label="الفصول" class="count"><b>51</b> من 458</td><td data-label="النسبة"><span class="pct">11.1%</span><span class="meter"><span class="w111"></span></span></td><td data-label="المدى">من 408 لـ 458</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
+<tr><th scope="row"><span class="nm">الوحدة القتالية</span><span class="slug">martial-unity</span></th><td data-label="الفصول" class="count"><b>20</b> من 4,783</td><td data-label="النسبة"><span class="pct">0.4%</span><span class="meter"><span class="w04"></span></span></td><td data-label="المدى">من 4728 لـ 4783<span class="sub2">ناقص: من 4739 لـ 4774</span></td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
+<tr><th scope="row"><span class="nm">جمر أعماق البحار</span><span class="sub2">جمر أعماق البحار</span><span class="slug">deep-sea-embers</span></th><td data-label="الفصول" class="count"><b>851</b> من 851</td><td data-label="النسبة"><span class="pct">100%</span><span class="meter"><span class="w100"></span></span></td><td data-label="المدى">من 1 لـ 851</td><td data-label="آخر كوميت"><span>18 ديسمبر · 10:52 ص</span><span class="slug">aff87b92</span></td></tr>
+<tr><th scope="row"><span class="nm">نهاية العالم (الكلمة المفتاحية)</span><span class="sub2">نهاية العالم: لديّ كلمة مفتاحية إضافية</span><span class="slug">worlds-end-keyword</span></th><td data-label="الفصول" class="count"><b>76</b> من 654</td><td data-label="النسبة"><span class="pct">11.6%</span><span class="meter"><span class="w116"></span></span></td><td data-label="المدى">من 1 لـ 76</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
+<tr><th scope="row"><span class="nm">الليتش المجنون</span><span class="sub2">سجلّ تجارب الليتش المجنون</span><span class="slug">crazy-lich</span></th><td data-label="الفصول" class="count"><b>50</b> من 841</td><td data-label="النسبة"><span class="pct">5.9%</span><span class="meter"><span class="w59"></span></span></td><td data-label="المدى">من 1 لـ 50</td><td data-label="آخر كوميت"><span>18 ديسمبر · 8:32 ص</span><span class="slug">9dfe01e0</span></td></tr>
+<tr><th scope="row"><span class="nm">الحروب الأولى</span><span class="sub2">سجلّات الحروب البدائية</span><span class="slug">primordial-wars</span></th><td data-label="الفصول" class="count"><b>50</b> من 849</td><td data-label="النسبة"><span class="pct">5.9%</span><span class="meter"><span class="w59"></span></span></td><td data-label="المدى">من 0 لـ 49</td><td data-label="آخر كوميت"><span>17 ديسمبر · 7:51 م</span><span class="slug">cef63867</span></td></tr>
 </tbody></table>
 <p class="plain">المدى هو أرقام الفصول المنشورة. الوحدة القتالية وساطور الخطيئة بيتنزّلوا من آخر الفصول على المصدر، مش من الأول.</p></section>
 <section><h2>تغطية سيّد الحُكم<span class="sub">آخر مسح 18 ديسمبر 2026</span></h2><ul>
