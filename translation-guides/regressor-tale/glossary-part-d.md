@@ -574,7 +574,7 @@
 | Absolute of Miracle / Absolute Fragment | مطلق المعجزة / الشظية المطلقة | |
 | Gestation World | عالم التخلق | |
 | Tue Emperor / True Emperor | إمبراطور توي / الإمبراطور الحقيقي | |
-| Emptiness Sword | سيف الخلاء | |
+| Emptiness Sword | سيف الفراغ | «سيف الخلاء» ممنوعة (شوف مدخل القرار تحت). |
 | Heart Tribe / Plane of Soul | قبيلة القلب / مستوى الروح | |
 | Requiem Filling the Heavens | قداس تملأ السماوات | |
 | Nirvana Tranquility | سكون النيرفانا | |
