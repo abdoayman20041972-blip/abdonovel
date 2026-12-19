@@ -28,6 +28,18 @@ const baseLightBlock = (base.match(/:root\s*\{([^}]*)\}/) || [, ''])[1];
 const baseDarkBlock = (base.match(/:root\[data-theme=["']dark["']\]\s*\{([^}]*)\}/) || [, ''])[1];
 const baseLight = firstMap(tokensFrom(baseLightBlock, 'base:light'), KEYS);
 const baseDark = firstMap(tokensFrom(baseDarkBlock, 'base:dark'), KEYS);
+// --accent الفعلي على الموقع مش قيمة بلوك الثيم: بلوك آخر base.css بيحوّله لـ--accent-choice (أزرق افتراضي)،
+// وداكن بيخلطه مع الأبيض 62%. عشان كده بنقارن صفحة الدخول بالقيمة الفعلية دي، مش بالبني القديم.
+const choice = (base.match(/--accent-choice:\s*(#[0-9a-fA-F]{6})/) || [])[1] || '';
+const mix = (hex, pct) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => Math.round(c * pct + 255 * (1 - pct)));
+  return '#' + ch.map((c) => c.toString(16).padStart(2, '0')).join('');
+};
+if (choice) {
+  baseLight.set('accent', choice.toLowerCase());
+  baseDark.set('accent', mix(choice, 0.62).toLowerCase());
+}
 
 // --- loginCss جوه الـworker ---
 const worker = readFileSync(join(ROOT, 'public/_worker.js'), 'utf8');
@@ -52,14 +64,15 @@ for (const key of KEYS) {
   if (c && d && c.toLowerCase() !== d.toLowerCase()) drift.push({ theme: 'dark', key, base: c, login: d });
 }
 
-const unexpected = drift.filter((d) => !(cfg.accepted && cfg.accepted[d.key]));
+const acceptedFor = (d) => (cfg.accepted || {})[`${d.key}_${d.theme}`] || (cfg.accepted || {})[d.key];
+const unexpected = drift.filter((d) => !acceptedFor(d));
 console.log('توكنز الهوية — base مقابل loginCss:');
 for (const r of rows) console.log('  ', JSON.stringify(r));
 console.log(offlineTokens.length
   ? `صفحة الأوفلاين المتولّدة فيها توكنز: ${offlineTokens.map((t) => t.name + '=' + t.value).join(', ')}`
   : 'صفحة الأوفلاين المتولّدة مفيهاش توكنز خاصة — بتعتمد على ملفات الستايل المشتركة.');
 for (const d of drift) {
-  console.log(`${cfg.accepted && cfg.accepted[d.key] ? 'مقبول' : 'انحراف'}: ${d.theme}/${d.key} base=${d.base} login=${d.login}`);
+  console.log(`${acceptedFor(d) ? 'مقبول' : 'انحراف'}: ${d.theme}/${d.key} base=${d.base} login=${d.login}`);
 }
 if (unexpected.length) {
   console.error('\nفشل: انحراف في الهوية البصرية مش متسجّل. سجّله في tools/token-drift.json كقرار تصميم أو وحّد القيمة.');
