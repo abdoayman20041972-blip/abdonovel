@@ -800,7 +800,7 @@ function homeUpdateRow({ novel, chapter }) {
   </li>`;
 }
 
-export function homePage({ site, novels, stamp, today }) {
+export function homePage({ site, novels, stamp }) {
   const latest = latestChapters(novels).slice(0, 4);
   const main = `${homeHead({ site })}
 <main class="wrap wrap--home">
