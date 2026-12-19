@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="221" data-minutes="6" data-label="الفصل 221">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="221" data-minutes="6" data-label="الفصل 221">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/deep-sea-embers/" title="جمر أعماق البحار">جمر أعماق البحار</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 221:‏</span>لمّ الشمل</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 221:</span>لمّ الشمل</h1>
   <p class="rhead__meta">1145 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/222/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -81,17 +71,17 @@
     <p>لم تستطع الطبيبة تذكر آخر مرة خرجت فيها أمها من غرفة النوم. بالطبع، كانوا يتركون دائمًا مقعدًا فارغًا على مائدة الطعام تحسبًا، لكن أحدًا لم يجلس عليه قط.</p>
     <p>بطبيعة الحال، وجدت هايدي غرابة في أن أمها لا تخرج، لكن بعد سنوات كثيرة اعتادت حالة أمها وعاداتها… ومع ذلك، ها هي الآن تراها أخيرًا جالسة على ذلك الكرسي الفارغ على الدوام. الأمر يكاد يكون خارقًا للواقع.</p>
     <p>تقدمت هايدي لا شعوريًا خطوتين، وأخيرًا لفت صوت قدميها انتباه العجوز عند المائدة.</p>
-    <p>&quot;آه، هايدي، عدتِ.&quot; تبتسم العجوز وتلوّح بيدها مرحبة بابنتها.</p>
-    <p>&quot;أنا…&quot; أرادت هايدي قول شيء فاكتشفت أنها لا تستطيع الإتيان بتحية مناسبة. ومع أنها كانت تذهب إلى غرفة والديها كل يوم للحديث، فكانت هذه أول مرة يفعلون ذلك خارج غرفة النوم. آخر مرة حدثت كانت قبل أكثر من عشر سنوات! &quot;احتُجزت في الكاتدرائية الكبرى، هل أنت… بخير؟&quot;</p>
-    <p>&quot;أنا بخير، أنا هنا،&quot; أجابت أمها بسعادة. وكانت لتلك العينين الآن طاقة لم ترها هايدي فيهما من قبل، وظهر ذلك في نهوض العجوز من الكرسي ومجيئها ببطء. &quot;دعيني أنظر إليك جيدًا… لم أنظر إليك نظرة حقيقية منذ زمن طويل…&quot;</p>
-    <p>&quot;ألا نرى بعضنا كل يوم؟&quot; قالت هايدي لا شعوريًا، لكنها أدركت أن أمها بدت قلقة وهي تداعب شعرها. &quot;كيف خرجت إلى قاعة الطعام؟ هل تشعرين بتحسن اليوم؟&quot;</p>
-    <p>تعمقت ابتسامة أمها أكثر: &quot;الأمور بخير الآن، الأمور بخير الآن… بالمناسبة، لماذا لم يعد موريس بعد؟&quot;</p>
-    <p>&quot;أبي لم يعد إلى البيت بعد؟&quot; صُدمت هايدي حين سمعت ذلك، فنبت في داخلها وخز قلق خفيف. &quot;كان يجب أن يصل قبلي. المكان الذي ذهب إليه ليس بعيدًا مثل الكاتدرائية الكبرى.&quot;</p>
-    <p>&quot;ربما تعطلت سيارته في منتصف الطريق،&quot; قالت أمها ببطء، &quot;ومهارته في القيادة لم تكن قط تستحق المدح. تعالي، لننتظره معًا.&quot;</p>
+    <p>«آه، هايدي، عدتِ.» تبتسم العجوز وتلوّح بيدها مرحبة بابنتها.</p>
+    <p>«أنا…» أرادت هايدي قول شيء فاكتشفت أنها لا تستطيع الإتيان بتحية مناسبة. ومع أنها كانت تذهب إلى غرفة والديها كل يوم للحديث، فكانت هذه أول مرة يفعلون ذلك خارج غرفة النوم. آخر مرة حدثت كانت قبل أكثر من عشر سنوات! «احتُجزت في الكاتدرائية الكبرى، هل أنت… بخير؟»</p>
+    <p>«أنا بخير، أنا هنا،» أجابت أمها بسعادة. وكانت لتلك العينين الآن طاقة لم ترها هايدي فيهما من قبل، وظهر ذلك في نهوض العجوز من الكرسي ومجيئها ببطء. «دعيني أنظر إليك جيدًا… لم أنظر إليك نظرة حقيقية منذ زمن طويل…»</p>
+    <p>«ألا نرى بعضنا كل يوم؟» قالت هايدي لا شعوريًا، لكنها أدركت أن أمها بدت قلقة وهي تداعب شعرها. «كيف خرجت إلى قاعة الطعام؟ هل تشعرين بتحسن اليوم؟»</p>
+    <p>تعمقت ابتسامة أمها أكثر: «الأمور بخير الآن، الأمور بخير الآن… بالمناسبة، لماذا لم يعد موريس بعد؟»</p>
+    <p>«أبي لم يعد إلى البيت بعد؟» صُدمت هايدي حين سمعت ذلك، فنبت في داخلها وخز قلق خفيف. «كان يجب أن يصل قبلي. المكان الذي ذهب إليه ليس بعيدًا مثل الكاتدرائية الكبرى.»</p>
+    <p>«ربما تعطلت سيارته في منتصف الطريق،» قالت أمها ببطء، «ومهارته في القيادة لم تكن قط تستحق المدح. تعالي، لننتظره معًا.»</p>
     <p>أومأت هايدي بتردد وتبعت أمها عائدة إلى المائدة. ثم لاحظت الأطباق الفاخرة على الطاولة، ولم تكن الأطباق المعتادة التي تعدها الخادمات المؤقتات في البيت.</p>
-    <p>&quot;أنتِ فعلتِ هذا؟&quot; رفعت هايدي نظرها بدهشة خفيفة، &quot;لم تطهي منذ زمن طويل.&quot;</p>
-    <p>&quot;آه، لاحظتِ؟ لم أطبخ منذ زمن طويل فاضطررت لطلب مساعدة الخادمات كثيرًا. كانت هناك مكونات كثيرة لم أعرف أين أجدها. ربما يكون الطعم منحرفًا قليلًا بسبب ذلك.&quot; تبتسم أمها بخفوت، &quot;لحسن الحظ، أتذكر الخطوات العامة.&quot;</p>
-    <p>رمقت هايدي الطعام على المائدة ولم تقاوم أخذ شوكة لتجرب. غير أن صوت أمها المألوف أوقفها: &quot;انتظري حتى يعود أبوك ثم نأكل.&quot;</p>
+    <p>«أنتِ فعلتِ هذا؟» رفعت هايدي نظرها بدهشة خفيفة، «لم تطهي منذ زمن طويل.»</p>
+    <p>«آه، لاحظتِ؟ لم أطبخ منذ زمن طويل فاضطررت لطلب مساعدة الخادمات كثيرًا. كانت هناك مكونات كثيرة لم أعرف أين أجدها. ربما يكون الطعم منحرفًا قليلًا بسبب ذلك.» تبتسم أمها بخفوت، «لحسن الحظ، أتذكر الخطوات العامة.»</p>
+    <p>رمقت هايدي الطعام على المائدة ولم تقاوم أخذ شوكة لتجرب. غير أن صوت أمها المألوف أوقفها: «انتظري حتى يعود أبوك ثم نأكل.»</p>
     <p>لم أسمع هذه الكلمات منذ سنوات كثيرة…</p>
     <p>ثم على غير استعداد من الطبيبة، جاء فجأة من الخارج صوت رفرفة أجنحة خفيف، تلاه صوت مفتاح يدور.</p>
     <p>أبي عاد!</p>
@@ -100,24 +90,24 @@
     <p>وبعد أن وقف كالتمثال لا يدري كم من الوقت، تقدم موريس أخيرًا، وكان يسرع خطوة بعد خطوة.</p>
     <p>كانت صدمة مشاركة عشاء مع مالك الغائبة صغيرة أمام أن يجد زوجته حية معافاة. لقد زال عنه عبء أمنية تمنّاها قبل سنوات، والآن يمكنه أخيرًا أن يستمتع بالحياة من جديد!</p>
     <p>وعلى المنوال نفسه، نهضت زوجة موريس من المائدة، فتشاطر الزوجان عناقًا طال انتظاره.</p>
-    <p>&quot;أستطيع أخيرًا أن أراك…&quot; همس العالم العجوز، ويبدو خائفًا أن تسمع هايدي كلماته، &quot;أنا…&quot;</p>
-    <p>&quot;كفى، هذا يكفي. ابنتنا تنظر. ما زال أمامك وقت طويل لتشرح ما حدث. لا تستعجل.&quot;</p>
-    <p>&quot;آه… آه، أنت محقة، محقة.&quot;</p>
+    <p>«أستطيع أخيرًا أن أراك…» همس العالم العجوز، ويبدو خائفًا أن تسمع هايدي كلماته، «أنا…»</p>
+    <p>«كفى، هذا يكفي. ابنتنا تنظر. ما زال أمامك وقت طويل لتشرح ما حدث. لا تستعجل.»</p>
+    <p>«آه… آه، أنت محقة، محقة.»</p>
     <p>أجاب موريس ببعض الذعر. أفلت زوجته، وأدار رأسه، ورأى هايدي تحدّق فيه مباشرة بدهشة.</p>
-    <p>&quot;هم… آسف أنني عدت متأخرًا. تعطلت السيارة في الطريق… احتجت أن أجد من يجرّها غدًا،&quot; شرح موريس بشكل غير طبيعي ثم غيّر الموضوع بسرعة. &quot;هل أنت بخير؟ في جهة الكاتدرائية… هل كل شيء بخير؟&quot;</p>
-    <p>&quot;عدا أنني خفت وارتبكت، فأنا سليمة كما الجميع،&quot; أجابت هايدي وهي تفحص أباها من أعلى إلى أسفل. &quot;لكن أنت… لماذا أشعر أنك تتصرف بغرابة؟ هل حدث شيء في طريق العودة؟&quot;</p>
-    <p>&quot;وما عسى أن يكون بي؟&quot; قال موريس فورًا، خائفًا أن تقود هايدي الموضوع إلى ترتيبه السابق. ثم لاحظ الوجبة الدسمة على المائدة، فصار وجه العالم العجوز مضطربًا.</p>
-    <p>&quot;أنا… أكلت قبل أن أعود،&quot; قال مترددًا، &quot;على السف… أكلت في مكان السيد دنكان.&quot;</p>
-    <p>ومرت في ذهنه مرة أخرى تلك &quot;الأسماك&quot; القبيحة المرعبة.</p>
-    <p>في &quot;مأدبة الفضاء الفرعي&quot;، كان متوترًا بشأن السمك كالكلب الداكن الغريب، لكنه أكل اللحم مع ذلك تحت نظرة السيد دنكان. وأما ما حدث بعد ذلك بالضبط، فلا يستطيع تذكره بأمانة. الشيء الوحيد الذي بقي هو كم كانت الرائحة زكية وكم كان الطعم لذيذًا.</p>
-    <p>لكن صوت زوجته جاء من الجانب فقاطع أفكاره: &quot;أنا صنعته بيدي.&quot;</p>
-    <p>&quot;أمي لم تطهو منذ سنوات،&quot; تلت هايدي، &quot;تشعر بتحسن اليوم، ف…&quot;</p>
-    <p>&quot;إذن سآكل أكثر.&quot; قال موريس على عجل بعد سماع التفصيل. ثم دون انتظار ابنته لترشده، انكب على وعاء الحساء كطبق أول.</p>
-    <p>&quot;كيف الطعم…؟&quot; سألت الزوجة متطلعة.</p>
-    <p>&quot;نوعًا ما… مالح،&quot; قال موريس مترددًا، لكنه رفع الوعاء مرة أخرى وأخذ رشفات أخرى. &quot;مالح، مالح جدًا… لطالما صنعتِه مالحًا…&quot;</p>
-    <p>&quot;إن كنت لا تريد الأكل فلا تأكله!&quot;</p>
-    <p>&quot;لم أقل إن طعمه سيئ…&quot;</p>
-    <p>&quot;اصمت وكل إذن. لماذا تتكلم كثيرًا على المائدة؟&quot;</p>
+    <p>«هم… آسف أنني عدت متأخرًا. تعطلت السيارة في الطريق… احتجت أن أجد من يجرّها غدًا،» شرح موريس بشكل غير طبيعي ثم غيّر الموضوع بسرعة. «هل أنت بخير؟ في جهة الكاتدرائية… هل كل شيء بخير؟»</p>
+    <p>«عدا أنني خفت وارتبكت، فأنا سليمة كما الجميع،» أجابت هايدي وهي تفحص أباها من أعلى إلى أسفل. «لكن أنت… لماذا أشعر أنك تتصرف بغرابة؟ هل حدث شيء في طريق العودة؟»</p>
+    <p>«وما عسى أن يكون بي؟» قال موريس فورًا، خائفًا أن تقود هايدي الموضوع إلى ترتيبه السابق. ثم لاحظ الوجبة الدسمة على المائدة، فصار وجه العالم العجوز مضطربًا.</p>
+    <p>«أنا… أكلت قبل أن أعود،» قال مترددًا، «على السف… أكلت في مكان السيد دنكان.»</p>
+    <p>ومرت في ذهنه مرة أخرى تلك «الأسماك» القبيحة المرعبة.</p>
+    <p>في «مأدبة الفضاء الفرعي»، كان متوترًا بشأن السمك كالكلب الداكن الغريب، لكنه أكل اللحم مع ذلك تحت نظرة السيد دنكان. وأما ما حدث بعد ذلك بالضبط، فلا يستطيع تذكره بأمانة. الشيء الوحيد الذي بقي هو كم كانت الرائحة زكية وكم كان الطعم لذيذًا.</p>
+    <p>لكن صوت زوجته جاء من الجانب فقاطع أفكاره: «أنا صنعته بيدي.»</p>
+    <p>«أمي لم تطهو منذ سنوات،» تلت هايدي، «تشعر بتحسن اليوم، ف…»</p>
+    <p>«إذن سآكل أكثر.» قال موريس على عجل بعد سماع التفصيل. ثم دون انتظار ابنته لترشده، انكب على وعاء الحساء كطبق أول.</p>
+    <p>«كيف الطعم…؟» سألت الزوجة متطلعة.</p>
+    <p>«نوعًا ما… مالح،» قال موريس مترددًا، لكنه رفع الوعاء مرة أخرى وأخذ رشفات أخرى. «مالح، مالح جدًا… لطالما صنعتِه مالحًا…»</p>
+    <p>«إن كنت لا تريد الأكل فلا تأكله!»</p>
+    <p>«لم أقل إن طعمه سيئ…»</p>
+    <p>«اصمت وكل إذن. لماذا تتكلم كثيرًا على المائدة؟»</p>
     <p>رمقت هايدي والديها ذهابًا وإيابًا. لم تسمع حديثًا كهذا منذ سنوات. ومع ذلك، بعد كل هذا الوقت، لم يبدُ أن شيئًا تغير. فانفجرت الطبيبة ضاحكة وقطعت لنفسها قطعة لحم مقلية.</p>
     <p>في الحقيقة، إنه مالح بعض الشيء…</p>
     <p>…</p>
@@ -389,15 +379,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

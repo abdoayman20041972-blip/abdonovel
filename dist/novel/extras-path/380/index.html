@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="380" data-minutes="6" data-label="الفصل 380">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="380" data-minutes="6" data-label="الفصل 380">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 380:‏</span>لنجرّب إن كان ثمّة أمل</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 380:</span>لنجرّب إن كان ثمّة أمل</h1>
   <p class="rhead__meta">1063 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/381/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,80 +61,80 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;إن كنتِ تظنين أن هناك ولو فرصة صغيرة أن قدرتك قد تساعد، إذن يجب أن نحاول، مهما كان الأمر.&quot;</p>
+    <p>«إن كنتِ تظنين أن هناك ولو فرصة صغيرة أن قدرتك قد تساعد، إذن يجب أن نحاول، مهما كان الأمر.»</p>
     <p>كان كين يتحدث إلى ليريا، التي وقفت أمامهم بتعبير قلق.</p>
     <p>وفي تلك اللحظة، كان داميان وكين وأريشا وأوفيليا وليونارد وكايلان ومارينا قد تجمعوا حولها في دائرة. كانت ليريا قد شرحت لهم للتو شكوكها، بما في ذلك الإحساس الغريب الذي يسحبها نحو شجرة العالم، واحتمال أن تكون قدرتها مفيدة ضد النيران.</p>
-    <p>&quot;هذا صحيح…&quot; تمتم داميان بتفكير. &quot;لكن كيف يفترض بنا أن نصل إلى هناك؟ مدربونا هنا. فهل سيسمحون لنا بالذهاب أصلًا؟ وماذا عن شيوخ المملكة الإلفية؟ هل سيتركوننا نقترب من شجرة العالم في هذا الموقف؟&quot;</p>
-    <p>&quot;غالبًا لا،&quot; أجاب كين. &quot;قد يرفضون السماح لنا بالاقتراب منها على الإطلاق.&quot;</p>
-    <p>&quot;تبًا!&quot; فقرقع ليونارد بلسانه من الإحباط.</p>
-    <p>&quot;لكننا نستطيع على الأقل أن نحاول سؤالهم، أليس كذلك؟&quot; اقترح كايلان. &quot;فالموقف يسوء مع كل لحظة تمر. ولا يمكننا أن نقف مكتوفي الأيدي.&quot;</p>
-    <p>&quot;أجل، لكن هل سيصدقوننا أصلًا؟&quot; سألت أريشا.</p>
+    <p>«هذا صحيح…» تمتم داميان بتفكير. «لكن كيف يفترض بنا أن نصل إلى هناك؟ مدربونا هنا. فهل سيسمحون لنا بالذهاب أصلًا؟ وماذا عن شيوخ المملكة الإلفية؟ هل سيتركوننا نقترب من شجرة العالم في هذا الموقف؟»</p>
+    <p>«غالبًا لا،» أجاب كين. «قد يرفضون السماح لنا بالاقتراب منها على الإطلاق.»</p>
+    <p>«تبًا!» فقرقع ليونارد بلسانه من الإحباط.</p>
+    <p>«لكننا نستطيع على الأقل أن نحاول سؤالهم، أليس كذلك؟» اقترح كايلان. «فالموقف يسوء مع كل لحظة تمر. ولا يمكننا أن نقف مكتوفي الأيدي.»</p>
+    <p>«أجل، لكن هل سيصدقوننا أصلًا؟» سألت أريشا.</p>
     <p>انتقل نظرها إلى اليمين، حيث تجمع زملاؤهم مع مدربين اثنين. كانوا يطمئنون على الجميع بعد مواجهة حديثة مع عدة من إلف الدم.</p>
-    <p>&quot;من مسؤوليتهم أن يحافظوا على سلامتنا ويعيدونا إلى الأكاديمية،&quot; واصلت. &quot;فمجرد إخبارهم أن هناك احتمالًا أن تستطيع ليريا إيقاف النار لن يقنعهم بالسماح لنا بالذهاب. خصوصًا والمدربة مورغانا ما زالت مفقودة.&quot;</p>
+    <p>«من مسؤوليتهم أن يحافظوا على سلامتنا ويعيدونا إلى الأكاديمية،» واصلت. «فمجرد إخبارهم أن هناك احتمالًا أن تستطيع ليريا إيقاف النار لن يقنعهم بالسماح لنا بالذهاب. خصوصًا والمدربة مورغانا ما زالت مفقودة.»</p>
     <p>توقفت قبل أن تنظر نحو شجرة العالم المحترقة.</p>
-    <p>&quot;لو استطعت التواصل مع أبي بطريقة ما… فربما يعرف شيئًا عن ما يحدث أو كيف نوقفه.&quot;</p>
-    <p>&quot;هل نتسلل ونهرب فقط؟&quot; اقترحت مارينا.</p>
+    <p>«لو استطعت التواصل مع أبي بطريقة ما… فربما يعرف شيئًا عن ما يحدث أو كيف نوقفه.»</p>
+    <p>«هل نتسلل ونهرب فقط؟» اقترحت مارينا.</p>
     <p>استدار الجميع نحوها. حدّق الفريق في الإلفية الشقراء بتعبيرات جامدة.</p>
-    <p>&quot;…ماذا؟&quot; سألت مارينا، وطرفت من ردود فعلهم.</p>
-    <p>&quot;هل تدركين أصلًا ما الذي تقترحينه؟&quot; سأل ليونارد.</p>
-    <p>&quot;أعرف، أعرف! لكن ما البديل؟ إن رفض المدربون السماح لنا بالذهاب، فقد لا يكون لدينا خيار آخر.&quot;</p>
+    <p>«…ماذا؟» سألت مارينا، وطرفت من ردود فعلهم.</p>
+    <p>«هل تدركين أصلًا ما الذي تقترحينه؟» سأل ليونارد.</p>
+    <p>«أعرف، أعرف! لكن ما البديل؟ إن رفض المدربون السماح لنا بالذهاب، فقد لا يكون لدينا خيار آخر.»</p>
     <p>تبادل الجميع نظرات غير واثقة.</p>
     <p>آخر ما أرادوه هو التخلي عن مجموعتهم وخلق مزيد من المتاعب لمن يكافحون بالفعل للنجاة. التسلل والهرب في وسط غزو كان قرارًا متهورًا إلى حد بعيد.</p>
     <p>ومع ذلك، لم يكن اقتراح مارينا بلا أي قيمة.</p>
-    <p>&quot;ربما نستطيع تجربة شيء آخر،&quot; قال كين بعد لحظة. انتقل نظره نحو داميان. &quot;تستطيع ليريا الذهاب مع شخص آخر بينما يبقى الباقون هنا. وبما أن داميان الأقوى بيننا، فهو أفضل خيار ليرافقها.&quot;</p>
+    <p>«ربما نستطيع تجربة شيء آخر،» قال كين بعد لحظة. انتقل نظره نحو داميان. «تستطيع ليريا الذهاب مع شخص آخر بينما يبقى الباقون هنا. وبما أن داميان الأقوى بيننا، فهو أفضل خيار ليرافقها.»</p>
     <p>أشار داميان إلى نفسه، ورفع حاجبًا.</p>
-    <p>&quot;أنا؟ أعني… لستَ مخطئًا، لكن لماذا أصبحت متورطًا فجأة؟&quot;</p>
-    <p>&quot;لأنك الأقوى،&quot; أجاب كين ببساطة.</p>
-    <p>&quot;هذا ليس تفسيرًا كافيًا.&quot;</p>
-    <p>&quot;هل تفضل أن أصفك بالضعيف؟&quot;</p>
-    <p>&quot;…انسَ الأمر.&quot;</p>
+    <p>«أنا؟ أعني… لستَ مخطئًا، لكن لماذا أصبحت متورطًا فجأة؟»</p>
+    <p>«لأنك الأقوى،» أجاب كين ببساطة.</p>
+    <p>«هذا ليس تفسيرًا كافيًا.»</p>
+    <p>«هل تفضل أن أصفك بالضعيف؟»</p>
+    <p>«…انسَ الأمر.»</p>
     <p>راقبت ليريا تبادلهما قبل أن تأخذ نفسًا عميقًا.</p>
-    <p>&quot;لا. لا يجب أن نتسلل أو نتخذ أي قرار دون إخبار مدربينا أولًا.&quot; صار تعبيرها أكثر عزيمة تدريجيًا. &quot;سأتحدث مع المدرب براندون وكارمل. سأشرح كل شيء وأرى ما سيقولانه.&quot;</p>
+    <p>«لا. لا يجب أن نتسلل أو نتخذ أي قرار دون إخبار مدربينا أولًا.» صار تعبيرها أكثر عزيمة تدريجيًا. «سأتحدث مع المدرب براندون وكارمل. سأشرح كل شيء وأرى ما سيقولانه.»</p>
     <p>وتبادل أصدقاؤها نظرات.</p>
     <p>رغم أن شكوكهم بقيت، أومأوا في النهاية بالموافقة.</p>
     <p>وبعد أن استقر الأمر، توجه الفريق نحو مدربيهم.</p>
     <div class="scene-break" aria-hidden="true"></div>
-    <p>&quot;المدرب براندون، المدربة كارمل. أردت مناقشة شيء معكما.&quot;</p>
+    <p>«المدرب براندون، المدربة كارمل. أردت مناقشة شيء معكما.»</p>
     <p>استدار المدربان نحو ليريا.</p>
     <p>رفع براندون حاجبًا حين لاحظ تعبيرها الجدي.</p>
-    <p>&quot;أجل يا ليريا؟ هل هناك شيء خطأ؟&quot;</p>
-    <p>&quot;لا… في الحقيقة، هناك شيء أردت إخباركما به.&quot; ترددت قليلًا قبل أن تواصل. &quot;أظن أن لديّ طريقة لإيقاف النار.&quot;</p>
+    <p>«أجل يا ليريا؟ هل هناك شيء خطأ؟»</p>
+    <p>«لا… في الحقيقة، هناك شيء أردت إخباركما به.» ترددت قليلًا قبل أن تواصل. «أظن أن لديّ طريقة لإيقاف النار.»</p>
     <p>وتغير تعبير براندون في الحال.</p>
-    <p>&quot;طريقة لإيقاف النار؟&quot;</p>
-    <p>&quot;ربما.&quot; أومأت ليريا. &quot;لست متأكدة تمامًا أنها ستعمل، لكن… لديّ حدس.&quot;</p>
-    <p>عبس براندون. &quot;أي نوع من الحدس؟ هل تستطيعين شرحه بالتفصيل؟&quot;</p>
+    <p>«طريقة لإيقاف النار؟»</p>
+    <p>«ربما.» أومأت ليريا. «لست متأكدة تمامًا أنها ستعمل، لكن… لديّ حدس.»</p>
+    <p>عبس براندون. «أي نوع من الحدس؟ هل تستطيعين شرحه بالتفصيل؟»</p>
     <p>وقبل أن تستطيع ليريا الرد، اقتربت منهم إيلوين، التي كانت واقفة قريبة.</p>
     <p>فبصفتها إلفية ومخلصة في عبادة شجرة العالم، كانت تبحث بيأس عن طريقة لإنقاذها. حتى أصغر احتمال للنجاح كان كافيًا لجذب انتباهها.</p>
-    <p>&quot;ليريا، ماذا تقصدين؟&quot; سألت إيلوين، وعيناها مثبتتان على الفتاة.</p>
+    <p>«ليريا، ماذا تقصدين؟» سألت إيلوين، وعيناها مثبتتان على الفتاة.</p>
     <p>بلعت ليريا ريقها بتوتر قبل أن تبدأ شرحها.</p>
     <p>أخبرتهم عن الإحساس الغريب الذي أحست به وهي تنظر إلى شجرة العالم المحترقة. وشرحت كيف أن قدرتها قد تكون فعالة ضد النيران الملعونة أو المفسدة، رغم أنها لم تختبرها قط في ظروف كهذه.</p>
     <p>كما اعترفت بأنها غير متأكدة إن كانت قوتها كافية للتأثير على شيء بحجم شجرة العالم.</p>
     <p>ومع ذلك، أرادت أن تحاول.</p>
     <p>وبعد أن استمع إلى شرحها كله، صمت براندون.</p>
     <p>نظر نحو شجرة العالم المحترقة في البعيد قبل أن يعيد نظره إلى ليريا.</p>
-    <p>&quot;هناك احتمال…&quot; اعترف. &quot;لكن كيف تنوين تحقيق ذلك بالضبط؟&quot;</p>
+    <p>«هناك احتمال…» اعترف. «لكن كيف تنوين تحقيق ذلك بالضبط؟»</p>
     <p>هزّ رأسه.</p>
-    <p>&quot;فحتى لو استطاعت قدرتك مقاومة النيران، فأنتِ ما زلتِ أضعف من أن تستخدميها على شيء بهذا الحجم. فشجرة العالم تمتد عدة كيلومترات. أتدركين مقدار القوة التي ستحتاجينها؟&quot;</p>
+    <p>«فحتى لو استطاعت قدرتك مقاومة النيران، فأنتِ ما زلتِ أضعف من أن تستخدميها على شيء بهذا الحجم. فشجرة العالم تمتد عدة كيلومترات. أتدركين مقدار القوة التي ستحتاجينها؟»</p>
     <p>خفضت ليريا رأسها.</p>
     <p>فقد فهمت.</p>
     <p>كانت تعرف أنها ليست قوية بما يكفي لتمسك قوة ساحقة كمدربي الأكاديمية أو الشخصيات القوية في المملكة الإلفية.</p>
     <p>وقد تفشل قدرتها تمامًا. وحتى لو عملت، فقد لا تملك مانا كافية للتأثير على الشجرة كلها.</p>
     <p>لكن… ماذا لو عملت؟ ماذا لو استطاعت حقًا إنقاذ شجرة العالم؟</p>
     <p>حتى لو كانت الفرص ضئيلة، لم تستطع أن تتخلى عن الاحتمال دون محاولة.</p>
-    <p>&quot;المدرب براندون!&quot;</p>
+    <p>«المدرب براندون!»</p>
     <p>وقبل أن يستطيع براندون قول المزيد، تقدمت إيلوين.</p>
-    <p>&quot;أظن أن علينا أخذها إلى شجرة العالم!&quot;</p>
+    <p>«أظن أن علينا أخذها إلى شجرة العالم!»</p>
     <p>كان صوتها يحمل إلحاحًا لم يكن موجودًا قبل ذلك.</p>
     <p>نظرت الإلفية إلى ليريا بأمل متجدد، كأنها ترى الفتاة في ضوء مختلف تمامًا.</p>
-    <p>&quot;فحتى لو كانت هناك فرصة صغيرة، يجب أن نحاول! فاللورد كايلثاس هناك، وقد يستطيع إيجاد طريقة أخرى لمساعدتها. وعلى الأقل، يجب أن نخبره بهذا الاحتمال!&quot;</p>
+    <p>«فحتى لو كانت هناك فرصة صغيرة، يجب أن نحاول! فاللورد كايلثاس هناك، وقد يستطيع إيجاد طريقة أخرى لمساعدتها. وعلى الأقل، يجب أن نخبره بهذا الاحتمال!»</p>
     <p>نظر براندون إلى إيلوين قبل أن يستدير نحو كارمل.</p>
     <p>وكان الموقف خطيرًا بما يكفي بالفعل. فقيادة طالبة مباشرة نحو شجرة العالم المحترقة قد تعرضهم لمخاطر أكبر.</p>
     <p>ومع ذلك، لم يستطع إنكار أن لكلام إيلوين وجهة نظر.</p>
     <p>إن كانت قدرة ليريا قد تساعد حقًا، ولو بقدر صغير، فإخفاء تلك المعلومة عن الذين يحاولون إنقاذ الشجرة سيكون حماقة.</p>
     <p>تنهّد براندون قبل أن يعود إلى الفتاة.</p>
-    <p>&quot;ليريا، هل أنتِ متأكدة تمامًا من هذا؟&quot;</p>
+    <p>«ليريا، هل أنتِ متأكدة تمامًا من هذا؟»</p>
     <p>تفحص تعبيرها بعناية.</p>
-    <p>&quot;الموقف خطير للغاية. ولا نعرف ما الذي تستطيعه تلك النيران، وإلف الدم ما زالوا يهاجمون الناس في المدينة كلها. وحتى الوصول إلى شجرة العالم قد يكون صعبًا.&quot;</p>
+    <p>«الموقف خطير للغاية. ولا نعرف ما الذي تستطيعه تلك النيران، وإلف الدم ما زالوا يهاجمون الناس في المدينة كلها. وحتى الوصول إلى شجرة العالم قد يكون صعبًا.»</p>
     <p>والتقت ليريا نظره.</p>
     <p>فقد فهمت الخطر أفضل من معظمهم. وقد رأت الدمار الذي أحدثه إلف الدم، وعرفت كم كان الجميع عاجزين أمام النيران غير الطبيعية.</p>
     <p>لكن ذلك لم يكن يعني أنها تستطيع الوقوف جانبًا ببساطة.</p>
@@ -153,7 +143,7 @@
     <p>كيف تستدير وتتجاهل والأمر أن شجرة العالم نفسها في خطر؟</p>
     <p>فقد علّمها أبوها شيئًا لم تنسه قط. «لا تديري ظهرك أبدًا لموقف تملكين القدرة على تغييره.» فكّرت.</p>
     <p>حتى لو كانت فرص النجاح ضئيلة، كان عليها أن تحاول.</p>
-    <p>&quot;أجل يا مدربي.&quot; كان صوتها هادئًا لكنه حازم.</p>
+    <p>«أجل يا مدربي.» كان صوتها هادئًا لكنه حازم.</p>
     <div class="scene-break" aria-hidden="true"></div>
     <p>[ملاحظة المؤلف: أرجو أن تتفهموا أنني أحاول أيضًا إظهار جوانب الشخصيات الأخرى حتى تشعروا بتطورها كذلك.</p>
     <p>وإن كان ممكنًا فأرسلوا بعض الهدايا. روايتي تؤدي بشكل سيئ جدًا هذا الشهر. خمّنوا مرة أخرى أنني سأبقى فقيرًا الشهر القادم. على أي حال، أرجو أن يكون يومكم وليلكم طيبًا.</p>
@@ -421,15 +411,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="123" data-minutes="5" data-label="الفصل 123">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="123" data-minutes="5" data-label="الفصل 123">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/deep-sea-embers/" title="جمر أعماق البحار">جمر أعماق البحار</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 123:‏</span>مختوم في الذاكرة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 123:</span>مختوم في الذاكرة</h1>
   <p class="rhead__meta">984 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/124/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -72,26 +62,26 @@
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
     <p>ركضت هايدي إلى فانا وهي تلهث. كان حراس قريبون حاولوا لا شعوريًا إيقافها حين رأوا السيدة تقترب، لكنهم سرعان ما عرفوا هذه السيدة المضطربة الأشعث كمستشارة للكنيسة ودار المدينة.</p>
-    <p>&quot;لم أتوقع أن تقودي الفريق بنفسك.&quot; تنظر هايدي إلى فانا المسلحة تسليحًا كاملًا بمفاجأة قبل أن ترمق نخبة الكنيسة خلفها، &quot;وأنتِ أحضرتِ كل هؤلاء؟&quot;</p>
-    <p>&quot;احتراق متحف ليس حادثًا عاديًا،&quot; تقول فانا قبل أن ترمق هايدي من أعلى إلى أسفل عدة مرات. ثم تتنهد بارتياح على سلامة صديقتها، &quot;يبدو أن عطلتك ذهبت في الدخان مرة أخرى.&quot;</p>
-    <p>&quot;ممم، خربت مرة أخرى!&quot; تقول هايدي بوجه حزين مستسلم، &quot;لماذا أنا دائمًا بهذا النحس… أوووو…&quot;</p>
-    <p>حينها لاحظت فانا الورم الكبير غير العادي في رأس هايدي. فتتقدم وتمد إصبعها لتملس الجرح برفق ببركة من عندها: &quot;هل خرجتِ للتو من هناك؟&quot;</p>
-    <p>&quot;أُنقذت… هوو، هذا أفضل بكثير…&quot; وبإحساسها بالألم في جبهتها يخف تدريجيًا بقوة صديقتها، يتركز انتباه هايدي ببطء ويتحول إلى خوف. إنها تتذكر شيئًا، وسرعان ما نقلت الخبر إلى صديقتها: &quot;فانا، أحتاج بيئة هادئة ومباركة فورًا، ويفضل في كنيسة أو مصلى.&quot;</p>
-    <p>وبرؤية تعبير صديقتها الجاد المفاجئ، لم تضيع المحققة ثانية واحدة واستدارت فورًا لتنادي كاهنًا: &quot;تولَّ الموقع عني. أغلِق المتحف وارفع مستوى الفساد إلى درجة الروح…&quot;</p>
-    <p>لكن قبل أن تكمل كلامها، سمعت فانا هايدي تقاطع بصوت منخفض عاجل: &quot;درجة العزل.&quot;</p>
-    <p>&quot;عدّلوا إلى درجة العزل، وأخرجوا كل المواطنين غير المعنيين إلى مئتي متر حول الساحة!&quot; صُدمت فانا داخليًا لكنها أصدرت الأمر بسرعة رغم ذلك. ثم تستدير إلى الكاهن الإقليمي ذي اللحية الأشيبة، &quot;خذنا إلى أقرب مصلى. نحتاج غرفة صلاة منفصلة بشموع بخور رقم 16 مشتعلة.&quot;</p>
-    <p>الكاهن، الذي نجا للتو من النار، ينحني فورًا برأسه: &quot;نعم، تفضلا بالمجيء معي. إنه قريب من الساحة.&quot;</p>
+    <p>«لم أتوقع أن تقودي الفريق بنفسك.» تنظر هايدي إلى فانا المسلحة تسليحًا كاملًا بمفاجأة قبل أن ترمق نخبة الكنيسة خلفها، «وأنتِ أحضرتِ كل هؤلاء؟»</p>
+    <p>«احتراق متحف ليس حادثًا عاديًا،» تقول فانا قبل أن ترمق هايدي من أعلى إلى أسفل عدة مرات. ثم تتنهد بارتياح على سلامة صديقتها، «يبدو أن عطلتك ذهبت في الدخان مرة أخرى.»</p>
+    <p>«ممم، خربت مرة أخرى!» تقول هايدي بوجه حزين مستسلم، «لماذا أنا دائمًا بهذا النحس… أوووو…»</p>
+    <p>حينها لاحظت فانا الورم الكبير غير العادي في رأس هايدي. فتتقدم وتمد إصبعها لتملس الجرح برفق ببركة من عندها: «هل خرجتِ للتو من هناك؟»</p>
+    <p>«أُنقذت… هوو، هذا أفضل بكثير…» وبإحساسها بالألم في جبهتها يخف تدريجيًا بقوة صديقتها، يتركز انتباه هايدي ببطء ويتحول إلى خوف. إنها تتذكر شيئًا، وسرعان ما نقلت الخبر إلى صديقتها: «فانا، أحتاج بيئة هادئة ومباركة فورًا، ويفضل في كنيسة أو مصلى.»</p>
+    <p>وبرؤية تعبير صديقتها الجاد المفاجئ، لم تضيع المحققة ثانية واحدة واستدارت فورًا لتنادي كاهنًا: «تولَّ الموقع عني. أغلِق المتحف وارفع مستوى الفساد إلى درجة الروح…»</p>
+    <p>لكن قبل أن تكمل كلامها، سمعت فانا هايدي تقاطع بصوت منخفض عاجل: «درجة العزل.»</p>
+    <p>«عدّلوا إلى درجة العزل، وأخرجوا كل المواطنين غير المعنيين إلى مئتي متر حول الساحة!» صُدمت فانا داخليًا لكنها أصدرت الأمر بسرعة رغم ذلك. ثم تستدير إلى الكاهن الإقليمي ذي اللحية الأشيبة، «خذنا إلى أقرب مصلى. نحتاج غرفة صلاة منفصلة بشموع بخور رقم 16 مشتعلة.»</p>
+    <p>الكاهن، الذي نجا للتو من النار، ينحني فورًا برأسه: «نعم، تفضلا بالمجيء معي. إنه قريب من الساحة.»</p>
     <p>غادرت فانا بسرعة مع هايدي وانطلقت إلى كنيسة المجتمع على بعد شارع. وقبل الوصول إلى الكنيسة، لاحظت فانا أن وجه هايدي بدأ يحمرّ على نحو غير طبيعي.</p>
-    <p>&quot;ما الأمر؟&quot; يقطّب جبين فانا وتلمس جبهة هايدي. وحرارة الأصابع تغيّر نبرتها فورًا: &quot;لماذا هي ساخنة هكذا؟!&quot;</p>
-    <p>&quot;ربما تعرضت لشيء في المتحف،&quot; تقول هايدي بسرعة، &quot;استخدمت التنويم الذاتي لحجب بعض المعلومات في أعماق ذاكرتي. الآن انتهى الأثر… وبدأت أتذكر تدريجيًا.&quot;</p>
+    <p>«ما الأمر؟» يقطّب جبين فانا وتلمس جبهة هايدي. وحرارة الأصابع تغيّر نبرتها فورًا: «لماذا هي ساخنة هكذا؟!»</p>
+    <p>«ربما تعرضت لشيء في المتحف،» تقول هايدي بسرعة، «استخدمت التنويم الذاتي لحجب بعض المعلومات في أعماق ذاكرتي. الآن انتهى الأثر… وبدأت أتذكر تدريجيًا.»</p>
     <p>وباستماعها إلى قصة هايدي، اتسعت عينا فانا قليلًا واتخذت حكمًا سريعًا: فساد شديد من شاذّ أو رؤيا خارقة.</p>
-    <p>&quot;توقفي عن التذكر فورًا وأبطئي أفكارك!&quot; تمد فانا يدها وتضغط كتف هايدي، &quot;انظري في عيني وحوّلي انتباهك إلى مكان آخر! وإن لم تستطيعي فعلًا، نومي نفسك مرة أخرى!&quot;</p>
-    <p>&quot;سأحاول.&quot; تشهق هايدي بلطف وتحدّق بعمق في عيني فانا، ترى أمواج البحر انعكاسًا للقوة الممنوحة لمن باركتهم قوة إلهة العواصف. للأسف، مهما حاولت، لم تستطع الطبيبة ذلك. وتدريجيًا، حلت مكان الأمواج موجات من اللهب المحترق، بحر من الحرارة الحارقة انفجر من العدم الداكن وتسرّب عبر جرحها.</p>
+    <p>«توقفي عن التذكر فورًا وأبطئي أفكارك!» تمد فانا يدها وتضغط كتف هايدي، «انظري في عيني وحوّلي انتباهك إلى مكان آخر! وإن لم تستطيعي فعلًا، نومي نفسك مرة أخرى!»</p>
+    <p>«سأحاول.» تشهق هايدي بلطف وتحدّق بعمق في عيني فانا، ترى أمواج البحر انعكاسًا للقوة الممنوحة لمن باركتهم قوة إلهة العواصف. للأسف، مهما حاولت، لم تستطع الطبيبة ذلك. وتدريجيًا، حلت مكان الأمواج موجات من اللهب المحترق، بحر من الحرارة الحارقة انفجر من العدم الداكن وتسرّب عبر جرحها.</p>
     <p>كان هذا خطرًا، نقطة وصل حرجة لا يريد أحد الوصول إليها. لكن حينها حدث شيء غير متوقع. برودة خفيفة من صدر هايدي كسرت الوهم، وأرسلت رجفة صحو في الطبيبة.</p>
     <p>وبنظرها إلى الأسفل لا شعوريًا، أدركت أنها الدلاءة الكريستالية المزيفة التي أعطاها لها أبوها من متجر التحف. إنها تتوهج بشكل خافت لا يكاد يُلحظ… ومع ذلك، كان كافيًا لإخضاع أي دنس في اللعب.</p>
-    <p>في الثانية التالية، سمعت صوت الكاهن يأتي من الأمام: &quot;وصلنا إلى المصلى!&quot;</p>
+    <p>في الثانية التالية، سمعت صوت الكاهن يأتي من الأمام: «وصلنا إلى المصلى!»</p>
     <p>وتحت مرافقة فانا الشخصية، قديسة قوية، أُدخلت هايدي سريعًا إلى المبنى المقدس وإلى غرفة صلاة معزولة، وشموع البخور مشتعلة بالفعل تحمي الغرفة من الفساد.</p>
-    <p>&quot;الإلهة تراقب…&quot; تلهث فانا بعد أن دخلت هي أيضًا. في تلك اللحظة الخاطفة، سمعت صوت الأمواج الوهمي يرن في أذنيها، دلالة مباشرة على أنهما تحت حماية الإلهة نفسها. &quot;لا بأس الآن. أنتِ بأمان. تفضلي أطلقي ذاكرتك ودعيني أرى.&quot;</p>
+    <p>«الإلهة تراقب…» تلهث فانا بعد أن دخلت هي أيضًا. في تلك اللحظة الخاطفة، سمعت صوت الأمواج الوهمي يرن في أذنيها، دلالة مباشرة على أنهما تحت حماية الإلهة نفسها. «لا بأس الآن. أنتِ بأمان. تفضلي أطلقي ذاكرتك ودعيني أرى.»</p>
     <p>لم تتكلم الطبيبة، واكتفت بالإيماء قليلًا وهي تنزع بحذر إحدى أقراطها. هناك آلية صغيرة في النهاية، ضغطتها بظفرها. فبرز من فعلها شوكة صغيرة.</p>
     <p>وبلا تردد، ضغطت هايدي الشيء على راحتها، تاركة الدم يتسرب من الجرح الصغير.</p>
     <p>كان هذا أعمق بصمة نفسية صنعتها لنفسها بعد بدء مهنتها: حين تخترق الشوكة الراحة، تُطلق كل الشوائب المختومة في الذاكرة.</p>
@@ -101,13 +91,13 @@
     <p>إلى أي مدى وصل ذلك اللهب داخل العدم؟ مئات الآلاف من الكيلومترات؟ ملايين الكيلومترات؟</p>
     <p>لكن ما هذا بالضبط؟ هل هو لهب خالص فقط؟ أم شيء أكثر بدائية، نوع من القوة يمكنها لمس الحقيقة القديمة؟</p>
     <p>لم تعرف فانا متى كانت تشاهد. إنه خارج هذا العالم أكثر من اللازم. ومع ذلك، خفت الوهم في النهاية، فاستطاعت أن تسترخي بينما يبلل نسيم البحر عقلها. مرة أخرى، إنها قوة الإلهة تعمل، ومساعدة كانت في أمس الحاجة إليها في هذا الموقف.</p>
-    <p>&quot;هذا… ما رأيتِه في المتحف؟&quot;</p>
-    <p>&quot;على الأرجح…&quot; تشعر هايدي بقلبها يخفق. ومع أنها صورة مستخرجة من ذاكرتها، فهي ما زالت تتجاوز خيالها بسبب أثر التنويم الذاتي، &quot;لكن هذا الشيء… ليس ك&#39;مجموعة&#39; يمكن وضعها في متحف…&quot;</p>
-    <p>&quot;هذا لا يمكن أن يكون قطعة من &#39;المجموعة&#39;،&quot; تقول فانا بسرعة. &quot;حتى لو لم أستطع تحديد حجمه، فبالحس، أعرف أنه لا يمكن تخزينه في أي مبنى… لا يمكنك رؤية شيء كهذا في العالم الحقيقي.&quot;</p>
-    <p>ذُهلت هايدي، وجبينها مقطّب بشدة حتى تكلمت أخيرًا بغير ثقة: &quot;ربما رأيته في حالتي فاقدة الوعي… والتنويم الذاتي نُفذ خلال ذلك الوقت. ربما ما عشته ليس لقاءً مباشرًا بل إسقاطًا على المستوى الروحي.&quot;</p>
-    <p>&quot;هل أنت متأكدة؟&quot; تنظر فانا إلى صديقتها بقلق، &quot;أنا لا أشك في قدراتك كطبيبة نفسية، لكن… ليس سهلًا إتمام ختم احتواء مؤقت وأنت فاقدة الوعي.&quot;</p>
-    <p>&quot;لدي ثقة،&quot; تومئ هايدي ببطء لكن بثبات، &quot;تلقيت تدريبًا صارمًا في هذا المجال في أكاديمية الحقيقة. ومع ذلك، احتواء المعلومات الخطرة سيجعلني أنسى تفاصيل مفتاحية مهمة لأن وعيي الأساسي كان معطلًا. لا أستطيع أن أخبرك أو أريك أكثر من هذا.&quot;</p>
-    <p>&quot;… حسنًا، أثق بمهنيتك.&quot; تحدّق فانا في هايدي لحظة أطول قبل أن تطلق نفسها بهدوء، &quot;يبدو… أنك رأيتِ شيئًا مذهلًا.&quot;</p>
+    <p>«هذا… ما رأيتِه في المتحف؟»</p>
+    <p>«على الأرجح…» تشعر هايدي بقلبها يخفق. ومع أنها صورة مستخرجة من ذاكرتها، فهي ما زالت تتجاوز خيالها بسبب أثر التنويم الذاتي، «لكن هذا الشيء… ليس ك&#39;مجموعة&#39; يمكن وضعها في متحف…»</p>
+    <p>«هذا لا يمكن أن يكون قطعة من &#39;المجموعة&#39;،» تقول فانا بسرعة. «حتى لو لم أستطع تحديد حجمه، فبالحس، أعرف أنه لا يمكن تخزينه في أي مبنى… لا يمكنك رؤية شيء كهذا في العالم الحقيقي.»</p>
+    <p>ذُهلت هايدي، وجبينها مقطّب بشدة حتى تكلمت أخيرًا بغير ثقة: «ربما رأيته في حالتي فاقدة الوعي… والتنويم الذاتي نُفذ خلال ذلك الوقت. ربما ما عشته ليس لقاءً مباشرًا بل إسقاطًا على المستوى الروحي.»</p>
+    <p>«هل أنت متأكدة؟» تنظر فانا إلى صديقتها بقلق، «أنا لا أشك في قدراتك كطبيبة نفسية، لكن… ليس سهلًا إتمام ختم احتواء مؤقت وأنت فاقدة الوعي.»</p>
+    <p>«لدي ثقة،» تومئ هايدي ببطء لكن بثبات، «تلقيت تدريبًا صارمًا في هذا المجال في أكاديمية الحقيقة. ومع ذلك، احتواء المعلومات الخطرة سيجعلني أنسى تفاصيل مفتاحية مهمة لأن وعيي الأساسي كان معطلًا. لا أستطيع أن أخبرك أو أريك أكثر من هذا.»</p>
+    <p>«… حسنًا، أثق بمهنيتك.» تحدّق فانا في هايدي لحظة أطول قبل أن تطلق نفسها بهدوء، «يبدو… أنك رأيتِ شيئًا مذهلًا.»</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/124/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -371,15 +361,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

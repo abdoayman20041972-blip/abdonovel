@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="50" data-minutes="6" data-label="الفصل 50">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="50" data-minutes="6" data-label="الفصل 50">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/deep-sea-embers/" title="جمر أعماق البحار">جمر أعماق البحار</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 50:‏</span>الرؤى العامة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 50:</span>الرؤى العامة</h1>
   <p class="rhead__meta">1032 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/51/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,24 +61,24 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>بعد الغداء، راقب دنكان نينا من خلفها وهي تنظف الطاولة بنفسها. أراد أن يساعد في غسل الأطباق، لكن ابنة أخيه أوقفته سريعًا بحجة أن &quot;العم ليس بصحة جيدة والطبيب قال إنه يجب تجنب الماء البارد&quot;. في النهاية، لم يستطع قبطان القراصنة هذا إلا أن يتكئ قرب بئر السلم ويقرأ الصحيفة التي اشتراها هذا الصباح.</p>
-    <p>مشهد يومي كهذا يعتبره الناس العاديون من المسلّمات، منحه لسبب ما إحساسًا غريبًا بالطمأنينة في داخله. لكن قبل أن يتصرف بناءً عليه، جاء صوت نينا من المطبخ مرة أخرى: &quot;عمي دنكان، هل هناك أي أخبار في الصحيفة؟&quot;</p>
-    <p>ألقى نظرة على الصحيفة، أولها تاريخ &quot;14 أغسطس 1900 حسب تقويم دولة المدينة الجديدة&quot;، ثم خبر أن محققة الكنيسة قادت فرقة لإلقاء القبض على عشرات المتعصبين: هذا على الأرجح أثقل ما في الصفحة الأولى في الصحيفة كلها.</p>
-    <p>&quot;تقول إن المحققة قادت فرقتها وألقت القبض على عشرات من زنادقة الشمس،&quot; قال بشكل عابر، &quot;وذكرت أن هذا أكبر تجمع هرطقي نجحت الكنيسة في إخماده في السنوات الأربع الماضية. والصحيفة تنبّه الجمهور أيضًا إلى الاهتمام بأمان الليل والتعرف على المؤمنين الهراطقة من حولهم.&quot;</p>
-    <p>&quot;آه، سمعت ذلك في الطريق إلى هنا أيضًا!&quot; تضع نينا الوعاء المغسول في الخزانة وتسرع في مسح الطاولة، &quot;إنه مخيف حقًا. سمعت المدرّس يقول إن هؤلاء المتعصبين الذين يعبدون الشمس يقدمون حتى الأحياء قرابين لإلههم… لا أصدق أن هناك مجانين يؤمنون بعبادة شريرة كهذه.&quot;</p>
+    <p>بعد الغداء، راقب دنكان نينا من خلفها وهي تنظف الطاولة بنفسها. أراد أن يساعد في غسل الأطباق، لكن ابنة أخيه أوقفته سريعًا بحجة أن «العم ليس بصحة جيدة والطبيب قال إنه يجب تجنب الماء البارد». في النهاية، لم يستطع قبطان القراصنة هذا إلا أن يتكئ قرب بئر السلم ويقرأ الصحيفة التي اشتراها هذا الصباح.</p>
+    <p>مشهد يومي كهذا يعتبره الناس العاديون من المسلّمات، منحه لسبب ما إحساسًا غريبًا بالطمأنينة في داخله. لكن قبل أن يتصرف بناءً عليه، جاء صوت نينا من المطبخ مرة أخرى: «عمي دنكان، هل هناك أي أخبار في الصحيفة؟»</p>
+    <p>ألقى نظرة على الصحيفة، أولها تاريخ &quot;14 أغسطس 1900 حسب تقويم دولة المدينة الجديدة«، ثم خبر أن محققة الكنيسة قادت فرقة لإلقاء القبض على عشرات المتعصبين: هذا على الأرجح أثقل ما في الصفحة الأولى في الصحيفة كلها.</p>
+    <p>»تقول إن المحققة قادت فرقتها وألقت القبض على عشرات من زنادقة الشمس،« قال بشكل عابر، »وذكرت أن هذا أكبر تجمع هرطقي نجحت الكنيسة في إخماده في السنوات الأربع الماضية. والصحيفة تنبّه الجمهور أيضًا إلى الاهتمام بأمان الليل والتعرف على المؤمنين الهراطقة من حولهم.«</p>
+    <p>»آه، سمعت ذلك في الطريق إلى هنا أيضًا!« تضع نينا الوعاء المغسول في الخزانة وتسرع في مسح الطاولة، »إنه مخيف حقًا. سمعت المدرّس يقول إن هؤلاء المتعصبين الذين يعبدون الشمس يقدمون حتى الأحياء قرابين لإلههم… لا أصدق أن هناك مجانين يؤمنون بعبادة شريرة كهذه.«</p>
     <p>لم يعرف دنكان ماذا يقول للحظة. لا يهم ما يقوله، سيبقى غريبًا. ليس كأنه يستطيع أن يخبر ابنة أخيه أنه عاش مؤخرًا متعة أن يُقدَّم قربانًا ثم يقدّم المتعصبين قربانًا بالمقابل؟</p>
-    <p>لكن شيئًا واحدًا واضح من رد فعل نينا: من الواضح أنها لا تعرف حقيقة أن &quot;عمها&quot; أصبح زنديقًا للشمس. بالنسبة للفتاة المسكينة، لم يكن سلوك أهلها إلا أكثر نكدًا قليلًا بسبب المرض والإفراط المستمر في مسكنات الألم الكحولية.</p>
-    <p>ربما في يوم من الأيام في المستقبل، سيسقط زنديق ما اسمه &quot;رون&quot; فعلًا إلى الخطوة الأخيرة ويجرّ آخر أقاربه الأحياء إلى الهاوية اللانهائية، لكن على الأقل حتى اليوم، لم يحدث هذا بعد، ولن يحدث في المستقبل.</p>
-    <p>&quot;عمي؟ لماذا صمتت فجأة؟&quot; صارت نينا فضولية قليلًا تجاه الصمت خلفها وتكلمت بقلق، &quot;تعبان مرة أخرى؟&quot;</p>
-    <p>&quot;لا، فقط شردت قليلًا،&quot; هزّ دنكان رأسه، &quot;ما قلته صحيح، ما يفعلونه جنون فعلًا… الصحيفة ذكرت أيضًا أن على الجمهور الاهتمام بالسلامة والإبلاغ عن المشتبه بهم في الوقت المناسب. في هذه الفترة، حاولي ألا تذهبي إلى أي مكان خارج المدرسة والبيت.&quot;</p>
-    <p>أومأت نينا، لكنها أطلقت بعدها صوت &quot;آه&quot; كأنها تذكرت شيئًا للتو: &quot;لكن… لكنني اتفقت بالفعل مع زملائي على زيارة المتحف بعد يومين…&quot;</p>
-    <p>&quot;المتحف؟&quot; سأل دنكان بشكل عابر، &quot;أي متحف؟&quot;</p>
-    <p>&quot;إنه متحف علوم المحيطات قرب المدرسة على حدود القطاع الأعلى،&quot; تشرح نينا، &quot;وسمعت أن هناك معروضات حديثة لعينات معادن من عرض البحر… هل هذا مقبول؟&quot;</p>
-    <p>&quot;اذهبي إن أردتِ،&quot; فكّر دنكان لحظة قبل أن يومئ، &quot;بما أن دوريات حراس الكنيسة وشرطة دولة المدينة في كل مكان، فلن يجرؤ هؤلاء المتعصبون على الظهور في اليومين القادمين.&quot;</p>
-    <p>أومأت نينا بسعادة: &quot;أمم!&quot;</p>
-    <p>&quot;هل ستذهبين إلى المدرسة بعد الظهر؟&quot; سأل دنكان مرة أخرى.</p>
-    <p>&quot;أمم، بعد الظهر تاريخ ولا أريد أن يفوتني درس السيد موريس،&quot; أومأت نينا، &quot;إنه خبير مشهور جدًا في مجال التاريخ… لكنه غريب أن سيدًا عجوزًا مشهورًا مثله لا يحاضر في الجامعة في القطاع الأعلى. معظم الطلاب هنا في المدرسة العامة لا يحبون التاريخ أصلًا. ينامون دائمًا خلال محاضراته…&quot;</p>
-    <p>هزّ دنكان رأسه بهدوء: &quot;لا أستطيع أن أجيبك عن ذلك.&quot;</p>
+    <p>لكن شيئًا واحدًا واضح من رد فعل نينا: من الواضح أنها لا تعرف حقيقة أن »عمها« أصبح زنديقًا للشمس. بالنسبة للفتاة المسكينة، لم يكن سلوك أهلها إلا أكثر نكدًا قليلًا بسبب المرض والإفراط المستمر في مسكنات الألم الكحولية.</p>
+    <p>ربما في يوم من الأيام في المستقبل، سيسقط زنديق ما اسمه »رون« فعلًا إلى الخطوة الأخيرة ويجرّ آخر أقاربه الأحياء إلى الهاوية اللانهائية، لكن على الأقل حتى اليوم، لم يحدث هذا بعد، ولن يحدث في المستقبل.</p>
+    <p>»عمي؟ لماذا صمتت فجأة؟« صارت نينا فضولية قليلًا تجاه الصمت خلفها وتكلمت بقلق، »تعبان مرة أخرى؟«</p>
+    <p>»لا، فقط شردت قليلًا،« هزّ دنكان رأسه، »ما قلته صحيح، ما يفعلونه جنون فعلًا… الصحيفة ذكرت أيضًا أن على الجمهور الاهتمام بالسلامة والإبلاغ عن المشتبه بهم في الوقت المناسب. في هذه الفترة، حاولي ألا تذهبي إلى أي مكان خارج المدرسة والبيت.«</p>
+    <p>أومأت نينا، لكنها أطلقت بعدها صوت »آه« كأنها تذكرت شيئًا للتو: »لكن… لكنني اتفقت بالفعل مع زملائي على زيارة المتحف بعد يومين…«</p>
+    <p>»المتحف؟« سأل دنكان بشكل عابر، »أي متحف؟«</p>
+    <p>»إنه متحف علوم المحيطات قرب المدرسة على حدود القطاع الأعلى،« تشرح نينا، »وسمعت أن هناك معروضات حديثة لعينات معادن من عرض البحر… هل هذا مقبول؟«</p>
+    <p>»اذهبي إن أردتِ،« فكّر دنكان لحظة قبل أن يومئ، »بما أن دوريات حراس الكنيسة وشرطة دولة المدينة في كل مكان، فلن يجرؤ هؤلاء المتعصبون على الظهور في اليومين القادمين.«</p>
+    <p>أومأت نينا بسعادة: »أمم!«</p>
+    <p>»هل ستذهبين إلى المدرسة بعد الظهر؟« سأل دنكان مرة أخرى.</p>
+    <p>»أمم، بعد الظهر تاريخ ولا أريد أن يفوتني درس السيد موريس،« أومأت نينا، »إنه خبير مشهور جدًا في مجال التاريخ… لكنه غريب أن سيدًا عجوزًا مشهورًا مثله لا يحاضر في الجامعة في القطاع الأعلى. معظم الطلاب هنا في المدرسة العامة لا يحبون التاريخ أصلًا. ينامون دائمًا خلال محاضراته…«</p>
+    <p>هزّ دنكان رأسه بهدوء: »لا أستطيع أن أجيبك عن ذلك.«</p>
     <p>لا تمزحي. بصرف النظر عن جزء السيد موريس الذي يدرّس التاريخ، فنينا نفسها دخلت حياته للتو، فمن أين له بتلك المعلومة؟ وفضلًا عن ذلك، فشظية الذاكرة من الجسد لم يكن فيها شيء أيضًا بالتأكيد. زنديق مريض عليل لن يهتم بشيء غير إبقاء نفسه حيًا.</p>
     <p>كان لدى نينا دروس بعد الظهر، فلم تبقَ في متجر التحف طويلًا بعد الغداء. وبعد أن جمعت أشياءها بسرعة، خرجت الفتاة من البيت مسرورة وهي تعدو، وقامت بالرحلة إلى المدرسة سيرًا على الأقدام عبر الشوارع المرصوفة بالحجارة.</p>
     <p>من متجر التحف إلى المدرسة يستغرق نحو ساعة. ولو ذهبت بوتيرتها، فالفتاة ستصل دون تأخير.</p>
@@ -99,7 +89,7 @@
     <p>لم يعرف لماذا لديه هذه الرغبة، ربما من أجل حساء الخضار والفطائر المالحة السابقة، لكنه سيتألم لرؤية طالبة طيبة مجتهدة كهذه تضيع في حياتها.</p>
     <p>«يجب أن أبدأ التفكير في طريقة لكسب المال في دولة المدينة هذه.»</p>
     <p>وبأفكار متنوعة تدور في ذهنه، وضع دنكان الصحيفة من يده وتنقل ببطء إلى نهاية ممر الطابق الثاني. وعبر النافذة المفتوحة، حدّق في شوارع المدينة بحالة من التأمل الذاهل.</p>
-    <p>في هذا العالم، صارت &quot;الحالات الشاذة&quot; و&quot;الرؤى&quot; تعايشًا مع الحضارة منذ زمن طويل. ولم تخفِ الكنيسة ولا السلطات هذه الحقيقة عن شؤون الناس.</p>
+    <p>في هذا العالم، صارت »الحالات الشاذة« و»الرؤى« تعايشًا مع الحضارة منذ زمن طويل. ولم تخفِ الكنيسة ولا السلطات هذه الحقيقة عن شؤون الناس.</p>
     <p>خذ نينا مثلًا. بصفتها طالبة ثانوية، حتى هي تستطيع الوصول إلى المعلومات عن الخارق، وليس الأشياء السطحية البسيطة فقط. صحيح أن المعرفة لم تكن تشمل كل شيء، لكنها ليست بعيدة كثيرًا أيضًا، مثل قائمة الحالات الشاذة والرؤى.</p>
     <p>رفع دنكان رأسه وحدّق في السماء صامتًا عند التفكير في القائمة.</p>
     <p>الرؤيا 001، الشمس.</p>
@@ -107,7 +97,7 @@
     <p>نطاق التأثير لا نهائي، يمتد عبر العالم كله بينما يعمل بلا مشغّل. لا يستطيع البشر لمسه. ومع ذلك، فهو يعمل ضمن حدود ما يوصف بأنه رؤيا.</p>
     <p>حسب السجلات التاريخية، في يوم انهيار المملكة القديمة، هاج البحر وتحطمت دول المدن، ومات كل الأعضاء الأساسيين في السلالة الأولى موتًا بطوليًا في الظلام ودماؤهم غارقة في البحر. ومنذ ذلك الحين جاءت الرؤيا 001 التي نهضت من نهاية سلالة إلى التالية، لكن أيضًا نهوض عصر جديد في عالم من الظلام.</p>
     <p>مملكة كريت القديمة، أول حضارة دول المدن أسسها الناجون بعد بداية عصر البحر العميق، لم تعمر إلا مئة سنة، لكنها تركت أيضًا إرثًا لا يُحصى بركة لأحفادها.</p>
-    <p>كلمة &quot;كريت&quot; كانت تعني &quot;الليل الأبدي&quot; في اللغة القديمة.</p>
+    <p>كلمة »كريت« كانت تعني »الليل الأبدي« في اللغة القديمة.</p>
     <p>كان ليلًا استمر قرنًا.</p>
     <p>كل هذا كان مكتوبًا في كتاب التاريخ المدرسي لنينا.</p>
   </article>
@@ -373,15 +363,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

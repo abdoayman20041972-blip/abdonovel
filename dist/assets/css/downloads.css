@@ -1,0 +1,11 @@
+/* تنبيه: قاعدة .page-downloads .chapter-list موجودة في components.css لأن .chapter-list مكوّن مشترك (شوف docs/css-ownership.md). */
+/* downloads.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+
+
+/* صفحة التنزيلات: كل رواية فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس */
+.dlpage { display: grid; gap: 1.7rem; padding-bottom: 2.4rem; }
+.dlpage:empty { display: none; }
+
+/* ملاحظة التخزين في صفحة التنزيلات */
+.dlpage__note { margin: 0 0 0.8rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+.dlpage__note[hidden] { display: none; }

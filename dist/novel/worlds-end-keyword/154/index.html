@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="154" data-minutes="6" data-label="الفصل 154">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="154" data-minutes="6" data-label="الفصل 154">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/worlds-end-keyword/" title="نهاية العالم: لديّ كلمة مفتاحية إضافية">نهاية العالم: لديّ كلمة مفتاحية إضافية</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 154:‏</span>ما زال فوقه أربعة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 154:</span>ما زال فوقه أربعة</h1>
   <p class="rhead__meta">1146 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/worlds-end-keyword/155/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -111,36 +101,36 @@
     <p>وما لم يخترق قراصنة جزيرة هيدي دفاعات أنطونيو وينشروا خبر سيلما التي تدفع مالًا باهظًا من أجل طفل وعصر السمك، فقد تستطيع سمعته وتأثيره أن يوازيا ملك البحار الأربعة.</p>
     <p>وإن كان أحد المرشحين قد استولى فعلًا على جسد ملك البحار الأربعة فسيكون في ورطة كبيرة!</p>
     <p>سيكون هذا صعبًا!</p>
-    <p>&quot;يا بول، لماذا عندك سحر قوي إلى هذا الحد؟&quot; جاءت مارشا إلى جانب دو قه واستندت إلى حافة السفينة ونظرت إليه وفي عينيها فضول: &quot;حتى أمي لم تكن تستطيع التنبؤ لعشرات الناس في يوم واحد.&quot;</p>
-    <p>&quot;ربما بادلته من سيلما!&quot; ابتسم دو قه: &quot;فبعد أن رجعت من عند سيلما فقدت جزءًا من ذاكرتي. أنا نفسي لا أعرف كم بادلت معها.&quot;</p>
-    <p>&quot;يمكنك أن تخدع الآخرين، لا أن تخدعني. سيلما لا تستغل الموقف.&quot; رمشت مارشا عدة مرات: &quot;وفضلًا عن ذلك، من يفقد كثيرًا يصير غير طبيعي. أما أنت فما عدا فقدان جزء من ذاكرتك تكاد تكون كإنسان عادي، ولا نقص ظاهر فيك.&quot;</p>
-    <p>&quot;الحزن، فقدت الحزن.&quot; قال دو قه: &quot;وربما كثير من المشاعر السلبية أيضًا. وإلا لما كنت أسعى إلى السعادة طوال هذا الوقت.&quot;</p>
-    <p>&quot;رأيت بوضوح في الكرة البلورية أنك أنت من يلتقط صولجان إله البحر. فلماذا كذبت على شيلدون وقلت إنه هو من سيحصل على صولجان إله البحر في النهاية؟&quot; سألت مارشا.</p>
-    <p>&quot;…&quot; بُهت دو قه: &quot;أسمعتِ حديثي معه؟&quot;</p>
-    <p>&quot;بالطبع.&quot; ابتسمت مارشا وقرعت أذنها بيدها: &quot;لا تنسَ أني ساحرة. لا شيء يخفى عليّ إن أردت. فالسحر يقوي حواسنا. أمي كانت تسمع الأصوات من على بعد مائة متر. لا تقل لي إنك بهذا السحر القوي لا تسمع شيئًا…&quot;</p>
-    <p>&quot;ربما أنا ساحر مزيف، عندي سحر عظيم لكن…&quot; كان دو قه يتكلم فتغيرت تعبيراته فجأة. فسحب نصلته المقوسة بسرعة وضرب بها شيئًا خلف مارشا: &quot;احذري.&quot;</p>
+    <p>«يا بول، لماذا عندك سحر قوي إلى هذا الحد؟» جاءت مارشا إلى جانب دو قه واستندت إلى حافة السفينة ونظرت إليه وفي عينيها فضول: «حتى أمي لم تكن تستطيع التنبؤ لعشرات الناس في يوم واحد.»</p>
+    <p>«ربما بادلته من سيلما!» ابتسم دو قه: «فبعد أن رجعت من عند سيلما فقدت جزءًا من ذاكرتي. أنا نفسي لا أعرف كم بادلت معها.»</p>
+    <p>«يمكنك أن تخدع الآخرين، لا أن تخدعني. سيلما لا تستغل الموقف.» رمشت مارشا عدة مرات: «وفضلًا عن ذلك، من يفقد كثيرًا يصير غير طبيعي. أما أنت فما عدا فقدان جزء من ذاكرتك تكاد تكون كإنسان عادي، ولا نقص ظاهر فيك.»</p>
+    <p>«الحزن، فقدت الحزن.» قال دو قه: «وربما كثير من المشاعر السلبية أيضًا. وإلا لما كنت أسعى إلى السعادة طوال هذا الوقت.»</p>
+    <p>«رأيت بوضوح في الكرة البلورية أنك أنت من يلتقط صولجان إله البحر. فلماذا كذبت على شيلدون وقلت إنه هو من سيحصل على صولجان إله البحر في النهاية؟» سألت مارشا.</p>
+    <p>«…» بُهت دو قه: «أسمعتِ حديثي معه؟»</p>
+    <p>«بالطبع.» ابتسمت مارشا وقرعت أذنها بيدها: «لا تنسَ أني ساحرة. لا شيء يخفى عليّ إن أردت. فالسحر يقوي حواسنا. أمي كانت تسمع الأصوات من على بعد مائة متر. لا تقل لي إنك بهذا السحر القوي لا تسمع شيئًا…»</p>
+    <p>«ربما أنا ساحر مزيف، عندي سحر عظيم لكن…» كان دو قه يتكلم فتغيرت تعبيراته فجأة. فسحب نصلته المقوسة بسرعة وضرب بها شيئًا خلف مارشا: «احذري.»</p>
     <p>ومرّ النصل.</p>
     <p>فبدت مارشا كأنها تحجرت ولم تجرؤ على الحركة.</p>
     <p>سووش!</p>
     <p>فمرّت النصلة المقوسة بذراع مارشا وضربت حافة السفينة.</p>
-    <p>فلم تستطع مارشا منع نفسها من الصراخ من الألم وهي تمسك ذراعها النازفة: &quot;يا بول، ماذا حدث؟&quot;</p>
-    <p>&quot;لا شيء، أخطأت. قبل قليل رأيت ظلًا خلفك، لكن بعد أن ضربت لم يكن هناك شيء.&quot; قال دو قه باعتذار وهو يفحص الجرح الذي أحدثه في مارشا: &quot;ربما أنا منهك من كثرة استخدام السحر، فخدعتني عيناي. أنا آسف حقًا لأني جرحتك. دعيني أجد شيئًا لأربط به الجرح…&quot;</p>
+    <p>فلم تستطع مارشا منع نفسها من الصراخ من الألم وهي تمسك ذراعها النازفة: «يا بول، ماذا حدث؟»</p>
+    <p>«لا شيء، أخطأت. قبل قليل رأيت ظلًا خلفك، لكن بعد أن ضربت لم يكن هناك شيء.» قال دو قه باعتذار وهو يفحص الجرح الذي أحدثه في مارشا: «ربما أنا منهك من كثرة استخدام السحر، فخدعتني عيناي. أنا آسف حقًا لأني جرحتك. دعيني أجد شيئًا لأربط به الجرح…»</p>
     <p>فالجرح لم يُظهر أي علامة على الشفاء التلقائي، ومراوغتها بفطرتها لم تكن بخفة فيتو من قبل…</p>
     <p>فتنفس دو قه الصعداء، واستبعد مؤقتًا احتمال أنها مرشحة.</p>
-    <p>&quot;ربما كان شبحًا. الأشباح تظهر أحيانًا في الليل، لكنها عمومًا لا تؤذي الناس.&quot; قالت مارشا ولم تشك في شيء. وتحملت الألم وأخرجت زجاجة صغيرة من عباءتها، ومزقت كمها، ونزعت السدادة، ورشت المسحوق الذي بداخلها على الجرح وقالت: &quot;لحسن حظك أنك أخذت كثيرًا من دوائي من الخزانة، وإلا لما استطعت أن أفعل شيئًا لأيام بجرح بهذا الحجم. آه يا بول، اقطع كمي وساعدني في ربطه…&quot;</p>
+    <p>«ربما كان شبحًا. الأشباح تظهر أحيانًا في الليل، لكنها عمومًا لا تؤذي الناس.» قالت مارشا ولم تشك في شيء. وتحملت الألم وأخرجت زجاجة صغيرة من عباءتها، ومزقت كمها، ونزعت السدادة، ورشت المسحوق الذي بداخلها على الجرح وقالت: «لحسن حظك أنك أخذت كثيرًا من دوائي من الخزانة، وإلا لما استطعت أن أفعل شيئًا لأيام بجرح بهذا الحجم. آه يا بول، اقطع كمي وساعدني في ربطه…»</p>
     <p>فأومأ دو قه برأسه وقطع كمها وربط جرحها المغطى بالمسحوق بإحكام ومهارة.</p>
     <p>لكن المسحوق بدا قليل الأثر.</p>
-    <p>فبعد وقت قصير تشرب الدم الكم. وقال دو قه بندم: &quot;يا مارشا، أنا آسف حقًا! لم أقصد…&quot;</p>
-    <p>&quot;يا بول، أهو صحيح ما قلته لشيلدون؟&quot; قاطعته مارشا بهدوء وهي تراقب دو قه يربط جرحها، وسألت.</p>
-    <p>&quot;ماذا؟&quot; سأل دو قه.</p>
-    <p>&quot;قلت له أن يقتل مهامازو في المستقبل لأنك لا تريد أن نعيش خائفين من مطاردته لنا.&quot; قالت مارشا وهي تحدق في دو قه، وصوتها رقيق.</p>
-    <p>&quot;بالطبع صحيح.&quot; ابتسم دو قه وتراجع خطوة: &quot;يا مارشا، أنت شريكتي، وحمايتي لشريكتي مسؤوليتي.&quot;</p>
-    <p>&quot;شريكة فقط؟&quot; تقدمت مارشا خطوة، ووجنتاها محمرتان قليلًا، ونفسها عطري: &quot;يا بول، أريد أن أنجب منك طفلًا، بالطريقة الطبيعية، دون أي دواء. فأنت تملك سحرًا عظيمًا كهذا، وفي المستقبل ستحمل صولجان بوسيدون وتصير ملك القراصنة. وطفلنا سيكون بلا شك أفتك ساحرة في العالم…&quot;</p>
+    <p>فبعد وقت قصير تشرب الدم الكم. وقال دو قه بندم: «يا مارشا، أنا آسف حقًا! لم أقصد…»</p>
+    <p>«يا بول، أهو صحيح ما قلته لشيلدون؟» قاطعته مارشا بهدوء وهي تراقب دو قه يربط جرحها، وسألت.</p>
+    <p>«ماذا؟» سأل دو قه.</p>
+    <p>«قلت له أن يقتل مهامازو في المستقبل لأنك لا تريد أن نعيش خائفين من مطاردته لنا.» قالت مارشا وهي تحدق في دو قه، وصوتها رقيق.</p>
+    <p>«بالطبع صحيح.» ابتسم دو قه وتراجع خطوة: «يا مارشا، أنت شريكتي، وحمايتي لشريكتي مسؤوليتي.»</p>
+    <p>«شريكة فقط؟» تقدمت مارشا خطوة، ووجنتاها محمرتان قليلًا، ونفسها عطري: «يا بول، أريد أن أنجب منك طفلًا، بالطريقة الطبيعية، دون أي دواء. فأنت تملك سحرًا عظيمًا كهذا، وفي المستقبل ستحمل صولجان بوسيدون وتصير ملك القراصنة. وطفلنا سيكون بلا شك أفتك ساحرة في العالم…»</p>
     <p>حسنًا!</p>
     <p>فهي على الأرجح ليست مرشحة.</p>
     <p>فراقب دو قه مارشا المضطربة عاطفيًا، واستمع إلى خفقان قلبها المتسارع، وأحس بالدم الطازج يتسرب من جرحها، فتأكد من هويتها مرة أخرى.</p>
     <p>فلا مرشح في حقل المحاكاة يضطرب عاطفيًا، أليس كذلك؟</p>
-    <p>فتراجع دو قه خطوة وهز رأسه: &quot;يا مارشا، الساحرة لا تنجب من ساحر آخر. وفضلًا عن ذلك، لا بد أن سيلما نزعت مني المشاعر، فلا أستطيع أن أشعر بالحب لأحد. وإن أردتِ يمكننا أن نكون أختين…&quot;</p>
+    <p>فتراجع دو قه خطوة وهز رأسه: «يا مارشا، الساحرة لا تنجب من ساحر آخر. وفضلًا عن ذلك، لا بد أن سيلما نزعت مني المشاعر، فلا أستطيع أن أشعر بالحب لأحد. وإن أردتِ يمكننا أن نكون أختين…»</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/worlds-end-keyword/155/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -404,15 +394,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

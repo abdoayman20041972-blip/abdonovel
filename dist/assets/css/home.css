@@ -1,0 +1,61 @@
+/* home.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+
+
+/* ===== الرئيسية ===== */
+.home-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 12px;
+}
+.home-head__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.home-head__logo { width: 46px; height: 46px; }
+.home-head__name { font-family: var(--font-ui); font-weight: 800; font-size: 1.12rem; }
+.home-head__end { display: inline-flex; align-items: center; gap: 6px; }
+.home-hello {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-family: var(--font-ui);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.home-hello__name { color: var(--accent); }
+.home-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+.home-block__title { margin: 0; font-family: var(--font-ui); font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+.home-block__more { font-size: 0.8rem; color: var(--accent); text-decoration: none; }
+.update-list--home { margin: 0; padding: 0; list-style: none; }
+.home-continue { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.home-continue__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.home-continue__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-continue__chapter { flex: 0 0 auto; font-size: 0.8rem; color: var(--accent); }
+.home-empty { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
+
+/* الرئيسية: شبكة الترشيح جوه كارت — أغلفة بنسبة 2:3 ومتساوية، ومفيش خروج عن الحشوة */
+.home-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.9rem 0.95rem 1rem; overflow: hidden; }
+.novel-grid--home {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none; margin: 0; padding: 0; gap: 0.8rem 0.7rem; }

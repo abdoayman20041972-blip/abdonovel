@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="31" data-minutes="5" data-label="الفصل 31">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="31" data-minutes="5" data-label="الفصل 31">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 31:‏</span>محاولة الانسجام</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 31:</span>محاولة الانسجام</h1>
   <p class="rhead__meta">827 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/32/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,63 +61,63 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;سيدي إدوارد!&quot;</p>
-    <p>&quot;سيدي إدوارد!&quot;</p>
+    <p>«سيدي إدوارد!»</p>
+    <p>«سيدي إدوارد!»</p>
     <p>صرخ صوتان مع انتهاء المبارزة.</p>
     <p>جرى تيتسو وريتشارد إلى المنصة نحو إدوارد الساقط.</p>
-    <p>&quot;آخ!&quot; كان لا يزال يتأوه من الألم. وكان وجهه مغطى بالكدمات التي أعطاه نوح. وكان الدم يخرج من أنفه وفمه. وبمساعدة تيتسو، جلس منتصبًا.</p>
-    <p>&quot;خذا به إلى العيادة،&quot; قال جوران من مكانه. أومأ ريتشارد وتيتسو برأسيهما، وساعدا إدوارد على الوقوف.</p>
-    <p>&quot;كح!&quot; سعل إدوارد وخرج مزيد من الدم من فمه. ثم حدّق في نوح بكراهية.</p>
-    <p>&quot;ل-لن تفلت من هذا!&quot; حدّق ريتشارد هو الآخر في نوح، مطلقًا تهديدًا.</p>
-    <p>&quot;هذا لم ينتهِ بعد!&quot; لم يصمت تيتسو هو الآخر.</p>
+    <p>«آخ!» كان لا يزال يتأوه من الألم. وكان وجهه مغطى بالكدمات التي أعطاه نوح. وكان الدم يخرج من أنفه وفمه. وبمساعدة تيتسو، جلس منتصبًا.</p>
+    <p>«خذا به إلى العيادة،» قال جوران من مكانه. أومأ ريتشارد وتيتسو برأسيهما، وساعدا إدوارد على الوقوف.</p>
+    <p>«كح!» سعل إدوارد وخرج مزيد من الدم من فمه. ثم حدّق في نوح بكراهية.</p>
+    <p>«ل-لن تفلت من هذا!» حدّق ريتشارد هو الآخر في نوح، مطلقًا تهديدًا.</p>
+    <p>«هذا لم ينتهِ بعد!» لم يصمت تيتسو هو الآخر.</p>
     <p>نظر إليهم نوح بابتسامة عريضة على وجهه الوسيم، والتي بدت شريرة بعض الشيء.</p>
-    <p>&quot;انصرفوا من هنا!&quot; وما خرج من فمه لم يكن شيئًا لطيفًا.</p>
+    <p>«انصرفوا من هنا!» وما خرج من فمه لم يكن شيئًا لطيفًا.</p>
     <p>ارتجف تيتسو وريتشارد من كلماته، ثم أخذا إدوارد نحو مخرج منشأة التدريب.</p>
-    <p>نظر جوران إلى نوح. &quot;ظننت أنك ستفقد السيطرة وستواصل ضربه حتى بعد أن أنهيت المبارزة. حسنًا، يبدو أنك لم تفقد السيطرة من الحماس. جيد.&quot; وبقول ذلك، غادر جوران.</p>
+    <p>نظر جوران إلى نوح. «ظننت أنك ستفقد السيطرة وستواصل ضربه حتى بعد أن أنهيت المبارزة. حسنًا، يبدو أنك لم تفقد السيطرة من الحماس. جيد.» وبقول ذلك، غادر جوران.</p>
     <p>ثم نظر نوح إلى الجانب الآخر، حيث كانت الشخصيات الرئيسية واقفة. كانوا يراقبونه باهتمام. وكان هناك طلاب آخرون أيضًا جاءوا لمشاهدة معركته، لكنهم كانوا مجرد إكسترا. لا شيء مهم.</p>
     <p>نزل نوح من منصة المبارزة وسار نحوهم. وكان الجميع يراقبونه وهو يقترب.</p>
     <p>وأخيرًا، وقف أمام داميان. كانا متقاربين في الطول. التقت عينا نوح الزرقاوان بعيني داميان البندقيتين.</p>
     <p>فبقيا صامتين وواصلا التحديق في بعضهما كأنها مسابقة تحدّيق.</p>
-    <p>&quot;أنت من استفز ذلك إدوارد. فلماذا بحق الجحيم كان عليّ أن أقاتله؟&quot; أخيرًا كسر نوح الصمت بانزعاج.</p>
+    <p>«أنت من استفز ذلك إدوارد. فلماذا بحق الجحيم كان عليّ أن أقاتله؟» أخيرًا كسر نوح الصمت بانزعاج.</p>
     <p>نظر إليه الجميع بدهشة، كأنهم فُوجئوا.</p>
-    <p>ورمش داميان عدة مرات. &quot;ماذا؟ أنا لم أستفزه.&quot;</p>
-    <p>&quot;لم تفعل؟ أنت من حاول إنقاذ ماري. كانت مسؤوليتك أن تقاتله. وحين جاء إليّ، كان عليك أن تتدخل، كما فعلت من أجل ماري. أم أنك فعلت ذلك لأنها امرأة لطيفة؟&quot;</p>
-    <p>&quot;ماذا؟&quot; واحمرّ وجه ماري، التي كانت بجانب داميان، قليلًا. عدّلت نظارتها. ونظرت إلى الأرض.</p>
-    <p>&quot;بف.&quot; كاد كايلان ينفجر ضحكًا. في النهاية، كان غريمه يُتّهم بشيء غريب جدًا. وكان ذلك مضحكًا لسبب ما.</p>
-    <p>&quot;يا هذا، ما الذي تقوله؟&quot; سأل داميان بعبوس. ثم واصل، &quot;حسنًا، كما ترى، إدوارد استدار نحوك فجأة، محاولًا استفزازك، وأنت رجل. كان يمكنك التعامل مع ذلك بنفسك. لذلك لم أتدخل.&quot;</p>
-    <p>&quot;تش.&quot; طقطق نوح لسانه. وقد كان يعرف لماذا استدار إدوارد فجأة نحوه. وبعد سماع اسم داميان، كان الثلاثة قد خافوا فعلًا. ومع أن إدوارد لم يُظهر ذلك على وجهه، إلا أن نوحًا عرف أن إدوارد قوي على الضعيف وضعيف أمام القوي.</p>
+    <p>ورمش داميان عدة مرات. «ماذا؟ أنا لم أستفزه.»</p>
+    <p>«لم تفعل؟ أنت من حاول إنقاذ ماري. كانت مسؤوليتك أن تقاتله. وحين جاء إليّ، كان عليك أن تتدخل، كما فعلت من أجل ماري. أم أنك فعلت ذلك لأنها امرأة لطيفة؟»</p>
+    <p>«ماذا؟» واحمرّ وجه ماري، التي كانت بجانب داميان، قليلًا. عدّلت نظارتها. ونظرت إلى الأرض.</p>
+    <p>«بف.» كاد كايلان ينفجر ضحكًا. في النهاية، كان غريمه يُتّهم بشيء غريب جدًا. وكان ذلك مضحكًا لسبب ما.</p>
+    <p>«يا هذا، ما الذي تقوله؟» سأل داميان بعبوس. ثم واصل، «حسنًا، كما ترى، إدوارد استدار نحوك فجأة، محاولًا استفزازك، وأنت رجل. كان يمكنك التعامل مع ذلك بنفسك. لذلك لم أتدخل.»</p>
+    <p>«تش.» طقطق نوح لسانه. وقد كان يعرف لماذا استدار إدوارد فجأة نحوه. وبعد سماع اسم داميان، كان الثلاثة قد خافوا فعلًا. ومع أن إدوارد لم يُظهر ذلك على وجهه، إلا أن نوحًا عرف أن إدوارد قوي على الضعيف وضعيف أمام القوي.</p>
     <p>ولما رأى نوحًا، غيّر هدفه حتى لا يُحرج أمام الطلاب الآخرين في الكافيتريا، بعد أن تصرف بتعالٍ شديد ثم تحول إلى خوف بعد معرفة أن داميان هو طالب الرتبة الأولى.</p>
     <p>نظرت إيما إلى نوح بتعبير مستنكر، غير محبة لطريقة حديثه مع داميان.</p>
-    <p>&quot;يا رفاق، اهدأوا. لا حاجة لتصعيد الأمور.&quot; تدخلت ليريا، محاولة تهدئتهم، غير راغبة في مشهد آخر هنا. تمايل شعرها الأشقر برفق.</p>
+    <p>«يا رفاق، اهدأوا. لا حاجة لتصعيد الأمور.» تدخلت ليريا، محاولة تهدئتهم، غير راغبة في مشهد آخر هنا. تمايل شعرها الأشقر برفق.</p>
     <p>نظر إليها نوح من قريب. كانت أجمل حتى من قريب.</p>
-    <p>&quot;لقد قاتلت جيدًا حقًا يا نوح. أنا سعيدة أنك لقّنته درسًا.&quot;</p>
-    <p>&quot;شكرًا لك يا ليريا.&quot; فحوّل نوح نبرته إلى ناعمة ومحترمة. وظهرت ابتسامة رقيقة على وجهه الوسيم.</p>
-    <p>&quot;من دواعي سروري أن أحصل على إطراء من شخص مثلك. فرغم أن رتبتي أدنى، ما زلتِ تقولين لي ذلك. هذا شيء كبير. يدل على طيبة قلبك.&quot;</p>
+    <p>«لقد قاتلت جيدًا حقًا يا نوح. أنا سعيدة أنك لقّنته درسًا.»</p>
+    <p>«شكرًا لك يا ليريا.» فحوّل نوح نبرته إلى ناعمة ومحترمة. وظهرت ابتسامة رقيقة على وجهه الوسيم.</p>
+    <p>«من دواعي سروري أن أحصل على إطراء من شخص مثلك. فرغم أن رتبتي أدنى، ما زلتِ تقولين لي ذلك. هذا شيء كبير. يدل على طيبة قلبك.»</p>
     <p>ومرة أخرى، فُوجئ الآخرون.</p>
     <p>حتى أريشا، التي لم تُظهر تفاعلًا كبيرًا، رفعت حاجبها.</p>
     <p>كان يتحدث للتو بنبرة منزعجة وغير محترمة مع داميان. وفجأة تغير تمامًا.</p>
-    <p>&quot;هاها، لا مشكلة. قلت فقط ما أفكر فيه.&quot; ابتسمت له ليريا برقة. وكانت عيناها الورديتان الناعمتان دافئتين تجاه نوح. ولم يكن ذلك له وحده. كانت ليريا طيبة مع الجميع.</p>
-    <p>&quot;حسنًا على أي حال، لقد قاتلت جيدًا حقًا ضد إدوارد،&quot; انضم ليونارد بابتسامة متلهفة.</p>
-    <p>&quot;شكرًا يا صاحبي،&quot; أجاب نوح بعفوية والوجه نفسه المبتسم.</p>
+    <p>«هاها، لا مشكلة. قلت فقط ما أفكر فيه.» ابتسمت له ليريا برقة. وكانت عيناها الورديتان الناعمتان دافئتين تجاه نوح. ولم يكن ذلك له وحده. كانت ليريا طيبة مع الجميع.</p>
+    <p>«حسنًا على أي حال، لقد قاتلت جيدًا حقًا ضد إدوارد،» انضم ليونارد بابتسامة متلهفة.</p>
+    <p>«شكرًا يا صاحبي،» أجاب نوح بعفوية والوجه نفسه المبتسم.</p>
     <p>بالطبع، لم يكن الأمر أن أفكارهم عن نوح تغيرت أو شيء من هذا. وكان كايلان لا يزال ينظر إلى نوح بدونية من مكانه.</p>
     <p>وكان وجه إيما منزعجًا، بوضوح لا تريد التحدث إليه.</p>
     <p>وكانت أريشا صامتة. كانت لا تحب النبلاء كثيرًا أصلًا، إلا ليونارد وليريا وقليلين آخرين.</p>
     <p>بينما كانت ليريا طيبة فقط. كان من طبيعتها التحدث بلطف مع الآخرين.</p>
     <p>ثم استدار نوح نحو ماري، التي كانت وجنتاها محمرّتين قليلًا.</p>
-    <p>&quot;مرحبًا ماري. آمل أنك بخير. لا تقلقي، لقد ضربت إدوارد ضربًا مبرحًا. إن عاد إليك… أخبريني فقط.&quot; ابتسم نوح وهو ينظر إليها.</p>
+    <p>«مرحبًا ماري. آمل أنك بخير. لا تقلقي، لقد ضربت إدوارد ضربًا مبرحًا. إن عاد إليك… أخبريني فقط.» ابتسم نوح وهو ينظر إليها.</p>
     <p>وجعلها ذلك ترتجف.</p>
-    <p>&quot;حسنًا، شكرًا لك على ذلك.&quot; أومأت برأسها، مُظهرة توترها بوضوح.</p>
-    <p>ارتبك نوح من رد فعلها. &quot;لماذا أنت متوترة؟&quot;</p>
+    <p>«حسنًا، شكرًا لك على ذلك.» أومأت برأسها، مُظهرة توترها بوضوح.</p>
+    <p>ارتبك نوح من رد فعلها. «لماذا أنت متوترة؟»</p>
     <p>عبس داميان ونظر إلى نوح كأنه أحمق.</p>
-    <p>وأريشا، التي كانت واقفة بجانب ليريا، هزّت رأسها. مرّرت يدها في شعرها البنفسجي، &quot;بالطبع معظم الناس سيخافون ويتوترون بعد أن يروك تضحك كرجل مجنون وأنت تضرب إدوارد. هل تعرف كيف كنت تبدو في ذلك الوقت؟&quot;، قالتها كأنها أكثر شيء عادي.</p>
-    <p>&quot;أوافق. كنت تبدو كمجنون، بالتأكيد.&quot;</p>
+    <p>وأريشا، التي كانت واقفة بجانب ليريا، هزّت رأسها. مرّرت يدها في شعرها البنفسجي، «بالطبع معظم الناس سيخافون ويتوترون بعد أن يروك تضحك كرجل مجنون وأنت تضرب إدوارد. هل تعرف كيف كنت تبدو في ذلك الوقت؟»، قالتها كأنها أكثر شيء عادي.</p>
+    <p>«أوافق. كنت تبدو كمجنون، بالتأكيد.»</p>
     <p>سعل نوح بعد سماعهما. وظهر احمرار خفيف على وجنتيه.</p>
-    <p>&quot;لا أعرف عن ماذا تتحدثون. حسنًا، لا يهم.&quot;</p>
+    <p>«لا أعرف عن ماذا تتحدثون. حسنًا، لا يهم.»</p>
     <p>نظر إلى داميان ومدّ يده.</p>
-    <p>&quot;قد تعرف بالفعل، لكنني سأعرّف بنفسي مرة أخرى. اسمي نوح إلدريتش. آمل أن نتفق جيدًا.&quot;</p>
+    <p>«قد تعرف بالفعل، لكنني سأعرّف بنفسي مرة أخرى. اسمي نوح إلدريتش. آمل أن نتفق جيدًا.»</p>
     <p>حدّق داميان في يده، ثم في وجهه. كان يتأمل. وقد كان يعرف بالضبط ما فعله نوح القديم، لكن من أمامه بدا مختلفًا جدًا عن الشائعات.</p>
     <p>ومع ذلك، مدّ يده وصافح يد نوح.</p>
-    <p>وبتعبير هادئ قال، &quot;نعم، سأكون متطلعًا لذلك.&quot;</p>
+    <p>وبتعبير هادئ قال، «نعم، سأكون متطلعًا لذلك.»</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/32/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -391,15 +381,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

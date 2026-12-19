@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="80" data-minutes="6" data-label="الفصل 80">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="80" data-minutes="6" data-label="الفصل 80">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 80:‏</span>موقعة الواقع الافتراضي</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 80:</span>موقعة الواقع الافتراضي</h1>
   <p class="rhead__meta">1104 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/81/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -88,19 +78,19 @@
     <p>وفي مقدمة الغرفة، وقفت امرأتان تواجهانهما.</p>
     <p>كانت إحداهما مورغانا. وتعبيرها بارد ومتماسك كما هو دائمًا. والمرأة الأخرى كانت تُدعى لوسيا. وكانت ذات شعر بني، وابتسامة رقيقة تقف في تناقض هادئ مع سكون مورغانا. وبجانبهما وقف عدة أشخاص آخرين بمعاطف مختبر بيضاء. أعضاء الطاقم، المسؤولون عن الإشراف على غرفة الواقع الافتراضي ومراقبتها.</p>
     <p>فجال نظر مورغانا على الطلاب المتجمعين. ثم تحدثت، وصوتها يحمل بوضوح في القاعة كلها.</p>
-    <p>&quot;أرى الجميع هنا. جيد.&quot; شبكت يديها خلف ظهرها. &quot;إذن لنراجع القواعد مرة أخرى.&quot;</p>
-    <p>&quot;ستخوضون حربًا تجري داخل مدينة مدمرة. وسيُوضع كل صف في جانب مقابل من المدينة حين تبدأ المحاكاة.&quot;</p>
-    <p>&quot;يمكنكم إحضار أي قطع أثرية تريدون استخدامها داخل الواقع الافتراضي، مخزنة في أساوركم الذكية أو خواتمكم أو تخزينكم البُعدي، أو مرتدية مباشرة كقطع أثرية إضافية. والأمر نفسه للأسلحة. سيُمسح النظام كل ما تحملونه ويعيد إنتاجه بشكل مطابق داخل الواقع الافتراضي. ويشمل ذلك ساعاتكم الذكية وهواتفكم.&quot;</p>
-    <p>لم يتغير تعبيرها. &quot;ونعم، أنا مدركة أن هذا يخلق أرضية غير متكافئة حسب ما يملكه كل طالب. لكن في حرب حقيقية، ستواجهون مزايا وعيوبًا لا تُحصى لا علاقة لها بالعدل. اعتادوا على ذلك. أي شيء يمكن أن يحدث في الحرب. تذكروا ذلك.&quot;</p>
+    <p>«أرى الجميع هنا. جيد.» شبكت يديها خلف ظهرها. «إذن لنراجع القواعد مرة أخرى.»</p>
+    <p>«ستخوضون حربًا تجري داخل مدينة مدمرة. وسيُوضع كل صف في جانب مقابل من المدينة حين تبدأ المحاكاة.»</p>
+    <p>«يمكنكم إحضار أي قطع أثرية تريدون استخدامها داخل الواقع الافتراضي، مخزنة في أساوركم الذكية أو خواتمكم أو تخزينكم البُعدي، أو مرتدية مباشرة كقطع أثرية إضافية. والأمر نفسه للأسلحة. سيُمسح النظام كل ما تحملونه ويعيد إنتاجه بشكل مطابق داخل الواقع الافتراضي. ويشمل ذلك ساعاتكم الذكية وهواتفكم.»</p>
+    <p>لم يتغير تعبيرها. «ونعم، أنا مدركة أن هذا يخلق أرضية غير متكافئة حسب ما يملكه كل طالب. لكن في حرب حقيقية، ستواجهون مزايا وعيوبًا لا تُحصى لا علاقة لها بالعدل. اعتادوا على ذلك. أي شيء يمكن أن يحدث في الحرب. تذكروا ذلك.»</p>
     <p>تدخلت لوسيا بسلاسة بجانبها، ونبرتها دافئة لكنها واضحة.</p>
-    <p>&quot;وأيضًا، لا يمكنكم إحضار أي طعام أو شراب إلى المحاكاة. فالعناصر كهذه لن تظهر معكم حتى لو كانت معبأة داخل تخزينكم. وسنراقب حالة كل واحد الجسدية عن كثب طوال المباراة. فتحفيز الأعصاب سيعمل بثمانين بالمئة، ما يعني أنكم ستشعرون بالألم الحقيقي. ومع ذلك، لن تموتوا. وإن قررنا في أي لحظة أن حالتكم صارت خطيرة فعلًا، فستُخرجون من المحاكاة في الحال.&quot;</p>
+    <p>«وأيضًا، لا يمكنكم إحضار أي طعام أو شراب إلى المحاكاة. فالعناصر كهذه لن تظهر معكم حتى لو كانت معبأة داخل تخزينكم. وسنراقب حالة كل واحد الجسدية عن كثب طوال المباراة. فتحفيز الأعصاب سيعمل بثمانين بالمئة، ما يعني أنكم ستشعرون بالألم الحقيقي. ومع ذلك، لن تموتوا. وإن قررنا في أي لحظة أن حالتكم صارت خطيرة فعلًا، فستُخرجون من المحاكاة في الحال.»</p>
     <p>تولت مورغانا الحديث مرة أخرى دون توقف.</p>
-    <p>&quot;داميان آشوورث سيكون قائد صف A-1. وترافيس إلينسار سيكون قائد صف B-1.&quot; تركت ذلك يستقر لحظة قبل أن تواصل. &quot;ستستمر المعركة خمسة أيام داخل الواقع الافتراضي. والصف الذي يقضي على الآخر تمامًا يفوز. وإن لم يُقضَ على أي صف بحلول نهاية الأيام الخمسة، يُعلن الصف الذي بقي له أعضاء أكثر فائزًا. وأيضًا، قتل قائد الفريق المقابل لا يعني أنكم تعادلتم. لن تنتهي هناك. مع أن من يقتل القائد يحصل على نقاط أكثر مقارنة بالعادي.&quot;</p>
-    <p>&quot;طلاب الصف الفائز سيحصل كل واحد منهم على عدد محدد من النقاط كمكافأة. وستُمنح نقاط إضافية للقضاء على طلاب العدو. وستكون الوحوش حاضرة أيضًا في المدينة كلها، من رتبة F- وحتى E+، مع عدد صغير من وحوش الرتبة D محتمل. وتفصيل النقاط الكامل شُرح لكم سابقًا في الصف، فلن أعيده الآن. وسنعطي شخصيًا نقاطًا إضافية لمن قدموا أداءً استثنائيًا.&quot;</p>
-    <p>توقفت قليلًا، ثم أضافت، &quot;حين يُنادى على اسمك، تقدم، واستلم بدلة النانو التقنية، وتوجه إلى كبسولة الواقع الافتراضي المخصصة لك.&quot;</p>
-    <p>فرّفعت لوسيا صوتها قليلًا، وابتسامتها لا تزال في مكانها. &quot;شيء أخير، هناك تأثير تمدد زمني نشط في هذه المحاكاة. فيوم واحد داخل الواقع الافتراضي يساوي ساعة واحدة في العالم الحقيقي.&quot;</p>
+    <p>«داميان آشوورث سيكون قائد صف A-1. وترافيس إلينسار سيكون قائد صف B-1.» تركت ذلك يستقر لحظة قبل أن تواصل. «ستستمر المعركة خمسة أيام داخل الواقع الافتراضي. والصف الذي يقضي على الآخر تمامًا يفوز. وإن لم يُقضَ على أي صف بحلول نهاية الأيام الخمسة، يُعلن الصف الذي بقي له أعضاء أكثر فائزًا. وأيضًا، قتل قائد الفريق المقابل لا يعني أنكم تعادلتم. لن تنتهي هناك. مع أن من يقتل القائد يحصل على نقاط أكثر مقارنة بالعادي.»</p>
+    <p>«طلاب الصف الفائز سيحصل كل واحد منهم على عدد محدد من النقاط كمكافأة. وستُمنح نقاط إضافية للقضاء على طلاب العدو. وستكون الوحوش حاضرة أيضًا في المدينة كلها، من رتبة F- وحتى E+، مع عدد صغير من وحوش الرتبة D محتمل. وتفصيل النقاط الكامل شُرح لكم سابقًا في الصف، فلن أعيده الآن. وسنعطي شخصيًا نقاطًا إضافية لمن قدموا أداءً استثنائيًا.»</p>
+    <p>توقفت قليلًا، ثم أضافت، «حين يُنادى على اسمك، تقدم، واستلم بدلة النانو التقنية، وتوجه إلى كبسولة الواقع الافتراضي المخصصة لك.»</p>
+    <p>فرّفعت لوسيا صوتها قليلًا، وابتسامتها لا تزال في مكانها. «شيء أخير، هناك تأثير تمدد زمني نشط في هذه المحاكاة. فيوم واحد داخل الواقع الافتراضي يساوي ساعة واحدة في العالم الحقيقي.»</p>
     <p>أعطت مورغانا الغرفة نظرة أخيرة شاملة.</p>
-    <p>&quot;صف B-1 سيأخذ الكبسولات في الجانب الأيمن. وصف A-1 سيأخذ اليسار. سنبدأ نداء الأسماء الآن. تقدموا حين تسمعون اسمكم. هل لدى أي أحد سؤال أو شك؟&quot;</p>
+    <p>«صف B-1 سيأخذ الكبسولات في الجانب الأيمن. وصف A-1 سيأخذ اليسار. سنبدأ نداء الأسماء الآن. تقدموا حين تسمعون اسمكم. هل لدى أي أحد سؤال أو شك؟»</p>
     <p>وبعد الشرح، سألت مورغانا إن كان لدينا أي شكوك أو أسئلة، لكن بما أن لا أحد رفع يده، أومأت وواصلت.</p>
     <p>وبعد الشرح، سألت يلينا إن كان لدينا أي شكوك أو أسئلة، لكن بما أن لا أحد رفع يده، أومأت وواصلت.</p>
     <p>بدأ أعضاء الطاقم المنتشرون على جانبي القاعة ينادون الأسماء بإيقاع ثابت منظم. كان الطلاب يتقدمون واحدًا بعد آخر، يستلمون بدلات النانو التقنية، ويتوجهون إلى كبسولاتهم المخصصة.</p>
@@ -108,11 +98,11 @@
     <p>وقف نوح في الصف مع بقية صف A-1 وانتظر نداء اسمه.</p>
     <p>وكان سيفه ورمحه مخزنين في خاتمه بالفعل. والقوس والجعبة هناك أيضًا. ولم يكن متوترًا بشكل خاص. إن كان شيئًا، فهو كان مستعدًا فقط للدخول ورؤية كيف تسير الأمور.</p>
     <p>وبعد بضع دقائق، نادى عضو طاقم في الجانب الأيسر بوضوح عبر الغرفة.</p>
-    <p>&quot;نوح إلدريتش.&quot; نودي على اسمه.</p>
+    <p>«نوح إلدريتش.» نودي على اسمه.</p>
     <p>فرّفع نوح يده قليلًا وخطا إلى الأمام. وسار إلى عضو الطاقم، وأكد حضوره، وسُلّم بدلة نانو تقنية دون ضجة. ثم تحرك نحو كبسولته المخصصة في الجانب الأيسر من القاعة.</p>
     <p>توقف أمامها.</p>
     <p>كانت الكبسولة بيضاء، نظيفة وناعمة، بحجم تابوت كبير مستلقٍ تقريبًا. وكان اللوح الزجاجي في أعلاها مفتوحًا، مائلًا إلى الخلف وينتظر. وفي الداخل، وسادة حمراء داكنة تبطّن الداخل، مشكّلة لتناسب شخصًا مستلقيًا. وبدت مريحة بشكل مفاجئ لشيء هو في الأساس آلة.</p>
-    <p>&quot;تبًا! هذا رائع. لا أصدق أنني سأدخل واقعًا افتراضيًا.&quot; تمتم بتعبير متحمس قليلًا. وكان سيكون كذبًا القول إنه لم يكن متحمسًا لهذه المعركة.</p>
+    <p>«تبًا! هذا رائع. لا أصدق أنني سأدخل واقعًا افتراضيًا.» تمتم بتعبير متحمس قليلًا. وكان سيكون كذبًا القول إنه لم يكن متحمسًا لهذه المعركة.</p>
     <p>أدخل نوح ساقيه أولًا وأنزل نفسه داخلها.</p>
     <p>انضغطت الوسادة قليلًا تحت وزنه، صلبة لكن ناعمة بما يكفي للغوص فيها. وأسند ظهره عليها واستراح، وفرد ساقيه.</p>
     <p>ثم لاحظ الخوذة المستقرة في الداخل عند أعلى الوسادة قرب مكان رأسه. وكانت ناعمة وبيضاء، تطابق الكبسولة نفسها. وأخذها، وأدارها مرة بين يديه، وسحبها على رأسه. استقرت بإحكام، وثبتت برفق في مكانها دون حاجة لأي تعديل.</p>
@@ -388,15 +378,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

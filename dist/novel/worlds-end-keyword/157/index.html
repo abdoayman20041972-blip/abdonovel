@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="157" data-minutes="7" data-label="الفصل 157">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="157" data-minutes="7" data-label="الفصل 157">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/worlds-end-keyword/" title="نهاية العالم: لديّ كلمة مفتاحية إضافية">نهاية العالم: لديّ كلمة مفتاحية إضافية</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 157:‏</span>جدّك سيسعدك</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 157:</span>جدّك سيسعدك</h1>
   <p class="rhead__meta">1347 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/worlds-end-keyword/158/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,7 +61,7 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;لو لانغ سوان؟&quot;</p>
+    <p>«لو لانغ سوان؟»</p>
     <p>سمع إد صوت القرن هو أيضًا، فابتهج في الحال، وأشار في الحال وحشد سفن قراصنته للهجوم المضاد.</p>
     <p>فأمام البحرية كل القراصنة عائلة واحدة.</p>
     <p>وفي هذه اللحظة كان إد والجيش المتنوع الذي جاء لدعمه قد اختلطوا بالفعل. وما عدا علم سمكة البحر الذي كان لافتًا بعض الشيء، فعدد سفن القراصنة لم يكن قليلًا.</p>
@@ -80,10 +70,10 @@
     <p>وامتلأت السماء بقذائف سوداء تصفرّ عابرة.</p>
     <p>وفي هذه اللحظة.</p>
     <p>لم يكن على البحر إلا تمييز البحرية والقراصنة، ولم يعد أحد يلتفت إلى جماعة قراصنة أسماك البحر الممزقة التي ضُربت.</p>
-    <p>&quot;يا جنرال، ماذا نفعل؟ أنخترق؟&quot; فقد وقعوا في النهاية في وضع الهجوم من كل جانب، فسأل الضابط أنطونيو بقلق.</p>
-    <p>&quot;تقدم وخذ جزيرة هيدي، ودافع عن الجزيرة، وسيأتي الأدميرال كاميلو لدعمنا.&quot; أصدر أنطونيو أمره بهدوء.</p>
-    <p>&quot;وماذا عن بول؟&quot; سأل الضابط.</p>
-    <p>&quot;لا تهتم به. رأسه يستحق مائة ألف عملة ذهبية، وسيفكر أحدهم في أخذه.&quot; ضحك أنطونيو بهدوء، وسحب سيفه ونظر إلى جيش القراصنة المتنوع أمامه: &quot;يا سيسيل، اذهب وأصدر الأمر!&quot;</p>
+    <p>«يا جنرال، ماذا نفعل؟ أنخترق؟» فقد وقعوا في النهاية في وضع الهجوم من كل جانب، فسأل الضابط أنطونيو بقلق.</p>
+    <p>«تقدم وخذ جزيرة هيدي، ودافع عن الجزيرة، وسيأتي الأدميرال كاميلو لدعمنا.» أصدر أنطونيو أمره بهدوء.</p>
+    <p>«وماذا عن بول؟» سأل الضابط.</p>
+    <p>«لا تهتم به. رأسه يستحق مائة ألف عملة ذهبية، وسيفكر أحدهم في أخذه.» ضحك أنطونيو بهدوء، وسحب سيفه ونظر إلى جيش القراصنة المتنوع أمامه: «يا سيسيل، اذهب وأصدر الأمر!»</p>
     <p>فأصدر الضابط سيسيل الأمر، ونقل ضباط الأعلام بين السفن الحربية الرسالة في أول لحظة.</p>
     <p>فتجاهلت السفن الحربية الملكية لو لانغ سوان الذي يلتف من خلفها، وعدلت اتجاه الأشرعة، وانطلقت بشجاعة نحو سفن القراصنة في الأمام.</p>
     <p>فمئات السفن الحربية تحركت كجسد واحد، فصنعت تباينًا حادًا مع جيش القراصنة المتنوع لإد.</p>
@@ -95,7 +85,7 @@
     <p>فالجميع في ذعر، لم يعيشوا من قبل معركة بهذا الحجم، ويشعرون كأن سفينتهم تسير في عاصفة وقد تنقلب في أي لحظة.</p>
     <p>وفي وسط العاصفة لم يكن لأحد وقت لتشغيل المدافع والرد.</p>
     <p>ومحاطين بالأعداء لم تكن لديهم فكرة عن الجهة التي يطلقون عليها.</p>
-    <p>فأمسكت مارشا بذراع دو قه في ذعر، كفتاة صغيرة لا حيلة لها: &quot;أين إلهة حظك؟&quot;</p>
+    <p>فأمسكت مارشا بذراع دو قه في ذعر، كفتاة صغيرة لا حيلة لها: «أين إلهة حظك؟»</p>
     <p>وكان وجه فيتو شاحبًا مليئًا باليأس. هذه الساحة الملعونة، لماذا اختار سفينة بول غير الموثوق هذا وهناك سفن كثيرة في المرفأ وقتها؟</p>
     <p>انتهى الأمر.</p>
     <p>كل شيء انتهى.</p>
@@ -103,11 +93,11 @@
     <p>في حقل المحاكاة هذا لم يجد أي نقطة لامعة إطلاقًا. فكيف سينظر إليه المدرب؟</p>
     <p>بائس جدًا!</p>
     <p>لا أحد يصنع الفرح، فمن الطبيعي أن إلهة الحظ رحلت عني.</p>
-    <p>تمتم دو قه في قلبه ونظر إلى فيتو وقال: &quot;إن نجوت لاحقًا فابحث عن فرصة للاحتماء بسافران! تذكر اتفاقنا، ابحث عن الفرح، وحوّل الجميع إلى أناس سعداء.&quot;</p>
-    <p>&quot;لنتكلم عن النجاة أولًا!&quot; قال فيتو بعجز وهو يمسك بالحاجز القريب ويمسح الحشد بعينيه.</p>
+    <p>تمتم دو قه في قلبه ونظر إلى فيتو وقال: «إن نجوت لاحقًا فابحث عن فرصة للاحتماء بسافران! تذكر اتفاقنا، ابحث عن الفرح، وحوّل الجميع إلى أناس سعداء.»</p>
+    <p>«لنتكلم عن النجاة أولًا!» قال فيتو بعجز وهو يمسك بالحاجز القريب ويمسح الحشد بعينيه.</p>
     <p>فهو يحتاج أن يجد هدفًا موثوقًا، من يستطيع التملق له بعد غرق السفينة وسقوطه في البحر، لترتفع فرص نجاته. فالممتحنون لا يتركون أي فرصة للنجاة.</p>
-    <p>&quot;يا بول، أنت أخرجتني من جزيرة هيدي، وعليك أن تضمن سلامتي.&quot; مسحت مارشا ماء البحر عن وجهها وصرخت في دو قه بهستيريا.</p>
-    <p>&quot;سأفعل.&quot; راقب دو قه البيئة حوله بهدوء، فاليد الشيطانية السوداء قريبة من جزيرة هيدي.</p>
+    <p>«يا بول، أنت أخرجتني من جزيرة هيدي، وعليك أن تضمن سلامتي.» مسحت مارشا ماء البحر عن وجهها وصرخت في دو قه بهستيريا.</p>
+    <p>«سأفعل.» راقب دو قه البيئة حوله بهدوء، فاليد الشيطانية السوداء قريبة من جزيرة هيدي.</p>
     <p>نظريًا.</p>
     <p>بصفاته لا ينبغي أن يفوّت هذه المتعة، فهي وليمة ذبح!</p>
     <p>معركة فيها عشرات الآلاف تكفيه، وربما يستطيع أن يقتل بعض المشتقات أيضًا…</p>
@@ -119,12 +109,12 @@
     <p>فلا أحد يرضى بمواجهة وحش مرعب كهذا.</p>
     <p>وحين ظهر الأخطبوط العملاق توقف صوت النار على البحر لحظة، وبُهت الجميع.</p>
     <p>غولب!</p>
-    <p>ابتلعت مارشا ريقها بصعوبة: &quot;إنه وحش البحر إنكي، انتهى الأمر، جيش أنطونيو انتهى.&quot;</p>
+    <p>ابتلعت مارشا ريقها بصعوبة: «إنه وحش البحر إنكي، انتهى الأمر، جيش أنطونيو انتهى.»</p>
     <p>أما دو قه، الذي كان يصطاد في المعركة الكبيرة، فلمعت عيناه أخيرًا. أكبر ربح وصل الآن، وسأصطاده!</p>
     <p>ولم تكن مارشا قد استوعبت بعد.</p>
     <p>فكان دو قه قد قفز إلى البحر، راسمًا قوسًا جميلًا، وهوى في الماء.</p>
-    <p>&quot;بول.&quot; تجمدت مارشا لحظة، ثم اندفعت بسرعة إلى جانب السفينة، فلم ترَ إلا خط ماء يمر سريعًا في البحر متجهًا مباشرة إلى الأخطبوط إنكي: &quot;يا إلهي، كيف يكون بهذه السرعة؟ ماذا سيفعل؟&quot;</p>
-    <p>&quot;ربما سيصطاد ذلك الأخطبوط!&quot; حدق فيتو في بول الذي كان كسهم في البحر وتمتم.</p>
+    <p>«بول.» تجمدت مارشا لحظة، ثم اندفعت بسرعة إلى جانب السفينة، فلم ترَ إلا خط ماء يمر سريعًا في البحر متجهًا مباشرة إلى الأخطبوط إنكي: «يا إلهي، كيف يكون بهذه السرعة؟ ماذا سيفعل؟»</p>
+    <p>«ربما سيصطاد ذلك الأخطبوط!» حدق فيتو في بول الذي كان كسهم في البحر وتمتم.</p>
     <p>وفي هذه اللحظة حسد بول المرتاح بلا سبب.</p>
     <p>فهل يجب أن تكون الكلمة المفتاحية خفية ومنخفضة الصوت؟</p>
     <p>يبدو أن شخصًا كبول ليس سيئًا أيضًا!</p>
@@ -143,14 +133,14 @@
     <p>فبهذه المسافة القصيرة، لو لم يكن بول قد غاص فجأة للمس الأخطبوط لكانت اليد الشيطانية السوداء قد صعدت السفينة بعد دقيقة وبدأت مذبحة.</p>
     <p>والمرشحون الذين كلمتهم المفتاحية «الذبح» يملكون عادة مهارات متقدمة كالترهيب والهدوء والوحشية، والأرجح ألا تتأثر بالتملق. وكلمة دو قه تميل إلى السيطرة، وعلى الأرجح لن تكون له فرصة أمامه.</p>
     <p>وبمجرد أن تصعد اليد الشيطانية السوداء السفينة لن يُترك أحد.</p>
-    <p>&quot;من هذا؟&quot; سألت مارشا بذهول: &quot;لماذا يستطيع أن يلحق ببول؟&quot;</p>
-    <p>&quot;لا بد أنه اليد الشيطانية السوداء!&quot; قال فيتو بشرود.</p>
-    <p>&quot;أهو أيضًا تعامل مع سيلما؟&quot; سألت مارشا مرة أخرى.</p>
-    <p>&quot;ربما!&quot; أجاب فيتو بلا اهتمام.</p>
+    <p>«من هذا؟» سألت مارشا بذهول: «لماذا يستطيع أن يلحق ببول؟»</p>
+    <p>«لا بد أنه اليد الشيطانية السوداء!» قال فيتو بشرود.</p>
+    <p>«أهو أيضًا تعامل مع سيلما؟» سألت مارشا مرة أخرى.</p>
+    <p>«ربما!» أجاب فيتو بلا اهتمام.</p>
     <p>ومشاهدة اليد الشيطانية السوداء وبول يتطاردان متجهين إلى الأخطبوط إنكي، اتخذ فيتو قراره فجأة. لم يعد يستطيع أن يبقى خفيًا.</p>
     <p>ففي حقل المحاكاة هذا المليء بالنخبة، البقاء خفيًا يعني الإقصاء، يعني أنك حين يأتي الخطر لا تضمن حتى سلامة نفسك.</p>
     <p>وبعد هذه المعركة حان وقت التألق.</p>
-    <p>راقب فيتو اليد الشيطانية السوداء وهي تعضّ آثار دو قه، ودعا في صمت: &quot;اقتله، لا بد أن تقتله. بقتله فقط تختفي السيطرة، وحينها سيكون ترتيبي في حقل المحاكاة…&quot;</p>
+    <p>راقب فيتو اليد الشيطانية السوداء وهي تعضّ آثار دو قه، ودعا في صمت: «اقتله، لا بد أن تقتله. بقتله فقط تختفي السيطرة، وحينها سيكون ترتيبي في حقل المحاكاة…»</p>
     <p>تم القفل عليه!</p>
     <p>فدو قه الآن الخامس في حقل المحاكاة.</p>
     <p>وفي لحظة ظهور اليد الشيطانية السوداء أحس بوجودها.</p>
@@ -168,13 +158,13 @@
     <p>وهو أيضًا حائر في قلبه. تعكير الماء، أنا من عكّره، ومن حقي أن أكون أكبر المستفيدين!</p>
     <p>هذا يظهر فجأة، وإن ذبحني صار المستفيد هو.</p>
     <p>وصف المهارة خاطئ!</p>
-    <p>صرّ دو قه على أسنانه، وتحول إلى السباحة على الظهر، ونظر إلى اليد الشيطانية السوداء وهي تطارده بوجه بلا تعبير، فأظهر أحلى ابتسامة له وصاح: &quot;يا صاحب اليد الشيطانية السوداء، لقد فزت، ليس عندي مهارات هجوم، ولا بد أنك سعيد جدًا الآن!&quot;</p>
+    <p>صرّ دو قه على أسنانه، وتحول إلى السباحة على الظهر، ونظر إلى اليد الشيطانية السوداء وهي تطارده بوجه بلا تعبير، فأظهر أحلى ابتسامة له وصاح: «يا صاحب اليد الشيطانية السوداء، لقد فزت، ليس عندي مهارات هجوم، ولا بد أنك سعيد جدًا الآن!»</p>
     <p>فبقيت اليد الشيطانية السوداء، وهي تعضّ سكينها المقوسة، بلا تعبير وباردة.</p>
-    <p>&quot;يا أخي صاحب اليد الشيطانية السوداء، حين تقتلني لاحقًا كن لطيفًا، أحبك!&quot; توقف دو قه عن السباحة بيديه، وحافظ على ابتسامته الحلوة، ورسم قلبًا بيديه.</p>
+    <p>«يا أخي صاحب اليد الشيطانية السوداء، حين تقتلني لاحقًا كن لطيفًا، أحبك!» توقف دو قه عن السباحة بيديه، وحافظ على ابتسامته الحلوة، ورسم قلبًا بيديه.</p>
     <p>فلمع في عيني اليد الشيطانية السوداء سخرية، وتجاهله، وواصل المطاردة الحثيثة.</p>
-    <p>&quot;يا أخي صاحب اليد الشيطانية السوداء، دعني أحكي لك نكتة! عشت عمري كله على هذه النكتة…&quot; ففرص ألا تصيب وجهًا مبتسمًا ضئيلة جدًا، ولأنه لم يستطع التأثير في اليد الشيطانية السوداء كان عليه أن يجد طريقًا آخر: &quot;كان يا ما كان، كان هناك أحمق…&quot;</p>
+    <p>«يا أخي صاحب اليد الشيطانية السوداء، دعني أحكي لك نكتة! عشت عمري كله على هذه النكتة…» ففرص ألا تصيب وجهًا مبتسمًا ضئيلة جدًا، ولأنه لم يستطع التأثير في اليد الشيطانية السوداء كان عليه أن يجد طريقًا آخر: «كان يا ما كان، كان هناك أحمق…»</p>
     <p>وكان دو قه قد بدأ نكتته للتو.</p>
-    <p>وتحت تأثير مهارة اليد الشيطانية السوداء، وإدراكه للمسافة خاطئ، ارتطم رأسه فجأة بمقدمة سفينة بحرية، فدُوّخ ودار رأسه، ولم يستطع منع نفسه من السب: &quot;تبًا.&quot;</p>
+    <p>وتحت تأثير مهارة اليد الشيطانية السوداء، وإدراكه للمسافة خاطئ، ارتطم رأسه فجأة بمقدمة سفينة بحرية، فدُوّخ ودار رأسه، ولم يستطع منع نفسه من السب: «تبًا.»</p>
     <p>بفف!</p>
     <p>فلم تستطع اليد الشيطانية السوداء كتم نفسها وانفجرت ضاحكة.</p>
     <p>وفي الثانية التالية.</p>
@@ -444,15 +434,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

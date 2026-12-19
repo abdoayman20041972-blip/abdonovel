@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="168" data-minutes="6" data-label="الفصل 168">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="worlds-end-keyword" data-novel="نهاية العالم: لديّ كلمة مفتاحية إضافية" data-chapter="168" data-minutes="6" data-label="الفصل 168">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/worlds-end-keyword/" title="نهاية العالم: لديّ كلمة مفتاحية إضافية">نهاية العالم: لديّ كلمة مفتاحية إضافية</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 168:‏</span>دو قه جامع البطاقات</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 168:</span>دو قه جامع البطاقات</h1>
   <p class="rhead__meta">1095 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/worlds-end-keyword/169/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -93,17 +83,17 @@
     <p>فيتساءل ماذا سيقول من يشاهدون البث المباشر في الخارج؟</p>
     <p>هل أحسوا برغبة في إنهاء حقل المحاكاة في الحال…</p>
     <p>لكن دو قه لم يبالِ بذلك.</p>
-    <p>فاستدار إلى مارشا بابتسامة: &quot;صديقتي العزيزة مارشا، أتريدين أن تحفظي لي الدمية البديلة وتصيري أقوى إلهة قبل عرش الآلهة؟&quot;</p>
-    <p>&quot;لا أريد.&quot; رفضت مارشا ببرود، ورفعت العباءة عن رأسها ونظرت إلى دو قه بغضب: &quot;يا بول، لقد تغيرت. كان عندك بوضوح فرصة أن تصير ملك القراصنة، فانظر ماذا صرت الآن؟ أنت كمشعوذ يتظاهر بأنه إله، بل تريد أن تمنع جان سيني من الحصول على قوة إله البحر. ما الذي تفكر فيه؟ أتعرف أي فوضى سيعيشها هذا العالم بلا إله بحر يحفظ النظام؟&quot;</p>
-    <p>&quot;…&quot; بُهت دو قه ونظر إلى مارشا بغرابة: &quot;لماذا أنت غاضبة هكذا؟ حتى لو حصلت جان سيني على صولجان إله البحر فلن تستفيدي أنت منه، وبقوتي العظيمة نستطيع أن نقتل مهامازو وننتقم لك!&quot;</p>
-    <p>&quot;أنا…&quot; اختنقت مارشا ولم تستطع الكلام، وحدقت في سيلما بحدّة: &quot;كفى، لن أتعامل معها. فالساحرة يجب أن تحفظ شرفها، ولا تبيع روحها إطلاقًا.&quot;</p>
+    <p>فاستدار إلى مارشا بابتسامة: «صديقتي العزيزة مارشا، أتريدين أن تحفظي لي الدمية البديلة وتصيري أقوى إلهة قبل عرش الآلهة؟»</p>
+    <p>«لا أريد.» رفضت مارشا ببرود، ورفعت العباءة عن رأسها ونظرت إلى دو قه بغضب: «يا بول، لقد تغيرت. كان عندك بوضوح فرصة أن تصير ملك القراصنة، فانظر ماذا صرت الآن؟ أنت كمشعوذ يتظاهر بأنه إله، بل تريد أن تمنع جان سيني من الحصول على قوة إله البحر. ما الذي تفكر فيه؟ أتعرف أي فوضى سيعيشها هذا العالم بلا إله بحر يحفظ النظام؟»</p>
+    <p>«…» بُهت دو قه ونظر إلى مارشا بغرابة: «لماذا أنت غاضبة هكذا؟ حتى لو حصلت جان سيني على صولجان إله البحر فلن تستفيدي أنت منه، وبقوتي العظيمة نستطيع أن نقتل مهامازو وننتقم لك!»</p>
+    <p>«أنا…» اختنقت مارشا ولم تستطع الكلام، وحدقت في سيلما بحدّة: «كفى، لن أتعامل معها. فالساحرة يجب أن تحفظ شرفها، ولا تبيع روحها إطلاقًا.»</p>
     <p>فنظرت سيلما إلى الساحرة الصغيرة باهتمام، ثم رمت نظرة إلى دو قه، ودهشت لحظة، ومرّت على شفتيها ابتسامة غامضة، لكنها لم تقل شيئًا.</p>
-    <p>&quot;يا مارشا، ما دمت قد كسبت صداقة سيلما فلماذا لا تتنبئين بقَدري مرة أخرى قبل أن تقرري؟ ألم تقولي إن القدر يمكن تغييره؟&quot; أشار دو قه إلى الكرة البلورية في حضن مارشا وابتسم باقتراح.</p>
+    <p>«يا مارشا، ما دمت قد كسبت صداقة سيلما فلماذا لا تتنبئين بقَدري مرة أخرى قبل أن تقرري؟ ألم تقولي إن القدر يمكن تغييره؟» أشار دو قه إلى الكرة البلورية في حضن مارشا وابتسم باقتراح.</p>
     <p>فرمقت مارشا دو قه، وجلست فعلًا على الأرض، وبدأت تتلو التعاويذ.</p>
     <p>فأضاءت الكرة البلورية ثم انطفأت.</p>
     <p>فتجمدت مارشا فجأة، وحدقت في دو قه بلا تصديق.</p>
-    <p>&quot;ماذا رأيت؟&quot; سأل دو قه.</p>
-    <p>&quot;إله البحر.&quot; قالت مارشا بذهول: &quot;في الرؤية كنت تحمل صولجان إله البحر، وتستخدم قوة إله البحر.&quot;</p>
+    <p>«ماذا رأيت؟» سأل دو قه.</p>
+    <p>«إله البحر.» قالت مارشا بذهول: «في الرؤية كنت تحمل صولجان إله البحر، وتستخدم قوة إله البحر.»</p>
     <p>فبُهت باري وإد في الوقت نفسه.</p>
     <p>وفي هذه اللحظة.</p>
     <p>أحسا فجأة أن اختيارهما لم يكن خطأ.</p>
@@ -112,24 +102,24 @@
     <p>فمقارنة بإله البحر، ملك القراصنة لا شيء فعلًا، وإله البحر جدير حقًا بأن يكون روحًا مرحة.</p>
     <p>فلوّح وحش البحر إنكي بلامسه بحماس، كأنه يعلن للعالم أن بول تناسخ إله البحر حقًا، وأنه كان محقًا.</p>
     <p>ونظرت سيلما إلى دو قه متأملة.</p>
-    <p>فابتسم دو قه ابتسامة محرجة: &quot;سيلما، لا تسمعي كلامها، فهي على الأرجح لا تريد أن أصير روحًا مرحة، فغيرت القدر المتنبأ به لتثير الفتنة بيننا.&quot;</p>
-    <p>&quot;لم أفعل.&quot; احمرّ وجه مارشا: &quot;أقسم بشرفي أني لم أفعل، رأيت تلك الرؤية حقًا.&quot;</p>
-    <p>&quot;لا بأس يا بول.&quot; ابتسمت سيلما: &quot;فأن تصير إله البحر أفضل بكثير من أن تصيره جان سيني. وفضلًا عن ذلك ميزان القدر لا يخطئ، وأنت وعدت بأن تعطيني جسدك، فيومًا ما سيتحقق كل هذا. فمجرد التفكير في إضافة جسد إله بحر إلى مقتنياتي يثيرني كثيرًا.&quot;</p>
-    <p>&quot;هل نواصل تعاملنا؟&quot; تنفس دو قه الصعداء وابتسم: &quot;ما زال عندي عدة تابعين مخلصين…&quot;</p>
-    <p>&quot;يا بول، لا تكن طماعًا أكثر من اللازم.&quot; نظرت سيلما إلى دو قه وهزت رأسها: &quot;فالقدر عادل، ولن يجمع كل الأشياء الطيبة في شخص واحد. وما حصلت عليه كثير بالفعل. وحين تصير قويًا بما يكفي لن تبقى متعة تُذكر. ومقتنياتي ليست واسعة كما تتخيل، وما زال عليّ أن أترك بعضها لمن يطلبون نسلًا بذهب ثقيل.&quot;</p>
-    <p>&quot;طيب إذن!&quot;</p>
+    <p>فابتسم دو قه ابتسامة محرجة: «سيلما، لا تسمعي كلامها، فهي على الأرجح لا تريد أن أصير روحًا مرحة، فغيرت القدر المتنبأ به لتثير الفتنة بيننا.»</p>
+    <p>«لم أفعل.» احمرّ وجه مارشا: «أقسم بشرفي أني لم أفعل، رأيت تلك الرؤية حقًا.»</p>
+    <p>«لا بأس يا بول.» ابتسمت سيلما: «فأن تصير إله البحر أفضل بكثير من أن تصيره جان سيني. وفضلًا عن ذلك ميزان القدر لا يخطئ، وأنت وعدت بأن تعطيني جسدك، فيومًا ما سيتحقق كل هذا. فمجرد التفكير في إضافة جسد إله بحر إلى مقتنياتي يثيرني كثيرًا.»</p>
+    <p>«هل نواصل تعاملنا؟» تنفس دو قه الصعداء وابتسم: «ما زال عندي عدة تابعين مخلصين…»</p>
+    <p>«يا بول، لا تكن طماعًا أكثر من اللازم.» نظرت سيلما إلى دو قه وهزت رأسها: «فالقدر عادل، ولن يجمع كل الأشياء الطيبة في شخص واحد. وما حصلت عليه كثير بالفعل. وحين تصير قويًا بما يكفي لن تبقى متعة تُذكر. ومقتنياتي ليست واسعة كما تتخيل، وما زال عليّ أن أترك بعضها لمن يطلبون نسلًا بذهب ثقيل.»</p>
+    <p>«طيب إذن!»</p>
     <p>فلم يصر دو قه، فبعد أن حمل سيف التنين ولبس حجر المجد، إن كان هناك من يستطيع قتله فستكون الدمية البديلة قليلة الفائدة.</p>
     <p>فإن استطاعوا قتله مرة استطاعوا قتله مرتين.</p>
     <p>وفضلًا عن ذلك.</p>
     <p>إن أخذ الخصم الأدوات فستكون فرصته في الفوز أقل.</p>
-    <p>&quot;يا بول، شريكي العزيز، عليّ أن أرحل الآن لأجهز صولجان بوسيدون المزيّف.&quot; رمقت سيلما الساحرة مارشا من طرف عينها، وابتسمت لدو قه: &quot;أتطلع إلى اليوم الذي تلتقط فيه صولجان إله البحر وتصير إله البحر حقًا. فبشري يصعد ليصير إله بحر، هذا أسعد شيء سأراه في حياتي.&quot;</p>
+    <p>«يا بول، شريكي العزيز، عليّ أن أرحل الآن لأجهز صولجان بوسيدون المزيّف.» رمقت سيلما الساحرة مارشا من طرف عينها، وابتسمت لدو قه: «أتطلع إلى اليوم الذي تلتقط فيه صولجان إله البحر وتصير إله البحر حقًا. فبشري يصعد ليصير إله بحر، هذا أسعد شيء سأراه في حياتي.»</p>
     <p>وبعد أن قالت هذا…</p>
     <p>انقلبت سيلما وغاصت في البحر، واختفت في غمضة عين.</p>
-    <p>&quot;امرأة حمقاء.&quot; ومشاهدة سيلما تختفي، لم تستطع مارشا منع نفسها من التمتم، ثم أدارت رأسها إلى دو قه: &quot;يا بول، إن حصلت يومًا على صولجان إله البحر، أتستخدمه حقًا بنفسك بدلًا من أن تعطيه لجان سيني؟ ألا تريد أن ترى جان سيني تفك الختم وتصير إلهة بحر جديدة؟&quot;</p>
+    <p>«امرأة حمقاء.» ومشاهدة سيلما تختفي، لم تستطع مارشا منع نفسها من التمتم، ثم أدارت رأسها إلى دو قه: «يا بول، إن حصلت يومًا على صولجان إله البحر، أتستخدمه حقًا بنفسك بدلًا من أن تعطيه لجان سيني؟ ألا تريد أن ترى جان سيني تفك الختم وتصير إلهة بحر جديدة؟»</p>
     <p>مستحيل!</p>
     <p>مستحيل!</p>
-    <p>فنظر دو قه إلى مارشا غير الطبيعية، وخطرت في ذهنه فكرة غريبة بلا سبب. وعبس في وجه مارشا: &quot;يا مارشا، لماذا أشعر أنك تتصرفين اليوم على غير طبعك، وتتكلمين دائمًا في صالح جان سيني؟ أأنت مقربة منها؟&quot;</p>
-    <p>&quot;لم ألقها قط. أنا فقط أشعر بالشفقة على حالها. مختومة بقوة أبيها، وعاشت كإنسانة عادية سنين. ألا تظنها بائسة؟&quot; نظرت مارشا إلى دو قه ووجهها كاسف: &quot;يا بول، كلانا امرأتان. أفلا ينبغي أن تساعد المرأة المرأة؟&quot;</p>
+    <p>فنظر دو قه إلى مارشا غير الطبيعية، وخطرت في ذهنه فكرة غريبة بلا سبب. وعبس في وجه مارشا: «يا مارشا، لماذا أشعر أنك تتصرفين اليوم على غير طبعك، وتتكلمين دائمًا في صالح جان سيني؟ أأنت مقربة منها؟»</p>
+    <p>«لم ألقها قط. أنا فقط أشعر بالشفقة على حالها. مختومة بقوة أبيها، وعاشت كإنسانة عادية سنين. ألا تظنها بائسة؟» نظرت مارشا إلى دو قه ووجهها كاسف: «يا بول، كلانا امرأتان. أفلا ينبغي أن تساعد المرأة المرأة؟»</p>
     <p>انكشفت!</p>
     <p>هذه ليست مرشحة، هذه جان سيني!</p>
     <p>لا عجب أنها تعرف خريطة القدر، ولا عجب أنها كانت تستطيع الهرب واختارت أن تساعد مهامازو في جمع خريطة القدر…</p>
@@ -140,9 +130,9 @@
     <p>من أيضًا؟</p>
     <p>ساحرة بحر، ووحش بحر، وابنة إله البحر، كلهم سمك في شبكتي…</p>
     <p>فبماذا تقارنوني؟</p>
-    <p>&quot;صحيح يا مارشا، النساء ينبغي أن يساعدن النساء.&quot; نظر دو قه إلى مارشا بجد: &quot;ومع أني أخلق الفرح بجدية، فأنا أيضًا أحتاج من يراقب سيلما. لذا، إن حصلت حقًا على صولجان إله البحر فسأعطيه لجان سيني بالتأكيد، لأساعدها على استعادة قوتها الإلهية.&quot;</p>
-    <p>&quot;حقًا؟&quot; فلمعت عينا مارشا تدريجيًا.</p>
-    <p>&quot;بالطبع.&quot; هز دو قه كتفيه بلا مبالاة وقال بفخر: &quot;شخص يسعى إلى الفرح طول عمره، ألا تريدين أن تري وجه سيلما حين ترى جان سيني تستعيد قوة إله البحر؟&quot;</p>
+    <p>«صحيح يا مارشا، النساء ينبغي أن يساعدن النساء.» نظر دو قه إلى مارشا بجد: «ومع أني أخلق الفرح بجدية، فأنا أيضًا أحتاج من يراقب سيلما. لذا، إن حصلت حقًا على صولجان إله البحر فسأعطيه لجان سيني بالتأكيد، لأساعدها على استعادة قوتها الإلهية.»</p>
+    <p>«حقًا؟» فلمعت عينا مارشا تدريجيًا.</p>
+    <p>«بالطبع.» هز دو قه كتفيه بلا مبالاة وقال بفخر: «شخص يسعى إلى الفرح طول عمره، ألا تريدين أن تري وجه سيلما حين ترى جان سيني تستعيد قوة إله البحر؟»</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/worlds-end-keyword/169/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -406,15 +396,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="regressor-tale" data-novel="حكايات العائد في طريق الصقل الخالد" data-chapter="0" data-minutes="6" data-label="المقدمة">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="regressor-tale" data-novel="حكايات العائد في طريق الصقل الخالد" data-chapter="0" data-minutes="6" data-label="المقدمة">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/regressor-tale/" title="حكايات العائد في طريق الصقل الخالد">حكايات العائد في طريق الصقل الخالد</a>
-  <h1 class="rhead__title"><span class="rhead__label">المقدمة‏</span>المقدمة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">المقدمة</span>المقدمة</h1>
   <p class="rhead__meta">1133 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/regressor-tale/1/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -73,11 +63,11 @@
   <article class="prose" id="prose" data-align="start">
     <p>أنا من سكان الأرض، من مجتمع متحضر.</p>
     <p>كانت هذه هي العبارة التي أرددها كلما سنحت لي لحظة.</p>
-    <p>&quot;أنا من مجتمع متحضر، كح كح!&quot;</p>
+    <p>«أنا من مجتمع متحضر، كح كح!»</p>
     <p>لو لم أظل أذكّر نفسي بذلك، لربما فقدت عقلي.</p>
-    <p>&quot;يا إلهي، سيد سيو. أمي أرسلت لك هذا.&quot;</p>
-    <p>&quot;شكرًا لك.&quot;</p>
-    <p>&quot;لا شكر على واجب. تعافَ سريعًا وأصنع لنا مزيدًا من الصابون!&quot;</p>
+    <p>«يا إلهي، سيد سيو. أمي أرسلت لك هذا.»</p>
+    <p>«شكرًا لك.»</p>
+    <p>«لا شكر على واجب. تعافَ سريعًا وأصنع لنا مزيدًا من الصابون!»</p>
     <p>تضع ابنة عائلة جو المجاورة سلة من البطاطس المسلوقة بجانبي، وتُسرع عائدة إلى بيتها.</p>
     <p>50 عامًا.</p>
     <p>مرت 50 عامًا منذ سقطت في هذا العالم الملعون.</p>
@@ -113,9 +103,9 @@
     <p>إلا أنا.</p>
     <p>كح! كح! كح!</p>
     <p>لا أملك مواهب ولا خصالًا ولا قدرات خاصة.</p>
-    <p>«رئيس القسم جون… وُلد بجسد خاص يُسمّى &quot;جسد الرعد الذهبي السماوي&quot;…»</p>
-    <p>ونائبة المدير كانغ أيضًا أيقظت جذرًا خاصًا يُسمّى &quot;الجذر الخالد المتحوِّل لليِن الشبحية&quot;…</p>
-    <p>والرئيس أُو كان له جسد يُعرف ب&quot;الجسد المقدس الفريد&quot;.»</p>
+    <p>«رئيس القسم جون… وُلد بجسد خاص يُسمّى «جسد الرعد الذهبي السماوي»…»</p>
+    <p>ونائبة المدير كانغ أيضًا أيقظت جذرًا خاصًا يُسمّى «الجذر الخالد المتحوِّل لليِن الشبحية»…</p>
+    <p>والرئيس أُو كان له جسد يُعرف ب«الجسد المقدس الفريد».»</p>
     <p>وفي اليوم الرابع، أيقظت نائبة المدير أُو قدرة غريبة على استدعاء المطر والغيوم.</p>
     <p>وبعد أن رحلت نائبة المدير أُو مع الرجل غامض الأصل، أيقظت المديرة كيم أيضًا قدرة فريدة على رؤية كل شيء في نطاق عشرة أميال حتى وعيناها مغمضتان.</p>
     <p>كان المدير كيم وأنا مندهشين من هذه اللقاءات القدَرية والامتيازات الخاصة الآتية من عالم آخر.</p>
@@ -139,15 +129,15 @@
     <p>ومرت خمسون سنة.</p>
     <p>كح! كح!</p>
     <p>أنا مجرد عجوز يموت من زكام.</p>
-    <p>&quot;أنا، الأرض، الأرض…&quot;</p>
+    <p>«أنا، الأرض، الأرض…»</p>
     <p>الآن، فقط لكي لا أنسى أنني من سكان الأرض.</p>
     <p>أتمتم في الهواء.</p>
     <p>أصبحت عجوزًا ثرثارًا.</p>
-    <p>&quot;هاه… هاه…&quot;</p>
+    <p>«هاه… هاه…»</p>
     <p>لماذا جئنا إلى هذا العالم؟</p>
     <p>لماذا أيقظوا هم جميعًا سلالات وجذورًا وقدرات ومواهب فريدة؟</p>
     <p>لماذا لم أفعل أنا…؟</p>
-    <p>&quot;ألم أكسب شيئًا في النهاية؟&quot;</p>
+    <p>«ألم أكسب شيئًا في النهاية؟»</p>
     <p>50 سنة في هذا العالم، تعلمت اللغة.</p>
     <p>تعلمت القراءة والكتابة، وعملت عاملًا، وبالكاد استطعت أن أستقر.</p>
     <p>وكسبت رزقي بصناعة الصابون من الغسول القلوي.</p>
@@ -184,14 +174,14 @@
     <p>في الشتاء البارد.</p>
     <p>أستلقي على السرير، مريضًا بالزكام، وأنهي حياتي التي استمرت خمسين سنة.</p>
     <p>كان ذلك أول تراجع لي.</p>
-    <p>&quot;كح! هاه!&quot;</p>
+    <p>«كح! هاه!»</p>
     <p>أفتح عينيّ وأقوم على عجل.</p>
     <p>أشعر به بوضوح.</p>
     <p>اللحظة التي أغمضت فيها عينيّ واستلقيت على السرير، منزلقًا إلى العتمة.</p>
     <p>اللحظة التي بردت فيها الحياة في جسدي ورحلت.</p>
     <p>كنت قد مِتُّ.</p>
     <p>لكن لماذا…</p>
-    <p>&quot;أنا… حيّ؟&quot;</p>
+    <p>«أنا… حيّ؟»</p>
     <p>مندهشًا!</p>
     <p>أُفاجأ حتى وأنا أتكلم.</p>
     <p>«هذا… الصوت…!»</p>
@@ -200,9 +190,9 @@
     <p>إنها يد شابة، مفعمة بالحيوية والحياة.</p>
     <p>أنا أرتدي شيئًا مختلفًا تمامًا عن ثياب هذا العالم، القميص الأزرق وسروال الرياضة اللذين كنت أرتديهما في <bdi>[الأرض]</bdi>.</p>
     <p>أنظر حولي محاولًا استيعاب الموقف.</p>
-    <p>&quot;يا إلهي، دو-يا…&quot;</p>
-    <p>&quot;ما الذي يحدث؟&quot;</p>
-    <p>&quot;أي-أين أنا…&quot;</p>
+    <p>«يا إلهي، دو-يا…»</p>
+    <p>«ما الذي يحدث؟»</p>
+    <p>«أي-أين أنا…»</p>
     <p>المدير كيم، والرئيس أُو، ورئيس القسم جون، ونائبة المدير كانغ، ونائبة المدير أُو، والمديرة كيم…</p>
     <p>أدرك.</p>
     <p>«لقد عدت (تراجعت)!»</p>
@@ -473,15 +463,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

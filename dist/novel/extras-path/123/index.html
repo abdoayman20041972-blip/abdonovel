@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="123" data-minutes="4" data-label="الفصل 123">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="123" data-minutes="4" data-label="الفصل 123">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 123:‏</span>قدرة جديدة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 123:</span>قدرة جديدة</h1>
   <p class="rhead__meta">796 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/124/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -90,22 +80,22 @@
     <p>وكان داميان يمشي بجانبه بوتيرة ثابتة، ولا يزال حذرًا في تنفسه لكنه يتحرك بما يكفي.</p>
     <p>لم يتكلما كثيرًا في أثناء المشي. فقط صوت خطواتهما على الممر وحشرات الليل في الأشجار على الجانبين.</p>
     <p>ثم قطع داميان الصمت.</p>
-    <p>&quot;ما رأيك في الأمر؟&quot; سأل.</p>
-    <p>ألقى نوح نظرة إليه. &quot;في أي شيء تحديدًا؟&quot;</p>
-    <p>&quot;ذلك المخلوق. ما وجدناه هناك.&quot;</p>
-    <p>تفكر نوح لحظة قبل أن يجيب. &quot;لا أعرف بالضبط ما كان. شيء ليس له فئة بعد، ربما. شيء لم يُسجَّل.&quot;</p>
-    <p>أومأ داميان ببطء. &quot;والرجل. الذي كان يؤدي الطقس.&quot;</p>
-    <p>&quot;صحيح.&quot; جمع نوح أفكاره. &quot;بالطريقة التي أراها، ذلك الرجل دخل ذلك الدنجن عن عمد. فكان يعرف أن الحجرة هناك ويعرف ما ينام تحتها. ورتّب تلك الأجساد كقربان، طعامًا أو ذبيحة أو الاثنين، واستخدم الدائرة الطقسية ليفتح الطريق ويخرجه.&quot; توقف.</p>
-    <p>&quot;ثم صعد المخلوق، وقبل القربان، وقتل الرجل على أي حال. لا ولاء ولا عقد. فقط فعل ما أراد.&quot;</p>
-    <p>&quot;ثم بدأ يتكلم،&quot; قال داميان بهدوء.</p>
-    <p>&quot;ثم بدأ يتكلم،&quot; أعاد نوح. &quot;وهذا هو الجزء الذي لا يناسب أي شيء عادي.&quot; نظر إلى الأمام في الممر.</p>
-    <p>&quot;أيًا كان ما كان يتكلم عبر ذلك المخلوق، فلم يكن المخلوق نفسه. شيء آخر كان يستخدمه كقناة. وأيًا كان ذلك الشيء الآخر، فقد نظر إليك تحديدًا ووصفك بالطفل الذي باركته الشمس.&quot;</p>
+    <p>«ما رأيك في الأمر؟» سأل.</p>
+    <p>ألقى نوح نظرة إليه. «في أي شيء تحديدًا؟»</p>
+    <p>«ذلك المخلوق. ما وجدناه هناك.»</p>
+    <p>تفكر نوح لحظة قبل أن يجيب. «لا أعرف بالضبط ما كان. شيء ليس له فئة بعد، ربما. شيء لم يُسجَّل.»</p>
+    <p>أومأ داميان ببطء. «والرجل. الذي كان يؤدي الطقس.»</p>
+    <p>«صحيح.» جمع نوح أفكاره. «بالطريقة التي أراها، ذلك الرجل دخل ذلك الدنجن عن عمد. فكان يعرف أن الحجرة هناك ويعرف ما ينام تحتها. ورتّب تلك الأجساد كقربان، طعامًا أو ذبيحة أو الاثنين، واستخدم الدائرة الطقسية ليفتح الطريق ويخرجه.» توقف.</p>
+    <p>«ثم صعد المخلوق، وقبل القربان، وقتل الرجل على أي حال. لا ولاء ولا عقد. فقط فعل ما أراد.»</p>
+    <p>«ثم بدأ يتكلم،» قال داميان بهدوء.</p>
+    <p>«ثم بدأ يتكلم،» أعاد نوح. «وهذا هو الجزء الذي لا يناسب أي شيء عادي.» نظر إلى الأمام في الممر.</p>
+    <p>«أيًا كان ما كان يتكلم عبر ذلك المخلوق، فلم يكن المخلوق نفسه. شيء آخر كان يستخدمه كقناة. وأيًا كان ذلك الشيء الآخر، فقد نظر إليك تحديدًا ووصفك بالطفل الذي باركته الشمس.»</p>
     <p>بقي داميان صامتًا لحظة.</p>
-    <p>&quot;لا أعرف إن كان ذلك صحيحًا،&quot; قال بحذر. &quot;لم يُقل لي قط شيء كهذا عن نفسي.&quot;</p>
-    <p>&quot;ربما كان مخطئًا،&quot; قال نوح. &quot;أو ربما كان دقيقًا تمامًا وأنت لم تكتشف ذلك بعد.&quot; ألقى نظرة جانبية إليه.</p>
-    <p>&quot;في الحالتين يستحق البحث. أخبر المدرّبة مورغانا. الليلة إن استطعت. اتصل بها حين تعود واشرح ما حدث.&quot;</p>
-    <p>أومأ داميان. &quot;أجل. هي ستعرف عن هذا أكثر من أي أحد آخر يمكنني سؤاله.&quot; بقي صامتًا خطوة أو خطوتين. &quot;وأنت؟ ماذا ستفعل به؟&quot;</p>
-    <p>&quot;أفكر فيه،&quot; قال نوح ببساطة. &quot;وأنتظر أن أرى ما ستجده النقابة حين تدخل تلك الحجرة.&quot;</p>
+    <p>«لا أعرف إن كان ذلك صحيحًا،» قال بحذر. «لم يُقل لي قط شيء كهذا عن نفسي.»</p>
+    <p>«ربما كان مخطئًا،» قال نوح. «أو ربما كان دقيقًا تمامًا وأنت لم تكتشف ذلك بعد.» ألقى نظرة جانبية إليه.</p>
+    <p>«في الحالتين يستحق البحث. أخبر المدرّبة مورغانا. الليلة إن استطعت. اتصل بها حين تعود واشرح ما حدث.»</p>
+    <p>أومأ داميان. «أجل. هي ستعرف عن هذا أكثر من أي أحد آخر يمكنني سؤاله.» بقي صامتًا خطوة أو خطوتين. «وأنت؟ ماذا ستفعل به؟»</p>
+    <p>«أفكر فيه،» قال نوح ببساطة. «وأنتظر أن أرى ما ستجده النقابة حين تدخل تلك الحجرة.»</p>
     <p>مشيا بقية الطريق دون كلام.</p>
     <div class="scene-break" aria-hidden="true"></div>
     <p>وفي السكن، أخذ نوح دشًا طويلًا، وتغير إلى ثياب نظيفة، وجلس على مكتبه.</p>
@@ -122,10 +112,10 @@
     <p>ثبتت الشاشة لحظة ثم ذابت بنظافة، وتركت هواء غرفته العادي في مكانها، كأنها لم تكن هناك إطلاقًا.</p>
     <p>استند نوح إلى الخلف في كرسيه ونظر إلى السقف.</p>
     <p>فكر في الأمر لحظة بالجزء العملي المسطح من دماغه الذي أوصله إلى اليوم.</p>
-    <p>&quot;إنها مفيدة جدًا،&quot; قال لنفسه بهدوء. &quot;بهذه أستطيع أن أزيد مهاراتي أسرع.&quot; نقر بإصبعه مرة على المكتب.</p>
-    <p>&quot;مع أنني أفترض أننا لو كدنا نموت لكان أعطاني شيئًا أكثر إثارة. وكوننا نجونا دون أن تكون كارثة كاملة هو ما أبقى المكافأة متواضعة على الأرجح.&quot;</p>
+    <p>«إنها مفيدة جدًا،» قال لنفسه بهدوء. «بهذه أستطيع أن أزيد مهاراتي أسرع.» نقر بإصبعه مرة على المكتب.</p>
+    <p>«مع أنني أفترض أننا لو كدنا نموت لكان أعطاني شيئًا أكثر إثارة. وكوننا نجونا دون أن تكون كارثة كاملة هو ما أبقى المكافأة متواضعة على الأرجح.»</p>
     <p>توقف.</p>
-    <p>&quot;مع أنني لا أشكو،&quot; أضاف.</p>
+    <p>«مع أنني لا أشكو،» أضاف.</p>
     <p>جلس هناك قليلًا أطول في هدوء الغرفة، والسكن يستقر في أصواته الليلية حوله.</p>
     <p>وخارج النافذة كان ضوء القمر بالجودة الناعمة الباهتة نفسها التي كان عليها فوق الغابة.</p>
     <p>كان يومًا طويلًا.</p>
@@ -392,15 +382,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

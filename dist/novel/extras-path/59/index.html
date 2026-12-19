@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="59" data-minutes="4" data-label="الفصل 59">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="59" data-minutes="4" data-label="الفصل 59">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 59:‏</span>مقابلة المدير</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 59:</span>مقابلة المدير</h1>
   <p class="rhead__meta">790 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/60/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -72,33 +62,33 @@
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
     <p>أطلق ليونارد ضحكة خفيفة.</p>
-    <p>بابتسامة عريضة، قال، &quot;حسنًا، هذا الفتى يعجبني الآن.&quot;</p>
-    <p>ليريا، التي كانت لا تزال تحاول استيعاب كل شيء، قالت بهدوء، &quot;أنتما… غريبان.&quot;</p>
-    <p>بنبرة مرحة، صحّح ليونارد، &quot;نعم… هما غريبان. نحن طبيعيون.&quot;</p>
+    <p>بابتسامة عريضة، قال، «حسنًا، هذا الفتى يعجبني الآن.»</p>
+    <p>ليريا، التي كانت لا تزال تحاول استيعاب كل شيء، قالت بهدوء، «أنتما… غريبان.»</p>
+    <p>بنبرة مرحة، صحّح ليونارد، «نعم… هما غريبان. نحن طبيعيون.»</p>
     <p>وهزّ داميان رأسه قليلًا لكنه لم يقل شيئًا آخر.</p>
     <p>وبعد توقف قصير، تحدث نوح مرة أخرى، والفضول في نبرته.</p>
-    <p>&quot;بالمناسبة… كنت فضوليًا… سمعت أنك لا تحبين السادة الشباب النبلاء… فلماذا أنت لطيف— أعني، لماذا أنت بخير معي؟ هل لأنني وسيم؟&quot;</p>
+    <p>«بالمناسبة… كنت فضوليًا… سمعت أنك لا تحبين السادة الشباب النبلاء… فلماذا أنت لطيف— أعني، لماذا أنت بخير معي؟ هل لأنني وسيم؟»</p>
     <p>للمرة الأولى، تغير تعبير أريشا.</p>
     <p>ظهر عبوس خافت على وجهها.</p>
-    <p>بنبرة منزعجة قليلًا، قالت، &quot;الآن أنت تبدو مغرورًا بنفسك.&quot;</p>
-    <p>ثم واصلت بهدوء، &quot;السبب في أنني بخير معك بسيط. أولًا، لقد ضربت ذلك الفتى الأحمق الذي كان يحاول إهانة فتاة في الكافيتريا…&quot;</p>
-    <p>توقفت قليلًا قبل أن تواصل، &quot;ثم… كيف قاتلت العدو بدلًا من الهرب. مع الآخرين… هذا يجعلك رفيقًا جيدًا لنا.&quot;</p>
-    <p>بقيت نبرتها ثابتة وهي تضيف، &quot;وأخيرًا… أنت منفي… لم تعد نبيلًا. مجرد عامي مثلي.&quot;</p>
+    <p>بنبرة منزعجة قليلًا، قالت، «الآن أنت تبدو مغرورًا بنفسك.»</p>
+    <p>ثم واصلت بهدوء، «السبب في أنني بخير معك بسيط. أولًا، لقد ضربت ذلك الفتى الأحمق الذي كان يحاول إهانة فتاة في الكافيتريا…»</p>
+    <p>توقفت قليلًا قبل أن تواصل، «ثم… كيف قاتلت العدو بدلًا من الهرب. مع الآخرين… هذا يجعلك رفيقًا جيدًا لنا.»</p>
+    <p>بقيت نبرتها ثابتة وهي تضيف، «وأخيرًا… أنت منفي… لم تعد نبيلًا. مجرد عامي مثلي.»</p>
     <p>كانت تلك الكلمات الأخيرة كسهم أصاب قلبه.</p>
     <p>لم يتغير تعبير نوح كثيرًا، لكن شيئًا داخله تحرك.</p>
     <p>ثم أطلق ضحكة صغيرة.</p>
-    <p>&quot;هاها! حسنًا… شكرًا، على ما أظن. الآن أظن أننا يمكن أن نكون أصدقاء جيدين بما أننا عاميان كلانا.&quot;</p>
+    <p>«هاها! حسنًا… شكرًا، على ما أظن. الآن أظن أننا يمكن أن نكون أصدقاء جيدين بما أننا عاميان كلانا.»</p>
     <p>استمع الآخرون بهدوء.</p>
-    <p>بتعبير هادئ، قال داميان، &quot;لا أعرف ما فعلته في الماضي أو لماذا تصرفت بتلك الطريقة من قبل… لكن الآن… تبدو لي شخصًا أفضل أيضًا يا نوح.&quot;</p>
+    <p>بتعبير هادئ، قال داميان، «لا أعرف ما فعلته في الماضي أو لماذا تصرفت بتلك الطريقة من قبل… لكن الآن… تبدو لي شخصًا أفضل أيضًا يا نوح.»</p>
     <p>وأومأت ليريا برفق.</p>
-    <p>بابتسامة ناعمة، قالت، &quot;كل إنسان يمكن أن يتغير إن وضع ذلك في ذهنه… أؤمن أن نوحًا قد تغير.&quot;</p>
+    <p>بابتسامة ناعمة، قالت، «كل إنسان يمكن أن يتغير إن وضع ذلك في ذهنه… أؤمن أن نوحًا قد تغير.»</p>
     <p>فرك ليونارد خده بحرج.</p>
-    <p>&quot;شخصية هذا الفتى الجديدة تعجبني نوعًا ما. كان وق— أعني… كانت شخصيته سيئة حقًا من قبل.&quot;</p>
+    <p>«شخصية هذا الفتى الجديدة تعجبني نوعًا ما. كان وق— أعني… كانت شخصيته سيئة حقًا من قبل.»</p>
     <p>فصحّح نفسه سريعًا.</p>
     <p>وفهم نوح، لكنه لم يقل شيئًا.</p>
     <p>ظهرت ابتسامة صغيرة على وجهه.</p>
     <p>«يبدو أن سمعتي تتحسن على الأقل بين هؤلاء.»</p>
-    <p>&quot;شكرًا يا رفاق…&quot;</p>
+    <p>«شكرًا يا رفاق…»</p>
     <p>واصلت المجموعة المشي في الممر الطويل، وضوء الشمس يتدفق من النوافذ العالية، ملقية ظلالًا طويلة على الأرضية المصقولة.</p>
     <p>ترددت صدى خطواتهم بخفوت.</p>
     <p>ولحظة، بدا الجو أخف من قبل.</p>
@@ -112,27 +102,27 @@
     <p>وكان لا يزال ظاهرًا على كليهما بعض الضمادات، لكن حضورهما بقي مهيبًا كما هو دائمًا.</p>
     <p>أضاء وجه نوح في الحال.</p>
     <p>انتشرت ابتسامة عريضة على وجهه وهو يرفع يده ويلوّح بحيوية.</p>
-    <p>&quot;يا! هنا!&quot; ناداه بصوت عالٍ. &quot;تعالا هنا يا صديقيّ!&quot;</p>
+    <p>«يا! هنا!» ناداه بصوت عالٍ. «تعالا هنا يا صديقيّ!»</p>
     <p>طرف ليونارد مرة أخرى.</p>
-    <p>&quot;…أصدقاء بالفعل؟&quot;</p>
+    <p>«…أصدقاء بالفعل؟»</p>
     <p>فلاحظهما ريغنار وابتسم بسخرية قليلًا.</p>
     <p>ودرافن نظر إليهما ببساطة بتعبيره الهادئ المعتاد.</p>
     <p>اقتربا، وخطواتهما الثقيلة الثابتة تتردد في الممر.</p>
-    <p>بنبرة عادية، سلّم ريغنار، &quot;أهلًا. أنتم أيضًا متجهون إلى المدير؟&quot;</p>
+    <p>بنبرة عادية، سلّم ريغنار، «أهلًا. أنتم أيضًا متجهون إلى المدير؟»</p>
     <p>أومأ نوح بابتسامة عريضة.</p>
-    <p>&quot;نعم. تم استدعاؤنا.&quot;</p>
+    <p>«نعم. تم استدعاؤنا.»</p>
     <p>شبك درافن ذراعيه قليلًا، ناظرًا إلى المجموعة.</p>
-    <p>&quot;نحن أيضًا،&quot; قال باختصار.</p>
+    <p>«نحن أيضًا،» قال باختصار.</p>
     <p>أومأت ليريا برفق.</p>
-    <p>&quot;من الجيد رؤيتكما بخير.&quot;</p>
+    <p>«من الجيد رؤيتكما بخير.»</p>
     <p>وقهقه ريغنار.</p>
-    <p>&quot;بخير؟ كنت أفضل أمس. لكن نعم… ما زلت حيًا.&quot;</p>
+    <p>«بخير؟ كنت أفضل أمس. لكن نعم… ما زلت حيًا.»</p>
     <p>ونظر درافن إلى نوح لحظة.</p>
-    <p>&quot;أحسنت.&quot;</p>
+    <p>«أحسنت.»</p>
     <p>كلمات بسيطة. لكنها حملت ثقلًا. حكّ نوح مؤخرة رأسه بخفة.</p>
-    <p>&quot;كلنا أحسنّا.&quot;</p>
+    <p>«كلنا أحسنّا.»</p>
     <p>بقيت أريشا صامتة، لكن نظرها انتقل لحظة نحو درافن وريغنار، معترفة بهما.</p>
-    <p>ثم خطا داميان إلى الأمام قليلًا. &quot;لنترك المدير ينتظر.&quot;</p>
+    <p>ثم خطا داميان إلى الأمام قليلًا. «لنترك المدير ينتظر.»</p>
     <p>أومأ الجميع.</p>
     <p>دون إهدار مزيد من الوقت، استدارت مجموعة السبعة وبدأت تمشي معًا نحو مكتب المدير.</p>
     <p>ترددت صدى خطواتهم الآن في انسجام.</p>
@@ -148,9 +138,9 @@
     <p>ورفع يده وطرق الباب.</p>
     <p>طق.</p>
     <p>طق.</p>
-    <p>فتح فمه ليتحدث. &quot;نح—&quot;</p>
+    <p>فتح فمه ليتحدث. «نح—»</p>
     <p>لكن قبل أن يكمل. جاء صوت عميق ذو سلطة من الداخل.</p>
-    <p>&quot;يمكنكم جميعًا الدخول.&quot; كان ثقيلًا وباردًا.</p>
+    <p>«يمكنكم جميعًا الدخول.» كان ثقيلًا وباردًا.</p>
     <p>وتبادلت المجموعة نظرات قصيرة.</p>
     <p>لم يتردد داميان. وضع يده على المقبض ودفع الباب.</p>
     <p>كرييك.</p>
@@ -164,7 +154,7 @@
     <p>استقامت المجموعة بغريزة وهم يقتربون من المكتب.</p>
     <p>لم يتحدث أحد. ولم يتحرك أحد بلا داعٍ. وتوقفوا أمامه في صف. ولحظة قصيرة ملأ الصمت الغرفة.</p>
     <p>ثم استند أدريان إلى الخلف قليلًا في مقعده، وتعبيره لا يمكن قراءته.</p>
-    <p>استقرت عيناه عليهم واحدًا بعد آخر. وأخيرًا بصوت هادئ لكنه ثقيل، تحدث، &quot;من الجيد رؤيتكم جميعًا قد تعافيتم.&quot;</p>
+    <p>استقرت عيناه عليهم واحدًا بعد آخر. وأخيرًا بصوت هادئ لكنه ثقيل، تحدث، «من الجيد رؤيتكم جميعًا قد تعافيتم.»</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/60/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -428,15 +418,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

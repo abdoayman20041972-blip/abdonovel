@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="primordial-wars" data-novel="سجلّات الحروب البدائية" data-chapter="42" data-minutes="7" data-label="الفصل 42">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="primordial-wars" data-novel="سجلّات الحروب البدائية" data-chapter="42" data-minutes="7" data-label="الفصل 42">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/primordial-wars/" title="سجلّات الحروب البدائية">سجلّات الحروب البدائية</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 42:‏</span>خنزير بري</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 42:</span>خنزير بري</h1>
   <p class="rhead__meta">1277 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/primordial-wars/43/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -78,25 +68,25 @@
     <p>لم تكن الشمس قد طلعت تمامًا، وكانت ريح رطبة مختلطة بالهواء المنعش البارد من الخارج تتدفق إلى الكهف، فأحس المرء بالنشاط والانتعاش.</p>
     <p>كان موضع الكهف بعيدًا نسبيًا. وفي الأمام غير البعيد منحدر حاد، ولو تدحرج المرء منه لبلغ سفح الجبل مباشرة ربما. ولم تكن الأشجار حوله كثيرة، ولا كانت هناك حيوانات.</p>
     <p>وخارج الكهف، كان شاو شوان يرى الجبل محاطًا بالغيوم، والحوض تحته. ولو تجاهل المرء التهديدات الخفية والحيوانات المفترسة، فكانت الغابة جميلة جدًا.</p>
-    <p>&quot;قبل الصيد، عليك أن تعرف طبائع الفرائس. فمثلًا، الفرائس الصغيرة كالأرانب تخرج للطعام في الليل غالبًا، وتميل إلى إخفاء نفسها في النهار.&quot; قال لانغ غا لشاو شوان وهما ينزلان الجبل. وفي الوقت نفسه، أشار إلى بعض الأعشاب والنباتات التي عليها آثار قضم من أرانب برية نشيطة ليلًا.</p>
-    <p>&quot;الأغنام البرية لا تكاد تُرى حول هذا الجبل، وهي لا توجد إلا في الجبال الأخرى. لكن واحدًا أو اثنين يأتيان هنا أحيانًا. وفي الشتاء تخرج للطعام في النهار، أما في الصيف فتميل إلى الخروج في الصباح والمساء، وتختبئ في الوادي عند الظهر لترتاح. سأريك بعد أيام حين نصل إلى الحوض. وهناك أيضًا فرائس أخرى صغيرة الحجم تفضل العيش في أطراف الغابة، وفي النهار تختبئ في الشجيرات أو تحت الأشجار ترتاح، وتخرج في الصباح والمساء…&quot;</p>
+    <p>«قبل الصيد، عليك أن تعرف طبائع الفرائس. فمثلًا، الفرائس الصغيرة كالأرانب تخرج للطعام في الليل غالبًا، وتميل إلى إخفاء نفسها في النهار.» قال لانغ غا لشاو شوان وهما ينزلان الجبل. وفي الوقت نفسه، أشار إلى بعض الأعشاب والنباتات التي عليها آثار قضم من أرانب برية نشيطة ليلًا.</p>
+    <p>«الأغنام البرية لا تكاد تُرى حول هذا الجبل، وهي لا توجد إلا في الجبال الأخرى. لكن واحدًا أو اثنين يأتيان هنا أحيانًا. وفي الشتاء تخرج للطعام في النهار، أما في الصيف فتميل إلى الخروج في الصباح والمساء، وتختبئ في الوادي عند الظهر لترتاح. سأريك بعد أيام حين نصل إلى الحوض. وهناك أيضًا فرائس أخرى صغيرة الحجم تفضل العيش في أطراف الغابة، وفي النهار تختبئ في الشجيرات أو تحت الأشجار ترتاح، وتخرج في الصباح والمساء…»</p>
     <p>استمع شاو شوان إلى كلام لانغ غا بانتباه، وحاول أن يحفظه كله عن ظهر قلب. كانت تلك معرفة يحتاجها المرء إن أراد أن يبقى حيًا هنا. فبتعلم طبائع الفرائس كلها يعرف محارب الصيد متى يطارد ومتى يتوقف، فيحسّن الكفاءة.</p>
-    <p>&quot;وغير ذلك، حين تبحث عن فريسة، عليك أن تنظر أولًا بتدقيق في الآثار: كالخدوش الطازجة على الأشجار والآثار الواضحة على الأرض. كلها معناها أن الفريسة كانت في تلك المنطقة مؤخرًا. وعمومًا، قد تستخدم الحيوانات هذا الدرب القديم ما دام المرء لا يخرّب أو يؤذي البيئة حوله… وإن أحست بوجودك، فعليك أن تحبس نفسك وتسكن، كما حدث حين لقيت زباد الشجر أمس. فلعل الحيوانات لم ترَ البشر من قبل، فيكون فضولها أقوى من خوفها. بالمناسبة، المحاربون المستيقظون حديثًا مثلك ليسوا أقوياء بما يكفي لاصطياد تلك الوحوش الكبيرة. والأفضل لك أن تتجنبها، ولا سيما الوحوش المفترسة، وإلا صرت أنت الفريسة بدل الصياد.&quot;</p>
-    <p>وفي تلك اللحظة، سكت لانغ غا وراقب الآثار على الأرض والعشب القريب بتدقيق: &quot;كان هنا خنزير بري.&quot;</p>
-    <p>كانت على الطريق آثار كثيرة، فجمعها لانغ غا كلها، وذهب إلى ماي ليتناقش معه: &quot;هناك خنزير صغير قريب. وبما أننا لم ندخل مركز منطقة الصيد، أفيمكنني أن آخذ آ-شوان وغيره لتمرين تسخيني؟&quot;</p>
-    <p>&quot;حسنًا.&quot; قال ماي للانغ غا ثم تحدث كلمات قليلة مع تشياو التي بجانبه.</p>
+    <p>«وغير ذلك، حين تبحث عن فريسة، عليك أن تنظر أولًا بتدقيق في الآثار: كالخدوش الطازجة على الأشجار والآثار الواضحة على الأرض. كلها معناها أن الفريسة كانت في تلك المنطقة مؤخرًا. وعمومًا، قد تستخدم الحيوانات هذا الدرب القديم ما دام المرء لا يخرّب أو يؤذي البيئة حوله… وإن أحست بوجودك، فعليك أن تحبس نفسك وتسكن، كما حدث حين لقيت زباد الشجر أمس. فلعل الحيوانات لم ترَ البشر من قبل، فيكون فضولها أقوى من خوفها. بالمناسبة، المحاربون المستيقظون حديثًا مثلك ليسوا أقوياء بما يكفي لاصطياد تلك الوحوش الكبيرة. والأفضل لك أن تتجنبها، ولا سيما الوحوش المفترسة، وإلا صرت أنت الفريسة بدل الصياد.»</p>
+    <p>وفي تلك اللحظة، سكت لانغ غا وراقب الآثار على الأرض والعشب القريب بتدقيق: «كان هنا خنزير بري.»</p>
+    <p>كانت على الطريق آثار كثيرة، فجمعها لانغ غا كلها، وذهب إلى ماي ليتناقش معه: «هناك خنزير صغير قريب. وبما أننا لم ندخل مركز منطقة الصيد، أفيمكنني أن آخذ آ-شوان وغيره لتمرين تسخيني؟»</p>
+    <p>«حسنًا.» قال ماي للانغ غا ثم تحدث كلمات قليلة مع تشياو التي بجانبه.</p>
     <p>كانت تشياو وماي زوجين. وحين سمع شاو شوان اسم تشياو أول مرة، مازح لانغ غا بأنهما مقدّران ليكونا زوجين، لكن من المؤسف أن لانغ غا لم يفهم مزحته على الإطلاق.</p>
     <p>ولم يكن في جماعة الصيد هذه إلا سبع محاربات، وكانت تشياو أقواهن. وكانت تشياو وماي محاربين طوطميين متوسطَي المستوى، وكانا في الماضي يقودان كلٌّ منهما نحو عشرة محاربين ويخرجان للصيد منفصلين، ثم يلتقيان بعد ذلك.</p>
     <p>وبحسب الخطة التي وضعتها مع ماي سابقًا، قادت تشياو مجموعة من المحاربين وذهبوا ليطاردوا أيل القرون العملاقة.</p>
     <p>وواصل ماي مع الآخرين على المسار الأصلي.</p>
-    <p>&quot;لانغ غا، خذ آنغ وغيره وابحثوا عن ذلك الخنزير، وأنا آخذ الباقي لأتفقد الجانب الآخر. لا تتعمقوا كثيرًا في الغابة.&quot;</p>
-    <p>&quot;فهمت!&quot;</p>
+    <p>«لانغ غا، خذ آنغ وغيره وابحثوا عن ذلك الخنزير، وأنا آخذ الباقي لأتفقد الجانب الآخر. لا تتعمقوا كثيرًا في الغابة.»</p>
+    <p>«فهمت!»</p>
     <p>كانت في الجبل فخاخ كثيرة نصبها لانغ غا، من فخاخ الحبال وفخاخ الحجر الساقط إلى أنواع أخرى كفخاخ السكاكين الحادة. فأشار إليها لشاو شوان لئلا يقع في واحد منها.</p>
     <p>وسرعان ما اكتشف لانغ غا آثار الخنزير البري، فقال لشاو شوان وماو أن ينتظرا هنا، وذهب هو ليطرد ذلك الخنزير.</p>
     <p>وقف شاو شوان على شجرة يراقب ما حوله بنشاط. ومع أن ماي ولانغ غا قالا إنه لا توجد وحوش مفترسة عملاقة قريبة، فعليه أن يحذر الديدان والأفاعي.</p>
     <p>وعلى مسافة غير بعيدة، جاءت زئيرات الخنزير، وكان الصوت يقترب مع الوقت. فمن الواضح أن طرد لانغ غا نجح، ولم يجرِ ذلك الخنزير في اتجاهات أخرى.</p>
     <p>وبينما كان يولي الصوت المقترب انتباهه، حمل شاو شوان رمحه الطويل بيده اليسرى، ثم أخرج رمحًا قصيرًا وأمسكه بيمينه للاستخدام لاحقًا.</p>
-    <p>&quot;سترى بعد قليل ما أفعله لأصطاده. فبعض الفرائس يمكن أن تُوقعها في فخ، ثم تأخذ حياتها برمح طويل.&quot; قال ماو وهو واقف على شجرة أخرى. وكان في نبرته فخر واضح. وبما أنه لم يكن هناك أحد غيرهما، خلع الفتى قناعه وتصرف كمحارب صيد خبير.</p>
+    <p>«سترى بعد قليل ما أفعله لأصطاده. فبعض الفرائس يمكن أن تُوقعها في فخ، ثم تأخذ حياتها برمح طويل.» قال ماو وهو واقف على شجرة أخرى. وكان في نبرته فخر واضح. وبما أنه لم يكن هناك أحد غيرهما، خلع الفتى قناعه وتصرف كمحارب صيد خبير.</p>
     <p>فاختلس شاو شوان نظرة إليه وهو لا يزال يولي الصوت المقترب انتباهه.</p>
     <p>قال لانغ غا وماي إنه مجرد خنزير بري صغير، لكن من الصوت الذي أحدثه لم يظن شاو شوان أنه صغير على الإطلاق. فالخنزير البري الذي انطلق من الشجيرات كان وزنه مئتي كيلو على الأقل! كان يبدو كدبّ من أول نظرة!</p>
     <p>غير أنه من الواضح أن ذلك الحجم لا يُعدّ إلا صغيرًا في عيني لانغ غا.</p>
@@ -384,15 +374,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

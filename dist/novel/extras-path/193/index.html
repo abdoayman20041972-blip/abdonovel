@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="193" data-minutes="7" data-label="الفصل 193">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="193" data-minutes="7" data-label="الفصل 193">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 193:‏</span>معبد مخفي</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 193:</span>معبد مخفي</h1>
   <p class="rhead__meta">1325 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/194/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,33 +61,33 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;هذا المكان يبدو قديمًا حقًا.&quot;</p>
+    <p>«هذا المكان يبدو قديمًا حقًا.»</p>
     <p>تكلم نوح بهدوء وهو يمشي في الممر تحت الأرض، مستندًا على ماري.</p>
-    <p>&quot;هل أنت متأكد من هذا؟&quot; سألت ماري، وصوتها مليء بالقلق. &quot;ألا يجب أن نطمئن على البقية أولًا؟ أو على الأقل نحاول إيجاد طريقة للتواصل مع المدربين؟&quot;</p>
+    <p>«هل أنت متأكد من هذا؟» سألت ماري، وصوتها مليء بالقلق. «ألا يجب أن نطمئن على البقية أولًا؟ أو على الأقل نحاول إيجاد طريقة للتواصل مع المدربين؟»</p>
     <p>كان الاثنان حاليًا يستكشفان الممر المخفي الذي اكتشفته ماري سابقًا.</p>
     <p>وبما أن الاختبار كان متوقعًا أن يستمر وقتًا طويلًا وقد يتطلب المبيت في الخارج، فقد كان نوح قد استعد تمامًا قبل الدخول.</p>
     <p>خاتم تخزينه كان يحتوي على مستلزمات عدة مثل كيس نوم، وأدوات طبخ، وحبل، وولاعة، ومستلزمات نجاة أخرى.</p>
     <p>وكان من بين تلك الأشياء شعلة.</p>
     <p>لأن نوح كان يملك انتماء الجليد فقط، فلم يكن يستطيع إنشاء مصدر ضوء موثوق بالسحر. وفي هذه اللحظة كانت ماري تحمل الشعلة في يدها الحرة، وتوهجها البرتقالي الدافئ يضيء الظلام حولهما.</p>
-    <p>&quot;لا تقلقي،&quot; أجاب نوح. &quot;داميان والبقية يجب أن يكونوا بخير… على الأرجح.&quot;</p>
+    <p>«لا تقلقي،» أجاب نوح. «داميان والبقية يجب أن يكونوا بخير… على الأرجح.»</p>
     <p>عبست ماري.</p>
-    <p>&quot;«على الأرجح» لا تجعلني أشعر بتحسن.&quot;</p>
+    <p>««على الأرجح» لا تجعلني أشعر بتحسن.»</p>
     <p>ضحك نوح ضحكة ضعيفة.</p>
-    <p>&quot;لنلقِ نظرة على هذا المكان أولًا على الأقل.&quot;</p>
+    <p>«لنلقِ نظرة على هذا المكان أولًا على الأقل.»</p>
     <p>«فبقدر ما أقلق على داميان والبقية. فأنا فضولي جدًا بشأن هذا أيضًا. وأيضًا حين يقتلون تلك الشياطين، سأستلم إشعارًا بالمكافأة وبانتهاء هذا الفصل.» فكّر نوح.</p>
     <p>تنهدت ماري. من الواضح أنها أرادت أن تجادل أكثر، لكنها كانت تعرف أن ذلك سيكون بلا فائدة.</p>
     <p>وسرعان ما وصلا أمام الباب المعدني الضخم الذي ذكرته ماري.</p>
     <p>كان البناء هائلًا، وارتفاعه يقارب خمسة أمتار. وسطحه المعدني الداكن مغطى بنقوش دقيقة لا تُعد. فرموز قديمة، وأنماط سماوية، ورونيات غير مألوفة تمتد على الباب كلغة منسية من عصر آخر.</p>
-    <p>&quot;إنه مفتوح بالفعل،&quot; قالت ماري.</p>
+    <p>«إنه مفتوح بالفعل،» قالت ماري.</p>
     <p>وفعلًا، كان الباب مفتوحًا قليلًا.</p>
     <p>وقد تُركت فجوة ضيقة بين اللوحين الضخمين.</p>
-    <p>&quot;لندخل.&quot;</p>
-    <p>&quot;نوح، هل أنت متأكد تمامًا؟&quot; سألت ماري بتوتر.</p>
+    <p>«لندخل.»</p>
+    <p>«نوح، هل أنت متأكد تمامًا؟» سألت ماري بتوتر.</p>
     <p>وكانت ذراعه مستندة على كتفها وهي تسنده.</p>
     <p>ضغط على كتفها بخفة.</p>
-    <p>&quot;إنه مجرد أطلال قديمة. ماذا تخافين منه إلى هذا الحد؟&quot;</p>
-    <p>&quot;هذا بالضبط سبب خوفي،&quot; أجابت في الحال.</p>
-    <p>ولم يستطع نوح أن يجادل في ذلك. &quot;حسنًا… لنكتشف ما في الداخل.&quot;</p>
+    <p>«إنه مجرد أطلال قديمة. ماذا تخافين منه إلى هذا الحد؟»</p>
+    <p>«هذا بالضبط سبب خوفي،» أجابت في الحال.</p>
+    <p>ولم يستطع نوح أن يجادل في ذلك. «حسنًا… لنكتشف ما في الداخل.»</p>
     <p>فدفعا الباب معًا إلى اتساع أكبر.</p>
     <p>تردد صدى أنين معدني منخفض في الممر تحت الأرض.</p>
     <p>كررريييك…</p>
@@ -106,24 +96,24 @@
     <p>كليك.</p>
     <p>تردد صدى صوت خطواتهما في الظلام.</p>
     <p>نظر نوح حوله ببطء.</p>
-    <p>&quot;هذا المكان جميل.&quot;</p>
+    <p>«هذا المكان جميل.»</p>
     <p>الأرض تحتهما مرصوفة بألواح حجرية مقطوعة بإتقان بقيت بطريقة ما رغم مرور قرون لا تُعد دون شق واحد.</p>
     <p>والجدران مصنوعة من حجر مصقول ومزينة بنقوش تأخذ بالأنفاس.</p>
     <p>وكانت كأنها تحكي عن مدن قديمة، وملوك مجهولين، وأجرام سماوية. لكن نوح لم يكن عالم آثار ليفهم المعنى وراءها.</p>
     <p>وكانت هناك مخلوقات غريبة بأجنحة وقرون وعيون لا تُعد. وبعضها يشبه التنانين.</p>
     <p>وأخرى تبدو كائنات لم تعد موجودة في العالم الحديث. وكل نقش كان بهذا القدر من التفصيل حتى كان الإحساس أن الشخصيات قد تخرج من الجدران في أي لحظة.</p>
     <p>درس نوح كل شيء بعناية.</p>
-    <p>«بقدر ما أقلق على داميان والبقية…» فكّر، &quot;…لا أستطيع تجاهل شيء كهذا.&quot;</p>
-    <p>أومأت ماري ببطء. &quot;هذا المكان لا بد أن عمره آلاف السنين.&quot;</p>
-    <p>&quot;إنه يبدو كذلك بالتأكيد.&quot; وأجاب نوح. وبينما كانا يواصلان التوغل في الأطلال، ظهر ممر آخر أمامهما.</p>
+    <p>«بقدر ما أقلق على داميان والبقية…» فكّر، «…لا أستطيع تجاهل شيء كهذا.»</p>
+    <p>أومأت ماري ببطء. «هذا المكان لا بد أن عمره آلاف السنين.»</p>
+    <p>«إنه يبدو كذلك بالتأكيد.» وأجاب نوح. وبينما كانا يواصلان التوغل في الأطلال، ظهر ممر آخر أمامهما.</p>
     <p>وكان هذا ينحدر إلى الأسفل. درج حجري قديم طويل يتلاشى في الظلام.</p>
-    <p>شدّت ماري قبضتها على الشعلة. &quot;حسنًا. الآن بدأت أشعر بالتوتر حقًا.&quot;</p>
-    <p>وابتسم نوح. &quot;لماذا؟ وأنا هنا بجانبك.&quot;</p>
-    <p>&quot;هذه هي المشكلة بالضبط.&quot; أجابت بنبرة قلقة.</p>
-    <p>&quot;ماذا؟&quot;</p>
-    <p>&quot;أنت مصاب، ومنهك، وبالكاد واقف.&quot;</p>
+    <p>شدّت ماري قبضتها على الشعلة. «حسنًا. الآن بدأت أشعر بالتوتر حقًا.»</p>
+    <p>وابتسم نوح. «لماذا؟ وأنا هنا بجانبك.»</p>
+    <p>«هذه هي المشكلة بالضبط.» أجابت بنبرة قلقة.</p>
+    <p>«ماذا؟»</p>
+    <p>«أنت مصاب، ومنهك، وبالكاد واقف.»</p>
     <p>ثم توقف نوح. وكانت كلماتها صحيحة. كانت محقة.</p>
-    <p>&quot;…نقطة عادلة.&quot; لم يستطع أن يجادلها.</p>
+    <p>«…نقطة عادلة.» لم يستطع أن يجادلها.</p>
     <p>لم يكن هذا عالمه السابق حيث لا تحتوي الأطلال والمباني القديمة على شيء خطر إلا هياكلها القديمة الضعيفة.</p>
     <p>بخلاف عالمه السابق، كانت الأطلال القديمة في هذا العالم قد تكون خطرة للغاية.</p>
     <p>هنا يوجد السحر. وتوجد الوحوش. وحتى كائنات قديمة توجد.</p>
@@ -133,9 +123,9 @@
     <p>رأت ماري النظرة في عينيه. وفهمت في الحال.</p>
     <p>الفضول كان ينتصر.</p>
     <p>وبعد تنهيدة طويلة، هزّت رأسها. لم تستطع إيقافه. وقد أنقذها في النهاية.</p>
-    <p>&quot;حسنًا. لنذهب.&quot;</p>
+    <p>«حسنًا. لنذهب.»</p>
     <p>لمعت عينا نوح.</p>
-    <p>&quot;شكرًا، ماري. أنت الأفضل.&quot;</p>
+    <p>«شكرًا، ماري. أنت الأفضل.»</p>
     <p>بدأ الاثنان ينزلان الدرج.</p>
     <p>وكلما توغلا أكثر، صار الهواء أكثر برودة.</p>
     <p>وأخيرًا وصلا إلى الأسفل.</p>
@@ -143,17 +133,17 @@
     <p>أعمدة حجرية شاهقة تقف في صفوف كاملة على الجانبين، وتحمل سقفًا عاليًا إلى حد أنه يتلاشى في الظلام.</p>
     <p>وكل عمود مغطى برونيات قديمة ونقوش فنية. بعضها يصور نجومًا. وأخرى تظهر أقمارًا وكسوفًا وأحداثًا سماوية.</p>
     <p>كانت الصنعة تتجاوز كل ما رآه نوح في حياته.</p>
-    <p>&quot;واو…&quot;</p>
-    <p>حدّقت ماري بذهول. &quot;هذا المكان أكبر بكثير مما توقعت.&quot;</p>
-    <p>أومأ نوح. &quot;لم أتخيل أبدًا أن شيئًا كهذا قد يكون مخفيًا تحت الغابة.&quot;</p>
-    <p>&quot;يبدو أننا اكتشفنا شيئًا مذهلًا.&quot; قالت ماري وهي تشاهده.</p>
-    <p>&quot;قد نحصل حتى على مكافأة مقابل ذلك.&quot;</p>
+    <p>«واو…»</p>
+    <p>حدّقت ماري بذهول. «هذا المكان أكبر بكثير مما توقعت.»</p>
+    <p>أومأ نوح. «لم أتخيل أبدًا أن شيئًا كهذا قد يكون مخفيًا تحت الغابة.»</p>
+    <p>«يبدو أننا اكتشفنا شيئًا مذهلًا.» قالت ماري وهي تشاهده.</p>
+    <p>«قد نحصل حتى على مكافأة مقابل ذلك.»</p>
     <p>ورغم الألم المتدفق في جسده، لم يستطع نوح أن يتوقف عن الابتسام. ثم تقدم الاثنان بحذر في القاعة، ويفحصان كل ما حولهما.</p>
     <p>كان الصمت يبدو مقدسًا. كأن هذا المكان لم يُمس منذ عصور لا تُعد.</p>
     <p>وسرعان ما وقع ضوء شعلتهما على باب حجري هائل آخر يقف في الطرف البعيد من الحجرة.</p>
-    <p>&quot;وجدته.&quot;</p>
+    <p>«وجدته.»</p>
     <p>ابتسم نوح ابتسامة عريضة.</p>
-    <p>&quot;يبدو مهمًا.&quot;</p>
+    <p>«يبدو مهمًا.»</p>
     <p>وللمفاجأة، كان هذا الباب مفتوحًا جزئيًا أيضًا. تبادل الاثنان نظرات قبل أن يمرا.</p>
     <p>كانت الغرفة التي بعدها مغمورة بالظلام.</p>
     <p>رفعت ماري الشعلة أعلى. مرّ الضوء في الحجرة.</p>
@@ -161,7 +151,7 @@
     <p>ثم وقع ضوء الشعلة فجأة على شيء هائل.</p>
     <p>وتجمد كلاهما مما رأياه.</p>
     <p>واتسعت عيونهما.</p>
-    <p>&quot;ه-هذا…&quot;</p>
+    <p>«ه-هذا…»</p>
     <p>حدّق نوح بانبهار.</p>
     <p>كان تمثال حجري عملاق يقف أمامهما. وارتفاعه يقارب عشرين مترًا.</p>
     <p>وكانت الشخصية لامرأة. ومع ذلك، فوصفها بأنها مجرد امرأة كان يبدو خطأ.</p>
@@ -175,45 +165,45 @@
     <p>وخطت أقرب ونوح يمشي معها.</p>
     <p>كان الإحساس كأن قدرتها على الملاحظة تنشطت بالغريزة. وصارت التفاصيل أوضح.</p>
     <p>ثم جاءها الإدراك.</p>
-    <p>&quot;نوح…&quot;</p>
-    <p>&quot;ماذا؟&quot;</p>
-    <p>&quot;هذه ليست كرة.&quot;</p>
+    <p>«نوح…»</p>
+    <p>«ماذا؟»</p>
+    <p>«هذه ليست كرة.»</p>
     <p>أشارت إليها.</p>
-    <p>&quot;إنه القمر.&quot;</p>
+    <p>«إنه القمر.»</p>
     <p>رفّ نوح بجفنيه.</p>
-    <p>&quot;القمر؟&quot;</p>
+    <p>«القمر؟»</p>
     <p>سحب ذراعه عن كتفها وخطا أقرب ودرسه بعناية. والآن بعد أن ذكرت ماري ذلك، فالسطح حقًا يشبه القمر.</p>
     <p>وقع ضوء الشعلة على الكرة. وكانت هناك فوهات لا تُعد وأنماط دائرية عليها.</p>
     <p>ونقوش قديمة تشبه أطوار القمر.</p>
-    <p>أومأ نوح ببطء. &quot;…أنت محقة.&quot;</p>
+    <p>أومأ نوح ببطء. «…أنت محقة.»</p>
     <p>حدّقت ماري في التمثال.</p>
-    <p>&quot;امرأة تحمل القمر…&quot;</p>
+    <p>«امرأة تحمل القمر…»</p>
     <p>كان صوتها يحمل عدم تصديق.</p>
     <p>طوى نوح ذراعيه.</p>
-    <p>&quot;إذن لا بد أنها إلهة القمر.&quot; وقد وصل إلى استنتاج في الحال.</p>
+    <p>«إذن لا بد أنها إلهة القمر.» وقد وصل إلى استنتاج في الحال.</p>
     <p>ثم استدارت ماري نحوه في الحال.</p>
-    <p>&quot;ماذا؟&quot;</p>
-    <p>&quot;لماذا تتفاجئين؟&quot; سأل، متسائلًا لماذا صُدمت.</p>
-    <p>&quot;لم توجد إلهة قمر في التاريخ المسجل أبدًا.&quot;</p>
+    <p>«ماذا؟»</p>
+    <p>«لماذا تتفاجئين؟» سأل، متسائلًا لماذا صُدمت.</p>
+    <p>«لم توجد إلهة قمر في التاريخ المسجل أبدًا.»</p>
     <p>نظر نوح مرة أخرى نحو التمثال. وكلما حدّق فيه أطول، أحس بشيء أغرب. وإحساس بارد يزحف على جلده.</p>
     <p>وضغط لا يمكن تفسيره باقٍ في الهواء.</p>
     <p>ولم يكن عدائيًا ولا وديًا.</p>
     <p>لكن نوحًا أحس بشيء واحد، وهو أنه خطر، كأن التمثال يراقبهما في صمت.</p>
-    <p>ثم أشارت ماري فجأة خلفه. &quot;نوح.&quot;</p>
-    <p>&quot;ماذا الآن؟&quot; صوتها أخرج نوحًا من تركيزه.</p>
-    <p>&quot;أظن أن هناك غرفة أخرى.&quot; وتكلمت وهي تشير إلى هناك.</p>
-    <p>عبس نوح. &quot;ماذا؟&quot;</p>
+    <p>ثم أشارت ماري فجأة خلفه. «نوح.»</p>
+    <p>«ماذا الآن؟» صوتها أخرج نوحًا من تركيزه.</p>
+    <p>«أظن أن هناك غرفة أخرى.» وتكلمت وهي تشير إلى هناك.</p>
+    <p>عبس نوح. «ماذا؟»</p>
     <p>انتقلت ماري إلى الجانب وسلطت الشعلة خلف التمثال العملاق.</p>
     <p>تبعها، وهو يجر جسده الضعيف المرتجف. وهناك، مخفيًا تمامًا عن المدخل، كان هناك مدخل حجري آخر.</p>
     <p>اتسعت عينا نوح.</p>
-    <p>&quot;واو.&quot;</p>
-    <p>ثم نظر إليها بإعجاب صادق. &quot;قدرتك على الملاحظة مذهلة.&quot;</p>
-    <p>ابتسمت ماري بخجل. &quot;إنها ليست شيئًا خاصًا.&quot;</p>
-    <p>&quot;إنها كذلك بالتأكيد.&quot;</p>
+    <p>«واو.»</p>
+    <p>ثم نظر إليها بإعجاب صادق. «قدرتك على الملاحظة مذهلة.»</p>
+    <p>ابتسمت ماري بخجل. «إنها ليست شيئًا خاصًا.»</p>
+    <p>«إنها كذلك بالتأكيد.»</p>
     <p>تضاعف فضول نوح في الحال.</p>
-    <p>&quot;حسنًا.&quot;</p>
+    <p>«حسنًا.»</p>
     <p>أشار نحو المدخل المخفي.</p>
-    <p>&quot;لنرَ ما خلفه.&quot;</p>
+    <p>«لنرَ ما خلفه.»</p>
     <p>مرّ الاثنان معًا بجانب التمثال الغامض.</p>
     <p>وتاركين خلفهما إلهة القمر الصامتة.</p>
     <p>ودخلا الحجرة المخفية المستترة عن نظرها.</p>
@@ -482,15 +472,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

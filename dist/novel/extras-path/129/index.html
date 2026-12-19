@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="129" data-minutes="7" data-label="الفصل 129">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="129" data-minutes="7" data-label="الفصل 129">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 129:‏</span>معبد الشمس</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 129:</span>معبد الشمس</h1>
   <p class="rhead__meta">1206 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/130/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,36 +61,36 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;من حسن حظكما أنكما لم تخبرا أوليفر بأن المخلوق وصف داميان بالطفل المبارك.&quot;</p>
+    <p>«من حسن حظكما أنكما لم تخبرا أوليفر بأن المخلوق وصف داميان بالطفل المبارك.»</p>
     <p>كان صوت مورغانا هادئًا، لكن كان هناك ثقل متعمد خلفه.</p>
-    <p>رمش داميان بعينيه. &quot;ولماذا ذلك؟&quot; ألقى نظرة جانبية إلى نوح. وقد كانت فكرة نوح أصلًا أن يتركا تلك التفصيلة خارج السرد، ولم يكن قد فهم السبب كليًا بعد.</p>
-    <p>&quot;لأنه في اللحظة التي تصل فيها تلك المعلومة إلى آذان خاطئة، تصبح حياتك أكثر تعقيدًا بشكل كبير،&quot; قالت مورغانا، وعيناها مثبتتان على داميان. &quot;المعبد سيأتي باحثًا عنك. سيكلفونك بواجبات لم تطلبها، والتزامات لم توافق عليها. وحسب مدى جديتهم في أخذ الأمر، فقد يحاولون نقلك إلى المنطقة المقدسة بالكامل.&quot;</p>
-    <p>استقام داميان. &quot;ماذا؟ بجدية؟&quot;</p>
-    <p>&quot;نعم.&quot; طوت يديها على المكتب. &quot;قد يبدأون في مخاطبتك كبطل. أو كسيد. وربما حتى كقديس.&quot;</p>
+    <p>رمش داميان بعينيه. «ولماذا ذلك؟» ألقى نظرة جانبية إلى نوح. وقد كانت فكرة نوح أصلًا أن يتركا تلك التفصيلة خارج السرد، ولم يكن قد فهم السبب كليًا بعد.</p>
+    <p>«لأنه في اللحظة التي تصل فيها تلك المعلومة إلى آذان خاطئة، تصبح حياتك أكثر تعقيدًا بشكل كبير،» قالت مورغانا، وعيناها مثبتتان على داميان. «المعبد سيأتي باحثًا عنك. سيكلفونك بواجبات لم تطلبها، والتزامات لم توافق عليها. وحسب مدى جديتهم في أخذ الأمر، فقد يحاولون نقلك إلى المنطقة المقدسة بالكامل.»</p>
+    <p>استقام داميان. «ماذا؟ بجدية؟»</p>
+    <p>«نعم.» طوت يديها على المكتب. «قد يبدأون في مخاطبتك كبطل. أو كسيد. وربما حتى كقديس.»</p>
     <p>استدار نوح لينظر إلى داميان بتعبير جامد، كأنه يراقب شخصًا يدرك ببطء شيئًا كان كل من حوله قد استنتجه بالفعل.</p>
-    <p>&quot;أنت تعرف أن ليريا من المنطقة المقدسة،&quot; قال نوح. &quot;وأبوها بابا المعبد.&quot;</p>
-    <p>&quot;مم.&quot; أومأ داميان ببطء. &quot;أعرف ذلك.&quot;</p>
-    <p>&quot;إذن اسألها عنه. أي شيء تعرفه عن طفل مبارك من الشمس — ما معناه، وما يستتبعه. كل ذلك.&quot;</p>
-    <p>&quot;نعم،&quot; وافقت مورغانا، ونبرتها تحمل رضا هادئًا. &quot;افعل ذلك. فهم أناس إيمانهم عميق. وسيفهمون أهمية هذا أفضل من أي أحد آخر.&quot;</p>
-    <p>&quot;حسنًا،&quot; قال داميان. &quot;سأسألها.&quot;</p>
-    <p>&quot;وشيء آخر.&quot; اشتدت نظرة مورغانا. &quot;ما أخبرتكما به اليوم — عن تلك المخلوقات تحت الدنجن. لا يخرج من هذه الغرفة. لا تنطقا بكلمة عنه لأي أحد.&quot;</p>
-    <p>&quot;بالطبع.&quot;</p>
-    <p>&quot;أجل، لن نقول شيئًا،&quot; أضاف نوح.</p>
+    <p>«أنت تعرف أن ليريا من المنطقة المقدسة،» قال نوح. «وأبوها بابا المعبد.»</p>
+    <p>«مم.» أومأ داميان ببطء. «أعرف ذلك.»</p>
+    <p>«إذن اسألها عنه. أي شيء تعرفه عن طفل مبارك من الشمس — ما معناه، وما يستتبعه. كل ذلك.»</p>
+    <p>«نعم،» وافقت مورغانا، ونبرتها تحمل رضا هادئًا. «افعل ذلك. فهم أناس إيمانهم عميق. وسيفهمون أهمية هذا أفضل من أي أحد آخر.»</p>
+    <p>«حسنًا،» قال داميان. «سأسألها.»</p>
+    <p>«وشيء آخر.» اشتدت نظرة مورغانا. «ما أخبرتكما به اليوم — عن تلك المخلوقات تحت الدنجن. لا يخرج من هذه الغرفة. لا تنطقا بكلمة عنه لأي أحد.»</p>
+    <p>«بالطبع.»</p>
+    <p>«أجل، لن نقول شيئًا،» أضاف نوح.</p>
     <p>فدرستهما لحظة، ثم أومأت برأسها، راضية.</p>
-    <p>&quot;يمكنكما الذهاب الآن. وإن ظهر أي شيء مهم، سأتواصل معكما.&quot;</p>
+    <p>«يمكنكما الذهاب الآن. وإن ظهر أي شيء مهم، سأتواصل معكما.»</p>
     <p>وخرجا من كوخ مورغانا إلى هواء الأحد الهادئ في أرض الأكاديمية. وانطبق الباب خلفهما بطقة ناعمة.</p>
     <p>لحظة، لم يتكلم أي منهما.</p>
-    <p>&quot;كان ذلك كثيرًا لاستيعابه،&quot; تمتم داميان، وأخرج نفسًا ببطء. بدا منهكًا حقًا، لا جسديًا، بل النوع من التعب الذي يأتي من سماع معلومات ثقيلة كثيرة في وقت قصير جدًا.</p>
+    <p>«كان ذلك كثيرًا لاستيعابه،» تمتم داميان، وأخرج نفسًا ببطء. بدا منهكًا حقًا، لا جسديًا، بل النوع من التعب الذي يأتي من سماع معلومات ثقيلة كثيرة في وقت قصير جدًا.</p>
     <p>مشى نوح بجانبه، ويداه في جيبيه.</p>
-    <p>&quot;ما زلت لا أصدق أننا كنا نقاتل فوق آلاف من الوحوش النائمة،&quot; قال داميان وهو يهزّ رأسه. &quot;أرجو حقًا ألا يستيقظوا.&quot;</p>
-    <p>&quot;لن يفعلوا،&quot; قال نوح. &quot;وحتى لو فعلوا، فتلك المخلوقات ليست قوية بشكل ساحق. فقد استطعنا التعامل مع واحد منها بأنفسنا. ومجموعة من الكبار الأقوياء يمكنها القضاء عليهم دون مشكلة كبيرة.&quot; توقف قصيرًا. &quot;المشكلة الوحيدة هي الموقع. فقربها من المدينة سيثير ذعرًا. ودمارًا. هذا هو القلق الحقيقي.&quot;</p>
-    <p>&quot;أجل.&quot; أخرج داميان نفسًا. &quot;أرجو فقط أن يُحلّ الأمر قبل أن يحدث شيء كهذا.&quot;</p>
+    <p>«ما زلت لا أصدق أننا كنا نقاتل فوق آلاف من الوحوش النائمة،» قال داميان وهو يهزّ رأسه. «أرجو حقًا ألا يستيقظوا.»</p>
+    <p>«لن يفعلوا،» قال نوح. «وحتى لو فعلوا، فتلك المخلوقات ليست قوية بشكل ساحق. فقد استطعنا التعامل مع واحد منها بأنفسنا. ومجموعة من الكبار الأقوياء يمكنها القضاء عليهم دون مشكلة كبيرة.» توقف قصيرًا. «المشكلة الوحيدة هي الموقع. فقربها من المدينة سيثير ذعرًا. ودمارًا. هذا هو القلق الحقيقي.»</p>
+    <p>«أجل.» أخرج داميان نفسًا. «أرجو فقط أن يُحلّ الأمر قبل أن يحدث شيء كهذا.»</p>
     <p>مرّ صمت قصير بينهما وهما يسيران.</p>
-    <p>&quot;إذن،&quot; ألقى داميان نظرة إليه. &quot;إلى أين تتجه الآن؟ أتريد أن تأتي للتدريب؟ يمكننا أن نتبارز.&quot;</p>
+    <p>«إذن،» ألقى داميان نظرة إليه. «إلى أين تتجه الآن؟ أتريد أن تأتي للتدريب؟ يمكننا أن نتبارز.»</p>
     <p>تفكر نوح في الأمر لحظة، يفكر فيه حقًا. ثم هزّ رأسه.</p>
-    <p>&quot;ليس اليوم. هناك مكان أريد الذهاب إليه.&quot; ألقى نظرة على داميان. &quot;آسف.&quot;</p>
-    <p>&quot;لا مشكلة.&quot; هزّ داميان كتفيه بسهولة. &quot;لكن في المرة القادمة، تعال معي. جلسة تبارز حقيقية.&quot;</p>
-    <p>&quot;اتفقنا.&quot;</p>
+    <p>«ليس اليوم. هناك مكان أريد الذهاب إليه.» ألقى نظرة على داميان. «آسف.»</p>
+    <p>«لا مشكلة.» هزّ داميان كتفيه بسهولة. «لكن في المرة القادمة، تعال معي. جلسة تبارز حقيقية.»</p>
+    <p>«اتفقنا.»</p>
     <p>افترقا عند المفترق التالي. واستدار داميان نحو ساحات التدريب، وواصل نوح إلى الأمام، نحو بوابات الأكاديمية.</p>
     <div class="scene-break" aria-hidden="true"></div>
     <p>وعلى مسافة قصيرة من الأكاديمية، في موضع كأنه كان ينتمي إلى هناك دائمًا، وقف بناء لا يشبه أي شيء آخر في المنطقة المحيطة.</p>
@@ -110,7 +100,7 @@
     <p>ودرجات حجرية عريضة تصعد إلى المدخل الرئيسي، محاطة على الجانبين بأعمدة عالية ملفوفة بتفاصيل ذهبية دقيقة.</p>
     <p>كان يبدو أقل كبناء وأكثر كشيء نزل من فوق بدل أن يُبنى.</p>
     <p>وقف نوح عند أسفل الدرجات ورفع نظره.</p>
-    <p>&quot;اللعنة،&quot; قال بهدوء. &quot;هذا يبدو نقيًا حقًا. جميلًا. وغاليًا.&quot;</p>
+    <p>«اللعنة،» قال بهدوء. «هذا يبدو نقيًا حقًا. جميلًا. وغاليًا.»</p>
     <p>وقف هناك لحظة أخرى، يستوعبه فقط، ثم صعد الدرجات ومشى إلى الداخل.</p>
     <p>أوقفه الداخل في الحال تقريبًا.</p>
     <p>السقف يرتفع عاليًا فوقه، مقوّس ومطلي بالعاج الناعم والذهب الباهت.</p>
@@ -121,7 +111,7 @@
     <p>ومحفورة على سطحه، لا تخطئها العين وتتوهج بخفوت في الضوء المرشح، كانت شمس. أشعة عريضة تمتد إلى الخارج من دائرة كاملة، محفورة بعمق ودقة في الحجر.</p>
     <p>لم يكن في الداخل إلا حفنة من الناس. قليل جالسون بصمت في المقاعد، ورؤوسهم منخفضة.</p>
     <p>وشيخ قرب الممر الجانبي واقف وعيناه مغمضتان. كان الجو هادئًا بطريقة يصعب وصفها، كأن البناء نفسه يتنفس ببطء.</p>
-    <p>&quot;واو،&quot; قال نوح تحت نفسه.</p>
+    <p>«واو،» قال نوح تحت نفسه.</p>
     <p>لم يكن قد توقع هذا. كان قد جاء من الفضول، متابعًا دافعًا بعد كل ما سمعه اليوم. لكنه الآن، واقفًا هنا محاطًا بكل هذا، شعر أن الزيارة أقل كاستطراد وأكثر كشيء منطقي.</p>
     <p>وتحركت عيناه ببطء في المساحة.</p>
     <p>ثم توقفتا.</p>
@@ -143,17 +133,17 @@
     <p>استعادت تماسكها بسرعة، واستقر تعبيرها عائدًا إلى هدوئها اللطيف المعتاد.</p>
     <p>أعطاها نوح ابتسامة صغيرة.</p>
     <p>ابتعد عن العمود ومشى إلى حيث تجلس في الصف الأول. فراقبته يقترب دون أن تقول شيئًا.</p>
-    <p>&quot;أهلًا يا ليريا.&quot;</p>
+    <p>«أهلًا يا ليريا.»</p>
     <p>انحنى طرف شفتيها إلى الأعلى، ناعمًا ولطيفًا.</p>
-    <p>&quot;أهلًا يا نوح.&quot; أمالت رأسها قليلًا.</p>
-    <p>&quot;من المفاجئ رؤيتك هنا.&quot;</p>
+    <p>«أهلًا يا نوح.» أمالت رأسها قليلًا.</p>
+    <p>«من المفاجئ رؤيتك هنا.»</p>
     <p>جلس بجانبها، وتاركًا مسافة محترمة بينهما. لحظة لم يقل شيئًا، ونظره ينحرف إلى الأمام نحو الشمس المحفورة على العمود. والضوء الآتي عبر النوافذ الملونة يسقط بلطف على الأرض أمامهما.</p>
     <p>ثم تغير تعبيره. قليلًا فقط. شيء أهدأ تحرك خلف عينيه.</p>
-    <p>&quot;أجل،&quot; قال. &quot;كانت هناك بعض الأشياء… تثقل عليّ.&quot; توقف قصير. &quot;ففكرت أن آتي وأبحث عن بعض السلام. في مكان الرب.&quot;</p>
+    <p>«أجل،» قال. «كانت هناك بعض الأشياء… تثقل عليّ.» توقف قصير. «ففكرت أن آتي وأبحث عن بعض السلام. في مكان الرب.»</p>
     <p>بالطبع كان نوح يكذب هنا.</p>
     <p>نظرت إليه ليريا وقتًا أطول من المعتاد. عادت المفاجأة، ألطف هذه المرة، لا من كونه هنا، بل من ما قاله للتو. لم تكن تتوقع ذلك منه.</p>
     <p>وأومأت بلطف.</p>
-    <p>&quot;أحسنت بصنعك حين جئت إلى هنا،&quot; قالت بصدق. &quot;هذا المكان له طريقة في تهدئة أشياء يصعب حملها وحدك.&quot;</p>
+    <p>«أحسنت بصنعك حين جئت إلى هنا،» قالت بصدق. «هذا المكان له طريقة في تهدئة أشياء يصعب حملها وحدك.»</p>
     <p>لم يردّ نوح على ذلك مباشرة. فقط أعطى إيماءة صغيرة، وعيناه لا تزالان إلى الأمام.</p>
     <p>مرّ صمت مريح بينهما، سهل وغير متكلف.</p>
   </article>
@@ -419,15 +409,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="387" data-minutes="4" data-label="الفصل 387">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="387" data-minutes="4" data-label="الفصل 387">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 387:‏</span>لإنقاذ شجرة العالم</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 387:</span>لإنقاذ شجرة العالم</h1>
   <p class="rhead__meta">788 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/388/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,40 +61,40 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>&quot;هل أنتِ متأكدة يا ليريا؟ هذا خطير للغاية.&quot; سألها أبوها بنبرة قلقة.</p>
-    <p>&quot;أجل يا أبي. أنا جدية في هذا. لا أستطيع إدارة ظهري لهذا الموقف وأنا أعلم أن هناك شيئًا أستطيع فعله للمساعدة.&quot;</p>
+    <p>«هل أنتِ متأكدة يا ليريا؟ هذا خطير للغاية.» سألها أبوها بنبرة قلقة.</p>
+    <p>«أجل يا أبي. أنا جدية في هذا. لا أستطيع إدارة ظهري لهذا الموقف وأنا أعلم أن هناك شيئًا أستطيع فعله للمساعدة.»</p>
     <p>وعند سماع ردها الحازم، صمت أبوها على الطرف الآخر من المكالمة. وبعد لحظة، أطلق تنهيدة متعبة.</p>
-    <p>&quot;أنتِ محقة… لا يجب أن تتراجعي عن هذا. فقد حان وقت أن تواجهي هذه التحديات بنفسك، ولن أقف في طريقك.&quot; صار صوته ألطف. &quot;أنا أؤمن بك يا ليريا. تستطيعين فعلها. والآن، أعيدي جهاز التواصل إلى اللورد كايلثاس. سأشرح كيف نستطيع تزويدك بالمانا التي ستحتاجينها.&quot;</p>
+    <p>«أنتِ محقة… لا يجب أن تتراجعي عن هذا. فقد حان وقت أن تواجهي هذه التحديات بنفسك، ولن أقف في طريقك.» صار صوته ألطف. «أنا أؤمن بك يا ليريا. تستطيعين فعلها. والآن، أعيدي جهاز التواصل إلى اللورد كايلثاس. سأشرح كيف نستطيع تزويدك بالمانا التي ستحتاجينها.»</p>
     <p>أومأت ليريا وأعادت الجهاز إلى كايلثاس، الذي كان يراقبها بانتباه.</p>
-    <p>&quot;أبي يريد التحدث إليك يا لورد كايلثاس.&quot;</p>
+    <p>«أبي يريد التحدث إليك يا لورد كايلثاس.»</p>
     <p>أومأ الشيخ الأول واستلم الجهاز.</p>
     <p>راقبت ليريا كايلثاس وهو يستمع إلى أبيها، ويومئ أحيانًا ردًا على كلامه. واصلت المحادثة بضع دقائق قبل أن يزفر الشيخ أخيرًا ويتكلم.</p>
-    <p>&quot;لا أستطيع أن أشكرك بما يكفي يا دوق لوسيان. فإن نجحت هذه الخطة واستطعنا حل هذه الأزمة، فستدين لك أمتنا كلها أنت وابنتك. وسنتواصل معك مرة أخرى إن احتجنا مزيدًا من المساعدة. وأرجو ألا تقلق على سلامة ليريا. فسأتحمل شخصيًا مسؤولية حمايتها.&quot;</p>
+    <p>«لا أستطيع أن أشكرك بما يكفي يا دوق لوسيان. فإن نجحت هذه الخطة واستطعنا حل هذه الأزمة، فستدين لك أمتنا كلها أنت وابنتك. وسنتواصل معك مرة أخرى إن احتجنا مزيدًا من المساعدة. وأرجو ألا تقلق على سلامة ليريا. فسأتحمل شخصيًا مسؤولية حمايتها.»</p>
     <p>وبعد تبادل كلمات أخيرة، أنهى كايلثاس المكالمة ووجّه انتباهه إلى ليريا.</p>
-    <p>&quot;لا بد أن والدك شرح لكِ ما عليكِ فعله. سنبدأ الاستعدادات في الحال.&quot; توقف، وفحص تعبيرها. &quot;ومع ذلك، يجب أن أسألك مرة أخرى. هل أنتِ متأكدة تمامًا من هذا؟&quot;</p>
+    <p>«لا بد أن والدك شرح لكِ ما عليكِ فعله. سنبدأ الاستعدادات في الحال.» توقف، وفحص تعبيرها. «ومع ذلك، يجب أن أسألك مرة أخرى. هل أنتِ متأكدة تمامًا من هذا؟»</p>
     <p>استطاعت فهم سبب سؤاله لها، ففي النهاية كانت هذه مشكلة الإلف بالأساس لا مشكلة بشر، ومع ذلك كانت تخاطر وتساعدهم. أومأت ليريا دون تردد.</p>
-    <p>&quot;أجل، أنا متأكدة. فهذا ما يجب أن تفعله ابنة صنويف.&quot;</p>
+    <p>«أجل، أنا متأكدة. فهذا ما يجب أن تفعله ابنة صنويف.»</p>
     <p>ابتسم كايلثاس ابتسامة خفيفة، وظهرت لمحة إعجاب في عينيه الزرقاوين الحادتين.</p>
-    <p>&quot;أحترم شجاعتك احترامًا عميقًا أيتها الفتاة. فأنتِ لم تبدئي بعد، لكن استعدادك للمخاطرة بنفسك لمساعدة شعبنا جدير بالإعجاب بالفعل.&quot;</p>
+    <p>«أحترم شجاعتك احترامًا عميقًا أيتها الفتاة. فأنتِ لم تبدئي بعد، لكن استعدادك للمخاطرة بنفسك لمساعدة شعبنا جدير بالإعجاب بالفعل.»</p>
     <p>ثم استدار نحو داميان والآخرين.</p>
-    <p>&quot;أرجو أن تقفوا على مسافة أبعد قليلًا في الوقت الحالي. فنحن نحتاج بعض المساحة لتحضير الطقس.&quot;</p>
+    <p>«أرجو أن تقفوا على مسافة أبعد قليلًا في الوقت الحالي. فنحن نحتاج بعض المساحة لتحضير الطقس.»</p>
     <p>وبينما بدأ الآخرون في الابتعاد، مدّ كايلثاس يده إلى خاتم تخزينه وأخرج قارورة زجاجية صغيرة مملوءة بسائل لامع. فناولها ليريا.</p>
-    <p>&quot;خذي. هذه جرعة شفاء عالية الجودة. فلن تعيد فقط شفاء إصاباتك الجسدية، بل ستجدد ماناك أيضًا. اشربيها حين تحتاجينها.&quot;</p>
+    <p>«خذي. هذه جرعة شفاء عالية الجودة. فلن تعيد فقط شفاء إصاباتك الجسدية، بل ستجدد ماناك أيضًا. اشربيها حين تحتاجينها.»</p>
     <p>فتناولت ليريا القارورة بحذر.</p>
-    <p>&quot;شكرًا لك يا لورد كايلثاس.&quot;</p>
+    <p>«شكرًا لك يا لورد كايلثاس.»</p>
     <p>أومأ الشيخ الأول قبل أن يستدير نحو أورانثير، الذي وقف بجانبه.</p>
-    <p>&quot;أورانثير، اجمع الشيوخ والفرسان والسحرة المتمركزين في هذه المنطقة. أريد كل من سيشارك في الاستعدادات أن يتجمع هنا في الحال.&quot;</p>
+    <p>«أورانثير، اجمع الشيوخ والفرسان والسحرة المتمركزين في هذه المنطقة. أريد كل من سيشارك في الاستعدادات أن يتجمع هنا في الحال.»</p>
     <p>انحنى أورانثير باحترام.</p>
-    <p>&quot;فهمت يا سيدي.&quot;</p>
+    <p>«فهمت يا سيدي.»</p>
     <p>وبذلك، أسرع في الانصراف لتنفيذ الأمر.</p>
     <p>وفي الوقت نفسه، انتقلت ليريا والآخرون إلى مكان قريب وانتظروا بدء الاستعدادات.</p>
-    <p>&quot;ماذا قال والدك؟ كيف ستمنعين النيران؟&quot; سأل داميان، غير قادر على إخفاء القلق في صوته.</p>
-    <p>&quot;سأستخدم قدرتي على شجرة العالم. فاللورد كايلثاس والآخرون يحضرون طقسًا سيسمح لي بمد تأثيراتها على الشجرة كلها.&quot;</p>
+    <p>«ماذا قال والدك؟ كيف ستمنعين النيران؟» سأل داميان، غير قادر على إخفاء القلق في صوته.</p>
+    <p>«سأستخدم قدرتي على شجرة العالم. فاللورد كايلثاس والآخرون يحضرون طقسًا سيسمح لي بمد تأثيراتها على الشجرة كلها.»</p>
     <p>ارتخى تعبير داميان المتوتر قليلًا، وأطلق نفس ارتياح.</p>
-    <p>&quot;الحمد لله. إذن هناك فعلًا طريقة لإيقافها.&quot; توقف قبل أن ينظر إليها بجدية أكبر. &quot;لكن لا يوجد خطر عليكِ، أليس كذلك؟&quot;</p>
-    <p>&quot;أجل يا ليريا،&quot; أضاف براندون، وتعبيره قلق بالقدر نفسه. &quot;قدرتك قد تكون فرصتنا الوحيدة، لكن ذلك لا يعني أن تعرضي نفسك للخطر بتهور. هل أنتِ متأكدة أنك ستكونين بأمان؟&quot;</p>
+    <p>«الحمد لله. إذن هناك فعلًا طريقة لإيقافها.» توقف قبل أن ينظر إليها بجدية أكبر. «لكن لا يوجد خطر عليكِ، أليس كذلك؟»</p>
+    <p>«أجل يا ليريا،» أضاف براندون، وتعبيره قلق بالقدر نفسه. «قدرتك قد تكون فرصتنا الوحيدة، لكن ذلك لا يعني أن تعرضي نفسك للخطر بتهور. هل أنتِ متأكدة أنك ستكونين بأمان؟»</p>
     <p>هزّت ليريا رأسها قليلًا.</p>
-    <p>&quot;لا تقلقوا. فاللورد كايلثاس أكد لي أنه سيتحمل مسؤولية سلامتي. وكل شيء يجب أن يكون على ما يرام.&quot;</p>
+    <p>«لا تقلقوا. فاللورد كايلثاس أكد لي أنه سيتحمل مسؤولية سلامتي. وكل شيء يجب أن يكون على ما يرام.»</p>
     <p>رغم أنها تكلمت بثقة، اختارت ألا تذكر الخطر الذي حذرها منه أبوها.</p>
     <p>في النهاية، كانت قد اتخذت قرارها بالفعل. ستفعل كل ما تستطيع لإنقاذ شجرة العالم.</p>
     <div class="scene-break" aria-hidden="true"></div>
@@ -386,15 +376,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

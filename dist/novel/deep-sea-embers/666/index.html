@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="666" data-minutes="6" data-label="الفصل 666">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="666" data-minutes="6" data-label="الفصل 666">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/deep-sea-embers/" title="جمر أعماق البحار">جمر أعماق البحار</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 666:‏</span>النظرة المترصدة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 666:</span>النظرة المترصدة</h1>
   <p class="rhead__meta">1112 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/667/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -71,34 +61,34 @@
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
-    <p>وقد مضى وقت منذ آخر زيارة لدنكان إلى الفضاء الفرعي، لكن ذكرياته عن المنطقة ما زالت حية. تذكر بشكل خاص استكشاف &quot;الغائبة المحطمة&quot;، وتحديدًا مقصورة قبطانها، التي كانت تخلو بشكل لافت من رأس ماعز خاص بها، تفصيل غريب لا يُنسى ولم يستطع تجاهله.</p>
+    <p>وقد مضى وقت منذ آخر زيارة لدنكان إلى الفضاء الفرعي، لكن ذكرياته عن المنطقة ما زالت حية. تذكر بشكل خاص استكشاف «الغائبة المحطمة»، وتحديدًا مقصورة قبطانها، التي كانت تخلو بشكل لافت من رأس ماعز خاص بها، تفصيل غريب لا يُنسى ولم يستطع تجاهله.</p>
     <p>فبدلاً من ذلك، في هذا النطاق الغريب، كانت طاولة ملاحة السفينة تحمل عادةً خريطة موحشة فقط، ترسم مسارات تشبه الكوابيس أكثر من مجاري مائية حقيقية.</p>
     <p>غير أن دنكان لاحظ هذه المرة تغيرًا. الغرفة الخافتة الإضاءة كانت تعرض الآن رأس ماعز أسود حالك على طاولة الملاحة. وكان موضوعًا بحيث تبدو عيناه تتبعانه، فزاد حضورًا شريرًا. أحس دنكان أنه مراقَب به، بل أدرك أنه يحرك نظره تحركًا خفيفًا حين تحرك باب حجرة النوم.</p>
-    <p>إذ حاول أن يبقى هادئًا، خرج دنكان من حجرة النوم واقترب من الطاولة. وبدا رأس الماعز هذا يتتبع كل حركة له بحدة. فقد أزعجه؛ فهو يشبه رأس الماعز الحقيقي تمامًا، وموضوع في مركز الطاولة بدلاً من موضعه المعتاد عند الحافة اليسرى حيث ترك &quot;جمجمة الأحلام&quot; سابقًا.</p>
+    <p>إذ حاول أن يبقى هادئًا، خرج دنكان من حجرة النوم واقترب من الطاولة. وبدا رأس الماعز هذا يتتبع كل حركة له بحدة. فقد أزعجه؛ فهو يشبه رأس الماعز الحقيقي تمامًا، وموضوع في مركز الطاولة بدلاً من موضعه المعتاد عند الحافة اليسرى حيث ترك «جمجمة الأحلام» سابقًا.</p>
     <p>لماذا كانت جمجمة الأحلام هنا في الفضاء الفرعي الآن؟</p>
     <p>واقترب دنكان من الطاولة بحذر. وبينما نظر إلى رأس الماعز، بدا أنه يرفع عينيه ليلاقي نظره. فغلفهما صمت شديد موحش.</p>
-    <p>إذ قطع الصمت، عرّف دنكان بنفسه بصوت متوتر: &quot;مرحبًا، أنا دنكان.&quot;</p>
-    <p>ولصدمته، رد رأس الماعز: &quot;مرحبًا، أنت لست دنكان.&quot;</p>
-    <p>إذ بُهت من قدرة رأس الماعز على الكلام ومن إنكاره لهويته، رد دنكان بهدوء: &quot;إن لم أكن دنكان، فمن أنا؟&quot;</p>
-    <p>&quot;أنت القبطان،&quot; أجاب رأس الماعز، وهو جمجمة الأحلام في هذه النسخة أيضًا.</p>
-    <p>ذكّر الصوت دنكان ب&quot;رفيقه الأول&quot; المألوف، لكنه حمل نبرة غريبة واجمة. ثم سأل دنكان، حائرًا: &quot;أليس دنكان قبطان هذه السفينة؟&quot;</p>
-    <p>&quot;أنت القبطان. أنت لست دنكان،&quot; أصرّ رأس الماعز، وردوده تتردد بصبغة مكتوبة مسبقًا أيًا كانت أسئلة دنكان.</p>
+    <p>إذ قطع الصمت، عرّف دنكان بنفسه بصوت متوتر: «مرحبًا، أنا دنكان.»</p>
+    <p>ولصدمته، رد رأس الماعز: «مرحبًا، أنت لست دنكان.»</p>
+    <p>إذ بُهت من قدرة رأس الماعز على الكلام ومن إنكاره لهويته، رد دنكان بهدوء: «إن لم أكن دنكان، فمن أنا؟»</p>
+    <p>«أنت القبطان،» أجاب رأس الماعز، وهو جمجمة الأحلام في هذه النسخة أيضًا.</p>
+    <p>ذكّر الصوت دنكان ب«رفيقه الأول» المألوف، لكنه حمل نبرة غريبة واجمة. ثم سأل دنكان، حائرًا: «أليس دنكان قبطان هذه السفينة؟»</p>
+    <p>«أنت القبطان. أنت لست دنكان،» أصرّ رأس الماعز، وردوده تتردد بصبغة مكتوبة مسبقًا أيًا كانت أسئلة دنكان.</p>
     <p>وبعد عدة محاولات لمعرفة المزيد، توقف دنكان، غارقًا في التفكير.</p>
     <p>وفي تحول في الهوية، أدرك دنكان أنه بالفعل قبطان السفينة، لكنه ليس دنكان حقًا. هو في الحقيقة تشو مينغ، روح بلا وطن دائم، تسافر عبر الزمن والفضاء. ودنكان أبنومار، المستكشف، لم يكن إلا شخصية تبنّاها. أما القبطان دنكان الحقيقي فقد مات قبل قرن، سرًا احتفظ به دنكان، أو هكذا ظن.</p>
     <p>وفي العالم المادي، كان الرفيق الأول، نظير رأس الماعز أمامه، يعرف حقيقة هوية دنكان الحقيقية لكنه بقي صامتًا دائمًا. مثل هذه الحقائق محرمة على متن الغائبة.</p>
     <p>والآن، في الفضاء الفرعي، كان الكيان الذي يظنه دنكان جمجمة الأحلام قد أقر بهذا السر علنًا.</p>
     <p>وبينما مسح دنكان المقصورة المتحللة، وأطل من خلال النوافذ الجوفاء على صواري السفينة المهترئة وهيكلها البعيد، أدرك أن هذا الكشف لم يغير مظهر الغائبة المحطمة. تساءل إن كان ذلك لأنهم في الفضاء الفرعي، حيث السفينة مجرد إسقاط، أم لأن جمجمة الأحلام، وهي ليست جزءًا أصليًا من السفينة، لم تؤثر بمعرفتها في استقرار السفينة.</p>
     <p>ثم استدار عائدًا إلى رأس الماعز الغامض على الطاولة، وتأمل إن كان هو التجلي الحقيقي لجمجمة الأحلام في الفضاء الفرعي أم مجرد إسقاط. هل كانت جمجمة الأحلام منقسمة في جوهرها، بقطع نبشها المتعصبون وأخرى في الفضاء الفرعي بشكل دائم؟</p>
-    <p>وبعد تأمل، سأل دنكان: &quot;من أنت؟&quot;</p>
-    <p>وفي البداية، بقي رأس الماعز صامتًا، فلم يكن دنكان واثقًا إن كان سيرد. وأخيرًا، قال: &quot;لا أعرف.&quot;</p>
-    <p>إذ أثار فضوله، سأل دنكان: &quot;فماذا تعرف إذن؟&quot;</p>
-    <p>وبعد توقف أطول، كرر رأس الماعز: &quot;لا أعرف.&quot;</p>
-    <p>لاحظ دنكان المفارقة: &quot;تدّعي أنك لا تعرف شيئًا، ومع ذلك تدرك أنني &#39;القبطان&#39; هنا ولست دنكان. هل تعرف هذه السفينة؟ هل تفهم أين أنت؟&quot;</p>
+    <p>وبعد تأمل، سأل دنكان: «من أنت؟»</p>
+    <p>وفي البداية، بقي رأس الماعز صامتًا، فلم يكن دنكان واثقًا إن كان سيرد. وأخيرًا، قال: «لا أعرف.»</p>
+    <p>إذ أثار فضوله، سأل دنكان: «فماذا تعرف إذن؟»</p>
+    <p>وبعد توقف أطول، كرر رأس الماعز: «لا أعرف.»</p>
+    <p>لاحظ دنكان المفارقة: «تدّعي أنك لا تعرف شيئًا، ومع ذلك تدرك أنني &#39;القبطان&#39; هنا ولست دنكان. هل تعرف هذه السفينة؟ هل تفهم أين أنت؟»</p>
     <p>صار رأس الماعز غير متجاوب، وأشبه بنحت خشبي بسيط منه بكيان واعٍ.</p>
     <p>أدرك دنكان أن الوعي داخل جمجمة الأحلام متشظ ومفكك. وخلافًا للرفيق الأول في العالم الحقيقي، بدا أن هذا الكيان في الفضاء الفرعي لا يملك إلا ذكريات جزئية وعملية تفكير مكسورة، قادرة على الرد فقط على أسئلة معينة، وتبقى خاملة فيما عدا ذلك.</p>
-    <p>غير أنه كان ما زال يحمل معرفة أن الشخص أمامه، المشار إليه ب&quot;القبطان&quot;، ليس &quot;دنكان&quot;.</p>
+    <p>غير أنه كان ما زال يحمل معرفة أن الشخص أمامه، المشار إليه ب«القبطان»، ليس «دنكان».</p>
     <p>دار عقل دنكان بنظريات وأسئلة عن الألغاز العميقة حوله.</p>
-    <p>فقد يكون هذا الموقف مرتبطًا باتفاق عمره قرن أبرمه القبطان دنكان الحقيقي في الفضاء الفرعي مع ساسلوكا. وفي ذلك الاتفاق القديم، أُعيد بناء الغائبة، التي كاد الفضاء الفرعي يستهلكها كليًا، على يد &quot;ملك الأحلام&quot;. وفي المقابل، أُعطي ملك الأحلام المتشظي المتفتت في معظمه فرصة للخروج من الفضاء الفرعي، وإن بشكل ضعيف، مختزلاً إلى عمود فقري وشظية جمجمة، ومجردًا في معظمه من ذكرياته.</p>
+    <p>فقد يكون هذا الموقف مرتبطًا باتفاق عمره قرن أبرمه القبطان دنكان الحقيقي في الفضاء الفرعي مع ساسلوكا. وفي ذلك الاتفاق القديم، أُعيد بناء الغائبة، التي كاد الفضاء الفرعي يستهلكها كليًا، على يد «ملك الأحلام». وفي المقابل، أُعطي ملك الأحلام المتشظي المتفتت في معظمه فرصة للخروج من الفضاء الفرعي، وإن بشكل ضعيف، مختزلاً إلى عمود فقري وشظية جمجمة، ومجردًا في معظمه من ذكرياته.</p>
     <p>وجمجمة الأحلام أمام دنكان قد تكون إحدى هذه البقايا المتروكة في الفضاء الفرعي، تحتفظ ببعض الوعي بمصير القبطان دنكان الحقيقي عبر ذكريات متشظية.</p>
     <p>بل شك دنكان أن جمجمة الأحلام هذه تعرف عن ساسلوكا وطبيعة الفضاء الفرعي وتاريخ الغائبة أكثر من الأخرى في العالم المادي، لكن وعيها الفوضوي المتشظي يصارع تشكيل هذه الذكريات في سرد متماسك.</p>
     <p>وبينما كان يتأمل كيف يستخرج مزيدًا من المعلومات من جمجمة الأحلام، أزعجه اضطراب غير معتاد. بدأت الغائبة ترتجف، مع أصوات غريبة تكاد تكون غيبية من موضع غير محدد. شيء كان يقترب خارج هيكل السفينة، ويقترب سريعًا.</p>
@@ -111,7 +101,7 @@
     <p>وكان هذا عملاق الفضاء الفرعي الشاحب ذا العين الواحدة، يحمل الأرض المتشظية معه. تذكر دنكان أول توغله في الفضاء الفرعي، حين لمح هذا الشكل المهيب لمحة عابرة. وفي ذلك الوقت، مر به دون أن يميز أي تفاصيل مهمة. أما الآن، فالغائبة كانت تمر قريبة بشكل خطر من وجه العملاق، وتتيح لدنكان فرصة غير مسبوقة لمراقبة هذا الكائن اللافت.</p>
     <p>وقد تجاوز الحجم السريالي للمشهد خارج النافذة كل لقاءات دنكان السابقة في الفضاء الفرعي. حتى كمستكشف مخضرم، وجد نفسه لحظة محبوس الأنفاس أمام المشهد.</p>
     <p>وبقي مركزًا على العملاق المتحرك ببطء وراء الزجاج، وانجذب بشكل خاص إلى عينه العكرة المنفردة. هذه العين، التي تبدو قديمة بلا حياة، بدت تقيم مراقبة صامتة على محيطها. وكانت لحظة موحشة قوية: فبينما واصلت الغائبة رحلتها، بدأت عين العملاق تدور بشكل يكاد لا يُلحظ لكنه لا يخطئ، تتبع حركتهم.</p>
-    <p>إذ أُخذ على حين غرة، لم يستطع دنكان إلا أن يهتف: &quot;ها…؟!&quot;</p>
+    <p>إذ أُخذ على حين غرة، لم يستطع دنكان إلا أن يهتف: «ها…؟!»</p>
     <p>رمش مرارًا، محاولًا فهم ما يراه. وكان ذلك لا يمكن إنكاره: فبينما غيرت الغائبة موضعها في الامتداد الغامض للفضاء الفرعي، كانت عين العملاق، العكرة التي تبدو ميتة منذ زمن، تتبع حركتها فعلاً. وقد لاحظت العين الغائبة؛ فلم تكن موجودة بشكل سلبي فقط، بل تراقب بنشاط. وإدراك أن هذا الكيان الجبار الغيبي واعٍ بحضوره وربما يراقبه كان مذهلاً ومقلقًا معًا.</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
@@ -376,15 +366,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="32" data-minutes="4" data-label="الفصل 32">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="extras-path" data-novel="درب الإكسترا: ملك الصقيع الأبدي" data-chapter="32" data-minutes="4" data-label="الفصل 32">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/extras-path/" title="درب الإكسترا: ملك الصقيع الأبدي">درب الإكسترا: ملك الصقيع الأبدي</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 32:‏</span>معركة الواقع الافتراضي</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 32:</span>معركة الواقع الافتراضي</h1>
   <p class="rhead__meta">801 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/33/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -73,39 +63,39 @@
   <article class="prose" id="prose" data-align="start">
     <p>عبر الممرات، كانت مجموعة من الطلاب تمشي. وكانت أحذيتهم تطرق الأرضية الرخامية. وكانوا يتحدثون مع بعضهم، بينما كان كل طالب آخر يرمقهم بنظرة.</p>
     <p>لم يكن يحدث كل يوم أن ترى مجموعة من الأشخاص الأقوياء والجميلين معًا في الوقت نفسه.</p>
-    <p>&quot;بالمناسبة… ما رأيك في نوح؟ لا تقل لي إنك تظن حقًا أنه تغير؟&quot; لم تكن من سألت هذا السؤال سوى إيما.</p>
-    <p>&quot;لا يمكننا الجزم بعد. لكنه يتصرف أفضل مقارنة بما كان عليه،&quot; أجاب ليونارد وهو يمشي بجانبها.</p>
-    <p>&quot;حسنًا، أظنه يبدو لطيفًا… أعني ليس أثناء القتال. لكن أثناء الكلام، يبدو فعلًا رجلًا طيبًا،&quot; قالت ليريا بتعبير مرتبك قليلًا.</p>
-    <p>&quot;أوه يا ليريا! أنتِ طيبة أكثر مما ينبغي. وهذا يجعلك تظنين أن الجميع طيبون. لكن هذا غير صحيح.&quot; هزّت إيما رأسها وهي تحاول شرح بعض المنطق البديهي لصديقتها.</p>
-    <p>&quot;أنتِ جميلة. أراهن أن هذا كان سبب تحدثه معك بأدب شديد! لا سبب آخر.&quot;</p>
-    <p>&quot;تش! بحسب ما أعرف، لم يتحدث بأدب مع أي أحد في عمره. مهما كانوا جميلين،&quot; طقطق كايلان لسانه وهو يقول ما يعرفه. ثم واصل، &quot;وأيضًا، لماذا تتحدثون عنه أصلًا؟ لا يوجد شيء مميز فيه.&quot; صارت نبرته منزعجة قليلًا.</p>
+    <p>«بالمناسبة… ما رأيك في نوح؟ لا تقل لي إنك تظن حقًا أنه تغير؟» لم تكن من سألت هذا السؤال سوى إيما.</p>
+    <p>«لا يمكننا الجزم بعد. لكنه يتصرف أفضل مقارنة بما كان عليه،» أجاب ليونارد وهو يمشي بجانبها.</p>
+    <p>«حسنًا، أظنه يبدو لطيفًا… أعني ليس أثناء القتال. لكن أثناء الكلام، يبدو فعلًا رجلًا طيبًا،» قالت ليريا بتعبير مرتبك قليلًا.</p>
+    <p>«أوه يا ليريا! أنتِ طيبة أكثر مما ينبغي. وهذا يجعلك تظنين أن الجميع طيبون. لكن هذا غير صحيح.» هزّت إيما رأسها وهي تحاول شرح بعض المنطق البديهي لصديقتها.</p>
+    <p>«أنتِ جميلة. أراهن أن هذا كان سبب تحدثه معك بأدب شديد! لا سبب آخر.»</p>
+    <p>«تش! بحسب ما أعرف، لم يتحدث بأدب مع أي أحد في عمره. مهما كانوا جميلين،» طقطق كايلان لسانه وهو يقول ما يعرفه. ثم واصل، «وأيضًا، لماذا تتحدثون عنه أصلًا؟ لا يوجد شيء مميز فيه.» صارت نبرته منزعجة قليلًا.</p>
     <p>وداميان، الذي كان في الوسط، ابتسم فقط من رد فعله.</p>
-    <p>&quot;يجب أن أقول… إنه وسيم… وسيم جدًا،&quot; تحدثت أريشا بلا مبالاة. وكان تعبيرها هادئًا كما هو دائمًا.</p>
+    <p>«يجب أن أقول… إنه وسيم… وسيم جدًا،» تحدثت أريشا بلا مبالاة. وكان تعبيرها هادئًا كما هو دائمًا.</p>
     <p>لكن تلك الكلمات صدمت الجميع.</p>
     <p>أريشا ويلو، التي تتصرف كملكة جليد، والتي لا تحب الرجال النبلاء… قالت فعلًا إن نوحًا وسيم.</p>
     <p>فصدمهم ذلك حقًا.</p>
-    <p>&quot;الآن هذا جديد…&quot;</p>
-    <p>&quot;أوه! يا إلهي. أريشا، لا تقل لي إنك معجبة بنوح! أم أنه حب من النظرة الأولى؟&quot; وكانت إيما مصدومة إلى أبعد حد. وبدا وجهها مرتعبًا تمامًا.</p>
-    <p>فاستدارت أريشا نحوها. &quot;اللع—كح! أعني، عن ماذا تتحدثين؟ أنا؟ معجبة بنوح؟ هذا غير ممكن. قلت ذلك فقط لأنه وسيم حقًا، لا شيء آخر.&quot; فحوّلت وجهها في اتجاه آخر وهي تمشي بتعبير منزعج.</p>
-    <p>&quot;حسنًا. لنترك الموضوع. لا سبب للحديث عنه،&quot; تحدث داميان أخيرًا، محاولًا تغيير الموضوع.</p>
-    <p>&quot;إذن عن ماذا نتحدث؟&quot; سألت ليريا بميل رأس لطيف.</p>
-    <p>&quot;…تعرفون أن الأسبوع القادم ستكون لدينا معركة واقع افتراضي ضد فصل آخر. هذا ليس امتحانًا، لكنه سيكون نوعًا من الجلسة العملية لنقاتل في مجموعة. لنتعلم العمل الجماعي.&quot;</p>
-    <p>&quot;نعم… لكننا سنعرف موعد هذه المعركة، أو لنقل هذه الموقعة، يوم الاثنين،&quot; ففركت إيما ذقنها وهي تفكر في كيفية القتال ضد الفصل الآخر.</p>
-    <p>&quot;ستكون تلك المعركة ممتعة،&quot; قال ليونارد بابتسامة عريضة.</p>
-    <p>&quot;أتظن ذلك؟ حسنًا، أنا شخصيًا متشوق لها نوعًا ما،&quot; وكان داميان متحمسًا هو الآخر لمعركة الصف.</p>
-    <p>&quot;معارك الفرق دائمًا فوضوية،&quot; قال كايلان وهو يشبك ذراعيه على صدره. &quot;معظم الناس لا يعرفون كيف يقاتلون في تشكيلات. الجميع يندفع إلى الأمام كالحمقى.&quot;</p>
-    <p>ابتسم ليونارد. &quot;ذلك لأن معظم الناس يظنون أنهم البطل.&quot;</p>
-    <p>أومأت إيما. &quot;معارك الفرق ليست عن القوة وحدها. التمركز والتوقيت والدعم والدفاع… كل شيء مهم. إن أخطأ شخص واحد، خسر الفريق كله. وإن كان الأمر فصلًا كاملًا ضد فصل آخر، فسيكون أصعب. نحتاج أن نقاتل معًا بمئة طالب.&quot;</p>
-    <p>بدت ليريا قلقة قليلًا. &quot;لم أقاتل في معركة فريق حقيقية من قبل… ماذا لو أخطأت؟&quot;</p>
-    <p>&quot;لن تخطئي،&quot; قال داميان بهدوء. &quot;معارك الفرق عن التنسيق. حتى لو أخطأتِ، سيسد رفاقك مكانك.&quot;</p>
-    <p>أشارت إيما إلى داميان. &quot;بالضبط. وهذا في الواقع يجعل معارك المجموعات أكثر إثارة.&quot;</p>
-    <p>وأريشا، التي كانت صامتة لبعض الوقت، تحدثت أخيرًا، &quot;معارك الواقع الافتراضي مختلفة أيضًا عن القتال الحقيقي. الناس يخاطرون أكثر لأنهم يعرفون أنهم لن يموتوا فعلًا.&quot;</p>
-    <p>ابتسم ليونارد بسخرية. &quot;وهذا يجعلها أكثر متعة.&quot;</p>
-    <p>أدارت إيما عينيها. &quot;أنت تريد فقط قتال الأقوياء.&quot;</p>
-    <p>&quot;بالطبع،&quot; أجاب ليونارد دون تردد. &quot;ما العيب في ذلك؟&quot;</p>
-    <p>ضحك كايلان بتعجرف. &quot;ستندفع أولًا وستُطوَّق. أستطيع رؤية ذلك بالفعل.&quot;</p>
-    <p>حدّق كايلان فيه. &quot;لست بهذا الغباء.&quot;</p>
-    <p>&quot;أنت كذلك،&quot; قالت إيما وليونارد في الوقت نفسه.</p>
+    <p>«الآن هذا جديد…»</p>
+    <p>«أوه! يا إلهي. أريشا، لا تقل لي إنك معجبة بنوح! أم أنه حب من النظرة الأولى؟» وكانت إيما مصدومة إلى أبعد حد. وبدا وجهها مرتعبًا تمامًا.</p>
+    <p>فاستدارت أريشا نحوها. «اللع—كح! أعني، عن ماذا تتحدثين؟ أنا؟ معجبة بنوح؟ هذا غير ممكن. قلت ذلك فقط لأنه وسيم حقًا، لا شيء آخر.» فحوّلت وجهها في اتجاه آخر وهي تمشي بتعبير منزعج.</p>
+    <p>«حسنًا. لنترك الموضوع. لا سبب للحديث عنه،» تحدث داميان أخيرًا، محاولًا تغيير الموضوع.</p>
+    <p>«إذن عن ماذا نتحدث؟» سألت ليريا بميل رأس لطيف.</p>
+    <p>«…تعرفون أن الأسبوع القادم ستكون لدينا معركة واقع افتراضي ضد فصل آخر. هذا ليس امتحانًا، لكنه سيكون نوعًا من الجلسة العملية لنقاتل في مجموعة. لنتعلم العمل الجماعي.»</p>
+    <p>«نعم… لكننا سنعرف موعد هذه المعركة، أو لنقل هذه الموقعة، يوم الاثنين،» ففركت إيما ذقنها وهي تفكر في كيفية القتال ضد الفصل الآخر.</p>
+    <p>«ستكون تلك المعركة ممتعة،» قال ليونارد بابتسامة عريضة.</p>
+    <p>«أتظن ذلك؟ حسنًا، أنا شخصيًا متشوق لها نوعًا ما،» وكان داميان متحمسًا هو الآخر لمعركة الصف.</p>
+    <p>«معارك الفرق دائمًا فوضوية،» قال كايلان وهو يشبك ذراعيه على صدره. «معظم الناس لا يعرفون كيف يقاتلون في تشكيلات. الجميع يندفع إلى الأمام كالحمقى.»</p>
+    <p>ابتسم ليونارد. «ذلك لأن معظم الناس يظنون أنهم البطل.»</p>
+    <p>أومأت إيما. «معارك الفرق ليست عن القوة وحدها. التمركز والتوقيت والدعم والدفاع… كل شيء مهم. إن أخطأ شخص واحد، خسر الفريق كله. وإن كان الأمر فصلًا كاملًا ضد فصل آخر، فسيكون أصعب. نحتاج أن نقاتل معًا بمئة طالب.»</p>
+    <p>بدت ليريا قلقة قليلًا. «لم أقاتل في معركة فريق حقيقية من قبل… ماذا لو أخطأت؟»</p>
+    <p>«لن تخطئي،» قال داميان بهدوء. «معارك الفرق عن التنسيق. حتى لو أخطأتِ، سيسد رفاقك مكانك.»</p>
+    <p>أشارت إيما إلى داميان. «بالضبط. وهذا في الواقع يجعل معارك المجموعات أكثر إثارة.»</p>
+    <p>وأريشا، التي كانت صامتة لبعض الوقت، تحدثت أخيرًا، «معارك الواقع الافتراضي مختلفة أيضًا عن القتال الحقيقي. الناس يخاطرون أكثر لأنهم يعرفون أنهم لن يموتوا فعلًا.»</p>
+    <p>ابتسم ليونارد بسخرية. «وهذا يجعلها أكثر متعة.»</p>
+    <p>أدارت إيما عينيها. «أنت تريد فقط قتال الأقوياء.»</p>
+    <p>«بالطبع،» أجاب ليونارد دون تردد. «ما العيب في ذلك؟»</p>
+    <p>ضحك كايلان بتعجرف. «ستندفع أولًا وستُطوَّق. أستطيع رؤية ذلك بالفعل.»</p>
+    <p>حدّق كايلان فيه. «لست بهذا الغباء.»</p>
+    <p>«أنت كذلك،» قالت إيما وليونارد في الوقت نفسه.</p>
     <p>فقهقهت ليريا برقة.</p>
     <p>وداميان هزّ رأسه فقط وهو يبتسم.</p>
     <div class="scene-break" aria-hidden="true"></div>
@@ -113,16 +103,16 @@
     <p>وكان الزقاق مظلمًا ورطبًا وصامتًا. وكان الماء يقطر من أنابيب مكسورة، وأكياس القمامة متراكمة قرب الجدران. وكان الضوء الوحيد يأتي من مصباح شارع وامض عند مدخل الزقاق.</p>
     <p>ترددت صدى خطوات ثقيلة فجأة في الصمت.</p>
     <p>رجل كان يركض في الزقاق، متعثرًا مرة بعد مرة وهو يحاول مواصلة التقدم. وكان تنفسه ثقيلًا وغير منتظم.</p>
-    <p>&quot;ها… ها… ها…&quot;</p>
+    <p>«ها… ها… ها…»</p>
     <p>كانت ملابسه ممزقة، وجسده مغطى بالدم والجروح. وكان جرح عميق يشق كتفه، والدم قد أشبع كمّه تمامًا. وكان وجهه شاحبًا، والعرق الممزوج بالدم يقطر من ذقنه.</p>
     <p>نظر الرجل حوله في ذعر وهو يركض. وكانت يداه ترتجفان وهو يخرج جهاز هاتفه المحمول. جهاز اتصال يستخدمه طاقم الأكاديمية.</p>
-    <p>&quot;لا إشارة…؟! لماذا لا توجد إشارة؟!&quot; تمتم في ذعر.</p>
+    <p>«لا إشارة…؟! لماذا لا توجد إشارة؟!» تمتم في ذعر.</p>
     <p>كان شخص ما يطارده. وفي تلك اللحظة لم يكن أي جهاز اتصال لديه يعمل.</p>
     <p>ولم يكن يعرف حتى لماذا يحاول شخص قتله.</p>
     <p>كان مجرد عامل عادي في الأكاديمية. معيّن في قسم عمال النظافة. لكن حياته الآن على المحك.</p>
     <p>نقر على الشاشة مرة بعد مرة، محاولًا الاتصال بالأكاديمية أو خدمات الطوارئ، لكن الجهاز أظهر «لا شبكة».</p>
     <p>حتى جهاز إشارة الطوارئ المثبت على حزامه لم يكن يعمل.</p>
-    <p>&quot;ه-هذا مستحيل… تشويش على الإشارة…؟&quot; وتمتم في خوف.</p>
+    <p>«ه-هذا مستحيل… تشويش على الإشارة…؟» وتمتم في خوف.</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/extras-path/33/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -386,15 +376,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>

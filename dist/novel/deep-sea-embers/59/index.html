@@ -28,24 +28,14 @@
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-
-</style>
-<link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=1d7cd4b0"></noscript>
+<link rel="stylesheet" href="/assets/css/base.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/components.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/shell.css?v=34b6714b">
+<link rel="stylesheet" href="/assets/css/reader.css?v=34b6714b">
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=1d7cd4b0"></script>
+<script src="/assets/js/theme-init.js?v=34b6714b"></script>
 </head>
-<body class="page-reader" data-stamp="1d7cd4b0" data-commit="551c01799-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="59" data-minutes="6" data-label="الفصل 59">
+<body class="page-reader" data-stamp="34b6714b" data-commit="c372de3b1-dirty" data-slug="deep-sea-embers" data-novel="جمر أعماق البحار" data-chapter="59" data-minutes="6" data-label="الفصل 59">
 <header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
     <a class="rhead__brand" href="/">
@@ -59,7 +49,7 @@
 </button></div>
   </div>
   <a class="rhead__novel" href="/novel/deep-sea-embers/" title="جمر أعماق البحار">جمر أعماق البحار</a>
-  <h1 class="rhead__title"><span class="rhead__label">الفصل 59:‏</span>هذا الباب يؤدي إلى الغائبة</h1>
+  <h1 class="rhead__title"><span class="rhead__label">الفصل 59:</span>هذا الباب يؤدي إلى الغائبة</h1>
   <p class="rhead__meta">995 كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/60/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -72,23 +62,23 @@
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   <article class="prose" id="prose" data-align="start">
     <p>كان قاع الغائبة كله في حالة تشظٍّ، والفضاء وراء المقصورة المكسورة مملوء بالعدم وبومضات داكنة لا نهاية لها.</p>
-    <p>«هل هذه هي &quot;بنية قاع السفينة&quot; الحقيقية للغائبة؟ إذن ما الذي خارج هذه المقصورة المكسورة؟»</p>
+    <p>«هل هذه هي «بنية قاع السفينة» الحقيقية للغائبة؟ إذن ما الذي خارج هذه المقصورة المكسورة؟»</p>
     <p>«هل يوجد منظر كهذا تحت البحر اللانهائي؟»</p>
     <p>تقدم دنكان بحذر خطوتين على أكبر لوح خشبي عائم، مع تأكيده في الوقت نفسه ألا يختفي المخرج خلفه وهو يفعل ذلك.</p>
-    <p>&quot;أيها القبطان…&quot; جاء صوت أليس المتوتر مرة أخرى وهي تطل بجزء من رأسها من الباب في رعب، &quot;هذا… هذا طبيعي، صحيح؟&quot;</p>
-    <p>كان قلب دنكان في الواقع أقل ثقة من هذه الدمية، فالأخيرة ما زالت تستطيع الثقة العمياء بالقبطان، أما هو فلا يجد من يلجأ إليه. لكن في وجه مظهر أليس المتوتر و&quot;قواعد الطاقم&quot; التي ذكرها رأس الماعز سابقًا، شدّ دنكان على قلقه وحافظ على مظهره الهادئ المعتاد.</p>
-    <p>&quot;لا تقلقي،&quot; قال بخفة، &quot;الغائبة سفينة لا يمكنك تخيلها.&quot;</p>
-    <p>&quot;فعلًا، لا يمكن تخيلها…&quot; قالت أليس بذهول. منحها أداء دنكان الهادئ بعض الطمأنينة على ما يبدو وهي تلقي نظرة حول الفضاء المكسور المشظى الذي كان يومًا أدنى مستوى في السفينة، &quot;أيها القبطان، هذا الخارج… لا يبدو أن فيه ماء.&quot;</p>
-    <p>تأمل دنكان سؤالها قبل أن يرفع حاجبه: &quot;أتظنين أن هذه هي الأجزاء تحت الماء من البحر اللانهائي؟&quot;</p>
-    <p>بدت أليس مذهولة: &quot;هاه؟ لماذا تسألني ذلك؟&quot;</p>
-    <p>بدا دنكان غير مبالٍ: &quot;لأن لديك خبرة.&quot;</p>
-    <p>&quot;أليس لأنك رميتني في البحر…؟&quot; قالت أليس لا شعوريًا. لكن في منتصف الجملة، صححت نفسها بسرعة، &quot;لا أظن ذلك… البحر لا بد أن يكون مليئًا بالماء. حتى لو لم يكن البحر اللانهائي صحيحًا، فلا بد أن يكون هناك ماء تحت المحيط. لكن هذا يبدو مثل…&quot;</p>
-    <p>&quot;عدم مملوء بتيارات ضوء فوضوية،&quot; هزّ دنكان رأسه وهو يكمل جملتها. وتقدم إلى حافة المنصة الخشبية العائمة التي يقف عليها، وحدّق إلى الأسفل في تيار الأضواء المتدفق، &quot;قاع الغائبة… ليس في البحر اللانهائي.&quot;</p>
-    <p>فُجعت أليس بالمعلومة: &quot;هاه؟ إذن أين هذا المكان؟&quot;</p>
+    <p>«أيها القبطان…» جاء صوت أليس المتوتر مرة أخرى وهي تطل بجزء من رأسها من الباب في رعب، «هذا… هذا طبيعي، صحيح؟»</p>
+    <p>كان قلب دنكان في الواقع أقل ثقة من هذه الدمية، فالأخيرة ما زالت تستطيع الثقة العمياء بالقبطان، أما هو فلا يجد من يلجأ إليه. لكن في وجه مظهر أليس المتوتر و«قواعد الطاقم» التي ذكرها رأس الماعز سابقًا، شدّ دنكان على قلقه وحافظ على مظهره الهادئ المعتاد.</p>
+    <p>«لا تقلقي،» قال بخفة، «الغائبة سفينة لا يمكنك تخيلها.»</p>
+    <p>«فعلًا، لا يمكن تخيلها…» قالت أليس بذهول. منحها أداء دنكان الهادئ بعض الطمأنينة على ما يبدو وهي تلقي نظرة حول الفضاء المكسور المشظى الذي كان يومًا أدنى مستوى في السفينة، «أيها القبطان، هذا الخارج… لا يبدو أن فيه ماء.»</p>
+    <p>تأمل دنكان سؤالها قبل أن يرفع حاجبه: «أتظنين أن هذه هي الأجزاء تحت الماء من البحر اللانهائي؟»</p>
+    <p>بدت أليس مذهولة: «هاه؟ لماذا تسألني ذلك؟»</p>
+    <p>بدا دنكان غير مبالٍ: «لأن لديك خبرة.»</p>
+    <p>«أليس لأنك رميتني في البحر…؟» قالت أليس لا شعوريًا. لكن في منتصف الجملة، صححت نفسها بسرعة، «لا أظن ذلك… البحر لا بد أن يكون مليئًا بالماء. حتى لو لم يكن البحر اللانهائي صحيحًا، فلا بد أن يكون هناك ماء تحت المحيط. لكن هذا يبدو مثل…»</p>
+    <p>«عدم مملوء بتيارات ضوء فوضوية،» هزّ دنكان رأسه وهو يكمل جملتها. وتقدم إلى حافة المنصة الخشبية العائمة التي يقف عليها، وحدّق إلى الأسفل في تيار الأضواء المتدفق، «قاع الغائبة… ليس في البحر اللانهائي.»</p>
+    <p>فُجعت أليس بالمعلومة: «هاه؟ إذن أين هذا المكان؟»</p>
     <p>لم يجبها دنكان. الحقيقة أنه لا يعرف أيضًا. ومع ذلك، ما زال لديه تخمين غامض في ذهنه.</p>
     <p>«ربما السفينة تُبحر في الواقع في عدة أبعاد مختلفة في الوقت نفسه؟! في الظاهر، الغائبة تبحر على البحر اللانهائي للعالم الحقيقي، لكن في الحقيقة، أجزاء السفينة المختلفة تنتمي إلى أبعاد مختلفة في كل الأوقات!؟»</p>
     <p>هذا يفسر أيضًا لماذا كلما توغلت أعمق في الغائبة، صارت المقصورات المحيطة أكثر وحشة وكآبة. ربما لا تكون الوحشة والكآبة في الحقيقة من المقصورة نفسها…</p>
-    <p>«إن كان هذا صحيحًا، فما هذا الفضاء الفوضوي بالضبط إن لم يكن البحر اللانهائي؟ لا يبدو كعالم الأرواح، ولا يبدو كنفق الفضاء الداكن حين أقوم بعبور الروح… هل يمكن أن يكون الفضاء الفرعي &quot;الأعمق&quot; المنعزل؟»</p>
+    <p>«إن كان هذا صحيحًا، فما هذا الفضاء الفوضوي بالضبط إن لم يكن البحر اللانهائي؟ لا يبدو كعالم الأرواح، ولا يبدو كنفق الفضاء الداكن حين أقوم بعبور الروح… هل يمكن أن يكون الفضاء الفرعي «الأعمق» المنعزل؟»</p>
     <p>وبعدد لا يُحصى من التخمينات والافتراضات في ذهنه، مد دنكان يده ببطء إلى جانبه وسحب سيف القرصنة من خصره. سيجرب الماء بالنصل بدلًا من نفسه لأنه لا فكرة لديه إن كان شيء خبيث سينقض عليه كأنه مفترس يحاول إغراءه للدخول.</p>
     <p>لكن في الثانية التالية، اتسعت عيناه قليلًا في مفاجأة مما رآه.</p>
     <p>كان طرف السيف قد اختفى، وفي حافة الشظية المقابلة للشق، ظهر طرف سيف.</p>
@@ -96,30 +86,30 @@
     <p>الآن فهم أخيرًا.</p>
     <p>هذه المناطق المتشققة ظاهريًا متصلة مكانيًا في الواقع، وبنية قاع السفينة المتشظية ظاهريًا ما زالت سليمة!</p>
     <p>عدّل ظهره بثقة جديدة، وألقى نظرة حوله ليتأكد أنه لا يوجد شيء آخر قبل أن يطلق نفسًا طويلًا.</p>
-    <p>هذه &quot;الشقوق&quot; ليست في جوهرها أكثر من خدعة بصرية. ومع أن الأساس مختلف، فالنتيجة النهائية واحدة في إحساسنا.</p>
+    <p>هذه «الشقوق» ليست في جوهرها أكثر من خدعة بصرية. ومع أن الأساس مختلف، فالنتيجة النهائية واحدة في إحساسنا.</p>
     <p>لكن ما سبب هذا؟ هل الفضاء متداخل؟ أم أنه إسقاط ملتوٍ من البعد الأعلى إلى البعد الأدنى؟</p>
     <p>حشد دنكان كل المعرفة الموثوقة وغير الموثوقة في ذهنه ليحاول تفسير الظاهرة الغريبة هنا.</p>
-    <p>وفي الوقت نفسه، راقبت أليس بحيرة القبطان وهو يقوم بحركات غريبة عند حافة المنصة الخشبية العائمة حين سألت: &quot;أيها القبطان… هل تستخدم طقسًا خاصًا للاسترضاء… لتهدئة المقصورة؟&quot;</p>
-    <p>تجمد الرجل في مكانه بإحراج، ثم أغمد سيفه سريعًا قبل أن يجيب: &quot;صحيح…&quot;</p>
-    <p>&quot;آه، هذا رائع!&quot; تلألأت عينا أليس، &quot;إذن هل تريد أن تقوم بطقس استرضاء لكل الشظايا هنا؟&quot;</p>
-    <p>&quot;… واحدة تكفي،&quot; واصل دنكان قول أكاذيبه بوجه صارم، ثم حوّل انتباهها سريعًا قبل أن تصير الدمية الفضولية أكثر تدخلًا، &quot;لنذهب.&quot;</p>
+    <p>وفي الوقت نفسه، راقبت أليس بحيرة القبطان وهو يقوم بحركات غريبة عند حافة المنصة الخشبية العائمة حين سألت: «أيها القبطان… هل تستخدم طقسًا خاصًا للاسترضاء… لتهدئة المقصورة؟»</p>
+    <p>تجمد الرجل في مكانه بإحراج، ثم أغمد سيفه سريعًا قبل أن يجيب: «صحيح…»</p>
+    <p>«آه، هذا رائع!» تلألأت عينا أليس، «إذن هل تريد أن تقوم بطقس استرضاء لكل الشظايا هنا؟»</p>
+    <p>«… واحدة تكفي،» واصل دنكان قول أكاذيبه بوجه صارم، ثم حوّل انتباهها سريعًا قبل أن تصير الدمية الفضولية أكثر تدخلًا، «لنذهب.»</p>
     <p>وهو يتكلم، تأكد أن الفانوس يعمل بشكل صحيح وأبقاه قريبًا.. بعد هذا، لا رجعة، ومع ذلك لم يحدث شيء…</p>
-    <p>تمامًا كما جرّب بسيفه من قبل، &quot;تجاوز&quot; دنكان عملية عبور الشق مباشرة.</p>
+    <p>تمامًا كما جرّب بسيفه من قبل، «تجاوز» دنكان عملية عبور الشق مباشرة.</p>
     <p>راقبت أليس بذهول القبطان يمشي في المقدمة بلا مشكلة. بالطبع، ما زالت متوترة رغم رؤيتها أن الأمر على ما يرام. وفي لحظة شجاعة، اندفعت فجأة وقفزت إلى الأمام وعيناها مغمضتان. وبطبيعة الحال، كان الأثر المباشر لذلك اصطدامها بدنكان مباشرة، الذي لم يكن مستعدًا إطلاقًا لتلك القذيفة، فخرج الهواء من رئتيه حرفيًا.</p>
     <p>ورفع نفسه بعد التدحرج، وحدّق بلا تعبير في الدمية مقطوعة الرأس التي كانت تتخبط خلفه: رأس أليس سقط مرة أخرى بعد الفوضى، وتدحرج الآن نحو عشرة أمتار بعيدًا عن الجسد.</p>
-    <p>&quot;إذن… آس… آسفة…&quot;</p>
-    <p>&quot;تصرّفي وانتظريني هنا. سآتي لأخذك بعد ذلك.&quot; تنهّد دنكان، متأملًا في عقله لماذا أحضر هذه الدمية السخيفة إلى هنا. &quot;هل تريدين التفكير في تركيب مسمار في رقبتك…؟&quot;</p>
-    <p>يبدو أن رأس أليس لم يسمع ملاحظة دنكان الثانية الخفيفة حين بدأت تتلعثم في صدمة: &quot;هنا… هنا… هنا ب…&quot;</p>
+    <p>«إذن… آس… آسفة…»</p>
+    <p>«تصرّفي وانتظريني هنا. سآتي لأخذك بعد ذلك.» تنهّد دنكان، متأملًا في عقله لماذا أحضر هذه الدمية السخيفة إلى هنا. «هل تريدين التفكير في تركيب مسمار في رقبتك…؟»</p>
+    <p>يبدو أن رأس أليس لم يسمع ملاحظة دنكان الثانية الخفيفة حين بدأت تتلعثم في صدمة: «هنا… هنا… هنا ب…»</p>
     <p>عبس دنكان وأدار رأسه لينظر في الاتجاه الذي كان رأس أليس يشير إليه بعينيها بيأس.</p>
     <p>باب خشبي داكن وقف بصمت في نهاية الحطام.</p>
     <p>باب… هناك باب آخر فعلًا!</p>
     <p>كان دنكان قد تساءل إن كان هذا الموقف الكلاسيكي سيحدث كما في أفلام الرعب القديمة. لكن حين واجهه أخيرًا وجهًا لوجه، ما زال قلبه يقفز من الرعب.</p>
-    <p>في هذه اللحظة، كان جسد أليس مقطوع الرأس قد تعثر ووصل أيضًا. ولم يستطع قبطان القراصنة تحمل الهراء، فأمسك رأس الدمية سريعًا وسلمه إليها: &quot;هل كان هناك باب كهذا من قبل؟&quot;</p>
-    <p>أعادت أليس رأسها إلى مكانه بصوت &quot;طقطقة&quot; وأجابت: &quot;لا أتذكر أنه كان موجودًا. أظن أنه ظهر فقط بعد أن عبرنا.&quot;</p>
+    <p>في هذه اللحظة، كان جسد أليس مقطوع الرأس قد تعثر ووصل أيضًا. ولم يستطع قبطان القراصنة تحمل الهراء، فأمسك رأس الدمية سريعًا وسلمه إليها: «هل كان هناك باب كهذا من قبل؟»</p>
+    <p>أعادت أليس رأسها إلى مكانه بصوت «طقطقة» وأجابت: «لا أتذكر أنه كان موجودًا. أظن أنه ظهر فقط بعد أن عبرنا.»</p>
     <p>شخر دنكان بلا مبالاة ومشى بحذر نحو الباب والفانوس في يده.</p>
     <p>في الواقع، لم يعد يحتاج الفانوس للإضاءة في هذه المقصورة الغريبة. الوميض الفوضوي من الشقوق كان ساطعًا بما يكفي ليرى معظم الملامح، لكن هذا ليس سبب إبقائه فانوس الأشباح مشتعلًا، بل سلامته وحمايته.</p>
-    <p>الباب الذي ظهر حديثًا بدا عاديًا من ظاهره. اللوح الداكن لم يختلف عن &quot;الباب الأخير&quot; خلفهما، وله أسلوب ومادة مشابهة لما في معظم مقصورات الغائبة.</p>
-    <p>&quot;هذا الباب يؤدي إلى الغائبة.&quot; قرأ دنكان الكلمات أعلى إطار الباب، التي بدت مصبوبة في النحاس.</p>
+    <p>الباب الذي ظهر حديثًا بدا عاديًا من ظاهره. اللوح الداكن لم يختلف عن «الباب الأخير» خلفهما، وله أسلوب ومادة مشابهة لما في معظم مقصورات الغائبة.</p>
+    <p>«هذا الباب يؤدي إلى الغائبة.» قرأ دنكان الكلمات أعلى إطار الباب، التي بدت مصبوبة في النحاس.</p>
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     <a class="rhead__btn rhead__btn--arw" href="/novel/deep-sea-embers/60/" rel="next" aria-label="الفصل التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
@@ -383,15 +373,15 @@
   </div>
 </div>
 <script type="application/json" id="search-index">[{"t":"الوحدة القتالية","o":"The Martial Unity","a":"Lord_Streak","h":"/novel/martial-unity/","g":"أكشن","c":23,"u":"2026-12-18","k":"cover--steel","v":"/covers/martial-unity.jpg"},{"t":"استيقاظ رتبة SSS: أول ساحر أسطوري","o":"SSS Awakening: I am the First Legendary Mage","a":"FailedWriter101","h":"/novel/sss-awakening/","g":"خيال","c":26,"u":"2026-12-18","k":"cover--emerald","v":"/covers/sss-awakening.jpg"},{"t":"الإكسترا المجهول: مُدقّق هذا العالم","o":"The Nameless Extra: I Proofread This World","a":"Shynao","h":"/novel/nameless-extra/","g":"مغامرة","c":54,"u":"2026-12-19","k":"cover--plum","v":"/covers/nameless-extra.jpg"},{"t":"ساطور الخطيئة","o":"CLEAVER OF SIN","a":"LORDTEE","h":"/novel/cleaver-of-sin/","g":"خيال دراما","c":64,"u":"2026-12-18","k":"cover--garnet","v":"/covers/cleaver-of-sin.jpg"},{"t":"درب الإكسترا: ملك الصقيع الأبدي","o":"Extra's Path: The Eternal Frost Monarch","a":"_LOL_Man","h":"/novel/extras-path/","g":"خيال مغامرة","c":435,"u":"2026-12-19","k":"cover--frost","v":"/covers/extras-path.jpg"},{"t":"جمر أعماق البحار","o":"Deep Sea Embers","a":"Yuan Tong","h":"/novel/deep-sea-embers/","g":"غموض خارق للطبيعة مغامرة فانتازيا","c":851,"u":"2026-12-16","k":"cover--abyss","v":"/covers/deep-sea-embers.jpg"},{"t":"نهاية العالم: لديّ كلمة مفتاحية إضافية","o":"World's End: My Keyword is One More Than Others","a":"Cotton Jacket Guard","h":"/novel/worlds-end-keyword/","g":"أكشن مغامرة فانتازيا سيستم نهاية عالم","c":237,"u":"2026-12-19","k":"cover--amber","v":"/covers/worlds-end-keyword.jpg"},{"t":"حكايات العائد في طريق الصقل الخالد","o":"A Regressor's Tale of Cultivation","a":"Tremendous","h":"/novel/regressor-tale/","g":"أكشن فنون قتالية غموض شيانشيا سايكولوجي","c":862,"u":"2026-12-19","k":"cover--ink","v":"/covers/regressor-tale.jpg"},{"t":"سيّد الحُكم","o":"Sovereign of Judgment","a":"","h":"/novel/sovereign-of-judgment/","g":"فانتازيا أكشن","c":211,"u":"2026-12-18","k":"cover--soot","v":"/covers/sovereign-of-judgment.jpg"},{"t":"سجلّ تجارب الليتش المجنون","o":"The Experimental Log of the Crazy Lich","a":"","h":"/novel/crazy-lich/","g":"فانتازيا كوميديا سوداء نظام","c":50,"u":"2026-12-16","k":"cover--emerald","v":"/covers/crazy-lich.jpg"},{"t":"سجلّات الحروب البدائية","o":"Chronicles of Primordial Wars","a":"","h":"/novel/primordial-wars/","g":"فانتازيا مغامرة","c":50,"u":"2026-12-16","k":"cover--steel","v":"/covers/primordial-wars.jpg"}]</script>
-<script src="/assets/js/sw-reg.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/account.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/prefs.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/drawer.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/no-menu.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/nav.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/downloads.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/highlight-core.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/reader.js?v=1d7cd4b0" defer></script>
-<script src="/assets/js/comments.js?v=1d7cd4b0" defer></script>
+<script src="/assets/js/sw-reg.js?v=34b6714b" defer></script>
+<script src="/assets/js/account.js?v=34b6714b" defer></script>
+<script src="/assets/js/prefs.js?v=34b6714b" defer></script>
+<script src="/assets/js/drawer.js?v=34b6714b" defer></script>
+<script src="/assets/js/no-menu.js?v=34b6714b" defer></script>
+<script src="/assets/js/nav.js?v=34b6714b" defer></script>
+<script src="/assets/js/downloads.js?v=34b6714b" defer></script>
+<script src="/assets/js/highlight-core.js?v=34b6714b" defer></script>
+<script src="/assets/js/reader.js?v=34b6714b" defer></script>
+<script src="/assets/js/comments.js?v=34b6714b" defer></script>
 </body>
 </html>
