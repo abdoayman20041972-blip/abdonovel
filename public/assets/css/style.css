@@ -2170,7 +2170,9 @@ body.sheet-open { overflow: hidden; }
     bottom: 0;
     z-index: 50;
     height: calc(58px + max(env(safe-area-inset-bottom), 10px));
-    padding-bottom: max(env(safe-area-inset-bottom), 10px);
+    /* مساحة الشريط الآمنة بقت جوه التاب نفسه (تحت) مش على الشريط:
+       الشريط اللي تحت التابات كان ~10px ميتة مش بتعمل حاجة، وبتكبر لـ34px مثبّت. */
+    padding-bottom: 0;
     border-top: 1px solid var(--line);
     /* خلفية صلبة من غير backdrop-filter: الشفافية + البلور كانت بتعيد رسم الشريط
        كل فريم مع التمرير (اهتزاز/تشويش على الموبايل)، والمحتوى كان بيبان مقطوع تحته. */
@@ -2184,7 +2186,11 @@ body.sheet-open { overflow: hidden; }
     align-content: center;
     justify-items: center;
     gap: 0.1rem;
-    padding: 0;
+    /* كل ارتفاع الشريط مساحة ضغط: التاب بيمتد لآخر الشاشة (فوق منطقة الجيستشرز)
+       والمحتوى بيفضل في النص فوق المساحة الآمنة. */
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 0 max(env(safe-area-inset-bottom), 10px);
     border: 0;
     background: none;
     color: var(--ink-3);
@@ -4601,8 +4607,12 @@ html, body { overflow-x: hidden; }
 
 .sw-update {
   position: fixed;
-  inset-inline: 50%;
+  inset-inline: auto;
+  right: 50%;
   transform: translateX(50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  white-space: nowrap;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 90;
   padding: 0.55rem 0.9rem;
@@ -5373,7 +5383,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 
 /* هيدر: أيقونات أكبر شوية والمسافة العلوية 20px */
 .site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
-.site-head .brand__logo { width: 50px; height: 50px; }
+.site-head .brand__logo { width: 58px; height: 58px; }
 .site-head .head-menu svg, .site-head .theme-toggle svg { width: 27px; height: 27px; }
 .site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
 
@@ -5498,6 +5508,8 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 
 /* توست التحديث ما ياخدش أي ضغطة */
 .sw-update { pointer-events: none; }
+/* فوق الشريط السفلي لما يكون موجود */
+body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-bottom) + 4.6rem); }
 
 /* حذف التعليق: أحمر */
 .clink--danger { color: #b3261e; }
@@ -5613,9 +5625,9 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 @media (max-width: 480px) {
   .site-head { gap: 4px; }
   /* المقاس الأصلي قبل تعديل 17 ديسمبر: اللوجو 50px والاسم 1.2rem — رجعنا للمقاس ده */
-  .site-head .brand__logo { width: 50px; height: 50px; }
+  .site-head .brand__logo { width: 58px; height: 58px; }
   .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
-  .site-head .brand__name { font-size: 1.2rem; line-height: 40px; letter-spacing: 0; }
+  .site-head .brand__name { font-size: 1.35rem; line-height: 48px; letter-spacing: 0; }
 }
 
 /* شريط التنقل في صفحة الفصل: من غير خطوط فوقه أو تحته، ومسافة فوقه وتحته نص اللي كانت */
@@ -5694,8 +5706,109 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
   @media (max-width: 719px) {
     .bottom-nav {
       height: calc(58px + max(env(safe-area-inset-bottom), 10px));
-      padding-bottom: max(env(safe-area-inset-bottom), 10px);
+      padding-bottom: 0;
     }
     body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
   }
 }
+
+/* الشريط السفلي مابيتلاشاش وقت التنقل بين الصفحات: ليه snapshot لوحده وثابت،
+   بدل ما يدخل في الـcross-fade بتاع الصفحة كلها ويبان كأنه بيتحرك. */
+.bottom-nav { view-transition-name: bottom-nav; }
+::view-transition-group(bottom-nav),
+::view-transition-old(bottom-nav),
+::view-transition-new(bottom-nav) { animation: none; }
+
+/* ملاحظة آخر صفحة التحديثات (آخر 300 تحديث) */
+.updates__more {
+  margin: 1.6rem auto 2.2rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.updates__more a { color: var(--accent); }
+
+/* ===== الرئيسية ===== */
+.home-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 12px;
+}
+.home-head__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.home-head__logo { width: 46px; height: 46px; }
+.home-head__name { font-family: var(--font-ui); font-weight: 800; font-size: 1.12rem; }
+.home-head__end { display: inline-flex; align-items: center; gap: 6px; }
+.home-hello {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-family: var(--font-ui);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.home-hello__name { color: var(--accent); }
+
+.wrap--home {
+  display: grid;
+  gap: 1.1rem;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+.home-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.9rem 0.95rem 1rem;
+}
+.home-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+.home-block__title { margin: 0; font-family: var(--font-ui); font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+.home-block__more { font-size: 0.8rem; color: var(--accent); text-decoration: none; }
+.update-list--home { margin: 0; padding: 0; list-style: none; }
+.update-list--home .update-row { padding: 0.4rem 0; }
+.home-continue { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.home-continue__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.home-continue__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-continue__chapter { flex: 0 0 auto; font-size: 0.8rem; color: var(--accent); }
+.novel-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.home-empty { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
+
+/* الرئيسية: شبكة الترشيح جوه كارت — أغلفة بنسبة 2:3 ومتساوية، ومفيش خروج عن الحشوة */
+.home-block { overflow: hidden; }
+.novel-grid--home { margin: 0; padding: 0; gap: 0.8rem 0.7rem; }
+.novel-grid--home > .novel-grid__item { min-width: 0; }
+.novel-grid--home .novel-card { display: block; }
+.novel-grid--home .novel-card__cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+.novel-grid--home .novel-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.novel-grid--home .novel-card__title { margin-top: 0.45rem; }

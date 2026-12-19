@@ -216,9 +216,25 @@
     var armedTimer = 0;
     var haveSet = {};
     var staleNums = [];
-    var countMode = 'all';
+    var _countMode = 'all';
 
-    function setMeta(text) { if (metaEl) metaEl.textContent = text; }
+    // عدد الفصول المنزّلة كان بيظهر بعد قراءة IndexedDB، فالسطر كان فاضي لحظة الدخول.
+    // آخر نص معروف بيتخزن ويتحط قبل القراءة، وبعدها بيتحدّث بالرقم الحقيقي.
+    var META_KEY = 'fox.dlmeta:' + slug;
+
+    function setMeta(text) {
+      if (metaEl) metaEl.textContent = text;
+      if (!text) return;
+      try {
+        if (/^(منزّل|كل الفصول|لسه مفيش)/.test(text)) window.localStorage.setItem(META_KEY, text);
+        else window.localStorage.removeItem(META_KEY);
+      } catch (error) { /* التخزين مقفول */ }
+    }
+
+    try {
+      var cachedMeta = window.localStorage.getItem(META_KEY);
+      if (cachedMeta && metaEl && !metaEl.textContent) metaEl.textContent = cachedMeta;
+    } catch (error) { /* التخزين مقفول */ }
 
     // الخريطة: الرقم المعروض (1،2،3…) ← رقم الفصل الحقيقي اللي في المسار
     var pairs = {};
@@ -231,7 +247,7 @@
     function realOf(shown) {
       return Object.prototype.hasOwnProperty.call(pairs, shown) ? pairs[shown] : shown;
     }
-    function shownOf(real) {
+    function _shownOf(real) {
       var keys = Object.keys(pairs);
       for (var i = 0; i < keys.length; i++) {
         if (pairs[keys[i]] === real) return Number(keys[i]);
@@ -467,7 +483,7 @@
       countWrap.addEventListener('click', function (event) {
         var button = event.target.closest('button[data-dl-count]');
         if (!button) return;
-        countMode = button.getAttribute('data-dl-count');
+        _countMode = button.getAttribute('data-dl-count');
         if (customInput) customInput.value = '';
         countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
           other.setAttribute('aria-pressed', String(other === button));

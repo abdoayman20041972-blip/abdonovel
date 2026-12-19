@@ -508,13 +508,19 @@
     // الضغطة اللي بيفتح بيها اللوحة لازم تبقى «ضغطة» فعلًا: مش سحب على الكلام (تحديد نص)
     // ومش بعد ما المستخدم علّم على كلام — وإلا التحديد بيضيع واللوحة بتفتح غصب عنه.
     var tapStart = null;
+    var tapStartAt = 0;
     readerMain.addEventListener('pointerdown', function (event) {
       tapStart = { x: event.clientX, y: event.clientY };
+      tapStartAt = Date.now();
     });
     readerMain.addEventListener('click', function (event) {
-      if (event.target.closest('a, button, input, select, label, summary, textarea, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note, #comments, [data-comments], .comments, .cform, .sw-update')) return;
+      if (event.target.closest('a, button, input, select, label, summary, textarea, mark.hl, .hl-actions, .chapter-nav, .chapter-nav__all, .status-panel, .to-top, .offline-note, #comments, [data-comments], .comments, .cform, .sw-update')) return;
       var start = tapStart;
       tapStart = null;
+      // ضغطة مطوّلة (أو ضغطة ورا تحديد لسه حاصل) مش «ضغطة» تفتح اللوحة —
+      // وإلا التحديد بيتلغى واللوحة بتفتح فوق الكلام
+      if (tapStartAt && Date.now() - tapStartAt > 350) return;
+      if (lastSelectionAt && Date.now() - lastSelectionAt < 900) return;
       var selection = window.getSelection();
       if (selection && !selection.isCollapsed) return;
       if (start && Math.abs(event.clientX - start.x) + Math.abs(event.clientY - start.y) > 8) return;
@@ -917,8 +923,14 @@
   /* ---------- المرحلة ج: نسخ النص، التمييز، التمرير التلقائي ---------- */
 
   var HL_KEY = 'abdonovel.highlights';
+  // آخر مرة حصل تحديد نص — بتستخدمها ضغطة فتح اللوحة عشان ماتلغيهوش
+  var lastSelectionAt = 0;
   var SPEED_KEY = 'abdonovel.scrollspeed';
   var hlColor = -1;
+  try {
+    var savedHlColor = Number(localStorage.getItem('abdonovel.hlcolor'));
+    if (Number.isFinite(savedHlColor) && savedHlColor >= 0) hlColor = savedHlColor;
+  } catch (error) { /* التخزين مقفول */ }
   var lastSelection = null;
   var scroller = { on: false, raf: 0, speed: 1 };
 
@@ -991,6 +1003,26 @@
     });
   }
 
+  // النص الحالي بين إزاحتين (نفس ترتيب proseNodes اللي بيتحسب بيه offsetsOf)
+  function textBetween(start, end) {
+    var nodes = proseNodes();
+    var pos = 0;
+    var out = '';
+    for (var i = 0; i < nodes.length; i += 1) {
+      var value = nodes[i].nodeValue || '';
+      var from = Math.max(0, start - pos);
+      var to = Math.min(value.length, end - pos);
+      if (to > from) out += value.slice(from, to);
+      pos += value.length;
+      if (pos >= end) break;
+    }
+    return out;
+  }
+
+  function chapterText() {
+    return proseNodes().map(function (node) { return node.nodeValue || ''; }).join('');
+  }
+
   function readHighlights() {
     try { return JSON.parse(localStorage.getItem(HL_KEY) || '{}') || {}; } catch (error) { return {}; }
   }
@@ -1001,10 +1033,23 @@
 
   function chapterKey() { return slug + '#' + chapter; }
 
+  // التظليل بيتثبت بالنص: لو الفصل اتحدّث والإزاحة بقت على كلام تاني، بندوّر
+  // على النص ونظبّط الموضع؛ ولو النص مش موجود بنسيبه بدل ما نلوّن كلام غلط.
   function applyStoredHighlights() {
     var all = readHighlights();
     var list = all[chapterKey()] || [];
-    list.forEach(function (item) { wrapRange(item.start, item.end, item.color); });
+    if (!list.length) return;
+    var text = chapterText();
+    var anchor = (typeof window !== 'undefined' && window.FoxHlAnchor) || null;
+    var touched = false;
+    list.forEach(function (item) {
+      var at = anchor ? anchor.resolve(text, item) : { start: item.start, end: item.end };
+      if (!at || at.end <= at.start) return;
+      if (at.start !== item.start || at.end !== item.end) { item.start = at.start; item.end = at.end; touched = true; }
+      if (!item.text) { item.text = text.slice(at.start, at.end); touched = true; }
+      wrapRange(at.start, at.end, item.color);
+    });
+    if (touched) writeHighlights(all);
   }
 
   function rememberSelection() {
@@ -1013,15 +1058,21 @@
     var range = sel.getRangeAt(0);
     if (!prose.contains(range.commonAncestorContainer)) return;
     lastSelection = offsetsOf(range);
+    if (lastSelection) lastSelectionAt = Date.now();
   }
 
   function highlightSelection(index) {
     if (!lastSelection) { toast('علّم على كلام من الفصل الأول'); return; }
-    wrapRange(lastSelection.start, lastSelection.end, index);
+    var picked = lastSelection;
+    var text = textBetween(picked.start, picked.end);
+    if (!text) { lastSelection = null; toast('التحديد ده مش نص في الفصل'); return; }
+    wrapRange(picked.start, picked.end, index);
     var all = readHighlights();
     var key = chapterKey();
-    all[key] = (all[key] || []).concat([{ start: lastSelection.start, end: lastSelection.end, color: index }]);
+    all[key] = (all[key] || []).concat([{ start: picked.start, end: picked.end, color: index, text: text }]);
     writeHighlights(all);
+    // اللون المختار بيفضل للتمييز الجاي (مايتغيّرش لوحده كل مرة)
+    try { localStorage.setItem('abdonovel.hlcolor', String(index)); } catch (error) { /* التخزين مقفول */ }
     lastSelection = null;
     var sel = window.getSelection();
     if (sel && sel.removeAllRanges) sel.removeAllRanges();
@@ -1042,6 +1093,10 @@
   }
 
   var hlWrap = document.getElementById('hl-chips');
+  if (hlWrap && hlColor >= 0) {
+    var activeChip = hlWrap.querySelector('button[data-hl="' + hlColor + '"]');
+    if (activeChip) activeChip.setAttribute('aria-pressed', 'true');
+  }
   if (hlWrap) {
     hlWrap.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-hl]');
@@ -1065,6 +1120,87 @@
 
   var hlClear = document.getElementById('hl-clear');
   if (hlClear) hlClear.addEventListener('click', clearHighlights);
+
+  /* ---------- إجراءات التظليل نفسه: نسخ أو حذف ---------- */
+  var hlBar = null;
+
+  function closeHlBar() {
+    if (hlBar && hlBar.parentNode) hlBar.parentNode.removeChild(hlBar);
+    hlBar = null;
+  }
+
+  function copyText(text, okMessage) {
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+      document.body.removeChild(area);
+      toast(ok ? okMessage : 'النسخ مش متاح');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMessage); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function removeMark(mark) {
+    var range = document.createRange();
+    range.selectNodeContents(mark);
+    var at = offsetsOf(range);
+    var text = mark.textContent;
+    var parent = mark.parentNode;
+    while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+    parent.removeChild(mark);
+    try { prose.normalize(); } catch (error) { /* تجاهل */ }
+    var all = readHighlights();
+    var key = chapterKey();
+    all[key] = (all[key] || []).filter(function (item) {
+      if (item && item.text === text) return false;
+      if (at && item && item.start === at.start && item.end === at.end) return false;
+      return true;
+    });
+    writeHighlights(all);
+    toast('اتمسح التظليل');
+  }
+
+  function showHlBar(mark) {
+    closeHlBar();
+    hlBar = document.createElement('div');
+    hlBar.className = 'hl-actions';
+    hlBar.setAttribute('role', 'dialog');
+    hlBar.setAttribute('aria-label', 'إجراءات التظليل');
+    hlBar.innerHTML = '<button type="button" class="hl-actions__btn" data-hl-copy>نسخ</button>'
+      + '<button type="button" class="hl-actions__btn" data-hl-del>حذف التظليل</button>'
+      + '<button type="button" class="hl-actions__close" data-hl-close aria-label="إغلاق">×</button>';
+    document.body.appendChild(hlBar);
+    hlBar.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (button.hasAttribute('data-hl-copy')) { copyText(mark.textContent || '', 'اتنسخ التظليل'); return; }
+      if (button.hasAttribute('data-hl-del')) { removeMark(mark); closeHlBar(); return; }
+      closeHlBar();
+    });
+  }
+
+  // ضغطة على تظليل بتفتح إجراءاته — وبتوقف انتشارها عشان لوحة الإعدادات ماتفتحش
+  prose.addEventListener('click', function (event) {
+    var mark = event.target.closest ? event.target.closest('mark.hl') : null;
+    if (!mark) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var sel = window.getSelection();
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    showHlBar(mark);
+  }, true);
 
   var copyBtn = document.getElementById('copy-text');
   if (copyBtn) {

@@ -227,7 +227,7 @@ await shot('offline-downloaded-chapter');
 // ---------- رجوع أونلاين ----------
 server = await startServer();
 await sleep(300);
-const online = await nav(SITE + '/', 20000);
+await nav(SITE + '/', 20000);
 await sleep(1200);
 const stamp = await evalJs('document.body.getAttribute("data-stamp")');
 check('رجوع أونلاين: الصفحة بتتحدث من الشبكة', stamp === builtStamp, `stamp=${stamp}`);

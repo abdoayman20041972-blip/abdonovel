@@ -375,7 +375,7 @@
         "url": "https://novelphoenix.com/novel/the-nameless-extra-i-proofread-this-world"
       },
       "status": "مستمرة",
-      "updated": "2026-12-18",
+      "updated": "2026-12-19",
       "chapters": [
         {
           "number": 408,
@@ -694,6 +694,12 @@
           "title": "سأبقيه مشغولًا",
           "date": "2026-12-18",
           "file": "nameless-extra/ch-460.json"
+        },
+        {
+          "number": 461,
+          "title": "الوميض الأسود",
+          "date": "2026-12-19",
+          "file": "nameless-extra/ch-461.json"
         }
       ],
       "synopsis": "ظنّ أنها مجرد تسلية أخرى ضمن عمله: أن يُدقّق رواية فانتازيا نصف مكتملة. لكنه حين استيقظ في اليوم التالي لم يكن في عالمه بعد الآن، بل داخل الحكاية… كإكسترا يمكن التخلص منه. العالم الذي يسير فيه الآن جميل وقاسٍ ومهشّ، وحبكته ناقصة، وفوقه كارثة هائلة كان البطل نفسه سيعجز عن ردّها. لا يملك إلا دهاءه وامتعاضه من هذا المصير الملتوي، فلا خيار له إلا أن يراهن بوجوده في عالم على حافة الانهيار. لكن إلى متى يستطيع إكسترا بلا اسم أن يخدع مصير رواية لم تكتمل؟ وكيف ينجو في هذا العالم الخراب؟ إذا ماتت الحكاية مات معها.\n«تبًّا للبطل. لماذا أراهن بحياتي على أحمق متعالم محكوم عليه بالسقوط أصلًا؟»\nلا منطق في أن يرمي نفسه على طريق غيره، خصوصًا وطريق كهذا مرسوم بالفشل سلفًا. لذلك سيصنع طريقه بنفسه، وإن أصرّ العالم على السير نحو الخراب فسواجهه كسورٍ يقف في وجهه.\n«دعنا ننجُ أولًا. والباقي ليحترق كما يشاء.»",
@@ -707,8 +713,8 @@
         "تناسخ",
         "حياة مدرسية"
       ],
-      "sourceChapters": 460,
-      "chapters_count": 53
+      "sourceChapters": 461,
+      "chapters_count": 54
     },
     {
       "slug": "cleaver-of-sin",
@@ -9577,6 +9583,588 @@
           "title": "بلا خط رئيسي، نصنع خطًا رئيسيًا",
           "date": "2026-12-18",
           "file": "worlds-end-keyword/ch-114.json"
+        },
+        {
+          "number": 115,
+          "title": "إن أردت أن تكون، فكن أكبر مشاغب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-115.json"
+        },
+        {
+          "number": 116,
+          "title": "إن صرتم أغنياء فلا تنسوني",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-116.json"
+        },
+        {
+          "number": 117,
+          "title": "مصير دو قه",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-117.json"
+        },
+        {
+          "number": 118,
+          "title": "أحباء وأقارب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-118.json"
+        },
+        {
+          "number": 119,
+          "title": "دو قه القديس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-119.json"
+        },
+        {
+          "number": 120,
+          "title": "حقل محاكاة منهار",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-120.json"
+        },
+        {
+          "number": 121,
+          "title": "فضائي بخيل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-121.json"
+        },
+        {
+          "number": 122,
+          "title": "معاملة خاصة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-122.json"
+        },
+        {
+          "number": 123,
+          "title": "معلومات من الداخل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-123.json"
+        },
+        {
+          "number": 124,
+          "title": "تصور هوا قو يون",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-124.json"
+        },
+        {
+          "number": 125,
+          "title": "هدف دو قه الجديد",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-125.json"
+        },
+        {
+          "number": 126,
+          "title": "حقل محاكاة مليء بالمتغيرات",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-126.json"
+        },
+        {
+          "number": 127,
+          "title": "أتملى فأنا سعيد",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-127.json"
+        },
+        {
+          "number": 128,
+          "title": "قبطان فاقد الذاكرة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-128.json"
+        },
+        {
+          "number": 129,
+          "title": "الخط الرئيسي مؤامرة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-129.json"
+        },
+        {
+          "number": 130,
+          "title": "سيد التملي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-130.json"
+        },
+        {
+          "number": 131,
+          "title": "علم وردي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-131.json"
+        },
+        {
+          "number": 132,
+          "title": "دو قه سيد عبيد",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-132.json"
+        },
+        {
+          "number": 133,
+          "title": "مكافأة عالية مقابل طفل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-133.json"
+        },
+        {
+          "number": 134,
+          "title": "شخص ممتع",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-134.json"
+        },
+        {
+          "number": 135,
+          "title": "ما زلت نافعًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-135.json"
+        },
+        {
+          "number": 136,
+          "title": "بسطوة الغير",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-136.json"
+        },
+        {
+          "number": 137,
+          "title": "من يضحك أخيرًا يفوز",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-137.json"
+        },
+        {
+          "number": 138,
+          "title": "من يملك مهارات السيطرة حقًا؟",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-138.json"
+        },
+        {
+          "number": 139,
+          "title": "نافورة الفرح",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-139.json"
+        },
+        {
+          "number": 140,
+          "title": "حياة قصيرة فاستمتع بها",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-140.json"
+        },
+        {
+          "number": 141,
+          "title": "جزيرة هيدي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-141.json"
+        },
+        {
+          "number": 142,
+          "title": "ثلاثة أسئلة للروح",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-142.json"
+        },
+        {
+          "number": 143,
+          "title": "تحرر من قيود القدر",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-143.json"
+        },
+        {
+          "number": 144,
+          "title": "مال كبير سعيد",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-144.json"
+        },
+        {
+          "number": 145,
+          "title": "الصيد في الماء العكر",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-145.json"
+        },
+        {
+          "number": 146,
+          "title": "الساحرة بول",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-146.json"
+        },
+        {
+          "number": 147,
+          "title": "تقاسموا الساحرة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-147.json"
+        },
+        {
+          "number": 148,
+          "title": "حرب لا تفسير لها",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-148.json"
+        },
+        {
+          "number": 149,
+          "title": "لا بد أنه مرتبك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-149.json"
+        },
+        {
+          "number": 150,
+          "title": "من أجل الحب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-150.json"
+        },
+        {
+          "number": 151,
+          "title": "سرّ بول",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-151.json"
+        },
+        {
+          "number": 152,
+          "title": "علامة العصر",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-152.json"
+        },
+        {
+          "number": 153,
+          "title": "الأقرب إلى صولجان بوسيدون",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-153.json"
+        },
+        {
+          "number": 154,
+          "title": "ما زال فوقه أربعة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-154.json"
+        },
+        {
+          "number": 155,
+          "title": "عشية الحرب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-155.json"
+        },
+        {
+          "number": 156,
+          "title": "فرقة الرقص البحرية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-156.json"
+        },
+        {
+          "number": 157,
+          "title": "جدّك سيسعدك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-157.json"
+        },
+        {
+          "number": 158,
+          "title": "حيواني الأليف",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-158.json"
+        },
+        {
+          "number": 159,
+          "title": "أهو إله البحر؟",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-159.json"
+        },
+        {
+          "number": 160,
+          "title": "ضرر على الغير ونفع للنفس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-160.json"
+        },
+        {
+          "number": 161,
+          "title": "ملك البحر الشمالي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-161.json"
+        },
+        {
+          "number": 162,
+          "title": "بول صغير أكثر من اللازم",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-162.json"
+        },
+        {
+          "number": 163,
+          "title": "الحكيم ينشر الشائعات",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-163.json"
+        },
+        {
+          "number": 164,
+          "title": "مخطط كاميلو",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-164.json"
+        },
+        {
+          "number": 165,
+          "title": "سيلما الغاضبة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-165.json"
+        },
+        {
+          "number": 166,
+          "title": "شخص ممتع جدًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-166.json"
+        },
+        {
+          "number": 167,
+          "title": "صفقة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-167.json"
+        },
+        {
+          "number": 168,
+          "title": "دو قه جامع البطاقات",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-168.json"
+        },
+        {
+          "number": 169,
+          "title": "إيقاع المرشحين",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-169.json"
+        },
+        {
+          "number": 170,
+          "title": "تكسير اليابس والعطن",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-170.json"
+        },
+        {
+          "number": 171,
+          "title": "تعظيم العائد الأبدي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-171.json"
+        },
+        {
+          "number": 172,
+          "title": "الحسم",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-172.json"
+        },
+        {
+          "number": 173,
+          "title": "ريش المحيط",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-173.json"
+        },
+        {
+          "number": 174,
+          "title": "اضطراب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-174.json"
+        },
+        {
+          "number": 175,
+          "title": "في الحقيقة أنا المدرب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-175.json"
+        },
+        {
+          "number": 176,
+          "title": "كلٌّ يُظهر قدرته",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-176.json"
+        },
+        {
+          "number": 177,
+          "title": "معركة المرشحين القاسية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-177.json"
+        },
+        {
+          "number": 178,
+          "title": "مولود حرًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-178.json"
+        },
+        {
+          "number": 179,
+          "title": "الدسائس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-179.json"
+        },
+        {
+          "number": 180,
+          "title": "أنا الأول في ساحة المحاكاة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-180.json"
+        },
+        {
+          "number": 181,
+          "title": "أتعرف كم هذا الوجه مزعج؟",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-181.json"
+        },
+        {
+          "number": 182,
+          "title": "أرض المصيبة العظيمة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-182.json"
+        },
+        {
+          "number": 183,
+          "title": "ربما أنا أبوك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-183.json"
+        },
+        {
+          "number": 184,
+          "title": "لا يمكن تعليمه",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-184.json"
+        },
+        {
+          "number": 185,
+          "title": "قوة بوسيدون",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-185.json"
+        },
+        {
+          "number": 186,
+          "title": "الوضع الحقيقي لساحة النجم الغريب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-186.json"
+        },
+        {
+          "number": 187,
+          "title": "سبب هبوط المشاهدات",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-187.json"
+        },
+        {
+          "number": 188,
+          "title": "كن الحصان الأسود",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-188.json"
+        },
+        {
+          "number": 189,
+          "title": "طائفة النجوم السبع",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-189.json"
+        },
+        {
+          "number": 190,
+          "title": "نهب نبيل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-190.json"
+        },
+        {
+          "number": 191,
+          "title": "تأسيس مبدأ التدريب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-191.json"
+        },
+        {
+          "number": 192,
+          "title": "نتف الريش",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-192.json"
+        },
+        {
+          "number": 193,
+          "title": "استنارة مفاجئة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-193.json"
+        },
+        {
+          "number": 194,
+          "title": "تحول الشؤم إلى يمن",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-194.json"
+        },
+        {
+          "number": 195,
+          "title": "العشرة الأوائل تعويذة حماية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-195.json"
+        },
+        {
+          "number": 196,
+          "title": "النهب الأقصى",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-196.json"
+        },
+        {
+          "number": 197,
+          "title": "طريق النهب خطأ",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-197.json"
+        },
+        {
+          "number": 198,
+          "title": "موعظة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-198.json"
+        },
+        {
+          "number": 199,
+          "title": "طائفة النجوم السبع المحدودة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-199.json"
+        },
+        {
+          "number": 200,
+          "title": "لنصنع مستقبلًا مجيدًا معًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-200.json"
+        },
+        {
+          "number": 201,
+          "title": "الحذر في الاستثمار",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-201.json"
+        },
+        {
+          "number": 202,
+          "title": "مخطط مكشوف",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-202.json"
+        },
+        {
+          "number": 203,
+          "title": "لا يمكن إلا الصعود، لا النزول",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-203.json"
+        },
+        {
+          "number": 204,
+          "title": "القيام مقام السماء",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-204.json"
+        },
+        {
+          "number": 205,
+          "title": "الاندفاع إلى الوادي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-205.json"
+        },
+        {
+          "number": 206,
+          "title": "الزعيم كان دائمًا جسورًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-206.json"
+        },
+        {
+          "number": 207,
+          "title": "استنارة الأخ السابع",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-207.json"
+        },
+        {
+          "number": 208,
+          "title": "تمرين متساوٍ، وموهبة متساوية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-208.json"
+        },
+        {
+          "number": 209,
+          "title": "تقدير الوئام والإيمان بأن الوئام يجلب الثروة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-209.json"
+        },
+        {
+          "number": 210,
+          "title": "آتي، أستولي",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-210.json"
+        },
+        {
+          "number": 211,
+          "title": "حين يأسرك حضور شخص ما، فالاحتمال كبير أن يلبّي نداءك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-211.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
