@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // حاجز بيمنع رجوع الفوضى: بيقيس حجم/عدد قواعد/محددات مكرّرة/!important/@media/ترتيب التحميل
 // وبيفشل لو أي رقم زاد عن السقف المخزّن في tools/css-budget.json (السقف بينزل مع كل تنظيف).
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;

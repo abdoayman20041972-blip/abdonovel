@@ -10,7 +10,7 @@ const CSS_DIR = join(ROOT, 'public/assets/css');
 const CFG = JSON.parse(readFileSync(join(ROOT, 'tools/css-contract.json'), 'utf8'));
 
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
-const uniq = (a) => [...new Set(a)];
+const _uniq = (a) => [...new Set(a)];
 
 // ---------- 1) كلاسات الـCSS ----------
 const cssClasses = new Map();

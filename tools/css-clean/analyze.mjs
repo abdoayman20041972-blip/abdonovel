@@ -11,7 +11,7 @@ const OUT = join(ROOT, 'reports/css-cleanup');
 // ---------- tokenizer: بيرجّع القواعد بسياقها وبإزاحات دقيقة ----------
 export function parse(text) {
   const rules = [];
-  let i = 0, buf = '', bufStart = 0, stack = [];
+  let i = 0, buf = '', _bufStart = 0, stack = [];
   const lineAt = (pos) => (text.slice(0, pos).match(/\n/g) || []).length + 1;
   while (i < text.length) {
     const ch = text[i];

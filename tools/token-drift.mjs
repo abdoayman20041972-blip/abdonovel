@@ -2,7 +2,7 @@
 // انحراف الهوية البصرية في الصفحات المتولّدة: بيقارن توكنز الألوان (accent/paper/ink/surface/line)
 // في loginCss (public/_worker.js) وصفحة الأوفلاين بقيم base.css للثيم الفاتح والداكن.
 // مابيغيّرش أي قيمة: الفرق المتسجّل في tools/token-drift.json بيمرّ كقرار تصميم، وغيره بيفشل.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;

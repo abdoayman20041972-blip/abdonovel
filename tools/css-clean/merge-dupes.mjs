@@ -24,16 +24,16 @@ const SHORTHANDS = {
 const related = (a, b) => a === b || (SHORTHANDS[a] || []).includes(b) || (SHORTHANDS[b] || []).includes(a);
 
 // specificity مبسّطة (a,b,c) — كافية للمقارنة الخشنة
-function spec(sel) {
+function _spec(sel) {
   const ids = (sel.match(/#[\w-]+/g) || []).length;
   const cls = (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!:)[\w-]+/g) || []).length;
   const tags = (sel.match(/(^|[\s>+~])([a-z][\w-]*)/g) || []).length;
   return [ids, cls, tags];
 }
-const ge = (x, y) => x[0] > y[0] || (x[0] === y[0] && (x[1] > y[1] || (x[1] === y[1] && x[2] >= y[2])));
+const _ge = (x, y) => x[0] > y[0] || (x[0] === y[0] && (x[1] > y[1] || (x[1] === y[1] && x[2] >= y[2])));
 // «ممكن يطابقوا نفس العنصر» — فحص محافظ: أي كلاس/وسم مشترك
 const tokens = (sel) => new Set([...sel.matchAll(/[.#]?([\w-]+)/g)].map((m) => m[1]));
-const overlap = (x, y) => { const a = tokens(x); for (const t of tokens(y)) if (a.has(t)) return true; return false; };
+const _overlap = (x, y) => { const a = tokens(x); for (const t of tokens(y)) if (a.has(t)) return true; return false; };
 
 const unmerged = [];
 const report = [];

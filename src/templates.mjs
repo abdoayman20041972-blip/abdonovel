@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline, smartQuotes } from './format.mjs';
+import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
 import { cssFilesFor } from './css-files.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
@@ -1170,11 +1170,11 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose" data-align="start">
-    ${chapter.paragraphs.map((item) => {
+    ${(() => { const qs = makeQuoteState(); return chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
-      return `<p>${smartQuotes(isolateBrackets(item.text))}</p>`;
-    }).join('\n    ')}
+      return `<p>${isolateBrackets(smartQuotes(item.text, qs))}</p>`;
+    }).join('\n    '); })()}
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     ${navBtn(next, 'next')}

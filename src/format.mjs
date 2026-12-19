@@ -131,13 +131,23 @@ export function chapterCount(count) {
   return `${count} فصل`;
 }
 
-// تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط، البيانات تفضل زي ما هي.
-// التبديل بين فتح وقفل بالتناوب؛ أي " زوجية في الفقرة تتحول لـ« ثم ».
-export function smartQuotes(text) {
-  let open = true;
-  return String(text).replace(/"/g, () => {
-    const ch = open ? '\u00ab' : '\u00bb';
-    open = !open;
-    return ch;
-  });
+// تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط.
+// الحالة (فتح/قفل) بتستمر عبر فقرات الفصل، لأن الحوار بيمتد على أكتر من فقرة.
+// أي " ملزوقة بحرف لاتيني أو = أو / بتتساب زي ما هي (كود أو اسم إنجليزي).
+const LAT = /[A-Za-z0-9_=/<>]/;
+export function makeQuoteState() { return { open: true }; }
+export function smartQuotes(text, state) {
+  const st = state || makeQuoteState();
+  let out = '';
+  const src = String(text);
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch !== '"') { out += ch; continue; }
+    const prev = src[i - 1] || '';
+    const next = src[i + 1] || '';
+    if (LAT.test(prev) || LAT.test(next)) { out += ch; continue; }
+    out += st.open ? '\u00ab' : '\u00bb';
+    st.open = !st.open;
+  }
+  return out;
 }
