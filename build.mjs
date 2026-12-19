@@ -193,6 +193,26 @@ async function computeCommit() {
   }
 }
 
+async function inlineStyleHashes() {
+  const hashes = new Set();
+  async function walk(dir) {
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { await walk(full); continue; }
+      if (!entry.name.endsWith('.html')) continue;
+      const html = await fs.readFile(full, 'utf8');
+      const re = /<style[^>]*>([\s\S]*?)<\/style>/g;
+      let match;
+      while ((match = re.exec(html)) !== null) {
+        hashes.add("'sha256-" + crypto.createHash('sha256').update(match[1], 'utf8').digest('base64') + "'");
+      }
+    }
+  }
+  await walk(dist);
+  return Array.from(hashes);
+}
+
 async function main() {
   const { site, tagline, novels } = await loadSite();
   const model = { site, tagline, novels };
@@ -272,6 +292,20 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   }
   await fs.writeFile(path.join(dist, 'offline-manifest.json'), JSON.stringify({ stamp, pages: offlinePages, assets: offlineAssets }, null, 1), 'utf8');
   console.log(`  offline-manifest.json ${offlinePages.length} صفحة، ${offlineAssets.length} غلاف`);
+
+  // بصمة CSP للستايل الـinline: المتصفح بيمنع أي <style> جوه الصفحة إلا لو الـhash
+  // بتاعه مذكور في style-src. البلاسهولدر اللي في public/_headers بيتستبدل هنا وقت
+  // البناء — مش بإيد حد — فأي تعديل على الستايل بيتحسب لوحده في كل بناء.
+  const cspHashes = await inlineStyleHashes();
+  const headersPath = path.join(dist, '_headers');
+  if (existsSync(headersPath)) {
+    const headers = await fs.readFile(headersPath, 'utf8');
+    if (headers.indexOf('__CRITICAL_STYLE_HASH__') !== -1) {
+      const replacement = cspHashes.length ? cspHashes.join(' ') : "'self'";
+      await fs.writeFile(headersPath, headers.split('__CRITICAL_STYLE_HASH__').join(replacement), 'utf8');
+    }
+  }
+  console.log(`  CSP: ${cspHashes.length} بصمة style inline`);
 
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
