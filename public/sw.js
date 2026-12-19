@@ -12,7 +12,7 @@ const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;
 const PAGES = 'pages-' + CACHE_VERSION + '-' + VERSION;
 // صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن كبديل أوفلاين بس
 const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
-const NAV_DEADLINE_MS = 2000;
+const NAV_DEADLINE_MS = 800;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/style.css',
@@ -30,6 +30,11 @@ const SHELL_URLS = [
   '/manifest.webmanifest',
   '/offline.html',
 ];
+
+// التابات اللي بتتحدّث في الخلفية بعد التفعيل. تثبيتها نفسها بتحصل من
+// offline-manifest.json (بيضم الخمسة)، بس من غير التحديث ده الصفحة المخزّنة
+// بتفضل نسخة يوم التثبيت لحد ما المستخدم يفتحها بنفسه — و/updates/ بتتغير كل شوية.
+const REVALIDATE_PAGES = ['/', '/home/', '/favorites/', '/downloads/', '/updates/'];
 
 // صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول) — مفيش أي رد API ولا صفحة حساب
 function safePage(pathname) {
@@ -96,6 +101,17 @@ self.addEventListener('install', function (event) {
   })());
 });
 
+// تحديث نسخ الـprecache في الخلفية: من غيرها نسخة التثبيت بتفضل زي ما هي
+// و/updates/ بتتغير كل 12 ساعة، فالمستخدم كان هيشوف تحديثات قديمة أوفلاين.
+async function revalidatePrecached() {
+  await Promise.all(REVALIDATE_PAGES.map(async function (url) {
+    try {
+      const res = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
+      if (res && res.ok && !res.redirected) await putPage(url, res);
+    } catch (e) { /* الشبكة مش متاحة: نسيب النسخة القديمة */ }
+  }));
+}
+
 self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     try {
@@ -103,6 +119,8 @@ self.addEventListener('activate', function (event) {
       await Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
     } catch (e) {}
     try { await self.clients.claim(); } catch (e) {}
+    // بعد التفعيل: حدّث نسخ التابات المخزّنة في الخلفية (مش شرط يفتحها المستخدم)
+    try { await revalidatePrecached(); } catch (e) {}
   })());
 });
 
@@ -275,12 +293,19 @@ function storedChapter(pathname) {
   });
 }
 
-function matchCachedPage(request) {
-  return caches.match(request).then(function (hit) {
-    if (hit) return hit;
+async function matchCachedPage(request) {
+  // كاش الصفحات الأول: هو اللي بيتحدّث من تنقّل الشبكة-الأول، فنسخته هي الأحدث.
+  try {
+    const pages = await caches.open(PAGES);
+    const fresh = await pages.match(request);
+    if (fresh) return fresh;
     // نفس الصفحة ببارامترات مختلفة (?tag= / ?sort=): الصفحة المخزّنة كفاية والفلترة بتتم في المتصفح
-    return caches.match(request, { ignoreSearch: true });
-  });
+    const loose = await pages.match(request, { ignoreSearch: true });
+    if (loose) return loose;
+  } catch (e) { /* الكاش مقفول */ }
+  const hit = await caches.match(request);
+  if (hit) return hit;
+  return caches.match(request, { ignoreSearch: true });
 }
 
 // تحويل (308 لرابط من غير شرطة، أو 302 لصفحة الدخول): بنمشي وراه بنفسنا عشان
