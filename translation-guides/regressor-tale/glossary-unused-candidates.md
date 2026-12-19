@@ -234,3 +234,27 @@ aliases: [صفوف قاموس ريجريسر غير المستخدمة]
 | glossary.md | `苦行進樂克命金仙` | … Asceticism Overcoming Fate Golden Immortal |
 | glossary.md | `黑天自在仙` | Black Heaven Unfettered Immortal |
 | glossary.md | `黑曜大不令解仙` | Obsidian Great Refusing… |
+
+## الدفعة 1 (50 صف) — اتشالت من القاموس
+
+| الملف الأصلي | الإنجليزي | العربي |
+|---|---|---|
+| glossary-part-a.md | `Gu Ju (九疇)` | غو جو (九疇) |
+| glossary-part-a.md | `Jo Yeon (早緣)` | جو يون (早緣) |
+| glossary-part-a.md | `Wol Bi (月比) / Wol Ha-eun (月下恩)` | وول بي (月比) / وول ها-أون (月下恩) |
+| glossary-part-b.md | `Fire Corpse (火尸)` | جثة نار (火尸) |
+| glossary-part-d.md | `Winged garment teleport` | — |
+| glossary-part-d.md | `Witacheon (韋陀天)` | ويتاتشيون (韋陀天) |
+| glossary-part-d.md | `Shedding (脫)` | الطرح (脫) |
+| glossary-part-d.md | `Gongmyo Min-hee` | غونغمويو مين-هي |
+| glossary.md | `hegemonic force (覇力)` | قوة الهيمنة (覇力) |
+| glossary.md | `黑天自在仙` | Black Heaven Unfettered Immortal |
+| glossary.md | `黑曜大不令解仙` | Obsidian Great Refusing… |
+| glossary.md | `暗天無常仙` | Dark Heaven Impermanence Immortal |
+| glossary.md | `玻瓈滅盡玄天大仙` | Extinguishing Black Heaven Great Immortal |
+| glossary.md | `大黑天食魔仙` | Devil Devouring Immortal |
+| glossary.md | `苦行進樂克命金仙` | … Asceticism Overcoming Fate Golden Immortal |
+| glossary.md | `終命玻瓈成眞仙` | End to Crystal Glass True Immortal |
+| glossary.md | `dist/` | 2258 |
+| glossary.md | `src/` | 2 |
+| glossary-part-d.md | `Ho-yul` | هو-يول |

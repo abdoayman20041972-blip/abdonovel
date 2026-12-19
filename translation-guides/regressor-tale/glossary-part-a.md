@@ -240,7 +240,6 @@
 | Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | Immortal Seat (仙座) | مقعد خالد (仙座) | عرض الوجود الغامض في 439 |
 | Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب الدائرة السماوية للبرد الشاسع / المحكمة | |
-| Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
 | Sukhavati | سوخافاتي | يراه غيونغ تشانغ ويو يون |
 | Realm Annihilation Ground-Shrinking Formation | تشكيل إفناء النطاق وتقليص الأرض | في قلعة العجيب الغامض |
 | Yeon's Play | مسرحية يون | تُنشَّط عبر قانون القلب الفطري العجيب الغامض |
@@ -249,7 +248,6 @@
 | World Shield Force | قوة درع العالم | حاجز أبعاد عالم البرد المشرق |
 | Operation Exorcize the Mad Lord | عملية إخراج السيد المجنون | |
 | Black Ghost Valley / Ghost Kings | وادي الأشباح السوداء / ملوك الأشباح | |
-| Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن سيو هويول السري |
 | Flower Soul Filling the Heavens | روح الزهرة تملأ السماوات | فن سيو أون-هيون (لا «أرواح الزهور») |
 | Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح البنفسجية تملأ السماوات / ختم اليشم الأرجواني للروح | أصلهما من الدم الينّي |
@@ -273,7 +271,6 @@
 | Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | مرتبة قبل تحطيم الخلاء |
 | Jo Clan / Byeokra | عشيرة جو / بيوكرا | |
 | Qi Spear Pavilion | جناح رمح التشي | |
-| Wol Bi (月比) / Wol Ha-eun (月下恩) | وول بي (月比) / وول ها-أون (月下恩) | الرمح الأول تحت السماوات وتلميذته |
 | Paired Wings Spear Technique | تقنية رمح الجناحين المقترنين | |
 | quince tree | شجرة السفرجل | |
 | Seoak Village | قرية سيواك | |
