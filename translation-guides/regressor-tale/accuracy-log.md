@@ -3406,3 +3406,8 @@
 - **أسطر زائدة (مؤجلة)**: 1 — «"…!"» (187).
 - **مصطلحات**: Severing Heaven Sword Form = «صيغة سيف قطع السماء» · Entering Heaven(s) = «دخول السماء/السماوات» · Source River = «نهر المنبع» · Heart Tribe = «قبيلة القلب» · Heaven and Earth Tribes = «قبيلتا السماء والأرض» · Divine Descent = «التجلي الإلهي» · Three Great Ultimates = «القمم الثلاث العظمى» · Udumbara = «أودومبارا» · Triple Divinity (三神性) = «الألوهية الثلاثية» · seventh stage of Manifestation = «المرحلة السابعة من التجلي» · Western/Eastern Heaven Flower Field = «حقل زهور السماء الغربية/الشرقية» · Sal Tree Heavenly Venerable = «الموقر السماوي لشجرة السال» · Heavenly Venerable of Time = «الموقر السماوي للزمن» · Astral Realm = «عالم النجوم» · First Light = «النور الأول» · Head Realm = «عالم الرأس» · 1003rd return = «العودة الـ1003».
 
+### تصحيح بعد مراجعة الأب (06:32)
+- **585: التحويل كان صحيحًا.** الأصل الإنجليزي فيه **12** «Impermanence» و**صفر** «Formless» في الفصل كله (تحقق بـgrep على `/tmp/src/585.txt`). فكل الـ12 «سيف اللادوام» صح، والـFormless الوحيد (سطر «like the Formless Sword» في 347 من 584) اتساب «كسيف بلا شكل».
+- **Unruly Chain = «السلسلة العاصية»** (قرار الأب): «سلسلة التمرد» → «السلسلة العاصية» في 584 و587 · «سلاسل التمرد» → «السلاسل العاصية» في 584. (اسم الفن نفسه «التمرد» في 584 سايب — محتاج قرار منفصل.)
+- 587: «سلسلة الأوبسيديان» → «سلسلة السبج» (Obsidian = «السبج»).
+
