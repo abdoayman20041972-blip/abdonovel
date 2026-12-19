@@ -420,12 +420,17 @@ def main():
     if args.md:
         open(args.md, 'w', encoding='utf-8').write(md)
     print(md)
+    # البوابة: وجود تسريب مشتبه = فشل. قبل كده السكربت كان بيرجع 0 دايمًا،
+    # فـ«exit 0» كان معناه «اشتغل» مش «نضيف» — وده كان بيخلي البوابة بلا معنى.
+    if leaks:
+        sys.stderr.write('فشل: %d مصطلح مشتبه تسريب\n' % len(leaks))
     if args.json:
         json.dump({'leaks': leaks, 'shared': shared, 'auto': auto_rows,
                    'terms_checked': len(prepared), 'generic_skipped': skipped_generic,
                    'positions': total_positions},
                   open(args.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return 1 if leaks else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
