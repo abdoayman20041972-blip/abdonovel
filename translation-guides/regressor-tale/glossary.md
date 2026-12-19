@@ -143,7 +143,7 @@
 |---|---|---|
 | Esteemed One (尊貴) | المبجل | قرار 17 ديسمبر: Esteemed One = «المبجل»؛ و«الموقر» محجوز لـVenerable. |
 | X Esteemed One (Collapsing / Shattering / Heaven / Ghost) | مبجل السقوط / مبجل التحطيم / مبجل السماء / مبجل الأشباح | إضافة، زي «المبجل» المفرد. |
-| Tower of Trials | برج المحاولات | «الابتلاء» محجوز للـHeavenly Tribulation. |
+| Tower of Trials | برج المحنة | «برج المحن» و«برج المحاولات» ممنوعتين (قرار 18 ديسمبر، FINAL-TABLE §تنين الشمع وبرج المحنة). |
 | Reaper of the Netherworld / of the Underworld | حاصد العالم السفلي (ج. الحصدة) | المصدر بيكتب الشكلين لنفس الكيان. |
 | Heavenly Rain Great Star | نجم المطر السماوي العظيم | سلسلة النجوم الخمسة في ف493. |
 | Heavenly Clearing Great Star | نجم الصحو السماوي العظيم | |
@@ -310,7 +310,7 @@
 |---|---|---|
 | Lightning Sacred Sea | بحر البرق المقدس | نص المصدر ف548: «the Lightning Sacred Sea». |
 | Thunder Beast | وحش الرعد | نص المصدر: Thunder Beast. |
-| Tower of Trials | برج المحاولات | ف548 بيقول «the Lightning Sacred Sea’s Tower of Trials» — نفس البرج، فـ«برج المحن» مرفوض. |
+| Tower of Trials | برج المحنة | ف548 بيقول «the Lightning Sacred Sea’s Tower of Trials» — نفس البرج. المعتمد «برج المحنة»؛ «برج المحن» و«برج المحاولات» مرفوضتين (FINAL-TABLE §تنين الشمع وبرج المحنة). |
 | Great Desolate Path | درب القفر العظيم | «درب» للأسماء المسمّاة كاسم علم (درب النجوم، درب القفر العظيم)، و«طريق» للسبيل العام (طريق الشياطين، طريق الصعود). |
 | Golden Shaking Bird / Thunder Bird Golden Shaking Sect | الطائر الذهبي المرتجف / طائفة طائر الرعد الذهبي المرتجف | توحيد: «المرتجف» مش «المرتجج» — ارتجاف هي الكلمة المثبتة في «جسد البرق المرتجف للتايجي». الشكلين كانوا في نفس الفصل بكلمتين مختلفتين. |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية إفناء سماوات الابتلاء الإلهية | المصدر ف548 ص147 و549 ص172. «سماوات الابتلاء» هي صيغة Tribulating Heavens في الجزء ب، و«إفناء» صيغة Extinguishing في «تعويذة إفناء الظواهر». «السماء المعذّبة» اختراع كان بيتجاهل الصيغتين. |
