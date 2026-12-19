@@ -127,16 +127,17 @@ async function loadSite() {
 
 // بصمة قصيرة على الملفات الثابتة، بتتحط في الروابط عشان الكاش ما يقدمش نسخة قديمة
 async function computeStamp() {
-  const files = [
-    'assets/css/style.css',
-    'assets/js/theme-init.js',
-    'assets/js/site.js',
-    'assets/js/prefs.js',
-    'assets/js/reader.js',
-    'assets/js/downloads.js',
-    'assets/js/comments.js',
-    'sw.js',
-  ];
+  // كل ملفات الموقع اللي بتتحمّل على الجهاز: أي تغيير فيها لازم يغيّر البصمة،
+  // وإلا الـservice worker هيفضل يقدّم النسخة القديمة من الكاش
+  const files = [];
+  for (const dir of ['assets/js', 'assets/css']) {
+    const full = path.join(publicDir, dir);
+    if (!existsSync(full)) continue;
+    for (const name of (await fs.readdir(full)).sort()) files.push(path.join(dir, name));
+  }
+  for (const file of ['sw.js', 'manifest.webmanifest', 'offline.html']) {
+    if (existsSync(path.join(publicDir, file))) files.push(file);
+  }
   const hash = crypto.createHash('sha1');
   for (const file of files) {
     hash.update(await fs.readFile(path.join(publicDir, file)));
