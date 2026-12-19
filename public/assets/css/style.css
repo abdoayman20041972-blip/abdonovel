@@ -5786,3 +5786,23 @@ body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-botto
 .home-continue__chapter { flex: 0 0 auto; font-size: 0.8rem; color: var(--accent); }
 .novel-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
 .home-empty { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
+
+/* الرئيسية: شبكة الترشيح جوه كارت — أغلفة بنسبة 2:3 ومتساوية، ومفيش خروج عن الحشوة */
+.home-block { overflow: hidden; }
+.novel-grid--home { margin: 0; padding: 0; gap: 0.8rem 0.7rem; }
+.novel-grid--home > .novel-grid__item { min-width: 0; }
+.novel-grid--home .novel-card { display: block; }
+.novel-grid--home .novel-card__cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+.novel-grid--home .novel-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.novel-grid--home .novel-card__title { margin-top: 0.45rem; }
