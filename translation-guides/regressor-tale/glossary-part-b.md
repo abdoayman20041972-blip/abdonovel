@@ -174,7 +174,6 @@
 | Flood Dragon | تنين طوفاني | |
 | Human Offering Altar / Sea Offering Altar | مذبح القرابين البشرية / مذبح قرابين البحر | |
 | Dao Departure Layer / Care Layer / Water Flow Layer / Xiezhi Worship Layer | طبقة مغادرة الداو / طبقة الرعاية / طبقة تدفق الماء / طبقة عبادة الشيه جي | طبقات عالم التنين السامي |
-| Fire Corpse (火尸) | جثة نار (火尸) | |
 | Turbid Devil Liquid | سائل الشيطان العكر | |
 | Calamity Flame (災炎) | لهب الكارثة (災炎) | |
 | Sea Orchid Fruit | ثمرة الأوركيد البحرية | |
