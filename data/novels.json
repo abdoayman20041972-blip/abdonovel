@@ -10407,6 +10407,36 @@
           "title": "يغيّر القواعد بقوته وحده",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-262.json"
+        },
+        {
+          "number": 263,
+          "title": "مباراة إضافية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-263.json"
+        },
+        {
+          "number": 264,
+          "title": "أيقونة الأمة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-264.json"
+        },
+        {
+          "number": 265,
+          "title": "الصداقة والتمييز",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-265.json"
+        },
+        {
+          "number": 266,
+          "title": "استفزاز الاختراق",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-266.json"
+        },
+        {
+          "number": 267,
+          "title": "أسرع عالم فوضى",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-267.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
