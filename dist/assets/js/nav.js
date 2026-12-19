@@ -53,6 +53,20 @@
     try { sessionStorage.setItem('fox.tap', String(Date.now())); } catch (error) { /* التخزين مقفول */ }
   }
 
+  // التاب الملموس بيتعلّم «نشط» في نفس لحظة اللمس، والاختيار بيتخزن في sessionStorage:
+  // الصفحة الجديدة بترسمه نشط من أول بكسل بدل ما الشريط يبان كأنه ماسمعش الضغطة.
+  var ACTIVE_KEY = 'fox.navActive';
+
+  function setActive(item) {
+    if (!item || !item.getAttribute) return;
+    var href = item.getAttribute('href');
+    if (!href) return;
+    var all = document.querySelectorAll('.bottom-nav [aria-current]');
+    for (var i = 0; i < all.length; i += 1) all[i].removeAttribute('aria-current');
+    item.setAttribute('aria-current', 'page');
+    try { sessionStorage.setItem(ACTIVE_KEY, href); } catch (error) { /* التخزين مقفول */ }
+  }
+
   document.addEventListener('pointerdown', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
@@ -60,7 +74,31 @@
     if (!item) return;
     markTap();
     item.classList.add('is-pressing');
+    setActive(item);
   }, { passive: true });
+
+  // لو الصفحة الحالية مش تبع أي تاب (زي صفحة فصل)، نكمّل من آخر تاب اتلمس —
+  // بشرط إن الدخول كان من جوه الموقع. رابط جاي من بره (واتساب/جوجل) مالوش تاب سابق،
+  // وإلا الشريط كان هيعرض تاب نشط غلط لمجرد إنه اتفتح في نفس التاب قبل كده.
+  function restoreActive() {
+    if (document.querySelector('.bottom-nav [aria-current]')) return;
+    var ref = document.referrer || '';
+    if (!ref) return;
+    try { if (new URL(ref).origin !== location.origin) return; } catch (error) { return; }
+    var href;
+    try { href = sessionStorage.getItem(ACTIVE_KEY); } catch (error) { return; }
+    if (!href) return;
+    var links = document.querySelectorAll('.bottom-nav a[href]');
+    for (var i = 0; i < links.length; i += 1) {
+      if (links[i].getAttribute('href') === href) { links[i].setAttribute('aria-current', 'page'); return; }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreActive);
+  } else {
+    restoreActive();
+  }
 
   document.addEventListener('touchstart', function (event) {
     var target = event.target;
