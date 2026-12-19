@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-587
-- الفصول المتبقية: 274
+- آخر فصل مكتمل: ch-588
+- الفصول المتبقية: 273
 
 ## ملاحظات المنهج
 
@@ -3416,4 +3416,9 @@
 - **دقة**: «السيف بلا شكل» → «سيف اللادوام» (3، Impermanence) · «الرؤية الحاكمة المالئة للسماوات» → «ملء السماوات الرؤية الحاكمة» · «الغايات الثلاث الكبرى» → «القمم الثلاث العظمى» · «المبجلين السماويين» → «الموقرين السماويين» · «تنوّروا توبةً» → «استنيروا استنارة تائبة».
 - **أسطر زائدة (مؤجلة)**: 1 — «"…"» (213).
 - **مصطلحات**: 1003rd cycle's first day = «اليوم الأول من الدورة الـ1003» · Seven Stars Harnessing God Banner = «راية استدعاء الإله للنجوم السبعة» · Northern Dipper Sealing Immortal Flag = «راية ختم الخالدات للدب الأكبر» · Cedarwood Painting = «لوحة خشب الأرز» · Lightning Sacred Sea = «البحر المقدس للبرق» · Heavenly King Heavenly Domain = «نطاق الملك السماوي» · Yang Su-jin = «يانغ سو-جين» · Golden Divine Heavenly Thunder Sect = «طائفة الرعد السماوي الإلهي الذهبي» · Pangu = «بانغو» · Black Dragon/Azure Peng/Glass Peacock True Blood = «دم التنين الأسود/البينغ الأزرق/الطاووس الزجاجي الحقيقي» · norigae = «نوريغي» · Star Shattering stage = «مرحلة تحطيم النجوم» · Gliding Technique = «تقنية الانزلاق» · Flying Escape Technique = «تقنية الطيران الهارب» · ground-shrinking technique = «تقنية تقليص الأرض» · Minor/Middle Boundary = «الحد الأدنى/الأوسط» · Lower Realm/Middle Realms = «العالم الأدنى/العوالم الوسطى» · Heart Demon = «شيطان القلب» · Flower Monarch Gwan Myeong = «ملك الزهور غوان ميونغ» · Cheon Woon = «تشيون وون» · Bong Myeong = «بونغ ميونغ» · Do Gon «دو غون» · Hyeon Ryul «هيون ريول».
+
+### ch-588 «جبل سوميرو (1)» (193 نص / 194 ترجمة)
+- **دقة**: «يوو هوي» → «يو هوي» (4؛ Yeo Hwi) · «الغايات الثلاث الكبرى» → «القمم الثلاث العظمى» · «المبجليون السماويون» → «الموقرون السماويون» · «للخالدو الحاكمين» → «للخالدين الحاكمين» (3، خطأ إعرابي) · تصحيح اسم العالم: «عوالم الألف الكبرى لسماوات سوميرو الثلاث (須彌三天大千世界)».
+- **أسطر زائدة (مؤجلة)**: 1 — ملاحظة مترجم عربية في آخر الفصل.
+- **مصطلحات**: Mount Sumeru = «جبل سوميرو» · inverted cone = «مخروط مقلوب» · Sumeru Three Heavens Great Thousand Worlds (須彌三天大千世界) · Eleven Existences = «الوجودات الأحد عشر» · Twin Holding Heavenly Domain = «نطاق التوأمين الحاضن السماوي» · Earth Boundary = «الحدود الأرضية» · Elephant Nose = «خرطوم الفيل» · Horse Ear = «أذن الفرس» · Bearing Tree = «شجرة التحمل» · Golden Shaking Bird = «الطائر الذهبي المرتجف» (مؤنث) · Yang Su-jin = «يانغ سو-جين» · Extinguishing Divine Tribulating Heavens Technique = «تقنية إفناء المحنة الإلهية السماوية» · Blood Yin = «الدم القرمزي» · Head Realm = «عالم الرأس» · Heavenly Sky = «السماء السماوية» · Governing Immortals = «الخالدون الحاكمون».
 
