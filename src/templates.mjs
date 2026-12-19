@@ -783,7 +783,15 @@ function homeUpdateRow({ novel, chapter }) {
 }
 
 export function homePage({ site, novels, stamp }) {
-  const latest = latestChapters(novels).slice(0, 4);
+  // صف واحد لكل رواية (أحدث فصل بس) — عشان رواية واحدة متزحمش القايمة كلها
+  const seenNovels = new Set();
+  const latest = [];
+  for (const row of latestChapters(novels)) {
+    if (seenNovels.has(row.novel.slug)) continue;
+    seenNovels.add(row.novel.slug);
+    latest.push(row);
+    if (latest.length >= 6) break;
+  }
   const main = `${homeHead({ site })}
 <main class="wrap wrap--home">
   <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
