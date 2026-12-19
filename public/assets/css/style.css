@@ -2170,7 +2170,9 @@ body.sheet-open { overflow: hidden; }
     bottom: 0;
     z-index: 50;
     height: calc(58px + max(env(safe-area-inset-bottom), 10px));
-    padding-bottom: max(env(safe-area-inset-bottom), 10px);
+    /* مساحة الشريط الآمنة بقت جوه التاب نفسه (تحت) مش على الشريط:
+       الشريط اللي تحت التابات كان ~10px ميتة مش بتعمل حاجة، وبتكبر لـ34px مثبّت. */
+    padding-bottom: 0;
     border-top: 1px solid var(--line);
     /* خلفية صلبة من غير backdrop-filter: الشفافية + البلور كانت بتعيد رسم الشريط
        كل فريم مع التمرير (اهتزاز/تشويش على الموبايل)، والمحتوى كان بيبان مقطوع تحته. */
@@ -2184,7 +2186,11 @@ body.sheet-open { overflow: hidden; }
     align-content: center;
     justify-items: center;
     gap: 0.1rem;
-    padding: 0;
+    /* كل ارتفاع الشريط مساحة ضغط: التاب بيمتد لآخر الشاشة (فوق منطقة الجيستشرز)
+       والمحتوى بيفضل في النص فوق المساحة الآمنة. */
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 0 max(env(safe-area-inset-bottom), 10px);
     border: 0;
     background: none;
     color: var(--ink-3);
@@ -5700,7 +5706,7 @@ body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-botto
   @media (max-width: 719px) {
     .bottom-nav {
       height: calc(58px + max(env(safe-area-inset-bottom), 10px));
-      padding-bottom: max(env(safe-area-inset-bottom), 10px);
+      padding-bottom: 0;
     }
     body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
   }
