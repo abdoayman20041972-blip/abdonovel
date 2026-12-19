@@ -244,7 +244,7 @@
 | Corpse Saw True Lord Tai Shan (鋸骸眞君 泰山) | السيد الحقيقي لمنشار الجثث تاي شان (鋸骸眞君 泰山) | المقعد الثامن. |
 | Wind Path True Lord Du Shi (風途眞君 都市) | السيد الحقيقي لدرب الريح دو شي (風途眞君 都市) | المقعد العاشر. |
 | Yama True Lord Yan Luo | السيد الحقيقي ياما يان لو | القاضي الرئيسي؛ لم ينزل في 638. |
-| Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
+| Northern Dipper Seven Heavenly Lords | أسياد السماوات السبعة لمغرفة الشمال | |
 | Martial Melody Heavenly Lord | السيد السماوي للحن القتالي | المقعد السادس. |
 | White-Winged Heavenly Pegasus | البيغاسوس السماوي الأبيض الجناحين | الوحش الخالد، مشرف زهور حقل سماء الشرق. |
 | Flower Overseer | مشرف الزهور | |
@@ -310,7 +310,7 @@
 | Heuk Sa (黑蛇) | هيوك سا (黑蛇) | الشكل الأخير. |
 | mianguan | التاج الإمبراطوري | قلنسوة الإمبراطور. |
 | Northern Dipper Sealing Immortal Flags | رايات مغرفة الشمال الخالدة الخاتمة | شروطها: عودة البرد الشاسع؛ هزيمة موقر سماوي وتخصصه. |
-| Northern Dipper Seven Heavenly Lords | سادة السماء السبعة لمغرفة الشمال | |
+| Northern Dipper Seven Heavenly Lords | أسياد السماوات السبعة لمغرفة الشمال | |
 | Sword Spear Heavenly Lord | السيد السماوي رمح السيف | المقعد الخامس لخوالد الإشعاع الثمانية. |
 | Rain Dew / Great Forest Heavenly Lord | السيد السماوي لندى المطر / للغابة الكبرى | |
 | Filling the Heavens Sword Rain | مطر سيف ملء السماوات | |
