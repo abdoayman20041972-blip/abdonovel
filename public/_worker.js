@@ -960,7 +960,7 @@ function privacyPage() {
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>سياسة الخصوصية — FoxNovel</title>
-<link rel="stylesheet" href="/assets/css/style.css">
+__CSS_LINKS_ALL__
 </head>
 <body class="page-privacy">
 <main class="wrap privacy">
@@ -1042,7 +1042,7 @@ function adminPage(user, active = 'comments') {
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>الإشراف — FoxNovel</title>
-<link rel="stylesheet" href="/assets/css/style.css">
+__CSS_LINKS_ALL__
 </head>
 <body class="page-admin">
 <main class="wrap admin">

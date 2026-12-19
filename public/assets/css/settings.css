@@ -1,0 +1,16 @@
+/* settings.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+
+.set__lab { color: var(--ink-2); font-size: 0.85rem; }
+.set__val { color: var(--ink); font-size: 0.92rem; word-break: break-all; }
+.set__back { padding-block: 1.4rem 2rem; }
+
+/* صفحة الحساب (إعدادات الموقع) */
+.set__account { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0 0 1.2rem; }
+.set__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-family: var(--font-ui); font-size: 0.92rem; text-decoration: none; }
+.set__link[hidden] { display: none; }
+.set__note { margin: 0; font-size: 0.82rem; color: var(--ink-3); }
+.set__out { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 0.9rem; text-decoration: none; }
+.set__out:hover { color: var(--accent); }
+
+/* صفحة الحساب: محرر الاسم */
+.set__namerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }

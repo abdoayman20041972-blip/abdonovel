@@ -16,6 +16,19 @@ const NAV_DEADLINE_MS = 800;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/style.css',
+  '/assets/css/base.css',
+  '/assets/css/components.css',
+  '/assets/css/shell.css',
+  '/assets/css/home.css',
+  '/assets/css/library.css',
+  '/assets/css/novel.css',
+  '/assets/css/chapters.css',
+  '/assets/css/reader.css',
+  '/assets/css/updates.css',
+  '/assets/css/settings.css',
+  '/assets/css/favorites.css',
+  '/assets/css/downloads.css',
+  '/assets/css/404.css',
   '/assets/js/site.js',
   '/assets/js/no-menu.js',
   '/assets/js/downloads.js',
@@ -179,7 +192,7 @@ function htmlPage(title, inner) {
     + '<meta name="robots" content="noindex, nofollow">'
     + '<meta name="theme-color" content="#f7f1e6">'
     + '<title>' + esc(title) + '</title>'
-    + '<link rel="stylesheet" href="/assets/css/style.css">'
+    + '__CSS_LINKS_ALL__'
     + '</head><body class="page-offline">'
     + '<header class="site-head"><a class="brand" href="/"><span class="brand__name">FoxNovel</span></a></header>'
     + '<main class="wrap wrap--narrow">' + inner + '</main>'

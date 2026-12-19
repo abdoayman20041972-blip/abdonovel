@@ -1,0 +1,162 @@
+/* library.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+
+.resume__text { display: grid; gap: 0.15rem; }
+.resume__label { font-family: var(--font-ui); font-size: 0.72rem; color: var(--ink-3); }
+.resume__value { font-family: var(--font-ui); font-size: 0.95rem; }
+.novel-card__dot { color: var(--line); }
+
+/* غلاف مصغّر لكارت الرواية: العنوان والزخرفة بس */
+.cover--thumb,
+.cover--card,
+.cover--mini {
+  border-radius: 4px;
+  box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+.cover--card {
+  background:
+    radial-gradient(130% 95% at 50% 0%, var(--cover-1) 0%, var(--cover-2) 55%, var(--cover-3) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8cqw;
+  padding: 12% 10%;
+}
+.cover--card .cover__mono {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 40cqw;
+  height: 40cqw;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--cover-line), 0.34);
+  box-shadow: inset 0 0 0 5cqw rgba(255, 255, 255, 0.035);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 19cqw;
+  line-height: 1;
+  color: rgba(var(--cover-line), 0.95);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* الغلاف جوه كارت المكتبة: العنوان بيكبر مع عرض الكارت نفسه (container query) */
+.cover--card .cover__inner { gap: 0; padding: 7% 6%; }
+
+/* 12) شريط الفلترة والترتيب في المكتبة */
+.toolbar {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+}
+.chip-row {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+.chip-row::-webkit-scrollbar { display: none; }
+
+.chip-row {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 1.6rem, #000 calc(100% - 1.6rem), transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0, #000 1.6rem, #000 calc(100% - 1.6rem), transparent 100%);
+}
+
+/* الدورة 4: على الديسكتوب فيه مساحة، فصف التصنيفات بيلف بدل ما يتقص عند الحافة.
+   على الموبايل بيفضل شريط سكرول أفقي زي ما هو. */
+@media (min-width: 1024px) {
+  .chip-row {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }}
+.toolbar__row { display: flex; align-items: center; gap: 0.75rem; }
+.toolbar__count {
+  margin-inline-start: auto;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.15rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.sort:hover { color: var(--ink); }
+.sort__label { display: none; }
+.sort__select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  min-height: 42px;
+  padding-inline-end: 1.15rem;
+  cursor: pointer;
+}
+.sort svg {
+  position: absolute;
+  inset-inline-end: 0;
+  pointer-events: none;
+  color: var(--ink-3);
+}
+
+/* 13) البحث */
+.head-search {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.resume__text { grid-column: 1; }
+.resume__bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--paper-2, #e8e2d9); overflow: hidden; }
+.resume__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #c2571a); width: 0; transition: width .3s ease; }
+.resume__value { font-weight: 600; }
+
+/* الرئيسية: مفيش فاصل/فوتر تحت آخر صف كروت، والفراغ قبل البار السفلي 60% */
+.page-library .site-foot { display: none; }
+
+/* قسم الأنواع: شرائح أفقية قابلة للسحب باتجاه RTL */
+.genres { margin: 0 0 0.9rem; }
+.genres__title { font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--ink); }
+.genres .chip-row { display: flex; flex-wrap: nowrap; gap: 0.45rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.genres .chip-row::-webkit-scrollbar { display: none; }
+
+/* فلترة الرئيسية: الأنواع + الترتيب + الحالة */
+.filter-group { display: grid; gap: 0.35rem; margin-bottom: 0.7rem; }
+.filter-group .genres__title { margin: 0; }
+.toolbar__row { display: grid; gap: 0.6rem; }
+
+/* الأنواع والحالة: شرائح ملتفّة في صفوف (مش سحب أفقي) وبنفس الحجم */
+.genres .chip-row,
+#status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  overflow: visible;
+}
