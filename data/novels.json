@@ -9939,6 +9939,18 @@
           "title": "لا يمكن تعليمه",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-184.json"
+        },
+        {
+          "number": 185,
+          "title": "قوة بوسيدون",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-185.json"
+        },
+        {
+          "number": 186,
+          "title": "الوضع الحقيقي لساحة النجم الغريب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-186.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
