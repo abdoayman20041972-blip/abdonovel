@@ -184,9 +184,33 @@ def load_terms(slugs):
     return out
 
 
+# كاش صغير لآخر فصل اتقري (واحد بس) — النص الخام وخريطة الإزاحة بيتقروا وقت الحاجة
+_RAW_CACHE = {'key': None, 'raw': None, 'idx': None}
+
+
+def chapter_raw(path, ntext):
+    """النص الخام وخريطة الإزاحة لفصل واحد — بيتقروا من الملف وقت الطلب.
+
+    الذاكرة قبل كده كانت بتحمل raw و idx لكل فصل في كل رواية (idx فيه عنصر لكل
+    حرف!) فالتشغيل على الريبو كله كان بيتقتل بـOOM. دلوقتي بنحتفظ بالـntext
+    والفهرس بس، والاتنين دول بيتقروا لفصل واحد وقت ما نحتاج مقتطف.
+    """
+    if _RAW_CACHE['key'] == (path, id(ntext)):
+        return _RAW_CACHE['raw'], _RAW_CACHE['idx']
+    data = json.load(open(path, encoding='utf-8'))
+    paras = data.get('paragraphs') or []
+    parts = []
+    for p in paras:
+        parts.append(p if isinstance(p, str) else ' '.join(p.get('panel') or []))
+    raw = '\n\n'.join(parts)
+    _ntext, idx = norm_map(raw)
+    _RAW_CACHE.update({'key': (path, id(ntext)), 'raw': raw, 'idx': idx})
+    return raw, idx
+
+
 def load_novel(slug):
     """ترجع (chapters, index)
-    chapters: list of (num, raw, ntext, idx)
+    chapters: list of (num, path, ntext, None) — raw/idx بيتقروا وقت الحاجة
     index: token -> [(chapter_position, char_offset), ...]
     """
     d = os.path.join(NOVELS, slug)
@@ -194,14 +218,15 @@ def load_novel(slug):
                    key=lambda f: int(re.search(r'\d+', f).group()))
     chapters, index = [], collections.defaultdict(list)
     for ci, f in enumerate(files):
-        data = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        path = os.path.join(d, f)
+        data = json.load(open(path, encoding='utf-8'))
         paras = data.get('paragraphs') or []
         parts = []
         for p in paras:
             parts.append(p if isinstance(p, str) else ' '.join(p.get('panel') or []))
         raw = '\n\n'.join(parts)
-        ntext, idx = norm_map(raw)
-        chapters.append((int(re.search(r'\d+', f).group()), raw, ntext, idx))
+        ntext, _idx = norm_map(raw)
+        chapters.append((int(re.search(r'\d+', f).group()), path, ntext, None))
         for m in WORD.finditer(ntext):
             index[m.group()].append((ci, m.start()))
     return chapters, index
@@ -296,7 +321,8 @@ def main():
                     if key in seen:
                         continue
                     seen.add(key)
-                    num, raw, ntext, idx = chapters[ci]
+                    num, cpath, ntext, _ = chapters[ci]
+                    raw, idx = chapter_raw(cpath, ntext)
                     ri = idx[pos] if pos < len(idx) else 0
                     snip = raw[max(0, ri - 45):ri + 75].replace('\n', ' ')
                     hits.append((num, snip))
@@ -365,7 +391,8 @@ def main():
                         chapters = loaded[other][0]
                         ex = []
                         for ci, pos in oocc[:args.max_examples]:
-                            num, raw, ntext, idx = chapters[ci]
+                            num, cpath, ntext, _ = chapters[ci]
+                            raw, idx = chapter_raw(cpath, ntext)
                             ri = idx[pos] if pos < len(idx) else 0
                             ex.append('%d: %s' % (num, raw[max(0, ri - 40):ri + 60]
                                                   .replace('\n', ' ')[:70]))
