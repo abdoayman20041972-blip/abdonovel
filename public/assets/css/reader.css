@@ -1780,10 +1780,10 @@ input[type="number"] {
 .panel .ptog[aria-pressed="true"] .ptog__sw { background: var(--p-accent) !important; }.panel .phead__bar span, .panel #panel-progress{ background: var(--p-accent) !important; }
 .panel .picon[aria-pressed="true"] { color: var(--p-accent) !important; }
 .panel .pdot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--p-accent) !important; }.rhead__btn, .rhead__btn--all, .rhead__btn--arw{
-  background: var(--reader-accent, var(--accent)) !important;
-  border-color: var(--reader-accent, var(--accent)) !important;
+  background: var(--reader-accent, var(--accent));
+  border-color: var(--reader-accent, var(--accent));
 }
-.rhead__btn.is-off { background: var(--paper-2) !important; border-color: var(--line) !important; }
+.rhead__btn.is-off { background: var(--paper-2); border-color: var(--line); }
 
 /* مربعات الألوان: صفوف ممتلئة بالكامل دائمًا */
 .pdots { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }

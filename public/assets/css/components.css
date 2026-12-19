@@ -656,7 +656,7 @@
 .reader-bar .icon-btn svg { width: 22px; height: 22px; }
 
 /* عنوان الغلاف جوه كارت المكتبة مخفي (العنوان تحت الغلاف) */
-.novel-card__cover .cover__title { display: none !important; }.cover--image .cover__kicker, .cover--image .cover__tagline, .cover--image .cover__mark{ display: none !important; }
+.novel-card__cover .cover__title { display: none; }.cover--image .cover__kicker, .cover--image .cover__tagline, .cover--image .cover__mark{ display: none; }
 
 /* ===== الاسم الكامل للرواية على الغلاف وفي القوايم ===== */
 .cover__title--long {

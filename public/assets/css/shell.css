@@ -385,12 +385,12 @@
   display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }.site-head .brand__logo-link, .site-head .head-menu, .site-head .site-head__end, .site-head .account, .site-head .theme-toggle{ flex: 0 0 auto; }
 @media (max-width: 380px) { .site-head .brand__name { font-size: 1.4rem; }}.site-head .account, .site-head .account *{
-  flex: 0 0 auto !important;
+  flex: 0 0 auto;
   min-width: max-content;
-  white-space: nowrap !important;
+  white-space: nowrap;
   word-break: keep-all;
   overflow-wrap: normal;
-  writing-mode: horizontal-tb !important;
+  writing-mode: horizontal-tb;
 }
 .site-head .account { display: inline-flex; align-items: center; gap: 4px; }
 
