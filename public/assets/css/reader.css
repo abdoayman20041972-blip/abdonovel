@@ -1,6 +1,10 @@
 /* تنبيه: قاعدة body.page-reader مع page-updates/page-404 موجودة في base.css لأنها بتخدم أكتر من صفحة (شوف docs/css-ownership.md). */
 /* reader.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
 
+/* .rhead: كان inline في القالب — اتنقل هنا في أول الملف عشان ترتيب التحميل يفضل زي ما هو. */
+.rhead { display: block; }
+.rhead__theme, .rhead__menubtn { display: inline-flex; align-items: center; justify-content: center; }
+
 /* لون تاني: صلب أزرق رمادي */
 /* لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة بدل فقرات متفرقة */
 .statpanel {
