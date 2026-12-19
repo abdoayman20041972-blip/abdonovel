@@ -259,7 +259,8 @@ check('JSON غلط = 400', (await post('not json', '10.0.3.6')).status === 400);
 
 // 12) مسارات غلط
 check('مسار مجهول = 404', (await call('/api/whatever')).status === 404);
-check('DELETE = 404', (await call('/api/comments', { method: 'DELETE' })).status === 404);
+// DELETE مسار حقيقي (حذف التعليق) — من غير id بيرفض بـ400، مش 404
+check('DELETE من غير id = 400', (await call('/api/comments', { method: 'DELETE' })).status === 400);
 check('health ok', (await call('/api/health')).data.ok === true);
 
 /* ---------- النتيجة ---------- */

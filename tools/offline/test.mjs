@@ -137,7 +137,6 @@ test('الشبكة شغالة: بيرجّع الجديد ويكتبه في ال�
 test('تحويل 308 عادي مابيمسحش كاش الصفحات', async () => {
   const env = makeEnv({
     fetchImpl: (req, init) => {
-      const url = typeof req === 'string' ? req : req.url;
       if (init && init.redirect === 'follow') return Promise.resolve(htmlResponse('<html>novel page</html>', ORIGIN + '/novel/x/'));
       return Promise.resolve({ type: 'opaqueredirect', ok: false, status: 0, clone() { return this; } });
     },
