@@ -192,7 +192,7 @@ function htmlPage(title, inner) {
     + '<meta name="robots" content="noindex, nofollow">'
     + '<meta name="theme-color" content="#f7f1e6">'
     + '<title>' + esc(title) + '</title>'
-    + __CSS_LINKS_ALL__
+    + '__CSS_LINKS_ALL__'
     + '</head><body class="page-offline">'
     + '<header class="site-head"><a class="brand" href="/"><span class="brand__name">FoxNovel</span></a></header>'
     + '<main class="wrap wrap--narrow">' + inner + '</main>'

@@ -240,7 +240,9 @@ async function main() {
       if (!existsSync(target)) continue;
       const text = await fs.readFile(target, 'utf8');
       if (!text.includes('__CSS_LINKS_ALL__')) continue;
-      await fs.writeFile(target, text.split('__CSS_LINKS_ALL__').join(name === 'sw.js' ? shellLinksJs : shellLinks), 'utf8');
+      // في sw.js الـplaceholder جوه نص JS بين علامتي تنصيص — بنستبدل العلامتين معاه
+      const token = name === 'sw.js' ? "'__CSS_LINKS_ALL__'" : '__CSS_LINKS_ALL__';
+      await fs.writeFile(target, text.split(token).join(name === 'sw.js' ? shellLinksJs : shellLinks), 'utf8');
     }
   }
   // لوحة متابعة الروايات: الملفات بتتحرر في docs/ وبتتنشر تحت /docs/
