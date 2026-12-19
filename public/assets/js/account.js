@@ -19,7 +19,16 @@
       var login = document.createElement('a');
       login.className = 'account__link';
       login.href = '/login?next=' + nextPath();
-      login.textContent = 'تسجيل دخول';
+      // على ≤380px النص بيكسر هيدر الرئيسية على سطرين: بنعرض أيقونة شخص بنفس المعنى
+      var narrow = window.matchMedia('(max-width:380px)');
+      var ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg>';
+      function labelLogin() {
+        login.setAttribute('aria-label', 'تسجيل دخول');
+        if (narrow.matches) login.innerHTML = ICON;
+        else login.textContent = 'تسجيل دخول';
+      }
+      labelLogin();
+      if (narrow.addEventListener) narrow.addEventListener('change', labelLogin);
       slot.appendChild(login);
     } else {
       // الأفاتار بقى لينك لصفحة إعدادات الموقع — مفيش قايمة منسدلة
