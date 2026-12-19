@@ -186,7 +186,7 @@
 | Yang Su-jin | يانغ سو-جين |
 | Maek Jin | مايك جين |
 | Golden Shaking Bird | الطائر الذهبي المرتجف |
-| Zhengli | تشنغ لي |
+| Zhengli | تشنغلي |
 | In Ye | إن يه |
 | Ham Jin | هام جين |
 | Yu Hwi / Yeo Hwi | يو هوي / يوو هوي |
@@ -223,7 +223,7 @@
 | Immortal Crown | التاج الخالد | دليل استدعاء الروح وقوة النزول الإلهي؛ هيئة أخرى من «الغل». |
 | shackle (on the neck) | الغل | ما يلبسه العبيد/السجناء؛ لقب سيو أون-هيون الخالد كان غلًّا. |
 | Crystal Glass Being | كائن الزجاج البلوري | اللقب الخالد لسيو أون-هيون. |
-| Immortal Registry | سجل الخوالد | مرتب حسب قوة التأثير في قدر جبل سوميرو، لا حسب السلطة. |
+| Immortal Registry | سجل الخالدين | مرتب حسب قوة التأثير في قدر جبل سوميرو، لا حسب السلطة. (اتصلح 19 ديسمبر: الصيغة الغالبة في المتن)|
 | Immortal Title | اللقب الخالد | |
 | Three Great Ultimates (Black) | العظائم الثلاث (السوداء) | هيئة هيون مو: عظائم ثلاث دوارة من ثعابين سوداء. |
 | Plane of Soul | مستوى الروح | «أُغلق» في 638؛ وجهه السفلي هو الفراغ البينبعدي. |
@@ -623,11 +623,11 @@
 | Bong Hwa | بونغ هوا |
 | Cheon Woon | تشيون وون |
 | Wol Ryeong | وول-ريونغ |
-| Yang Hwe | يانغ هواي |
+| Yang Hwe | يانغ هوي |
 | Hong Fan | هونغ فان |
 | Makli Cheon-sa | ماكلي تشيون-سا |
 | Makli Hyun-ah (Lee Hyun-ah) | ماكلي هيون-آه (لي هيون-آه) |
-| Makli Hweol | ماكلي هوول |
+| Makli Hweol | ماكلي هول |
 | Makli Hye-seo | ماكلي هي-سيو |
 | Makli Hong / Makli Nobi / Makli Yu-chi / Makli Yoeo / Makli Young-guchi | ماكلي هونغ / ماكلي نوبي / ماكلي يو-تشي / ماكلي يويو / ماكلي يونغ-غوتشي |
 | Lee Seo-ah / Park Sung-hyun / Ahn Geum / Ahn Gyeong / Jegal Mikhail / Kim Shin-ju | لي سو-آه / بارك سونغ-هيون / آن غوم / آن غيونغ / جيغال ميخائيل / كيم شين-جو |
