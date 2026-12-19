@@ -5,19 +5,19 @@
 
 | المصطلح | من رواية | ظهر في | الإنجليزي المشترك |
 |---|---|---|---|
-| الدانتيان | worlds-end-keyword | extras-path · regressor-tale | dantian |
-| تشانغ | worlds-end-keyword | regressor-tale | zhang |
+| دانتيان | extras-path | regressor-tale | dantian |
+| الدانتيان | worlds-end-keyword | regressor-tale | dantian |
 | الأوبسيديان | deep-sea-embers | extras-path · regressor-tale | — |
 | الليفياثان | deep-sea-embers | sovereign-of-judgment | the leviathan queen |
 | مالريك | cleaver-of-sin | extras-path | malrik |
 | الكريستالية | deep-sea-embers | extras-path · regressor-tale | — |
 | ليليث | crazy-lich | sovereign-of-judgment | lilith |
-| المتسامون | martial-unity | regressor-tale | transcendents |
 | سيروس | crazy-lich | extras-path | seross |
-| الملتوون | sovereign-of-judgment | deep-sea-embers · regressor-tale | crooks |
+| المتسامون | martial-unity | regressor-tale | transcendents |
 | كونغ كونغ | worlds-end-keyword | regressor-tale | king kong |
 | الأوفرلورد | cleaver-of-sin | crazy-lich | — |
 | مانهوا | cleaver-of-sin | sovereign-of-judgment | manhwa |
+| الملتوون | sovereign-of-judgment | deep-sea-embers · regressor-tale | crooks |
 | الساموراي | sss-awakening | nameless-extra | samurai |
 | إيخ | crazy-lich | regressor-tale | — |
 | هاهها | crazy-lich | regressor-tale | haha |
