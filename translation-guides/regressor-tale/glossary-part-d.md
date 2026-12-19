@@ -10,7 +10,7 @@
 |---|---|---|
 | Yu Hwi / Yeo Hwi | يو هوي / يوو هوي | التمييز مقصود (الجزء ج): يو هوي = Yu Hwi، يوو هوي = Yeo Hwi. |
 | Azure Tiger Saint | قديس النمر الأزرق | مش «الأزرق السماوي»؛ المصدر Azure Tiger Saint. |
-| Seated Detachment, Entering Hope | جلوس التجرد ودخول الأمل | صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم. |
+|Seated Detachment, Entering Hope / seated detachment, entering hope (座脫入望)|جلوس التجرد ودخول الأمل|صيغة الجزء أ؛ «الانفصال في الجلوس ودخول الرجاء» في سجل المراجعة صيغة أقدم.|
 | Flawless Mantra | تعويذة الخلو من العيب | **موحّد بقرار المنسّق** (flawless = بلا عيب). صيغة «الخلو من النقص» مرفوضة، واتعمل تصحيح على كل فصول 593–617. |
 
 ## 1. مراحل ومقامات
@@ -23,13 +23,13 @@
 | Severing Heaven | قطع السماء | اسم مقام/عنوان قوس 533. |
 | Immortal Lord | سيد خالد | زي الأساسي. |
 | True Person | الشخص الحقيقي | 真人، فوق الخالد الحقيقي. |
-| Esteemed One | المبجل | زي الأساسي؛ «الموقر» محجوز لـVenerable. |
+|Esteemed One / esteemed one (尊貴)|المبجل|زي الأساسي؛ «الموقر» محجوز لـVenerable.|
 
 ## 2. الآلهة والموقرون والرموز
 
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
-| Heavenly Venerable | الموقر السماوي | فوق الإله الأعظم. |
+|Heavenly Venerable / heavenly venerable (天尊)|الموقر السماوي|فوق الإله الأعظم.|
 | Supreme Deity | الإله الأعظم | 上帝. |
 | Innate Supreme Deity | الإله الأعظم الفطري | 先天؛ «الفطريون» مستخدمة قبل كده. |
 | Governing Immortal | خالد حاكم | 9 في السماء السوداء. |
@@ -161,7 +161,7 @@
 | Heavenly King (Seven Brilliances) | ملك السماء / ملوك الإشراق السبعة | رتبة المنهي المقابلة للموقر Heavenly Venerable. |
 | Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
 | Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
-| Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
+|Tridacna Vast Cold Heavenly King / tridacna vast cold heavenly king (硨磲廣寒天王)|الملك السماوي للبرد الشاسع تريداكنا|«البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر).|
 | [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
 | Gandhara (犍陀羅) | غاندارا (犍陀羅) | «حزام» جبل سوميرو حيث يقيم الموقرون السماويون الأربعة. |
 | Heavenly Venerable Battle | معركة الموقر السماوي | |
@@ -173,7 +173,7 @@
 | Three Great Ultimates (Black) | العظائم الثلاث (السوداء) | هيئة هيون مو: عظائم ثلاث دوارة من ثعابين سوداء. |
 | Plane of Soul | مستوى الروح | «أُغلق» في 638؛ وجهه السفلي هو الفراغ البينبعدي. |
 | Planes of Qi and Fate | مستويا التشي والقدر | الوجهان الموجودان حقًا. |
-| Void Perception | إدراك الفراغ | مصدر زيادة موهبة قبيلة القلب. |
+|Void Perception / void perception (虛覺)|إدراك الفراغ|مصدر زيادة موهبة قبيلة القلب.|
 | Abyss (深淵) / Inner Sea / Outer Sea | الهاوية (深淵) / البحر الداخلي / البحر الخارجي | |
 | Dragon Flower (Underworld realm) | زهرة التنين | مرحلة تجلي قبيلة القلب. |
 | Red Lotus / Prajna / Dragon Flower | اللوتس الأحمر / البراجنا / زهرة التنين | مراحل تجلي جانب العالم السفلي. |
@@ -202,7 +202,7 @@
 | Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
 | Palace of Radiance | قصر الإشراق | |
 | Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
-| Cedar Wood Grove | غابة خشب الأرز | |
+|Cedar Wood Grove / cedar wood grove (杉木叢)|غابة خشب الأرز||
 | Heart Tribe | قبيلة القلب | |
 | Sea Dragon Palace | قصر تنين البحر | |
 | Immortal Beast True Blood | دم الوحوش الخالدة الحقيقي | |
@@ -270,7 +270,7 @@
 | Imperial Throne of the Underworld (冥府帝座) / Wheel Imperial Venerable (車輪帝尊) | عرش العالم السفلي الإمبراطوري (冥府帝座) / الموقر الإمبراطوري للعجلة (車輪帝尊) | |
 | Western Heavenly Venerable, Netherworld Queen Mother | الموقر السماوي الغربي، ملكة العالم السفلي | |
 | Envoys of the Final Age of Dharma | مبعوثو العصر الأخير للدارما | |
-| Vestige Liberation Immortal | الخالد المتحرر من الرفات | |
+|Vestige Liberation Immortal / unfettered immortal of the remains / vestige liberation immortal (餘解仙)|الخالد المتحرر من الرفات||
 | Madam Ghost Mother | السيدة أم الأشباح | |
 | Vast Cold Great War | حرب البرد الشاسع الكبرى | |
 | winged garment / ring | الثوب المجنح / الحلقة | دليل النزول الإلهي واستدعاء الروح = نوع من التاج الخالد. |
@@ -310,7 +310,7 @@
 | Salt Sea Returning Dew Jade | جوهرة الندى العائدة لبحر الملح | فن خالد يحدد الإحداثيات في البحر الخارجي؛ شروطه صارمة. |
 | Wheel's Cycle of Reincarnation (輪轉輪廻) | دورة التقمص في العجلة (輪轉輪廻) | مبدأ العالم السفلي وبحر الملح: استبدال الرجوع (回歸) بالتقمص (還生). |
 | Wheel (軌) | العجلة (軌) | نسخة أعلى من الرجوع اللانهائي بعد إدراك تعويذة النور. |
-| South Polar Ritual Treasure, Yeong Seung | كنز الطقس القطبي الجنوبي، يونغ سونغ | كنز خالد للموقر السماوي للزمن. |
+|South Polar Ritual Treasure, Yeong Seung / south polar ritual treasure (南極寶儀), yeong seung (令升)|كنز الطقس القطبي الجنوبي، يونغ سونغ|كنز خالد للموقر السماوي للزمن.|
 | Amara (阿摩羅) | أمارا (阿摩羅) | مرحلة فوق وعي آرايا = اللانهاية (無限) = اللانهائي (無限大). |
 | Undying (不滅) | الذي لا يموت (不滅) | زي Undying (不死) في القاموس الأساسي. |
 | Heavenly Spirits (天罡) / Earthly Fiends (地煞) | الأرواح السماوية (天罡) / الأرواح الأرضية (地煞) | صيغة نطاق خالد الشبكة العظمى؛ 36 / 72 دمجًا حدًّا أدنى. |
@@ -436,7 +436,7 @@
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
 | Vairambha Wind | ريح فايرامبا | |
-| Enders / Neo-Enders | المنهون / المنهون الجدد | |
+|Enders / Neo-Enders|المنهي|الجمع: المنهون (77 موضع في المتن). القاموس للمصطلح مش للنحو — مفيش جدول تصريف هنا. (اتصلح 19 ديسمبر)|
 | Absolute of Miracle / Absolute Fragment | مطلق المعجزة / الشظية المطلقة | |
 | Gestation World | عالم التخلق | |
 | Tue Emperor / True Emperor | إمبراطور توي / الإمبراطور الحقيقي | |
@@ -478,7 +478,7 @@
 | Cheong-mun | تشيونغ-مون |
 | Bong Hwa | بونغ هوا |
 | Wol Ryeong | وول-ريونغ |
-| Yang Hwe | يانغ هوي |
+|Yang Hwe / yang hwe (楊回)|يانغ هوي|
 | Makli Cheon-sa | ماكلي تشيون-سا |
 | Makli Hyun-ah (Lee Hyun-ah) | ماكلي هيون-آه (لي هيون-آه) |
 | Makli Hweol | ماكلي هول |
