@@ -1158,7 +1158,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     <div class="rhead__theme">${themeButton()}</div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
-  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}</span>${esc(chapter.title)}` : esc(label)}</h1>
+  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}</span> ${esc(chapter.title)}` : esc(label)}</h1>
   <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     ${navBtn(next, 'next')}
