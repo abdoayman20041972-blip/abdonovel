@@ -4601,8 +4601,12 @@ html, body { overflow-x: hidden; }
 
 .sw-update {
   position: fixed;
-  inset-inline: 50%;
+  inset-inline: auto;
+  right: 50%;
   transform: translateX(50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  white-space: nowrap;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 90;
   padding: 0.55rem 0.9rem;
@@ -5498,6 +5502,8 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 
 /* توست التحديث ما ياخدش أي ضغطة */
 .sw-update { pointer-events: none; }
+/* فوق الشريط السفلي لما يكون موجود */
+body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-bottom) + 4.6rem); }
 
 /* حذف التعليق: أحمر */
 .clink--danger { color: #b3261e; }
