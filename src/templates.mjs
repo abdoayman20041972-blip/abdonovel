@@ -2,6 +2,7 @@
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
 import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline } from './format.mjs';
+import { cssFilesFor } from './css-files.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
@@ -155,11 +156,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 .rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
 ${CRITICAL_PAGES.has(url) ? CRITICAL_CSS : ''}
 </style>
-${CRITICAL_PAGES.has(url)
-  ? `<link rel="preload" as="style" href="/assets/css/style.css?v=${stamp}">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>`
-  : `<link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">`}
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>
+${cssFilesFor(bodyClass).map((f) => `<link rel="stylesheet" href="/assets/css/${f}.css?v=${stamp}">`).join('\n')}
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>

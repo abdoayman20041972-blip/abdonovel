@@ -1,0 +1,1135 @@
+/* components.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+
+
+/* قراءة الشاشة بس — نص مخفي بصريًا */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.btn--sm { min-height: 42px; font-size: 0.85rem; padding: 0 0.95rem; }
+.btn--ghost { background: transparent; }
+.btn.is-disabled {
+  background: var(--paper-2);
+  color: var(--ink-3);
+  border-style: dashed;
+  cursor: default;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+.icon-btn.is-disabled { color: var(--line); cursor: default; }
+.icon-btn.is-disabled:hover { background: transparent; }
+
+.cover {
+  /* ألوان الغلاف: الافتراضي بني دافي، وكل رواية بتغيّره بـ coverTheme */
+  --cover-1: #4b392c;
+  --cover-2: #2c211a;
+  --cover-3: #18120f;
+  --cover-4: #0f0b09;
+  --cover-line: 226, 199, 160;
+  --cover-ink: 231, 214, 184;
+  --cover-body: #ecdcc0;
+  --cover-strong: #f1e3ca;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background:
+    radial-gradient(120% 68% at 50% 2%, var(--cover-1) 0%, var(--cover-2) 42%, var(--cover-3) 76%, var(--cover-4) 100%);
+  box-shadow:
+    0 28px 54px -30px rgba(0, 0, 0, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(var(--cover-line), 0.07);
+}
+/* لون تالت: أخضر زمردي */
+.cover--emerald {
+  --cover-1: #2f4a44;
+  --cover-2: #1c2f2b;
+  --cover-3: #0f1a18;
+  --cover-4: #080f0e;
+  --cover-line: 176, 210, 196;
+  --cover-ink: 198, 226, 214;
+  --cover-body: #cfe3da;
+  --cover-strong: #e6f4ec;
+}
+/* لون سادس: أزرق صقيعي */
+.cover--frost {
+  --cover-1: #2a5364;
+  --cover-2: #173440;
+  --cover-3: #0c1e27;
+  --cover-4: #07131a;
+  --cover-line: 178, 224, 242;
+  --cover-ink: 205, 236, 248;
+  --cover-body: #cfe8f2;
+  --cover-strong: #eaf7fd;
+}
+/* لون خامس: نبيتي غامق */
+.cover--garnet {
+  --cover-1: #55262c;
+  --cover-2: #35181d;
+  --cover-3: #1f0f12;
+  --cover-4: #120a0c;
+  --cover-line: 224, 176, 172;
+  --cover-ink: 240, 208, 202;
+  --cover-body: #ecd2cc;
+  --cover-strong: #f8e8e3;
+}
+/* لون رابع: بنفسجي غامق */
+.cover--plum {
+  --cover-1: #4a3358;
+  --cover-2: #2e2038;
+  --cover-3: #1b1322;
+  --cover-4: #100b14;
+  --cover-line: 205, 176, 226;
+  --cover-ink: 226, 210, 238;
+  --cover-body: #ded0e9;
+  --cover-strong: #efe6f7;
+}
+/* لون تاني: صلب أزرق رمادي */
+/* لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة بدل فقرات متفرقة */
+.statpanel {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  max-width: 26rem;
+  margin: 1.7em auto;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: calc(var(--reading-size) - 3px);
+  line-height: 1.7;
+  text-align: start;
+  unicode-bidi: isolate;
+}
+.statpanel__k { color: var(--ink-3); white-space: nowrap; }
+.statpanel__v { min-width: 0; }
+.statpanel__v--full { grid-column: 1 / -1; }
+.statpanel__line { display: block; }
+
+/* لون سابع: أزرق أعماق مخضرّ */
+.cover--abyss {
+  --cover-1: #1f4a4e;
+  --cover-2: #123035;
+  --cover-3: #0a1c21;
+  --cover-4: #050f12;
+  --cover-line: 152, 206, 200;
+  --cover-ink: 186, 226, 220;
+  --cover-body: #c8e0dc;
+  --cover-strong: #e4f3f0;
+}
+/* لون تامن: ذهبي نحاسي */
+.cover--amber {
+  --cover-1: #5a4520;
+  --cover-2: #38290f;
+  --cover-3: #20180a;
+  --cover-4: #120d05;
+  --cover-line: 226, 200, 150;
+  --cover-ink: 240, 224, 190;
+  --cover-body: #ece0c6;
+  --cover-strong: #f7efd9;
+}
+/* لون تاسع: نيلي داكن */
+.cover--ink {
+  --cover-1: #33395c;
+  --cover-2: #20243d;
+  --cover-3: #131524;
+  --cover-4: #0a0c14;
+  --cover-line: 186, 192, 222;
+  --cover-ink: 214, 220, 240;
+  --cover-body: #d6daea;
+  --cover-strong: #eceff9;
+}
+
+/* لون عاشر: فحمي رمادي */
+.cover--soot {
+  --cover-1: #3b3f42;
+  --cover-2: #26292c;
+  --cover-3: #16181a;
+  --cover-4: #0c0e0f;
+  --cover-line: 190, 196, 200;
+  --cover-ink: 214, 220, 224;
+  --cover-body: #d8dee1;
+  --cover-strong: #eef3f5;
+}
+.cover--steel {
+  --cover-1: #3a4a5a;
+  --cover-2: #22303c;
+  --cover-3: #131d25;
+  --cover-4: #0b1116;
+  --cover-line: 172, 195, 212;
+  --cover-ink: 205, 222, 234;
+  --cover-body: #d3e0e9;
+  --cover-strong: #eaf3f9;
+}
+/* إحساس الورق: خطوط رأسية خفيفة جدًا */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+/* فينييت بيغمّق الأطراف */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(88% 66% at 50% 40%, transparent 38%, rgba(0, 0, 0, 0.46) 100%);
+  pointer-events: none;
+}
+/* كعب الكتاب على اليمين (RTL) */
+/* غلاف بصورة فنية: الصورة تملأ 2:3، والعنوان بيفضل نص فوقها بظل يضمن القراية */
+.cover picture { display: contents; }
+.cover__img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover--image { background: var(--cover-3); }
+/* النص فوق صورة غلاف: تظليل سفلي متدرّج يضمن القراية على أي صورة.
+   لازم قاعدة واحدة بس: قاعدتين لنفس الـpseudo كانت بتورّث top:0 من الأولى
+   وتعمل شريط 46% فوق الصورة بحدّ حاد — ده كان سبب "انقسام الغلاف". */
+.cover--image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(15, 12, 10, 0.9) 0%, rgba(15, 12, 10, 0.55) 45%, rgba(15, 12, 10, 0) 100%);
+}
+.cover--image .cover__title,
+.cover--image .cover__kicker,
+.cover--image .cover__tagline {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 22px rgba(0, 0, 0, 0.55);
+}
+.cover--image .cover__spine,
+.cover--image .cover__frame,
+.cover--image .cover__title,
+.cover--image .cover__mono,
+.cover--image .cover__mark { position: relative; z-index: 3; }
+/* إطار مزدوج */
+.cover__frame {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(var(--cover-line), 0.3);
+  border-radius: 2px;
+}
+.cover__frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(var(--cover-line), 0.13);
+}
+.cover__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 14cqw, 3.1rem);
+  line-height: 1.14;
+  color: var(--cover-strong);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.hero__cta .btn--primary { flex: 1 1 auto; min-height: 48px; }
+.btn--icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.btn--icon-only:hover { border-color: var(--accent); color: var(--accent); }
+.btn--icon { gap: 0.45rem; padding-inline: 1rem; flex-direction: row-reverse; }
+.btn--icon svg { flex: 0 0 auto; }
+.block.block--similar { margin-top: 40px; }
+.novel-grid--similar > :only-child { flex: 0 0 100%; width: 100%; }
+.novel-grid--similar {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.3rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+}
+.novel-grid--similar::-webkit-scrollbar { display: none; }
+.novel-grid--similar > .novel-grid__item { flex: 0 0 44%; max-width: 190px; scroll-snap-align: start; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.meta > span { unicode-bidi: isolate; }
+.meta__dot { color: var(--line); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.block { margin-top: 0.5rem; }
+
+/* 7) قايمة الفصول */
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.chapter-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 66px;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.chapter-row:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.chapter-row:active { transform: translateY(1px); }
+.chapter-row__num {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding-inline: 0.45rem;
+  border-radius: 11px;
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.chapter-row__main { display: grid; gap: 0.1rem; min-width: 0; }
+.chapter-row__title { font-family: var(--font-ui); font-size: 0.98rem; }
+.chapter-row__sub { font-family: var(--font-ui); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
+.chapter-row__num, .chapter-row__arrow { white-space: nowrap; }
+.chapter-list--full > li:last-child { padding-bottom: 2.5rem; }
+.chapter-list--full { padding-bottom: 1.5rem; }
+.chapter-row__arrow { color: var(--ink-3); }
+.page-head .meta { margin-bottom: 0; }
+
+/* 8) صفحة القارئ */
+.reader-bar {
+  position: static;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: var(--bar-h);
+  padding-inline: max(0.35rem, calc((100% - 640px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(12px);
+}
+.reader-bar .icon-btn { color: var(--ink); min-width: 44px; min-height: 44px; }
+
+/* 10) الموبايل */
+@media (max-width: 719px) {
+  .site-foot { padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1.2rem); }
+  .meta { justify-content: flex-start; justify-self: stretch; }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1 1 auto; }
+  .resume { flex-direction: column; align-items: stretch; text-align: center; }
+
+  .chapter-nav { grid-template-columns: 1fr 1fr; }}
+.library-lede { margin: 0; color: var(--ink-2); font-size: 1.02rem; }
+.library-count {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.novel-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 0.7rem;
+}
+@media (min-width: 720px) {
+  .novel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 0.9rem; }}
+@media (min-width: 1024px) {
+  .novel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.7rem 1.1rem; }}
+@media (min-width: 1200px) {
+  .novel-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }}
+
+.novel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+/* عنوان الغلاف جوه الكارت مش ظاهر: العنوان بيظهر تحت الغلاف */
+.novel-card__cover .cover__title { display: none; }
+.novel-card__cover {
+  display: block;
+  border-radius: 6px;
+}
+.novel-card__cover .cover { aspect-ratio: 2 / 3; }
+.novel-card__cover .cover--card { border-radius: 6px; }
+.novel-card:hover .novel-card__cover { transform: translateY(-2px); }
+.novel-card__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  /* الدورة 5 — ملاحظة 1 (تكملة): 3 سطور على الموبايل كمان، لأن 4 عناوين من 12
+     كانوا بيتقصوا على 390. الـ min-height على 3 سطور لكل الكروت فالشبكة مستوية. */
+  min-height: calc(3 * 1.4em);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.novel-card__excerpt {
+  min-height: 3.1em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.novel-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  color: var(--ink-3);
+}
+
+/* نقطة حالة الرواية جنب كلمة «مكتملة» / «مستمرة» */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+}
+.status-dot::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-dot);
+}
+.status-dot--complete { --status-dot: var(--status-complete); }
+.status-dot--ongoing { --status-dot: var(--status-ongoing); }
+
+/* الدورة 5 — ملاحظة 1: عنوان الكارت بياخد 3 سطور على الديسكتوب بدل 2،
+   وبخط أصغر شوية، عشان أطول عنوان في المكتبة يبان كامل من غير «…».
+   الـ min-height محسوب على 3 سطور لكل الكروت، فالشبكة تفضل مستوية. */
+@media (min-width: 1024px) {
+  .novel-card__title {
+    font-size: 0.92rem;
+    -webkit-line-clamp: 3;
+    min-height: calc(3 * 1.4em);
+  }
+  /* الدورة 5 — ملاحظة 2: وصف الكارت وبيانات الفصل أكبر وأوضح على الديسكتوب */
+  .novel-card__excerpt { font-size: 0.86rem; color: var(--ink); }
+  .novel-card__meta { font-size: 0.78rem; color: var(--ink-2); }}
+.cover--thumb .cover__frame,
+.cover--card .cover__frame,
+.cover--mini .cover__frame { inset: 6%; }
+.cover--thumb .cover__frame::after,
+.cover--card .cover__frame::after,
+.cover--mini .cover__frame::after { inset: 3px; }
+.cover--card .cover__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 10cqw;
+  line-height: 1.36;
+  text-align: center;
+  color: rgba(var(--cover-line), 1);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+}
+.cover--card .cover__title {
+  font-size: clamp(0.78rem, 8.6cqw, 1.55rem);
+  line-height: 1.28;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover--mini .cover__frame { inset: 8%; }
+.cover--mini .cover__frame::after { display: none; }
+
+@media (max-width: 560px) {
+  .novel-card__title { font-size: 0.86rem; }
+  .novel-card__meta { font-size: 0.68rem; }}
+.chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.empty {
+  margin: 2rem 0;
+  padding: 1.4rem;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 2.6rem 1rem 2.2rem;
+  text-align: center;
+}
+.empty__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.update-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.update-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.update-row:hover { border-color: var(--accent); }
+.update-row__cover { flex: 0 0 auto; width: 44px; display: flex; align-items: center; }
+.mini-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 66px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--cover-1, var(--paper-2));
+  border: 1px solid var(--cover-2, var(--line));
+  color: #f6efe2;
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.search-hit__cover .mini-badge { width: 44px; height: 66px; font-size: 1.12rem; }
+/* النسخة الصغيرة بتستخدم نفس صورة الغلاف */
+.mini-badge--image { padding: 0; background: var(--paper-2); }
+.mini-badge__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.update-row__body { display: grid; gap: 0.1rem; min-width: 0; flex: 1; }
+.update-row__novel {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.update-row__chapter {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sheet__head .icon-btn { margin-inline-start: auto; }
+.hero .meta { justify-content: center; }
+.sheet__top .icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+}
+.reader-bar .icon-btn svg { width: 22px; height: 22px; }
+
+/* عنوان الغلاف جوه كارت المكتبة مخفي (العنوان تحت الغلاف) */
+.novel-card__cover .cover__title { display: none !important; }
+
+/* ===== الاسم الكامل للرواية على الغلاف وفي القوايم ===== */
+.cover__title--long {
+  font-size: clamp(0.8rem, 7.6cqw, 1.75rem);
+  -webkit-line-clamp: 4;
+  line-height: 1.2;
+  min-height: 3.6em;
+}
+.update-row__novel {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- التنزيل أوفلاين (المرحلة ب) ---------- */
+.dl {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.dl__actions .btn { min-height: 42px; white-space: nowrap; }
+.dl__actions .btn.is-armed { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.chapter-row[data-downloaded="1"] .chapter-row__arrow { color: var(--accent); }
+
+.chapter-list li[hidden] { display: none !important; }
+
+/* ============================================================
+   15) المفضلة: زر الحفظ على الكروت وصفحة الرواية + صفحة المفضلة
+   ============================================================ */
+.novel-grid__item { position: relative; }
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.fav-btn svg { width: 16px; height: 16px; }
+.fav-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-weight: 700;
+}
+.novel-grid__item > .fav-btn {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  z-index: 2;
+  min-height: 34px;
+  padding: 0 0.45rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.novel-grid__item > .fav-btn .fav-btn__text { display: none; }
+/* (قبل النشر) هدف لمس 44px للزر من غير ما حجمه الظاهر يتغيّر */
+@media (pointer: coarse) {
+  .novel-grid__item > .fav-btn::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+  }}
+.hero__cta .fav-btn { min-height: 44px; padding: 0 0.9rem; font-size: 0.82rem; }
+/* زر إغلاق اللوحة: أكبر وجوه حاوية زي باقي عناصر الواجهة */
+.panel__head .icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.panel__head .icon-btn svg { width: 22px; height: 22px; }
+.cform__name,
+.cform__body {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.cform__name { min-height: 44px; }
+.cform__body {
+  min-height: 96px;
+  line-height: 1.85;
+  resize: vertical;
+}
+.cform__name:focus-visible,
+.cform__body:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cform__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+.cform__hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.cform__hint--error { color: var(--accent); font-weight: 700; }
+.cform__hint--ok { color: var(--ink-2); }
+.cform__left {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.cform__left--low { color: var(--accent); font-weight: 700; }
+.cform--reply {
+  margin-top: 0.7rem;
+  padding: 0.75rem;
+  box-shadow: none;
+  background: var(--paper);
+}
+.cform__replyto { margin: 0; font-size: 0.76rem; color: var(--ink-3); }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.btn[disabled]:active { transform: none; }
+
+.clist {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.citem {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.citem__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.citem__name { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+.citem__time { font-size: 0.74rem; color: var(--ink-3); }
+.citem__body {
+  margin-top: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.citem__body p { margin: 0 0 0.45rem; }
+.citem__body p:last-child { margin-bottom: 0; }
+.citem__foot {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+.clink {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.clink:hover { background: var(--accent-wash); }
+.clink--muted { color: var(--ink-3); }
+.clink--done { color: var(--ink-3); cursor: default; }
+.clink--done:hover { background: none; }
+.clist--replies {
+  margin: 0.65rem 0 0;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid var(--line);
+  gap: 0.5rem;
+}
+.citem--reply { background: var(--paper-2); }
+.comments__state .btn { margin-inline-start: 0.4rem; }
+
+/* عدّاد التعليقات على كارت الفصل (بيظهر بس لو فيه تعليقات) */
+.chapter-row__comments {
+  justify-self: start;
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .cform__hint { flex-basis: 100%; order: 3; }}
+
+
+/* ============================================================
+   16) هيدر القارئ (دورة 7): لوجو + اسم الرواية + اسم الفصل + صف تنقل واحد
+   الشريط في مسار الصفحة (مش sticky): ظاهر وملزوق في أول الفصل، وبيختفي بالسكرول.
+   الأسماء هنا مستقلة (rhead__) عن شريط القارئ القديم اللي بقى من غير استخدام.
+   ============================================================ */
+.rhead {
+  /* لون اللوجو ثابت في الوضعين — مش بيتغيّر مع الفاتح/الغامق */
+  --brand-fixed: #a8623c;
+  /* جزء من الصفحة: فوق نص الفصل مباشرة، وبيطلع بره الشاشة مع النزول.
+     مفيش تثبيت ولا إخفاء ولا تصغير أثناء التمرير. */
+  position: static;
+  /* نفس عرض عمود القراءة ونفس حافّته بالظبط، ونفس لون الورق:
+     جزء من الصفحة، مش بار فوقها. مفيش بوردر ولا ظل ولا بلور.
+     العرض بيتبع اختيار القارئ (ضيق/متوسط/واسع) زي المقال بالظبط —
+     الـJS بيحط --reading-col من نفس إعداد العرض. */
+  width: 100%;
+  max-width: var(--reading-col, var(--reading-width));
+  margin-inline: auto;
+  padding: 8px clamp(1.25rem, 6vw, 1.85rem) 0;
+  background: var(--paper);
+}
+.pvis {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.icon-btn, .theme-toggle, .fav-btn { min-width: 44px; min-height: 44px; }
+
+/* دورة 2: ارتفاع صريح بدل min-height (قواعد سابقة كانت بتثبّت الارتفاع) */
+.fav-btn { height: 44px; }
+.btn--primary.btn--sm, .btn--sm { height: 44px; }
+.rhead { padding-top: env(safe-area-inset-top); }
+
+/* زر المفضلة في صف الأزرار: عرض ثابت في الحالتين («حفظ» / «محفوظة»)
+   عشان «ابدأ القراءة» ما يتحركش ولا يتغيّر حجمه لما الحالة تتغيّر */
+.hero__cta .fav-btn { min-width: 6.6rem; justify-content: center; }
+.hero__cta .fav-btn .fav-btn__text { display: inline-block; min-width: 3.2rem; text-align: center; }
+
+/* أيقونة المفضلة جوه الدايرة على الغلاف: توسيط تام في الاتجاهين */
+.novel-grid__item > .fav-btn {
+  display: grid; place-items: center;
+  padding: 0; width: 34px; min-width: 34px; min-height: 34px;
+  line-height: 0;
+}
+.novel-grid__item > .fav-btn svg { display: block; margin: 0; }
+
+/* صفحة التنزيلات: كل رواية فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس */
+.dlpage { display: grid; gap: 1.7rem; padding-bottom: 2.4rem; }
+.dlpage:empty { display: none; }
+.page-downloads .chapter-list { gap: 0.45rem; }
+/* صف التنزيلات نصه «الفصل 413» من غير شارة رقم، فالشبكة عمودين مش تلاتة */
+.dlgroup .chapter-row { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* كارت «آخر ما وقفت عنده»: شريط تقدّم + زر أكمل */
+.resume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem 1rem; }
+
+/* 4) صورة الثعلب أكبر (الـSVG جواه هامش داخلي) */
+.rhead .rhead__mark { width: 68px; height: 68px; }
+
+/* اللوجو في ترويسة القارئ: ظاهر بمقاس أكبر من غير قص */
+.rhead .rhead__brand { overflow: visible; }
+.rhead .rhead__mark {
+  width: 60px; height: 60px; min-width: 60px; min-height: 60px;
+  display: block; flex: 0 0 auto; object-fit: contain; overflow: visible;
+}
+.pfoot .btn, .panel .btn--primary { background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }
+
+/* PWA: تحديد النص مقفول على الأزرار بس — السكرول حر تمامًا */
+button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
+.site-head a, .rhead a, .novel-card, .novel-card__title, .chapter-list a, .drawer__nav a {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.rhead { border-bottom: 0; box-shadow: none; }
+
+
+/* ===== الدراور الجانبي (قايمة الموقع) ===== */
+.drawer-backdrop { position: fixed; inset: 0; z-index: 69; background: rgba(0, 0, 0, 0.55); }
+.drawer-backdrop[hidden] { display: none; }
+.searchdrawer .search-hit__cover .mini-badge { width: 44px; height: 66px; }
+
+/* صفحة الإعدادات */
+.set { display: grid; gap: 0.6rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.set h2 { font-size: 1rem; margin: 0; }
+
+/* لستة الفصول: زرار تنزيل لكل فصل، وشارة «منزّل» + سلة مهملات للفصول المنزّلة */
+.chapter-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.chapter-act { display: flex; align-items: center; gap: 6px; }
+.chapter-act .chapter-row__dl { margin: 0; }
+
+/* ضمان: أي عنصر [hidden] مش بيظهر مهما كان الكلاس بتاعه */
+.empty[hidden], #search-empty[hidden], .drawer[hidden], .searchdrawer[hidden], .drawer-backdrop[hidden] { display: none !important; }
+
+/* الفصل: «منزّل» + سلة مهملات جوه الكارد نفسه، والسلة حمرا */
+.chapter-item { display: block; }
+.chapter-act { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.chapter-act .chapter-row__dl { margin: 0; }
+
+/* التلات أزرار في صفحة الرواية: نفس الشكل ومتراصة على نفس الخط من تحت */
+.hero__actions, .novel-actions, .actions { align-items: flex-end; }
+.hero__actions > *, .novel-actions > *, .actions > * { border-radius: 12px; }
+.hero__cta > .btn,
+.hero__cta > .fav-btn {
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+/* صفحة الرواية: اللوجو وزرار الرجوع في نفس السطر، ومفيش فراغ كبير تحت اللوجو */
+.page-novel .site-head--novel { padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 0; align-items: center; justify-content: space-between; }
+.page-novel .wrap { padding-top: 0.2rem; }
+.page-novel .back-link { margin: 0; }
+
+/* كارد الرواية: المسافة بين اسم الرواية والسطر التفصيلي تحته = نص المسافة القديمة */
+.novel-card__title + .novel-card__excerpt { margin-top: -0.22rem; }
+
+/* صفحة الرواية: الفراغ الكبير بين سطر (اللوجو + كل الروايات) والهيرو يتشال */
+.page-novel .hero { padding-top: 0; margin-top: 0; }
+.page-novel .back-link { margin-block: 0 0.5rem; }
+.page-novel .block__head { margin-bottom: 0.4rem; }
+
+/* كارت تنزيل الفصول: صفوف مرتّبة ومسافات منتظمة */
+.page-novel .dl__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; }
+.page-novel .dl__panel { display: grid; gap: 0.65rem; padding-block: 0.35rem 0.15rem; }
+.page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.page-novel .dl__row .btn { min-height: 40px; padding: 0 0.95rem; }
+.page-novel .dl__num { width: 66px; min-height: 40px; }
+.page-novel .dl__lab { font-size: 0.84rem; }
+.page-novel .dl__bar { margin-top: 0.35rem; }
+
+/* كارد الرواية في المكتبة: مسافات صغيرة ومتساوية بين الغلاف والاسم والوصف والتفصيل */
+.novel-card { gap: 0.32rem; }
+.novel-card__title + .novel-card__excerpt { margin-top: 0; }
+.novel-card__excerpt + .novel-card__meta { margin-top: 0; }
+.novel-card__cover { margin-bottom: 0; }
+
+/* قسم «روايات مشابهة»: مسافة أقل فوقه */
+.block.block--similar { margin-top: 18px; }
+
+/* كارد المكتبة: أقل مسافة ممكنة بين اسم الرواية وسطر التفصيل */
+.novel-card__title + .novel-card__meta { margin-top: -0.15rem; }
+
+/* كارت التنزيلات: ترتيب الصفوف + مسح أحمر */
+.page-novel .dl { display: grid; gap: 0.5rem; }
+.page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.page-novel .dl__row--all { gap: 0.6rem; }
+.page-novel .dl__state { font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-3); }
+.page-novel .dl__state[hidden] { display: none; }
+.page-novel .dl__icon { min-width: 44px; min-height: 40px; padding: 0 0.5rem; }
+.page-novel .dl__danger { color: #b3261e; border-color: #b3261e; }
+.page-novel .dl__danger.is-armed { background: #b3261e; color: #fff; }
+
+/* كارد المكتبة: التفصيل ملزوق تحت الاسم بأقل مسافة، وبيعمل نفس الشكل لو الاسم سطرين */
+.novel-card { gap: 0; }
+.novel-card__cover { margin-bottom: 0.3rem; }
+.novel-card__title { margin: 0 0 0.05rem; }
+.novel-card__title + .novel-card__meta { margin-top: 0; }
+
+/* المفضلة: علامة الحفظ نفسها بتتملى بلون الأكسنت (مش حلقة حوالينها بس) */
+.fav-btn[aria-pressed="true"] svg path { fill: var(--accent); stroke: var(--accent); }
+.fav-btn[aria-pressed="true"] svg { color: var(--accent); }
+
+/* كارت التنزيلات: الشارة أزرق، تحديث الكل نص أزرق، مسح الكل نص أسود على أحمر مملي */
+.chapter-act .chapter-row__dl,
+.chapter-row__dl { color: var(--accent); background: var(--accent-wash); border-color: var(--accent); }
+.page-novel .dl__update { color: var(--accent); border-color: var(--accent); }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+.page-novel .dl__danger.is-armed { background: #b3261e; color: #ffffff; }
+.page-novel .dl__row--all { gap: 0.9rem; }
+
+/* تحديث الكل: نص أسود على أزرق مملي — مسح الكل: نص أسود على أحمر مملي */
+.page-novel .dl__update { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
+.page-novel .dl__danger { background: #d92d20; border-color: #d92d20; color: #111111; font-weight: 700; }
+
+/* عنوان كارد المكتبة: مفيش حجز مساحة لـ3 سطور — الفراغ يختفي لو الاسم سطر */
+.novel-card__title { min-height: 0; }
+@media (min-width: 1024px) { .novel-card__title { min-height: 0; }}
+.novel-card__title + .novel-card__meta { margin-top: 0.05rem; }
+
+/* صفحة الرواية: «كل الروايات» جوه الهيدر على نفس سطر اللوجو */
+.page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
+.page-novel .wrap { padding-top: 0.2rem; }
+
+/* كارت التنزيل: مسافات منتظمة + «التنزيل» toggle بيفتح ويقفل المحتوى */
+.page-novel .dl { display: grid; gap: 0.55rem; }
+.page-novel .dl__toggle { justify-self: start; }
+.page-novel .dl__panel { display: grid; gap: 0.55rem; }
+.page-novel .dl__panel[hidden] { display: none; }
+.page-novel .dl__row { gap: 0.5rem; }
+.page-novel .dl__row--all { gap: 0.9rem; }
+.set__namerow .cform__name { flex: 1 1 10rem; min-height: 44px; }
+.genres .chip { flex: 0 0 auto; scroll-snap-align: start; }
+.genres .chip,
+#status-filters .chip { flex: 0 0 auto; }
+
+/* كارت التنزيل: خانات وأزرار وكلام أصغر، ومسافات أوسع */
+.page-novel .dl__num { width: 54px; min-height: 34px; font-size: 0.85rem; padding: 0 0.4rem; }
+.page-novel .dl__row .btn { min-height: 34px; padding: 0 0.75rem; font-size: 0.82rem; }
+.page-novel .dl__lab { font-size: 0.78rem; }
+.page-novel .dl__row { gap: 0.75rem; }
+.page-novel .dl__panel { gap: 0.85rem; }
+.page-novel .dl { gap: 0.75rem; }
+.page-novel .dl__row--all { gap: 1.1rem; }
+.page-novel .dl__toggle { font-size: 0.85rem; min-height: 34px; }
+
+/* سطر حالة التنزيل (منزّل X من Y · الحجم) */
+.page-novel .dl__meta { margin: 0.2rem 0 0; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+.update-list--home .update-row { padding: 0.4rem 0; }
+.novel-grid--home > .novel-grid__item { min-width: 0; }
+.novel-grid--home .novel-card { display: block; }
+.novel-grid--home .novel-card__cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+.novel-grid--home .novel-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.novel-grid--home .novel-card__title { margin-top: 0.45rem; }

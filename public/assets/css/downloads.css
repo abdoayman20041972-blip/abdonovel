@@ -1,0 +1,6 @@
+/* downloads.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+
+
+/* ملاحظة التخزين في صفحة التنزيلات */
+.dlpage__note { margin: 0 0 0.8rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+.dlpage__note[hidden] { display: none; }

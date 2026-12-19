@@ -1,0 +1,264 @@
+/* novel.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+
+
+/* 6) الرئيسية */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
+}
+.hero__cover { flex: 0 0 auto; width: 300px; max-width: 100%; }
+.hero__body { flex: 0 1 30rem; min-width: 0; }
+.cover__spine {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 9%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 58%, rgba(var(--cover-line), 0.1));
+  box-shadow: -1px 0 0 rgba(var(--cover-line), 0.14);
+}
+.cover__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.2rem 1.1rem;
+  text-align: center;
+  color: var(--cover-body);
+}
+.cover__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: rgba(var(--cover-ink), 0.6);
+}
+.cover__kicker::before,
+.cover__kicker::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: rgba(var(--cover-ink), 0.34);
+}
+.cover__orn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cover__orn::before,
+.cover__orn::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+}
+.cover__orn::before { background: linear-gradient(90deg, transparent, rgba(var(--cover-ink), 0.55)); }
+.cover__orn::after { background: linear-gradient(270deg, transparent, rgba(var(--cover-ink), 0.55)); }
+.cover__orn i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: rgba(var(--cover-ink), 0.72);
+}
+.cover__tagline {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: rgba(var(--cover-ink), 0.72);
+}
+/* اسم الدار في آخر الغلاف، زي مطبوعات الكتب */
+.cover__mark {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 8.5%;
+  text-align: center;
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(var(--cover-ink), 0.42);
+  text-transform: uppercase;
+}
+.hero__title {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  line-height: 1.5;
+  padding-block: 0.1em;
+  margin-bottom: 0.5rem;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+/* الأسماء الطويلة (زي «درب الإكسترا: ملك الصقيع الأبدي») بتنزل درجة */
+.hero__title--long {
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  max-width: 28ch;
+}
+.hero__original {
+  margin: -0.2rem 0 0.7rem;
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  direction: ltr;
+  text-align: start;
+}
+.hero__author { margin: 0 0 0.75rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 0.9rem; text-align: center; }
+.hero__cta { display: flex; align-items: stretch; justify-content: center; gap: 0.6rem; margin: 0 0 1.1rem; width: 100%; }
+.hero__cta #resume-cta { width: 100%; }
+.hero__cta .btn--icon-only { flex: 0 0 48px; width: 48px; min-height: 48px; padding: 0; }
+.btn--block { width: 100%; }
+.hero__lede {
+  max-width: 65ch;
+  margin-inline: auto;
+  text-align: center;
+  margin: 0 0 1.1rem;
+  font-size: 1.08rem;
+  color: var(--ink-2);
+}
+.hero__lede p { margin: 0 0 0.75rem; }
+.hero__lede .prose__list {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 1.35rem;
+  text-align: start;
+  color: var(--ink-2);
+}
+.hero__lede .prose__list li { margin: 0 0 0.45rem; }
+.hero__lede .prose__list li:last-child { margin-bottom: 0; }
+.hero__lede.is-clamped { max-height: 10.2em; overflow: hidden; }
+.hero__lede.is-clamped::after {
+  content: "";
+  display: block;
+  height: 2.2em;
+  margin-top: -2.2em;
+  background: linear-gradient(to bottom, transparent, var(--paper));
+  position: relative;
+}
+.hero__lede p:last-child { margin-bottom: 0; }
+/* رسايل النظام في النبذة: خط أحادي ولون باهت، زي ما بتظهر في الرواية */
+.hero__lede .prose__sys {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 2px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.9em;
+  line-height: 1.85;
+}
+.hero__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0 0 1rem; }
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.hero__tag:hover { border-color: var(--accent); color: var(--accent); }
+.hero__source {
+  margin: -0.35rem 0 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ink-3);
+}
+.hero__source {
+  text-wrap: pretty;
+}
+.hero__source a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+}
+.block__head h2 { font-size: 1.15rem; }
+.block__count { font-family: var(--font-ui); font-size: 0.78rem; color: var(--ink-3); }
+
+/* 10) الموبايل */
+@media (max-width: 719px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .hero__cover { width: 172px; }
+  .hero__body { flex: 1 1 auto; width: 100%; display: grid; justify-items: center; }
+  .hero__lede { max-width: 100%; justify-self: stretch; }}
+.cover--thumb .cover__spine,
+.cover--card .cover__spine,
+.cover--mini .cover__spine { width: 8%; }
+.cover--thumb .cover__kicker,
+.cover--thumb .cover__tagline,
+.cover--thumb .cover__mark,
+.cover--card .cover__kicker,
+.cover--card .cover__tagline,
+.cover--card .cover__mark,
+.cover--mini .cover__inner { display: none; }
+.cover--card .cover__orn { margin-top: 7cqw; }
+.cover--card .cover__orn::before,
+.cover--card .cover__orn::after { width: 9cqw; }
+.cover--card .cover__orn i { width: 2.2cqw; height: 2.2cqw; }
+.cover--mini .cover__mark { display: none; }
+/* في هيرو الرواية الشريحة في نص العمود، والرسايل المفتوحة على خلفية هادية */
+.hero__lede .prose__sysbox { text-align: center; }
+.hero__lede .prose__sys {
+  padding: 0.55rem 0.75rem;
+  border-inline-start: 0;
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+
+/* (جولة 4): صفحة الرواية كلها متوسّطة — الهيرو بس، الأقسام تحته يمين */
+.hero__body { text-align: center; }
+.hero__source { text-align: center; }
+.hero__original { text-align: center; }
+
+/* (جولة 4) زر المشاركة باسمه + ✕ الدرج خفيف + توسيط 404 + صف مشابهة في صفحة الفصول */
+.btn--share {
+  flex: 0 0 auto;
+  min-height: 48px;
+  gap: 0.4rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+}
+.btn--share:hover { border-color: var(--accent); color: var(--accent); }
+
+/* صفحة الرواية: الغلاف بيعرض العنوان بس */
+.cover--image .cover__kicker,
+.cover--image .cover__tagline,
+.cover--image .cover__mark { display: none !important; }
+.dl__meta {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.dl__bar { margin: 0.7rem 0 0; height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.dl__fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width 0.2s ease; }
+.dl__all[data-stopping] { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+/* أزرار صفحة الرواية (محفوظة · مشاركة · أكمل القراءة): نفس الشكل الهندسي ومتراصة على نفس الخط من تحت */
+.hero__cta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
+.page-novel .hero__cover, .page-novel .hero__body { margin-top: 0; padding-top: 0; }
+
+/* صفحة الرواية: المسافة بين الشرائح وسطر «الفصول» أصغر، والتنزيل نص عادي بدون بورد */
+.hero__tags { margin-bottom: 0.45rem; }
