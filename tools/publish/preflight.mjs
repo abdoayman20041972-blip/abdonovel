@@ -83,6 +83,14 @@ if (built) {
   add('جرد العلامات', failed.length === 0, failed.length ? failed.map(([n, v, m]) => `${n}: ${v}/${m}`).join(' · ') : `${signals.length} علامة`);
 }
 
+// 6) صحة syntax الـservice worker — ملف مكسور = مفيش SW = مفيش أوفلاين
+try {
+  sh('node', ['--check', 'dist/sw.js']);
+  add('syntax الـservice worker', true, 'sw.js سليم');
+} catch (error) {
+  add('syntax الـservice worker', false, String(error.stdout || error.stderr || '').slice(0, 200));
+}
+
 // 6) الحروف اللاتينية في المتن — أي حرف لاتيني جديد في الفصول يفشل
 try {
   const out = sh('node', ['tools/publish/latin-check.mjs']);

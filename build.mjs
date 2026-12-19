@@ -230,14 +230,17 @@ async function main() {
   // روابط الستايل المشتركة في الملفات اللي برّه القوالب (sw/offline/worker) — من مصدر واحد
   {
     const { cssFilesFor } = await import('./src/css-files.mjs');
-    const shellLinks = cssFilesFor('page-privacy')
-      .map((f) => `<link rel="stylesheet" href="/assets/css/${f}.css">`).join('\n');
+    const shellLinkList = cssFilesFor('page-privacy').map((f) => `<link rel="stylesheet" href="/assets/css/${f}.css">`);
+    const shellLinks = shellLinkList.join('\n');
+    // في sw.js الـplaceholder جوه نص JS بين علامتي تنصيص: أي سطر جديد بيكسر الملف
+    // والـservice worker مابيسجّلش خالص (حصل مع تقسيم الـCSS). فبنكتبه سلسلة JS صحيحة.
+    const shellLinksJs = shellLinkList.map((link) => `'${link}'`).join(' + ');
     for (const name of ['sw.js', 'offline.html', '_worker.js']) {
       const target = path.join(dist, name);
       if (!existsSync(target)) continue;
       const text = await fs.readFile(target, 'utf8');
       if (!text.includes('__CSS_LINKS_ALL__')) continue;
-      await fs.writeFile(target, text.split('__CSS_LINKS_ALL__').join(shellLinks), 'utf8');
+      await fs.writeFile(target, text.split('__CSS_LINKS_ALL__').join(name === 'sw.js' ? shellLinksJs : shellLinks), 'utf8');
     }
   }
   // لوحة متابعة الروايات: الملفات بتتحرر في docs/ وبتتنشر تحت /docs/
