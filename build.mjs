@@ -144,6 +144,8 @@ async function computeStamp() {
   }
   // القوالب جزء من البصمة: أي تعديل HTML لازم يغيّرها عشان الـSW ما يقدّمش نسخة قديمة
   hash.update(await fs.readFile(path.join(root, 'src', 'templates.mjs')));
+  // خريطة الصفحة→ملفات الستايل بتحكم الروابط نفسها، فتغيّرها لازم يغيّر البصمة
+  hash.update(await fs.readFile(path.join(root, 'src', 'css-files.mjs')));
   return hash.digest('hex').slice(0, 8);
 }
 
