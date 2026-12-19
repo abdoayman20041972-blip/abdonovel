@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-561
-- الفصول المتبقية: 300
+- آخر فصل مكتمل: ch-562
+- الفصول المتبقية: 299
 
 ## ملاحظات المنهج
 
@@ -3232,3 +3232,9 @@
 - **مصطلحات**: Earth Immortal = «الخالد الأرضي» · Immortal Beast = «الوحوش الخالدة» · Immortal Family = «آل الخالدين» · Immortal Lord = «سيد خالد» · Great Net Immortal = «خالد الشبكة العظمى» · repentant enlightenment = «التنوير التائب» · Great Mountain Supreme Deity = «الإله الأعظم الجبل الكبير» · Gwak Am = «غواك آم» · Yu Oh = «يو أوه» · Yu Soo Ryeon = «يو سو-ريون» · Kang Min-hee = «كانغ مين-هي» · Jin So-hae = «جين سو-هاي» · Audience Chamber = «قاعة استقبال» · White Wheel = «العجلة البيضاء» · taxidermize = «يُحنّط» · «ملء السماوات الرؤية الحاكمة».
 - **أسطر زائدة (مؤجلة)**: 3 أسطر — «[…]» ×2 · «[كواااااااه!!!]».
 - **بند مؤجل (دفعة عامة)**: «السيد السماوي البرد الواسع» (11 موضعًا حتى 561) تحتاج ضبط الإضافة إلى «السيد السماوي للبرد الواسع».
+
+### ch-562 «الخالد الأرضي (3)» (210 نص / 214 ترجمة)
+- **اكتمال**: سطر ناقص أُضيف — EN7 «In that place, there was a vision of Hon Won… and Yeon Wei… the stars of fate marked by the Great Mountain Supreme Deity collapsed.»
+- **دقة**: «كل حصادي أرواح» → «كل حاصدي الأرواح» · «السيف بلا شكل» → «سيف اللادوام» · «جسد دو هوا» → «دو-هوا» · «روح عنصرية» → «روح (精靈)» (استعادة الصينية) · «طقس تعارف» → «طقس ترحيب».
+- **مصطلحات**: Immortal Title = «اللقب الخالد» · Great Mountain Splitting Emperor Technique = «تقنية الجبل الكبير وشق الإمبراطور» · Cedarwood Painting = «لوحة خشب الأرز» · Earth Axis Heavenly Domain = «النطاق السماوي لمحور الأرض» · Sal Tree Heavenly Venerable = «الموقر السماوي لشجرة السال» · Liberation Supreme Deity = «الإله الأعظم للتحرر» · Hon Won = «هون وون» · Yeon Wei = «يون وي» · Oh Hye-seo = «أُو هي-سيو» · Yu Hao Te = «يو هاو تي» · Naming Supreme Deity = «الإله الأعظم للتسمية» · Heavenly Punishment Supreme Deity, Do Gon = «الإله الأعظم للعقاب السماوي، دو غون» · Great Heavenly Rain of the Charged Lightning Veil = «المطر السماوي العظيم لحجاب البرق المشحون» · Golden Divine Heavenly Thunder Sect = «طائفة الرعد السماوي الإلهي الذهبي» · Penglai Island = «جزيرة بنغلاي» · Outer Sea = «البحر الخارجي» · «عروش العشرة».
+- **أسطر زائدة (مؤجلة)**: 4 أسطر محاكاة صوتية — «كواااانغ!» · «كورورونغ!» ×2 · «كوارورورونغ!».
