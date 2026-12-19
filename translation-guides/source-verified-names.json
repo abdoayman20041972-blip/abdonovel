@@ -1,0 +1,20 @@
+{
+ "note": "أسماء علم ظهرت في أكتر من رواية، واتأكد إنها موجودة فعلًا في المصدر الإنجليزي للرواية اللي ظهرت فيها. مش تسريب — التسجيل هنا بديل عن التسجيل في شخصيات الرواية لما الاسم يبقى ذكر عابر.",
+ "checked_by": "tools/check-glossary-leak.py (يرجع 1 لو فيه تسريب غير موثّق)",
+ "entries": [
+  {
+   "name": "مالريك",
+   "appears_in": "extras-path",
+   "source_spelling": "Malrick",
+   "evidence": "novelphoenix.com/novel/extras-path-the-eternal-frost-monarch/chapter-40 — عنوان الفصل: «Chapter 40: Malrick Valtheron»، والاسم متكرر في 40 و56 و57 و60 و79 و165 و166 و225",
+   "checked": "2026-12-19"
+  },
+  {
+   "name": "فيكتور",
+   "appears_in": "deep-sea-embers",
+   "source_spelling": "Victor",
+   "evidence": "novelphoenix.net/deep-sea-embers/chapter-140.html — «I think the author was called Mr. Mardaino Victor or something» (اسم مؤلف في سياق سردي، مش شخصية)",
+   "checked": "2026-12-19"
+  }
+ ]
+}

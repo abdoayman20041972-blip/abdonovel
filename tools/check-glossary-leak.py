@@ -285,6 +285,24 @@ def character_pairs(path):
     return pairs
 
 
+def load_verified_names():
+    """أسماء اتأكد إنها في المصدر الإنجليزي للرواية التانية — مش تسريب."""
+    path = os.path.join(GUIDES, 'source-verified-names.json')
+    out = set()
+    if not os.path.exists(path):
+        return out
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return out
+    for item in data.get('entries', []):
+        t = arabic_cell(item.get('name') or '')
+        other = (item.get('appears_in') or '').strip()
+        if t and other:
+            out.add((t, other))
+    return out
+
+
 def build_maps(slugs):
     """ar2en: slug -> {عربي مطبّع: set(إنجليزي مطبّع)} · names: slug -> set(عربي مطبّع)"""
     ar2en, names = {}, {}
@@ -430,6 +448,7 @@ def main():
                              'found': per_novel})
 
     ar2en, names = build_maps(slugs)
+    verified_names = load_verified_names()
     shared_vocab = []
     classified = []
     for f in findings:
@@ -444,6 +463,9 @@ def main():
                     same[other] = hits
                 else:
                     real[other] = hits
+            elif (term_ar, other) in verified_names:
+                # اتأكدنا من المصدر الإنجليزي للرواية التانية إن الاسم موجود عندها فعلًا
+                same[other] = hits
             elif term_ar in names.get(src, set()) and term_ar not in names.get(other, set()):
                 # اسم علم ظهر في رواية تانية ومش مسجّل في شخصياتها = لبس
                 real[other] = hits
