@@ -763,9 +763,10 @@ function homeHead({ site }) {
   </a>
   <div class="home-head__end">
     <span class="account" id="account" hidden></span>
+    <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
     ${themeButton()}
   </div>
-  <p class="home-hello" id="home-hello">مرحبا<span class="home-hello__name" id="home-name" hidden></span></p>
+  <p class="home-hello" id="home-hello">مرحبًا<span class="home-hello__name" id="home-name" hidden></span></p>
 </header>`;
 }
 
@@ -785,6 +786,13 @@ export function homePage({ site, novels, stamp }) {
   const latest = latestChapters(novels).slice(0, 4);
   const main = `${homeHead({ site })}
 <main class="wrap wrap--home">
+  <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
+    <div class="home-block__head">
+      <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
+    </div>
+    <ul class="home-continue" id="home-continue"></ul>
+  </section>
+
   <section class="home-block" aria-labelledby="home-updates">
     <div class="home-block__head">
       <h2 class="home-block__title" id="home-updates">آخر التحديثات</h2>
@@ -793,13 +801,6 @@ export function homePage({ site, novels, stamp }) {
     ${latest.length
       ? `<ol class="update-list update-list--home">${latest.map((row) => homeUpdateRow(row)).join('\n      ')}</ol>`
       : '<p class="home-empty">لسه مفيش تحديثات.</p>'}
-  </section>
-
-  <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
-    <div class="home-block__head">
-      <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
-    </div>
-    <ul class="home-continue" id="home-continue"></ul>
   </section>
 
   <section class="home-block" aria-labelledby="home-suggest-title">
