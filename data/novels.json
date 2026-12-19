@@ -8924,7 +8924,7 @@
       "excerpt": "في عالم تعتمد فيه النجاة على الانتصار في ساحة معركة غريبة، يُمنح المحاربون كلمة مفتاحية حاسمة تحدد مصيرهم.\n\nوبسمات تنمو بسرعة حين تتوافق مع كلمتهم المفتاحية، يحصلون على قدرات فوق بشرية.\n\nلكن إن انهارت شخصيتهم، ضعفوا. وفي عالم يشبه نهاية العالم، مهارات التمثيل هي الأهم.\n\nالتمثيل هو القوت والمجد والامتياز والحياة. انضم إلى المعركة واكتشف المعنى الحقيقي للشجاعة والمكر والاستقامة وأكثر.",
       "description": "في عالم تعتمد فيه النجاة على الانتصار في ساحة معركة غريبة، يُمنح المحاربون كلمة مفتاحية حاسمة تحدد مصيرهم.\n\nوبسمات تنمو بسرعة حين تتوافق مع كلمتهم المفتاحية، يحصلون على قدرات فوق بشرية.\n\nلكن إن انهارت شخصيتهم، ضعفوا. وفي عالم يشبه نهاية العالم، مهارات التمثيل هي الأهم.\n\nالتمثيل هو القوت والمجد والامتياز والحياة. انضم إلى المعركة واكتشف المعنى الحقيقي للشجاعة والمكر والاستقامة وأكثر.",
       "status": "مكتملة",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "chapters": [
         {
           "number": 1,
@@ -10411,6 +10411,156 @@
           "title": "فوضى شيطانية في هذا العالم المضطرب",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-252.json"
+        },
+        {
+          "number": 253,
+          "title": "حضارة مفقودة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-253.json"
+        },
+        {
+          "number": 254,
+          "title": "القوة الصاعدة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-254.json"
+        },
+        {
+          "number": 255,
+          "title": "الفوضى هي المحور",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-255.json"
+        },
+        {
+          "number": 256,
+          "title": "رحيم بالعالم مشفق على الناس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-256.json"
+        },
+        {
+          "number": 257,
+          "title": "لا مخرج",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-257.json"
+        },
+        {
+          "number": 258,
+          "title": "زخم ساحق",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-258.json"
+        },
+        {
+          "number": 259,
+          "title": "دو قه القديس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-259.json"
+        },
+        {
+          "number": 260,
+          "title": "السرعة أيضًا خطأ",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-260.json"
+        },
+        {
+          "number": 261,
+          "title": "نان يولونغ يلتقط الكنز",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-261.json"
+        },
+        {
+          "number": 262,
+          "title": "يغيّر القواعد بقوته وحده",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-262.json"
+        },
+        {
+          "number": 263,
+          "title": "مباراة إضافية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-263.json"
+        },
+        {
+          "number": 264,
+          "title": "أيقونة الأمة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-264.json"
+        },
+        {
+          "number": 265,
+          "title": "الصداقة والتمييز",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-265.json"
+        },
+        {
+          "number": 266,
+          "title": "استفزاز الاختراق",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-266.json"
+        },
+        {
+          "number": 267,
+          "title": "أسرع عالم فوضى",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-267.json"
+        },
+        {
+          "number": 268,
+          "title": "أتقبلني تلميذًا لك؟",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-268.json"
+        },
+        {
+          "number": 269,
+          "title": "استحواذ ملك الأشباح",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-269.json"
+        },
+        {
+          "number": 270,
+          "title": "تقنية تركيز الروح",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-270.json"
+        },
+        {
+          "number": 271,
+          "title": "حلو كالعسل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-271.json"
+        },
+        {
+          "number": 272,
+          "title": "جماعة مجانين",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-272.json"
+        },
+        {
+          "number": 273,
+          "title": "دو قه المتخصص في صفع الوجوه",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-273.json"
+        },
+        {
+          "number": 274,
+          "title": "لنتصادق",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-274.json"
+        },
+        {
+          "number": 275,
+          "title": "من لا يحضر فهو جبان",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-275.json"
+        },
+        {
+          "number": 276,
+          "title": "ترويج سمعة معبد تشينغ شين",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-276.json"
+        },
+        {
+          "number": 277,
+          "title": "احتواء الأثر",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-277.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
