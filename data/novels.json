@@ -10053,6 +10053,12 @@
           "title": "لا يمكن إلا الصعود، لا النزول",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-203.json"
+        },
+        {
+          "number": 204,
+          "title": "القيام مقام السماء",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-204.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
