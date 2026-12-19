@@ -206,7 +206,7 @@
 | Dok Young | دوك يونغ | الشيخ الأكبر في عرق الفطر الضئيل |
 | Yu Yeon | يو يون | الأقوى في عرق قشرة الجمبري |
 | River Bend | منعطف النهر | تجلي غيونغ تشانغ: «الريح المفاجئة والمطر المفاجئ» |
-| Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
+| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | out-of-standard dharma treasure | كنز دارما خارج المعيار | مستوى المحاور الأربعة وما فوق |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
@@ -237,7 +237,7 @@
 | Heart Demon Tribulation (心魔劫) | محنة شياطين القلب (心魔劫) | من مرحلة الاندماج في الكمال الأعظم |
 | Heart Heavenly Demon | شيطان القلب السماوي | |
 | Great Yin Soul (大陰魂) | الروح الينّية العظمى (大陰魂) | وراء منع تقدم زراعي الاندماج |
-| Void Shattering (虛空分碎) | تحطيم الخلاء (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
+| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | Immortal Seat (仙座) | مقعد خالد (仙座) | عرض الوجود الغامض في 439 |
 | Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب الدائرة السماوية للبرد الشاسع / المحكمة | |
 | Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
@@ -317,7 +317,7 @@
 | Peach Blossom Spring | ينبوع زهر الخوخ | |
 | White-Red Wine | النبيذ الأبيض-الأحمر | نبيذ مراسم الزواج |
 | Artificial Stars | النجوم الاصطناعية | |
-| Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الخلاء | |
+| Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الفراغ | |
 | Chief Judge of the Netherworld, Nether Devil True Lord | قاضي العالم السفلي الأكبر، سيد الشياطين الحقيقي | يو هاو تي |
 | Accumulating Virtue Dharma King | ملك دارما تجميع الفضيلة | |
 | Reapers of the Underworld | حصّادو العالم السفلي | |

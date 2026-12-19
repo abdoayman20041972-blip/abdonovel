@@ -54,7 +54,7 @@
 | Great Forest Heavenly Lord | السيد السماوي للغابة الكبرى | |
 | Rain Dew Heavenly Lord | السيد السماوي لندى المطر | |
 | Purple Gold Heavenly Lord | السيد السماوي للذهب الأرجواني | المبعوث المرشد الساقط؛ Heavenly Lord = «السيد السماوي» مش «الموقر». |
-| Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأعظم للخلاء (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
+| Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運) | الإله الأعظم للفراغ (虛空上帝) ميونغ وون (命運) | صاحب المقعد الفارغ بحلقة فقط. |
 | Swallowing Heaven Supreme Deity, Hyeon Ryul | الإله الأعظم لبلع السماء، هيون ريول | 先天 Supreme Deity؛ ثقب أسود فائق. |
 | Naming Supreme Deity, Hyeon Rang | الإله الأعظم للتسمية، هيون رانغ | |
 | Great Mountain Supreme Deity, Gwak Am | الإله الأعظم للجبل الكبير، غواك آم | |
@@ -161,7 +161,7 @@
 | Liberation Peach Garden Village | قرية بستان الخوخ للتحرر | |
 | Cedarwood Painting | لوحة خشب الأرز | |
 | Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الأساسي. |
-| Radiance Hall | قاعة الإشراق | |
+| Radiance Hall | قاعة الإشعاع | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Envoy of the Final Age of Dharma | مبعوث العصر الأخير للدارما | |
 | Underworld / God of Death / Judge / Reaper | العالم السفلي / إله الموت / قاضٍ / حاصد | |
@@ -263,7 +263,7 @@
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | |
 | Earth Axis Heavenly Domain | النطاق السماوي لمحور الأرض | |
 | Audience Chamber | قاعة الجمهور | |
-| Radiance Hall | قاعة الإشراق | |
+| Radiance Hall | قاعة الإشعاع | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
 | Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
 | Palace of Radiance | قصر الإشراق | |
@@ -290,7 +290,7 @@
 
 | الأصل | العربي | ملاحظة |
 | --- | --- | --- |
-| Dance of Emptiness | رقصة الخلاء | أشكالها: الثالث (التقدم الإفنائي)، الرابع (الخطوة الأبدية)، الخامس (شبح الين)، السادس (سماء الحرب الحقة السوداء/عالم الظلام)، الأخير (هيوك سا). |
+| Dance of Emptiness | رقصة الفراغ | أشكالها: الثالث (التقدم الإفنائي)، الرابع (الخطوة الأبدية)، الخامس (شبح الين)، السادس (سماء الحرب الحقة السوداء/عالم الظلام)، الأخير (هيوك سا). |
 | Eternal Step (永劫步) | الخطوة الأبدية (永劫步) | أربع خطوات: الإنجاز (成)/كريتا، الثبات (住)/تريتا، الانحلال (壞)/دفابارا، الخلاء (空)/كالي. |
 | Spirit Speed (靈速) | السرعة الروحية (靈速) | سرعة تتجاوز سرعة الضوء؛ اللحظة = الفكر. |
 | Void Speed (虛速) | السرعة الخلائية (虛速) | سرعة الخطوة الأبدية اللانهائية. |
@@ -392,7 +392,7 @@
 | Araya Consciousness (阿羅耶識) | وعي آرايا (阿羅耶識) | الوعي الثامن؛ نطاق النقاء (純粹). |
 | Uncontaminated (淸淨) | الطهارة (淸淨) | نطاق ما قبل آرايا. |
 | Purity (純粹) | النقاء (純粹) | اسم آخر لنطاق آرايا. |
-| Six Virtues (六德) / void (虛空) | الفضائل الست (六德) / الخلاء (虛空) | مراتب الوعي. |
+| Six Virtues (六德) / void (虛空) | الفضائل الست (六德) / الفراغ (虛空) | مراتب الوعي. |
 | snap of a finger (彈指) / fleeting instant (刹那) | فرقعة الإصبع (彈指) / اللحظة العابرة (刹那) | وحدات زمن الوعي. |
 | Indra's Net | شبكة إندرا | نسيج المبادئ؛ تظهر كشبكة عنكبوت في إدراك آرايا. |
 | Baihui point | نقطة باي هوي | نقطة الاتصال في [ذلك الشيء]. |
@@ -523,7 +523,7 @@
 | Audience Chamber | قاعة الجمهور | حيث يراقب الملك المستقبلي. |
 | Future King / Fate Supreme Deity | الملك المستقبلي / الإله الأعظم للقدر | «الموقر الأعظم للقدر» ممنوعة؛ الشكل المعتمد «الإله الأعظم للقدر». |
 | Life Supreme Deity | الإله الأعظم للحياة | منصب العالم السفلي. |
-| Emptiness Supreme Deity Myeon Woon | الموقر الأعظم للخلاء ميون وون | يشرف على نطاق السيد الخالد. |
+| Emptiness Supreme Deity Myeon Woon | الموقر الأعظم للفراغ ميون وون | يشرف على نطاق السيد الخالد. |
 | Radiance Hall / Radiance Supreme Deity / Radiance Mantra | قاعة الإشعاع / الموقر الأعظم للإشعاع / الرس | «قاعة الإشراف» خطأ؛ لا تستخدمها. |
 | Radiance Ten Heavenly Lords / First Radiance Supreme Deity | سادة السماء العشرة للإشعاع / الموقر الأعظم للإشعاع الأول | |
 | Sword Spear Heavenly Lord (Yang Ji-hwang) | السيد السماوي الرمح السيف (يانغ جي-هوانغ) | اسم طفولتها «هوي» (輝)؛ عرق الجناح السماوي، عشيرة يانغ. |
@@ -574,7 +574,7 @@
 | Absolute of Miracle / Absolute Fragment | مطلق المعجزة / الشظية المطلقة | |
 | Gestation World | عالم التخلق | |
 | Tue Emperor / True Emperor | إمبراطور توي / الإمبراطور الحقيقي | |
-| Emptiness Sword | سيف الخلاء | |
+| Emptiness Sword | سيف الفراغ | |
 | Heart Tribe / Plane of Soul | قبيلة القلب / مستوى الروح | |
 | Requiem Filling the Heavens | قداس تملأ السماوات | |
 | Nirvana Tranquility | سكون النيرفانا | |
