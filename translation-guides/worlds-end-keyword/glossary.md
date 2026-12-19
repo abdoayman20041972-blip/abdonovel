@@ -1,8 +1,5 @@
 # قاموس مصطلحات — نهاية العالم: كلمتي المفتاحية أكثر بواحدة (World's End: My Keyword is One More Than Others)
 
-> **قاعدة إلزامية:** أي صف جديد يتأكد الأول إن الاسم الإنجليزي مش موجود في القاموس قبل كده — **الصف الموجود هو الحكم مش الجديد**. الفحص الآلي: `node scripts/check-glossary-conflicts.mjs` (بيرجع فشل لو فيه تعارض).
-
-
 - الأصل: <https://novelphoenix.com/novel/worlds-end-my-keyword-is-one-more-than-others> (صفحة الفصل: `/novel/worlds-end-my-keyword-is-one-more-than-others/chapter-N`). موقع novelphoenix.net بيرجع 404 للرواية دي، والـ.com بيرفض curl بـ403، فالنص بيتقرا من صفحة الفصل على .com بأداة الجلب.
 - الفصول المترجمة: 1–35 (منشورة على main)، والعمل الجاري 36–50.
 - المصدر الأساسي للقاموس: `data/novels/worlds-end-keyword/glossary.json` و`characters.json` (اتعملوا بعد مراجعة الفصول 1–35 مقابل الأصل). الملف ده هو نفس المحتوى بصيغة مقروءة + القرارات والأسباب.
