@@ -91,6 +91,14 @@ try {
   add('syntax الـservice worker', false, String(error.stdout || error.stderr || '').slice(0, 200));
 }
 
+// 6) سلامة CSS: أقواس متوازنة + بلوكات الثيمات مش جوه @media
+try {
+  const out = sh('node', ['tools/publish/css-sanity.mjs']);
+  add('سلامة CSS', true, out.trim().split('\n').pop());
+} catch (error) {
+  add('سلامة CSS', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
 // 6) الحروف اللاتينية في المتن — أي حرف لاتيني جديد في الفصول يفشل
 try {
   const out = sh('node', ['tools/publish/latin-check.mjs']);
