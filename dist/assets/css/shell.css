@@ -1,0 +1,743 @@
+/* shell.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+
+
+/* 4) عناصر مشتركة */
+.wrap {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem) var(--gutter) 4rem;
+}
+.wrap--narrow { max-width: 640px; }
+
+/* الدورة 2: على الديسكتوب الكبير الحاوية بقت أوسع، عشان شبكة الأغلفة ما تبقاش صغيرة وسط فراغ.
+   القارئ (wrap--narrow) وصفحة التحديثات (wrap--updates) مش بيتأثروا. */
+@media (min-width: 1024px) {
+  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 940px; }}
+@media (min-width: 1280px) {
+  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 1140px; }}
+
+.theme-toggle__sun { display: none; }
+
+/* 5) الهيدر والفوتر */
+.site-head {
+  /* جزء من جسم الصفحة: بيطلع بره الشاشة مع النزول، مفيش تثبيت ولا طفو */
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: auto;
+  min-height: 72px;
+  padding-block: 0.35rem;
+  padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.brand {
+  font-family: "Brand", "Kufi", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-latin {
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.site-nav { display: flex; align-items: center; gap: 0.2rem; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.site-nav a:hover { background: var(--paper-2); color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav .nav-logout { color: var(--ink-3); }
+.site-nav .nav-logout:hover { color: var(--ink); }
+.site-foot {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 1.6rem max(var(--gutter), calc((100% - 640px) / 2 + var(--gutter))) 2.4rem;
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.site-foot p { margin: 0.25rem 0; }
+.site-foot__links a { color: var(--ink-2); }
+
+/* 10) الموبايل */
+@media (max-width: 719px) {
+  .wrap { padding-bottom: 84px; }}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--accent); }
+.head-search:hover { border-color: var(--accent); color: var(--ink); }
+.site-head__end {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-inline-start: auto;
+}
+.site-nav a[aria-current="page"] { color: var(--accent); }
+
+.search {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--paper);
+  bottom: calc(58px + env(safe-area-inset-bottom));
+}
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}.search__input::-webkit-search-cancel-button, .search__input::-webkit-search-decoration{ -webkit-appearance: none; appearance: none; }
+.search__input {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 0 0.95rem;
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.search__input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search__field { position: relative; flex: 1; display: flex; }
+.search__clear {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.search__clear[hidden] { display: none; }
+.search__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
+}
+.search__empty {
+  padding: 2rem clamp(1rem, 4vw, 2.5rem);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+/* (11) حالات الفراغ */
+.search__bar { grid-column: 1; }
+.search__body { grid-row: 2; grid-column: 1; }
+#search-empty {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: start;
+  justify-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0;
+  border: 0;
+  padding: 3rem 1rem 2rem;
+}
+.search-hit {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.search-hit:hover .search-hit__title { color: var(--accent); }
+.search-hit__cover { flex: 0 0 38px; width: 38px; }
+.search-hit__body { display: grid; gap: 0.1rem; min-width: 0; }
+.search-hit__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-hit__sub { font-family: var(--font-ui); font-size: 0.73rem; color: var(--ink-3); }
+.search-hit mark { background: var(--accent-wash); color: var(--accent); border-radius: 3px; padding: 0 1px; }
+/* على الشاشات الواسعة: عمود بحث بعرض مقروء في النص */
+@media (min-width: 900px) {
+  .search__bar, .search__body, .search__empty {
+    padding-inline: max(1.5rem, calc((100% - 720px) / 2));
+  }}
+
+/* 14) شريط التنقّل السفلي (موبايل) */
+.bottom-nav { display: none; }
+
+/* 15) صفحة آخر التحديثات */
+.wrap--updates { max-width: 640px; }
+
+/* 18) الموبايل: تنقّل سفلي ومساحات */
+@media (max-width: 719px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    height: calc(58px + max(env(safe-area-inset-bottom), 10px));
+    /* مساحة الشريط الآمنة بقت جوه التاب نفسه (تحت) مش على الشريط:
+       الشريط اللي تحت التابات كان ~10px ميتة مش بتعمل حاجة، وبتكبر لـ34px مثبّت. */
+    padding-bottom: 0;
+    border-top: 1px solid var(--line);
+    /* خلفية صلبة من غير backdrop-filter: الشفافية + البلور كانت بتعيد رسم الشريط
+       كل فريم مع التمرير (اهتزاز/تشويش على الموبايل)، والمحتوى كان بيبان مقطوع تحته. */
+    background: var(--paper);
+    box-shadow: 0 -6px 18px -14px rgba(0, 0, 0, 0.35);
+  }
+  .bottom-nav__item {
+    position: relative;
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.1rem;
+    /* كل ارتفاع الشريط مساحة ضغط: التاب بيمتد لآخر الشاشة (فوق منطقة الجيستشرز)
+       والمحتوى بيفضل في النص فوق المساحة الآمنة. */
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 0 max(env(safe-area-inset-bottom), 10px);
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .bottom-nav__item svg { width: 22px; height: 22px; }
+  /* لمسة واضحة تحت الصباع: من غيرها الضغط على تاب مش بيبان إنه اتسجّل */
+  .bottom-nav__item:active { background: var(--accent-wash); }
+  /* التاب النشط: لون أغمق + وزن أعلى + شرطة فوق + أيقونة أسمك */
+  .bottom-nav__item[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .bottom-nav__item[aria-current="page"] svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 2.3;
+  }
+  .site-foot { padding-bottom: 2.2rem; }}button, input, select, textarea, a{ font: inherit; }.site-nav a:focus:not(:focus-visible), .bottom-nav__item:focus:not(:focus-visible), .site-nav a:active{ outline: none; background: none; }
+.bottom-nav__item:active { background: var(--accent-wash); }
+.page-404 main {
+  min-height: calc(100dvh - 200px);
+  display: grid;
+  align-content: center;
+}
+
+/* ---------- حساب القارئ في الهيدر ---------- */
+/* الخانة مخفية لحد ما /api/me يرد، فمفيش قفزة في التخطيط للزوّار. */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-end: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  max-width: 12rem;
+}
+.account[hidden] { display: none; }
+.account__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 7rem;
+}
+.account__link {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding: 0.35rem 0.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.account__link:hover { color: var(--accent); border-bottom-color: currentColor; }
+.account__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 560px) {
+  .account__name { max-width: 4.5rem; }}.brand{ min-height: 44px; display: inline-flex; align-items: center; }.theme-toggle{ min-width: 44px; min-height: 44px; }
+
+/* safe-area: مع viewport-fit=cover لازم مساحة فوق للهيدرين الملزوقين ومساحة جانبية للّوحة */
+.site-head { padding-top: env(safe-area-inset-top); }
+
+/* ---------- دايرة أول حرف + قايمة الحساب ---------- */
+.account { position: relative; }
+.account__avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 0; cursor: pointer;
+  background: #1a73e8; color: #fff;
+  font-family: inherit; font-size: 0.95rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.account__avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.account__menu {
+  position: absolute; inset-inline-start: 0; top: calc(100% + 6px);
+  min-width: 10rem; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 28px -18px rgba(0,0,0,.5);
+  padding: 0.3rem; z-index: 60;
+}
+.account__menu[hidden] { display: none; }
+.account__menu a {
+  display: block; padding: 0.55rem 0.7rem; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 0.82rem;
+}
+.account__menu a:hover { background: var(--paper-2); }
+
+/* ===== إصلاحات 16/12: اللوجو في الترويسة، المنيو، ثبات الأزرار، المسافة تحت ===== */
+
+/* اللوجو جنب الاسم في ترويسة الموقع — في RTL أول عنصر بيبقى على اليمين */
+.brand { display: inline-flex; align-items: center; gap: 0.45rem; }
+.brand__logo { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+.brand__name { color: var(--accent); }
+
+/* منيو الحساب ما يخرجش بره الشاشة: يتثبت على حد الشاشة الداخلي وعرضه محدود */
+.account__menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  max-width: calc(100vw - 1.5rem);
+}
+
+/* الأفاتار: توسيط دقيق للحرف في الدايرة + لون من بالِت الموقع بدل الأزرق */
+.account__avatar {
+  display: grid; place-items: center;
+  padding: 0; line-height: 1; text-align: center;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 0.95rem;
+}
+
+/* اللوجو على يمين الاسم في صف واحد (RTL: أول عنصر = يمين) — ترويسة الموقع والقارئ */
+.brand { flex-direction: row; align-items: center; gap: 0.5rem; line-height: 1.1; }
+.brand__logo { width: 36px; height: 36px; }
+
+/* الأفاتار: أزرق هادي بدل الفاقع، تباين كويس مع الحرف الأبيض */
+.account__avatar { background: #3b6ea5; color: #fff; }
+@media (prefers-color-scheme: dark) { .account__avatar { background: #4a7fba; color: #0f0d0c; }}
+
+/* أفاتار: لون عميق بتدرّج، حرف أبيض، ودرجة مناسبة للوضع الغامق */
+.account__avatar {
+  background: linear-gradient(160deg, #2f5d8c 0%, #1f3f63 100%);
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .account__avatar { background: linear-gradient(160deg, #3f6f9f 0%, #23476e 100%); color: #f4f7fb; }}
+
+/* الترويسة: مسافة علوية آمنة عشان الأفاتار واللوجو ما يتقطعوش فوق */
+.site-head {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+  align-items: center;
+}
+.site-head .brand { min-height: 44px; }
+.site-head__end { align-items: center; }#prose > p:first-child{ margin-top: 1.4rem; }
+
+/* اللوجو فوق اسم الموقع وأكبر (الترويسة والقارئ) */
+.brand { flex-direction: row; align-items: center; gap: 0.75rem; height: auto; }
+.brand__logo { width: 68px; height: 68px; }
+.brand__name { font-size: 1.7rem; font-weight: 800; letter-spacing: 0; }
+.site-head { height: auto; padding-block: 0.55rem; padding-top: calc(0.55rem + env(safe-area-inset-top)); }
+
+/* تابات الشريط السفلي: الليبل والأيقونة بمقاس مقروء وملموس */
+@media (max-width: 719px) {
+  .bottom-nav__item { font-size: 0.7rem; }
+  .bottom-nav__item svg { width: 22px; height: 22px; }
+  .bottom-nav__item[aria-current="page"] svg { width: 24px; height: 24px; }}
+
+.sw-update {
+  position: fixed;
+  inset-inline: auto;
+  right: 50%;
+  transform: translateX(50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  white-space: nowrap;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 90;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-md);
+}
+#resume-link { grid-column: 2; grid-row: 1; }
+
+/* أيقونة التلات خطوط في ترويسة صفحة التنزيلات */
+.head-menu {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; flex: 0 0 auto;
+  border: 0; border-radius: 12px; background: transparent;
+  color: var(--ink); cursor: pointer;
+}
+.head-menu svg { width: 28px; height: 28px; }
+.head-menu__list {
+  position: absolute; inset-inline-start: 0.9rem; top: calc(100% + 4px);
+  z-index: 70; min-width: 170px; padding: 6px;
+  display: grid; gap: 2px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow-md);
+}
+.head-menu__list a {
+  padding: 10px 12px; border-radius: 10px;
+  color: var(--ink); text-decoration: none; font-family: var(--font-ui); font-size: 0.95rem;
+}
+.head-menu__list a:hover { background: var(--paper-2); }
+.site-head { position: relative; }.page-note a, .page-note a:visited{
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  color: var(--ink); text-decoration: none; font-weight: 600;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.page-note a:hover { background: var(--paper-2); }
+
+/* الشريط السفلي 4 عناصر + زر البحث في قايمة التلات خطوط */
+.bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.head-menu__list .head-menu__search {
+  padding: 10px 12px; border: 0; border-radius: 10px; text-align: start;
+  background: transparent; color: var(--ink);
+  font-family: var(--font-ui); font-size: 0.95rem; cursor: pointer;
+}
+.head-menu__list .head-menu__search:hover { background: var(--paper-2); }
+
+/* «تسجيل دخول» في الترويسة: سطر واحد، مش مقطوع بالطول */
+.site-head .account { white-space: nowrap; flex: 0 0 auto; }
+.site-head .account > * { white-space: nowrap; }
+@media (max-width: 420px) {
+  .site-head .account { font-size: 0.72rem; }}
+
+/* الترويسة: «تسجيل دخول» في سطر واحد مهما ضاق العرض */
+.site-head__end { flex: 0 0 auto; min-width: 0; }.site-head .account, .site-head .account *{ flex: 0 0 auto; white-space: nowrap; }.site-head .account a, .site-head .account button{ display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* الترويسة: هامش داخلي كامل ومفيش عنصر مقطوع على الحافة */
+.site-head {
+  padding-inline: max(12px, env(safe-area-inset-left));
+  gap: 6px;
+}
+.site-head__end { margin-inline-end: 0; padding-inline-end: 2px; }
+.site-head .theme-toggle { flex: 0 0 auto; }
+
+/* الترويسة على الموبايل: الاسم أصغر شوية عشان الصف يبقى مرتاح */
+@media (max-width: 480px) {
+  .site-head .brand__name { font-size: 1.45rem; }
+  .site-head .brand__logo { width: 40px; height: 40px; }
+  .site-head .account { font-size: 0.7rem; }}
+
+/* ترويسة موحّدة في كل الصفحات: نفس المقاسات والمسافات */
+.site-head { display: flex; align-items: center; gap: 8px; }
+.site-head .brand { flex: 1 1 auto; min-width: 0; }
+.site-head .brand__logo { width: 44px; height: 44px; }
+.site-head .brand__name { font-size: 1.5rem; }.site-head .head-menu, .site-head .theme-toggle, .site-head .account{
+  flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex;
+  align-items: center; justify-content: center; padding: 0;
+}.site-head .head-menu svg, .site-head .theme-toggle svg, .site-head .account svg{ width: 24px; height: 24px; }
+.site-head .account { width: auto; }
+
+/* ترتيب الترويسة من اليمين: الثعلب · البحث · FoxNovel · الأفاتار · الدارك */
+.site-head { display: flex; align-items: center; gap: 10px; }.site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .account{
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+}
+.site-head .brand__logo { width: 52px; height: 52px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .10)); }
+.site-head .head-menu { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); }
+.site-head .head-menu svg { width: 24px; height: 24px; }
+.site-head .brand__name-link { flex: 1 1 auto; min-width: 0; text-decoration: none; }
+.site-head .brand__name { font-size: 1.5rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.site-head .site-head__end { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+
+/* منع أي تصادم في الترويسة: الاسم يتقصّر بأمان ومش بيتغطى */
+.site-head { flex-wrap: nowrap; overflow: hidden; }
+.site-head .brand__name-link { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.site-head .brand__name {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}.site-head .brand__logo-link, .site-head .head-menu, .site-head .site-head__end, .site-head .account, .site-head .theme-toggle{ flex: 0 0 auto; }
+@media (max-width: 380px) { .site-head .brand__name { font-size: 1.4rem; }}.site-head .account, .site-head .account *{
+  flex: 0 0 auto !important;
+  min-width: max-content;
+  white-space: nowrap !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  writing-mode: horizontal-tb !important;
+}
+.site-head .account { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ترويسة: الاسم يبعد عن الثعلب ويقرب من الأفاتار، خط أنضف، وكل العناصر على خط واحد */
+.site-head { align-items: center; }
+.site-head .brand__name-link {
+  margin-inline-start: auto;
+  margin-inline-end: 6px;
+  text-align: start;
+}
+.site-head .brand__name {
+  font-family: var(--font-ui);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 44px;
+  color: var(--accent);
+}.site-head .head-menu, .site-head .theme-toggle, .site-head .account, .site-head .brand__logo-link{ height: 52px; line-height: 52px; }
+.rhead__theme .theme-toggle { width: 44px; height: 44px; }
+.rhead__theme .theme-toggle svg { width: 24px; height: 24px; }.brand__name{
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}button, .bottom-nav__item, .head-menu, .theme-toggle, .site-head a, .drawer__nav a{
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(86vw, 360px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.drawer[hidden] { display: none; }
+.drawer__top { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
+.drawer__close { position: absolute; inset-inline-end: 0; top: -4px; }
+.drawer__mark { width: 30px; height: 30px; display: block; flex: 0 0 auto; }
+.drawer__brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.drawer__brand {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.drawer__close { width: 40px; height: 40px; }
+.drawer__nav { display: grid; gap: 2px; padding-block: 10px; }
+.drawer__link { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-family: var(--font-ui); font-size: 0.95rem; color: var(--ink); text-decoration: none; }
+.drawer__link svg { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; }.drawer__link:hover, .drawer__link[aria-current="page"]{ background: var(--paper-2); color: var(--accent); }
+.drawer__searchbtn { width: 100%; background: transparent; border: 0; cursor: pointer; font-family: var(--font-ui); text-align: start; }
+
+/* ===== البحث: شريط جانبي فيه لوجو كبير ومربع البحث بس، والنتايج تحته ===== */
+.searchdrawer {
+  padding: calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  gap: 14px;
+}
+.searchdrawer__logo { width: min(56vw, 200px); height: auto; display: block; margin: 0 auto; }
+.searchdrawer .search__field { flex: none; width: 100%; }
+.searchdrawer .search__input { min-height: 50px; border-radius: 14px; font-size: 1rem; }
+.searchdrawer .search__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0; }
+.searchdrawer .search-hit { align-items: center; gap: 10px; padding: 8px 4px; border-radius: 10px; }
+.searchdrawer .search-hit__cover { flex: 0 0 44px; width: 44px; height: 66px; border-radius: 6px; overflow: hidden; }
+.searchdrawer .search-hit__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.searchdrawer .search-hit__cover .mini-badge { width: 44px; height: 66px; }
+.searchdrawer .search-hit__title { font-size: 0.98rem; }
+.searchdrawer .search-hit__sub { font-size: 0.74rem; }
+.searchdrawer #search-empty { grid-row: auto; grid-column: auto; padding: 8px 0 0; align-self: auto; overflow: visible; }
+.searchdrawer #search-empty[hidden] { display: none; }
+
+/* قايمة الأفاتار: من حافة الشمال، بعرض المحتوى، وما تتقصّش من الهيدر */
+.site-head { overflow: visible; }
+.account__menu {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  min-width: 0;
+  width: max-content;
+  max-width: min(22rem, 92vw);
+  z-index: 90;
+}
+.account__menu a { font-size: 0.85rem; white-space: nowrap; }
+.account__mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.6rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-align: start;
+}
+.account__mail-label { color: var(--ink); font-weight: 600; }
+.account__mail-value { color: var(--ink-2); word-break: break-all; }
+.account__mail-value:empty { display: none; }
+.account__menu-out { color: var(--ink-2); }
+
+/* قايمة الأفاتار: متمسّكة بحافة الشمال وبتاخد عرض محتواها */
+.account { position: static; }
+.account__menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  inset-inline-start: auto;
+  inset-inline-end: 8px;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+}
+
+/* وردمارك الدراور: نفس تدرّج الهيدر، مع اللوجو جنبه في النص */
+.drawer__name {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.05rem;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* قايمة الأفاتار: كل عنصر في سطر لوحده */
+.account__menu a { display: flex; align-items: center; }
+
+/* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }#search-empty[hidden], .drawer[hidden], .searchdrawer[hidden]{ display: none !important; }
+
+/* صفحة الرواية: مفيش هيدر كامل — اللوجو لوحده على الشمال */
+.site-head--novel { justify-content: flex-end; border-bottom: 0; }
+
+/* هيدر: أيقونات أكبر شوية والمسافة العلوية 20px */
+.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
+.site-head .brand__logo { width: 58px; height: 58px; }.site-head .head-menu svg, .site-head .theme-toggle svg{ width: 27px; height: 27px; }
+.site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
+
+/* صفحة الرواية: اللوجو وزرار الرجوع في نفس السطر، ومفيش فراغ كبير تحت اللوجو */
+.page-novel .site-head--novel { padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 0; align-items: center; justify-content: space-between; }
+.page-novel .wrap { padding-top: 0.2rem; }
+.page-novel .back-link { margin: 0; }
+.page-novel .back-link { margin-block: 0 0.5rem; }
+
+/* صفحة الرواية: «كل الروايات» جوه الهيدر على نفس سطر اللوجو */
+.page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
+.page-novel .site-head--novel .back-link { margin: 0; padding: 0; }
+.page-novel .wrap { padding-top: 0.2rem; }
+
+/* الرئيسية: مفيش فاصل/فوتر تحت آخر صف كروت، والفراغ قبل البار السفلي 60% */
+.page-library .site-foot { display: none; }
+.page-library .wrap { padding-bottom: 1rem; }
+
+/* توست التحديث ما ياخدش أي ضغطة */
+.sw-update { pointer-events: none; }
+
+/* الدراور: صف المستخدم تحت الشعار */
+.drawer__user { display: flex; align-items: center; gap: 10px; padding-block: 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.drawer__usericon { display: inline-flex; color: var(--ink-2); }
+.drawer__username { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; }
+
+/* صفحة الرواية: اللوجو + (الحساب والوضع الليلي) على سطر واحد */
+.page-novel .site-head--novel .site-head__end { display: flex; align-items: center; gap: 4px; }
+
+/* وردمارك Fox|Novel: فاصل رفيع بين الكلمتين */
+.wm-sep {
+  display: inline-block;
+  width: 0.28em;
+  height: 1px;
+  margin: 0;
+  vertical-align: middle;
+  background: transparent;
+}#status-filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  overflow: visible;
+}
+
+/* الموبايل: فوتر الموقع بدون خط/حشو عشان المحتوى يلزق في البار السفلي (الديسكتوب زي ما هو) */
+@media (max-width: 719px) {
+  .site-foot { border-top: 0; padding: 0; margin-top: 0; }}
+
+/* صفحة الفصول: اسم الرواية بلون الأزرار، أكبر مرتين، وفي النص */
+.page-chapters .back-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* شرائح الأنواع: «نظام» تفضل في نفس سطر «شيانشيا» في الفراغ اللي بعده.
+   الفراغ كان أقل من عرض الزرار بحوالي 4 بكسل بسبب المسافة بين الشرائح،
+   فقلّلنا المسافة 7.2 لـ6 ووسّعنا حدود السطر من ناحية الشمال 8 بكسل.
+   كل ده على سطر شرائح الأنواع بس، ومفيش زرار بيتغيّر مقاسه أو مكان بدايته. */
+#tag-filters { gap: 6px; padding-left: 12px; }
+
+/* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
+.drawer__top { padding-block-end: 16px; }
+.drawer__brand { transform: scale(1.4); transform-origin: left top; }
+
+/* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
+.drawer__top { padding-block-end: 16px; }
+.drawer__brand { transform: scale(1.4); transform-origin: left top; }
+
+/* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
+@media (max-width: 480px) {
+  .site-head { gap: 4px; }
+  /* المقاس الأصلي قبل تعديل 17 ديسمبر: اللوجو 50px والاسم 1.2rem — رجعنا للمقاس ده */
+  .site-head .brand__logo { width: 58px; height: 58px; }
+  .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
+  .site-head .brand__name { font-size: 1.35rem; line-height: 48px; letter-spacing: 0; }}
+
+/* استجابة اللمس: التاب بيتلوّن في نفس لحظة اللمس (مش بعد الـclick) */
+.bottom-nav__item.is-pressing {
+  color: var(--accent);
+  background: var(--accent-wash);
+}
+.bottom-nav__item.is-pressing svg { width: 23px; height: 23px; stroke-width: 2.3; }
+
+/* الشريط السفلي مابيتلاشاش وقت التنقل بين الصفحات: ليه snapshot لوحده وثابت،
+   بدل ما يدخل في الـcross-fade بتاع الصفحة كلها ويبان كأنه بيتحرك. */
+.bottom-nav { view-transition-name: bottom-nav; }
+
+.wrap--home {
+  display: grid;
+  gap: 1.1rem;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
