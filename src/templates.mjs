@@ -388,7 +388,9 @@ function statusBadge(status, { dir = false } = {}) {
 // الرقم بيتحدّث مع كل فحص دوري للمصدر (sourceChapters في data/novels.json).
 function translatedCounter(novel) {
   if (!novel.sourceChapters) return '';
-  return `المترجم: ${novel.chapters.length} من ${novel.sourceChapters}`;
+  const _n = novel.chapters.length;
+  const _src = Math.max(novel.sourceChapters || 0, _n);
+  return `المترجم: ${_n} من ${_src}`;
 }
 
 function novelCard({ novel, eager = false }) {
