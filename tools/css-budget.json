@@ -1,0 +1,26 @@
+{
+  "_note": "الأرقام دي هي السقف الحالي. بتنزل بس — أي زيادة بتفشل الـCI. حدّثها بـnode tools/css-budget.mjs --update بعد أي تنظيف.",
+  "limits": {
+    "bytes": 410062,
+    "rules": 3029,
+    "duplicate_selectors": 1119,
+    "important": 95,
+    "media_queries": 114,
+    "files": 14
+  },
+  "load_order": [
+    "base",
+    "components",
+    "shell",
+    "library",
+    "home",
+    "novel",
+    "chapters",
+    "reader",
+    "updates",
+    "settings",
+    "favorites",
+    "downloads",
+    "404"
+  ]
+}

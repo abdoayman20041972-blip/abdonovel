@@ -4,14 +4,14 @@
 
 ## ترتيب التحميل
 
-`base.css` ← `components.css` ← `shell.css` ← ملف الشاشة ← `residual.css` (الترتيب نفسه في كل صفحة، ومصدره الوحيد `src/css-files.mjs`).
+`base.css` ← `components.css` ← `shell.css` ← ملف الشاشة ← `residual (اتشال في برومت 2: الملف كان فاضي ومش مسجّل في css-files.mjs).css` (الترتيب نفسه في كل صفحة، ومصدره الوحيد `src/css-files.mjs`).
 
 ## القاعدة العامة
 
 - كلاس مستخدم في **نوع صفحة واحد** → ملف الشاشة.
 - كلاس مستخدم في **نوعين أو أكتر**، أو كلاس إطار الصفحة → `components.css` / `shell.css`.
 - أي كلاس بيتولّد من `src/templates.mjs` أو من `public/assets/js/*.js` أو من `public/_worker.js` → مكوّن مشترك (لأنه بيظهر في أكتر من صفحة وقت التشغيل).
-- مش قادر تثبت مالكه → `residual.css`، مش حذف.
+- مش قادر تثبت مالكه → `residual (اتشال في برومت 2: الملف كان فاضي ومش مسجّل في css-files.mjs).css`، مش حذف.
 
 ## الملفات
 
@@ -26,7 +26,7 @@
 | `chapters.css` | `.chapter-jump*` `.chapter-tools` `.sort-btn*` | `page-chapters` |
 | `reader.css` | `.prose*` `.panel*` `.p*` `.rhead*` `.sheet*` `.restore*` `.to-top` `.hl*` `.statpanel` `.scene-break` وأوضاع القراءة | `page-reader` |
 | `updates.css` / `settings.css` / `favorites.css` / `downloads.css` / `404.css` | الخاص بكل صفحة | الصفحة المقابلة |
-| `residual.css` | أي قاعدة ماينفعش تتحط في ملف من اللي فوق من غير ما الترتيب يتغيّر | آخر ملف في كل صفحة |
+| `residual (اتشال في برومت 2: الملف كان فاضي ومش مسجّل في css-files.mjs).css` | أي قاعدة ماينفعش تتحط في ملف من اللي فوق من غير ما الترتيب يتغيّر | آخر ملف في كل صفحة |
 
 ## حالات خرجت عن القاعدة (قواعد `.page-X` ما رحلتش لملف صفحتها)
 
@@ -52,6 +52,6 @@
 | 5571 | novel | components | `.page-novel .dl__row .btn` | الكلاس الأساسي في السيلكتور مملوك لـcomponents |
 | 5596 | chapters | shell | `.page-chapters .back-link` | الكلاس الأساسي في السيلكتور مملوك لـshell |
 
-## ملاحظة على `residual.css`
+## ملاحظة على `residual (اتشال في برومت 2: الملف كان فاضي ومش مسجّل في css-files.mjs).css`
 
-`residual.css` فاضي دلوقتي. أي قاعدة تتحط فيه لازم تتوثّق هنا بسبب واضح، ويكون الحل المؤقت معروف.
+`residual (اتشال في برومت 2: الملف كان فاضي ومش مسجّل في css-files.mjs).css` فاضي دلوقتي. أي قاعدة تتحط فيه لازم تتوثّق هنا بسبب واضح، ويكون الحل المؤقت معروف.

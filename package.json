@@ -9,7 +9,8 @@
     "preview": "node preview.mjs",
     "lint": "eslint .",
     "test": "node --no-warnings tools/auth/test.mjs && node --no-warnings tools/comments/test.mjs && node --no-warnings tools/text/test.mjs --self-test && node --no-warnings tools/text/test.mjs && node --no-warnings tools/offline/test.mjs && node --no-warnings tools/highlights/test.mjs",
-    "check:punctuation": "node scripts/check-punctuation.mjs"
+    "check:punctuation": "node scripts/check-punctuation.mjs",
+    "lint:css": "node tools/css-contract.mjs && node tools/css-budget.mjs && node tools/token-drift.mjs"
   },
   "dependencies": {},
   "devDependencies": {

@@ -1,0 +1,27 @@
+{
+  "_note": "allowlist_unstyled: كلاسات بتتكتب في الكود ومالهاش قاعدة CSS عن قصد (مش ناقصة). state_classes: كلاسات حالة بتتضاف وتتشال بالـJS.",
+  "allowlist_unstyled": [
+    "hero__translated",
+    "home-continue__item",
+    "page-favorites",
+    "page-home",
+    "page-settings",
+    "prose__more",
+    "prose__text",
+    "sort-btn__label",
+    "status-panel",
+    "wm"
+  ],
+  "state_classes": [
+    "is-open",
+    "is-active",
+    "is-visible",
+    "is-hidden",
+    "is-loading",
+    "is-selected",
+    "is-current",
+    "is-dragging",
+    "is-playing",
+    "has-selection"
+  ]
+}
