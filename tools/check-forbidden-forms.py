@@ -49,9 +49,18 @@ for f in sorted(os.listdir(D)):
     main_txt.append('\n'.join(x if isinstance(x,str) else '' for x in b.get('paragraphs',[])))
 M='\n'.join(main_txt); B='\n'.join(batch_txt)
 print('main chars',len(M),'batch chars',len(B))
+# حدود كلمة عربية: حروف فقط — U+060C (،) وU+061B وU+061F وU+066A-066D علامات ترقيم
+# ولازم تبقى خارج الكلاس، وإلا أي كلمة وراها فاصلة بتفشل في اختبار الحدود.
+AR=r'\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF'
+def _rx(p):
+    body=re.escape(p)
+    pre=r'(?<!['+AR+r'])'
+    if not p.startswith('ال'): body=r'(?:[وفبلك]?(?:ال)?)?'+body
+    return re.compile(pre+body+r'(?!['+AR+r'])')
 rows=[]
 for p,s,l in uniq:
-    cm=M.count(p); cb=B.count(p)
+    r=_rx(p)
+    cm=len(r.findall(M)); cb=len(r.findall(B))
     if cb>cm: rows.append((cb-cm,cm,cb,p,s,l))
 rows.sort(reverse=True)
 print('forms that INCREASED in batch:',len(rows))
