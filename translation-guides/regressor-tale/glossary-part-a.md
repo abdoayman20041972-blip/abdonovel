@@ -29,7 +29,7 @@
 | Heaven-Treading Desert | صحراء خطو السماء | |
 | Serving Command Palace / Seal | قصر القيادة / ختم القيادة | |
 | Longevity Tree / Longevity Fruit | شجرة طول العمر / ثمرة طول العمر | |
-| arboretum | المشتل | |
+| arboretum | بستان الأشجار | «المشتل» ممنوعة (قرار 19 ديسمبر 2026). |
 | Nascent Soul stage | مرحلة الروح الناشئة | |
 | Grand Perfection | الكمال الأعظم | |
 | Flying Escape Technique | تقنية الهروب الطائر | |
