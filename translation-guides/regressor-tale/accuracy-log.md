@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-557
-- الفصول المتبقية: 304
+- آخر فصل مكتمل: ch-558
+- الفصول المتبقية: 303
 
 ## ملاحظات المنهج
 
@@ -3208,3 +3208,8 @@
 - **اكتمال**: سطر ملتحم فُصل (EN8/9): «…اختار حماية قريبه من دمه.» / «اختار أن ينقذ يو سو-ريون…». كتلة Author's Note (EN163–168) مستثناة أصلًا.
 - **دقة**: «بلود-ين» → «الين الدموي» (7).
 - **مصطلحات**: Seat of Good and Evil = «مقعد الخير والشر» · Seat of Good = «مقعد الخير» · Seat of Virtue = «مقعد الفضيلة» · Seat of Vice = «مقعد الرذيلة» · Seat of Abundant Offspring = «مقعد النسل الوفير» · Seat of Salt Mountain = «مقعد جبل الملح» · Origin Essence (根源性) = «جوهر الأصل» · Origin Source (根源所) = «منبع الأصل» · Vestige Liberation Immortal = «الخالد المتحرر من الرفات» · Upper Immortal (上仙) = «الخالد الأعلى» (Heaven 天上仙 / Earth 地上仙) · Great Net (大羅) = «الشبكة العظمى» · Immortal Lord = «سيد الخالدين» (Heavenly Lord / True Lord) · Governing Immortal = «الخالد الحاكم» · Audience Chamber = «قاعة الجمهور» · Decaying Corpse Realms = «عوالم جثث متعفنة» · «حرم مقدس (聖所)» · «حاملة مقعد طول العمر».
+
+### ch-558 «عالم الشمس والقمر (9)» (234 نص / 237 ترجمة)
+- **اكتمال**: سطر ملتحم فُصل (EN6/7): «إنها إشارة.» / «بايك-وون ترسل رسالة…». أسطر «…» الزائدة تُركت.
+- **دقة**: «الجنس البشري» → «العرق البشري» (6) · «السيف بلا شكل» → «سيف اللادوام» (2) · «الطوالع المتنوعة» → «الفأل المتنوع».
+- **مصطلحات**: Wei Shi-hon = «وي شي-هون» · Eum Wa = «أوم وا» · jiangshi = «جيانغشي» · Jun Jae = «جون جاي» · Elephant Nose Heavenly Domain = «النطاق السماوي لأنف الفيل» · Yeon Jin = «يون جين» · Hon Won = «هون-وون» · Yeon Wei = «يون وي» · لقب Yeon (淵) = «يون» بمعنى البركة · Gyu Ryeon = «غيو-ريون» · True Dragon Alliance = «تحالف التنين الحقيقي» · Cedar Wood Grove = «غابة خشب الأرز» · Bright Cold Martial Alliance = «تحالف الفنون القتالية البارد المشرق» · First/Second Step Before the Throne = «الخطوة الأولى/الثانية قبل العرش» · Azure Heaven Creation Sect = «طائفة خلق السماء اللازوردية» · Heavenly Lotus Mountain, White Jade Pavilion = «جبل اللوتس السماوي، جناح اليشم الأبيض» · Five Blessings Axes = «محاور البركات الخمس» · Axes Foundation Practice = «تدريب أساس المحاور».
