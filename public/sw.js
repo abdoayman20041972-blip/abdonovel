@@ -2,13 +2,17 @@
    النسخة بتتغيّر مع كل نشر من الـstamp اللي بيتبعت في ?v= عند التسجيل،
    فأي نشر جديد بيمسح كاش قديم وبيجيب الملفات الجديدة.
 
-   قاعدة التنقّل: الصفحة المخزّنة بتتعرّض فورًا، والشبكة بتحدّثها في الخلفية
-   (stale-while-revalidate) بسقف زمني. من غير السقف ده، شبكة بتفتح الاتصال
-   ومش بترد بتخلّي التطبيق واقف على شاشة البداية لحد ما نظام التشغيل يستسلم. */
+   قاعدة التنقّل: الشبكة الأول (network-first). مفيش أي نسخة مخزّنة تتعرض قبل
+   الشبكة، عشان النشر الجديد يوصل من أول تحميل مش بعد اتنين. الكاش بديل بس
+   لما الشبكة تفشل، أو تسكت أكتر من السقف الزمني، أو الجهاز أوفلاين. */
 const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
-const SHELL = 'shell-' + VERSION;
-const PAGES = 'pages-' + VERSION;
-const NAV_DEADLINE_MS = 2000;
+// بصمة إصدار الكاش: أي تغيير هنا بيمسح كاش كل الأجهزة القديمة في activate
+const CACHE_VERSION = 'n2-network-first';
+const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;
+const PAGES = 'pages-' + CACHE_VERSION + '-' + VERSION;
+// صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن كبديل أوفلاين بس
+const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
+const NAV_DEADLINE_MS = 800;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/style.css',
@@ -25,9 +29,12 @@ const SHELL_URLS = [
   '/assets/icons/icon-192.png',
   '/manifest.webmanifest',
   '/offline.html',
-  '/favorites/',
-  '/downloads/',
 ];
+
+// التابات اللي بتتحدّث في الخلفية بعد التفعيل. تثبيتها نفسها بتحصل من
+// offline-manifest.json (بيضم الخمسة)، بس من غير التحديث ده الصفحة المخزّنة
+// بتفضل نسخة يوم التثبيت لحد ما المستخدم يفتحها بنفسه — و/updates/ بتتغير كل شوية.
+const REVALIDATE_PAGES = ['/', '/home/', '/favorites/', '/downloads/', '/updates/'];
 
 // صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول) — مفيش أي رد API ولا صفحة حساب
 function safePage(pathname) {
@@ -68,7 +75,9 @@ self.addEventListener('install', function (event) {
       const res = await fetch(MANIFEST_URL, { cache: 'reload' });
       if (res && res.ok) {
         const data = await res.json();
-        const pages = (data && Array.isArray(data.pages) ? data.pages : []).filter(safePage);
+        const pages = (data && Array.isArray(data.pages) ? data.pages : [])
+          .filter(safePage)
+          .filter(function (url) { return NO_PRECACHE.indexOf(url) === -1; });
         await Promise.all(pages.map(async function (url) {
           try {
             const page = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
@@ -92,13 +101,26 @@ self.addEventListener('install', function (event) {
   })());
 });
 
+// تحديث نسخ الـprecache في الخلفية: من غيرها نسخة التثبيت بتفضل زي ما هي
+// و/updates/ بتتغير كل 12 ساعة، فالمستخدم كان هيشوف تحديثات قديمة أوفلاين.
+async function revalidatePrecached() {
+  await Promise.all(REVALIDATE_PAGES.map(async function (url) {
+    try {
+      const res = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
+      if (res && res.ok && !res.redirected) await putPage(url, res);
+    } catch (e) { /* الشبكة مش متاحة: نسيب النسخة القديمة */ }
+  }));
+}
+
 self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(function (k) { return k.indexOf(VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
+      await Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
     } catch (e) {}
     try { await self.clients.claim(); } catch (e) {}
+    // بعد التفعيل: حدّث نسخ التابات المخزّنة في الخلفية (مش شرط يفتحها المستخدم)
+    try { await revalidatePrecached(); } catch (e) {}
   })());
 });
 
@@ -271,12 +293,19 @@ function storedChapter(pathname) {
   });
 }
 
-function matchCachedPage(request) {
-  return caches.match(request).then(function (hit) {
-    if (hit) return hit;
+async function matchCachedPage(request) {
+  // كاش الصفحات الأول: هو اللي بيتحدّث من تنقّل الشبكة-الأول، فنسخته هي الأحدث.
+  try {
+    const pages = await caches.open(PAGES);
+    const fresh = await pages.match(request);
+    if (fresh) return fresh;
     // نفس الصفحة ببارامترات مختلفة (?tag= / ?sort=): الصفحة المخزّنة كفاية والفلترة بتتم في المتصفح
-    return caches.match(request, { ignoreSearch: true });
-  });
+    const loose = await pages.match(request, { ignoreSearch: true });
+    if (loose) return loose;
+  } catch (e) { /* الكاش مقفول */ }
+  const hit = await caches.match(request);
+  if (hit) return hit;
+  return caches.match(request, { ignoreSearch: true });
 }
 
 // تحويل (308 لرابط من غير شرطة، أو 302 لصفحة الدخول): بنمشي وراه بنفسنا عشان
@@ -322,14 +351,15 @@ self.addEventListener('fetch', function (event) {
   // التعليقات وإعدادات الحساب وموضع القراءة: شبكة على طول — مفيش أي تخزين لطلبات /api
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  // التنقّل: النسخة المخزّنة فورًا + تحديث في الخلفية، والشبكة ليها سقف زمني
+  // التنقّل: الشبكة الأول. الكاش بديل بس (فشل/سكوت الشبكة/أوفلاين)
   if (req.mode === 'navigate') {
     event.respondWith((async function () {
-      const cached = await matchCachedPage(req);
+      // أوفلاين معروف: مفيش داعي نستنى الشبكة أصلًا
       if (self.navigator && self.navigator.onLine === false) {
-        if (cached) return cached;
-        const stored = await storedChapter(url.pathname);
-        if (stored) return stored;
+        const offlineCached = await matchCachedPage(req);
+        if (offlineCached) return offlineCached;
+        const offlineStored = await storedChapter(url.pathname);
+        if (offlineStored) return offlineStored;
         return await offlinePageFor(url.pathname);
       }
 
@@ -357,7 +387,8 @@ self.addEventListener('fetch', function (event) {
         return res;
       }
 
-      // الشبكة بطيئة أو فشلت: لو فيه نسخة مخزّنة نعرضها فورًا
+      // الشبكة سكتت: نعرض المخزّن (لو موجود) ونكمّل التحديث في الخلفية
+      const cached = await matchCachedPage(req);
       if (cached) {
         if (network && network.timeout) {
           event.waitUntil((async function () {

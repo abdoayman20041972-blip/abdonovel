@@ -44,8 +44,35 @@
     document.documentElement.setAttribute('data-signed-in', data.signedIn ? '1' : '0');
   }
 
+  // آخر حالة معروفة للحساب بتتخزن محليًا وتترسم قبل أي شبكة:
+  // الهيدر كان بيفضل فاضي لحد ما /api/me يرد، فالأڤاتار كان «بيختفي» مع كل تنقل.
+  var CACHE_KEY = 'fox.me';
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(CACHE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) { return null; }
+  }
+
+  function writeCache(data) {
+    try { window.localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  function dropCache() {
+    try { window.localStorage.removeItem(CACHE_KEY); } catch (error) { /* التخزين مقفول */ }
+  }
+
+  var cached = readCache();
+  if (cached && cached.ok) render(cached);
+
   fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
     .then(function (response) { return response.ok ? response.json() : null; })
-    .then(render)
-    .catch(function () { /* السيرفر مش متاح: نسيب الهيدر زي ما هو */ });
+    .then(function (data) {
+      if (!data) return;            // السيرفر رد بخطأ: نسيب اللي مرسوم
+      if (data.signedIn) writeCache(data);
+      else dropCache();             // مسجّل خروج: الكاش يتمسح عشان مايبانش أڤاتار قديم
+      render(data);
+    })
+    .catch(function () { /* السيرفر مش متاح: نفضل على الكاش */ });
 })();

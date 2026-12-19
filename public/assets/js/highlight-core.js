@@ -69,6 +69,7 @@
   }
 
   var api = { resolve: resolve, squash: squash, findRange: findRange };
+  // eslint-disable-next-line no-undef -- تصدير CommonJS اختياري للاختبارات
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.FoxHlAnchor = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

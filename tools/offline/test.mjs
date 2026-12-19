@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const source = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
+// أسماء الكاش بتتغيّر مع CACHE_VERSION، فالاختبارات بتقراها من السورس بدل ما تفترضها
+const CACHE_VERSION = (source.match(/const CACHE_VERSION = '([^']+)'/) || [null, 'v1'])[1];
+const PAGES_CACHE = 'pages-' + CACHE_VERSION + '-testver';
+const SHELL_CACHE = 'shell-' + CACHE_VERSION + '-testver';
 
 const ORIGIN = 'https://fox.test';
 
@@ -83,7 +87,7 @@ const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
 test('التثبيت بيحضّر صفحات المانيفست في كاش الصفحات', async () => {
-  const pages = ['/', '/updates/', '/novel/x/', '/novel/x/chapters/'];
+  const pages = ['/', '/updates/', '/downloads/', '/favorites/', '/novel/x/', '/novel/x/chapters/'];
   const env = makeEnv({
     fetchImpl: (req) => {
       const url = typeof req === 'string' ? req : req.url;
@@ -92,14 +96,16 @@ test('التثبيت بيحضّر صفحات المانيفست في كاش ال
     },
   });
   await fireInstall(env);
-  const pagesCache = env.stores.get('pages-testver');
+  const pagesCache = env.stores.get(PAGES_CACHE);
   assert.ok(pagesCache, 'كاش الصفحات اتعمل');
-  for (const page of pages) assert.ok(pagesCache.map.has(ORIGIN + page), 'الصفحة ' + page + ' اتخزنت');
+  for (const page of ['/', '/novel/x/', '/novel/x/chapters/']) assert.ok(pagesCache.map.has(ORIGIN + page), 'الصفحة ' + page + ' اتخزنت');
+  // صفحات HTML التقيلة مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول
+  for (const page of ['/updates/', '/downloads/', '/favorites/']) assert.ok(!pagesCache.map.has(ORIGIN + page), 'الصفحة ' + page + ' مش متحضّرة');
 });
 
 test('أوفلاين: بيرجّع المخزّن من غير أي طلب شبكة', async () => {
   const env = makeEnv({ online: false });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/', htmlResponse('<html>cached home</html>'));
   const { response } = await fireNavigate(env, '/');
   assert.equal(await response.text(), '<html>cached home</html>');
@@ -108,7 +114,7 @@ test('أوفلاين: بيرجّع المخزّن من غير أي طلب شبك
 
 test('شبكة معلّقة: النسخة المخزّنة بترجع في أقل من ثانيتين ونص', async () => {
   const env = makeEnv({ fetchImpl: () => new Promise(() => {}) });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/', htmlResponse('<html>cached home</html>'));
   const started = Date.now();
   const { response, waits } = await fireNavigate(env, '/');
@@ -120,7 +126,7 @@ test('شبكة معلّقة: النسخة المخزّنة بترجع في أق�
 
 test('الشبكة بتفشل والمخزّن موجود: بيرجّع المخزّن', async () => {
   const env = makeEnv({ fetchImpl: () => Promise.reject(new Error('offline')) });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/novel/x/', htmlResponse('<html>novel</html>'));
   const { response } = await fireNavigate(env, '/novel/x/');
   assert.equal(await response.text(), '<html>novel</html>');
@@ -137,12 +143,11 @@ test('الشبكة شغالة: بيرجّع الجديد ويكتبه في ال�
 test('تحويل 308 عادي مابيمسحش كاش الصفحات', async () => {
   const env = makeEnv({
     fetchImpl: (req, init) => {
-      const url = typeof req === 'string' ? req : req.url;
       if (init && init.redirect === 'follow') return Promise.resolve(htmlResponse('<html>novel page</html>', ORIGIN + '/novel/x/'));
       return Promise.resolve({ type: 'opaqueredirect', ok: false, status: 0, clone() { return this; } });
     },
   });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/', htmlResponse('<html>cached home</html>'));
   await fireNavigate(env, '/novel/x');
   const still = await env.cachesApi.match(ORIGIN + '/');
@@ -158,7 +163,7 @@ test('تحويل لصفحة الدخول بيمسح كاش الصفحات (ال�
       return Promise.resolve({ type: 'opaqueredirect', ok: false, status: 0, clone() { return this; } });
     },
   });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/', htmlResponse('<html>cached home</html>'));
   await fireNavigate(env, '/');
   const still = await env.cachesApi.match(ORIGIN + '/');
@@ -167,7 +172,7 @@ test('تحويل لصفحة الدخول بيمسح كاش الصفحات (ال�
 
 test('فصل غير منزّل أوفلاين: رسالة واضحة وروابط رجوع', async () => {
   const env = makeEnv({ online: false });
-  const cache = await env.cachesApi.open('pages-testver');
+  const cache = await env.cachesApi.open(PAGES_CACHE);
   await cache.put(ORIGIN + '/novel/x/', htmlResponse('<html><h1 class="hero__title">رواية تجريبية</h1></html>'));
   const { response } = await fireNavigate(env, '/novel/x/7/');
   const html = await response.text();
@@ -188,13 +193,13 @@ test('التفعيل بينضّف كاش النسخ القديمة وبيسيب 
   const env = makeEnv({});
   await env.cachesApi.open('shell-oldver');
   await env.cachesApi.open('pages-oldver');
-  await env.cachesApi.open('shell-testver');
+  await env.cachesApi.open(SHELL_CACHE);
   const event = { _waits: [] };
   event.waitUntil = (p) => event._waits.push(p);
   for (const fn of env.listeners.activate || []) fn(event);
   await Promise.all(event._waits);
   const keys = await env.cachesApi.keys();
-  assert.ok(keys.includes('shell-testver'), 'كاش النسخة الحالية فضل');
+  assert.ok(keys.includes(SHELL_CACHE), 'كاش النسخة الحالية فضل');
   assert.ok(!keys.some((k) => k.includes('oldver')), 'كاش النسخة القديمة اتمسح');
 });
 

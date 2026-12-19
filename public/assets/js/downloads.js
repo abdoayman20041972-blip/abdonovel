@@ -218,7 +218,23 @@
     var staleNums = [];
     var _countMode = 'all';
 
-    function setMeta(text) { if (metaEl) metaEl.textContent = text; }
+    // عدد الفصول المنزّلة كان بيظهر بعد قراءة IndexedDB، فالسطر كان فاضي لحظة الدخول.
+    // آخر نص معروف بيتخزن ويتحط قبل القراءة، وبعدها بيتحدّث بالرقم الحقيقي.
+    var META_KEY = 'fox.dlmeta:' + slug;
+
+    function setMeta(text) {
+      if (metaEl) metaEl.textContent = text;
+      if (!text) return;
+      try {
+        if (/^(منزّل|كل الفصول|لسه مفيش)/.test(text)) window.localStorage.setItem(META_KEY, text);
+        else window.localStorage.removeItem(META_KEY);
+      } catch (error) { /* التخزين مقفول */ }
+    }
+
+    try {
+      var cachedMeta = window.localStorage.getItem(META_KEY);
+      if (cachedMeta && metaEl && !metaEl.textContent) metaEl.textContent = cachedMeta;
+    } catch (error) { /* التخزين مقفول */ }
 
     // الخريطة: الرقم المعروض (1،2،3…) ← رقم الفصل الحقيقي اللي في المسار
     var pairs = {};

@@ -184,9 +184,33 @@ def load_terms(slugs):
     return out
 
 
+# كاش صغير لآخر فصل اتقري (واحد بس) — النص الخام وخريطة الإزاحة بيتقروا وقت الحاجة
+_RAW_CACHE = {'key': None, 'raw': None, 'idx': None}
+
+
+def chapter_raw(path, ntext):
+    """النص الخام وخريطة الإزاحة لفصل واحد — بيتقروا من الملف وقت الطلب.
+
+    الذاكرة قبل كده كانت بتحمل raw و idx لكل فصل في كل رواية (idx فيه عنصر لكل
+    حرف!) فالتشغيل على الريبو كله كان بيتقتل بـOOM. دلوقتي بنحتفظ بالـntext
+    والفهرس بس، والاتنين دول بيتقروا لفصل واحد وقت ما نحتاج مقتطف.
+    """
+    if _RAW_CACHE['key'] == (path, id(ntext)):
+        return _RAW_CACHE['raw'], _RAW_CACHE['idx']
+    data = json.load(open(path, encoding='utf-8'))
+    paras = data.get('paragraphs') or []
+    parts = []
+    for p in paras:
+        parts.append(p if isinstance(p, str) else ' '.join(p.get('panel') or []))
+    raw = '\n\n'.join(parts)
+    _ntext, idx = norm_map(raw)
+    _RAW_CACHE.update({'key': (path, id(ntext)), 'raw': raw, 'idx': idx})
+    return raw, idx
+
+
 def load_novel(slug):
     """ترجع (chapters, index)
-    chapters: list of (num, raw, ntext, idx)
+    chapters: list of (num, path, ntext, None) — raw/idx بيتقروا وقت الحاجة
     index: token -> [(chapter_position, char_offset), ...]
     """
     d = os.path.join(NOVELS, slug)
@@ -194,14 +218,15 @@ def load_novel(slug):
                    key=lambda f: int(re.search(r'\d+', f).group()))
     chapters, index = [], collections.defaultdict(list)
     for ci, f in enumerate(files):
-        data = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        path = os.path.join(d, f)
+        data = json.load(open(path, encoding='utf-8'))
         paras = data.get('paragraphs') or []
         parts = []
         for p in paras:
             parts.append(p if isinstance(p, str) else ' '.join(p.get('panel') or []))
         raw = '\n\n'.join(parts)
-        ntext, idx = norm_map(raw)
-        chapters.append((int(re.search(r'\d+', f).group()), raw, ntext, idx))
+        ntext, _idx = norm_map(raw)
+        chapters.append((int(re.search(r'\d+', f).group()), path, ntext, None))
         for m in WORD.finditer(ntext):
             index[m.group()].append((ci, m.start()))
     return chapters, index
@@ -214,6 +239,118 @@ def variants(tok):
         vs.add(p + 'ال' + tok)
     vs.add('ال' + tok)
     return vs
+
+
+
+# ===== تصنيف: تسريب حقيقي = نفس العربي بمعنى إنجليزي مختلف =====
+# السؤال مش «المصطلح ده اتسجل فين؟» بل «القارئ بيتلخبط فين؟». العربي اللي بيرجع
+# لنفس الإنجليزي في روايتين = مفردة نوع مشتركة، مش تسريب. اللي بيرجع لإنجليزي
+# مختلف = لبس حقيقي. والأسماء العلم ليها قاعدة زيادة: اسم ظهر في رواية تانية
+# ومش مسجّل في شخصياتها = لبس حتى لو الإنجليزي متشابه.
+
+def en_norm(value):
+    """تطبيع الإنجليزي: حروف صغيرة، من غير أقواس، ومقسّم على / أو or."""
+    text = str(value or '').lower()
+    text = re.sub(r'\([^)]*\)', ' ', text)
+    parts = re.split(r'\s*/\s*|\s+or\s+|,', text)
+    return {p.strip(' .،') for p in parts if p and p.strip(' .،')}
+
+
+def md_pairs(path):
+    """(عربي, إنجليزي) من جداول الماركداون: العمود الأول إنجليزي والتاني عربي."""
+    pairs = []
+    if not os.path.exists(path):
+        return pairs
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            if not line.lstrip().startswith('|'):
+                continue
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if len(cells) < 2 or all(set(c) <= set('-: ') for c in cells if c):
+                continue
+            pairs.append((cells[1], cells[0]))
+    return pairs
+
+
+def character_pairs(path):
+    """أسطر «### عربي — English» من ملف الشخصيات."""
+    pairs = []
+    if not os.path.exists(path):
+        return pairs
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            m = re.match(r'^###\s*(.+?)\s*[—-]\s*(.+?)\s*$', line)
+            if m:
+                pairs.append((m.group(1), m.group(2)))
+    return pairs
+
+
+def load_verified_names():
+    """أسماء اتأكد إنها في المصدر الإنجليزي للرواية التانية — مش تسريب."""
+    path = os.path.join(GUIDES, 'source-verified-names.json')
+    out = set()
+    if not os.path.exists(path):
+        return out
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return out
+    for item in data.get('entries', []):
+        t = arabic_cell(item.get('name') or '')
+        other = (item.get('appears_in') or '').strip()
+        if t and other:
+            out.add((t, other))
+    return out
+
+
+def build_maps(slugs):
+    """ar2en: slug -> {عربي مطبّع: set(إنجليزي مطبّع)} · names: slug -> set(عربي مطبّع)"""
+    ar2en, names = {}, {}
+    for slug in slugs:
+        table = collections.defaultdict(set)
+        gj = os.path.join(NOVELS, slug, 'glossary.json')
+        if os.path.exists(gj):
+            try:
+                data = json.load(open(gj, encoding='utf-8'))
+            except Exception:
+                data = {}
+            for item in data.get('terms', []):
+                ar = (item.get('ar') or '').strip()
+                en = en_norm(item.get('en'))
+                for part in re.split(r'\s*/\s*', ar):
+                    t = arabic_cell(part)
+                    if t and en:
+                        table[t] |= en
+        for ar, en in md_pairs(os.path.join(GUIDES, slug, 'glossary.md')):
+            for part in re.split(r'\s*/\s*', ar):
+                t = arabic_cell(part)
+                if t:
+                    table[t] |= en_norm(en)
+        cj = os.path.join(NOVELS, slug, 'characters.json')
+        name_set = set()
+        if os.path.exists(cj):
+            try:
+                data = json.load(open(cj, encoding='utf-8'))
+            except Exception:
+                data = {}
+            for item in data.get('characters', []):
+                ar = (item.get('ar') or '').strip()
+                en = en_norm(item.get('en'))
+                t = arabic_cell(ar)
+                if t:
+                    name_set.add(t)
+                    if en:
+                        table[t] |= en
+        for ar, en in character_pairs(os.path.join(GUIDES, slug, 'characters.md')):
+            t = arabic_cell(ar)
+            if t:
+                name_set.add(t)
+                e = en_norm(en)
+                if e:
+                    table[t] |= e
+        ar2en[slug] = dict(table)
+        names[slug] = name_set
+    return ar2en, names
 
 
 def main():
@@ -296,7 +433,8 @@ def main():
                     if key in seen:
                         continue
                     seen.add(key)
-                    num, raw, ntext, idx = chapters[ci]
+                    num, cpath, ntext, _ = chapters[ci]
+                    raw, idx = chapter_raw(cpath, ntext)
                     ri = idx[pos] if pos < len(idx) else 0
                     snip = raw[max(0, ri - 45):ri + 75].replace('\n', ' ')
                     hits.append((num, snip))
@@ -309,11 +447,42 @@ def main():
             findings.append({'source': slug, 'term': term, 'src': src,
                              'found': per_novel})
 
+    ar2en, names = build_maps(slugs)
+    verified_names = load_verified_names()
+    shared_vocab = []
+    classified = []
+    for f in findings:
+        term_ar = norm(f['term'])
+        src = f['source']
+        en_src = ar2en.get(src, {}).get(term_ar, set())
+        real, same = {}, {}
+        for other, hits in f['found'].items():
+            en_other = ar2en.get(other, {}).get(term_ar, set())
+            if en_other:
+                if en_src & en_other or not en_src:
+                    same[other] = hits
+                else:
+                    real[other] = hits
+            elif (term_ar, other) in verified_names:
+                # اتأكدنا من المصدر الإنجليزي للرواية التانية إن الاسم موجود عندها فعلًا
+                same[other] = hits
+            elif term_ar in names.get(src, set()) and term_ar not in names.get(other, set()):
+                # اسم علم ظهر في رواية تانية ومش مسجّل في شخصياتها = لبس
+                real[other] = hits
+            else:
+                same[other] = hits
+        if real:
+            classified.append({'source': src, 'term': f['term'], 'src': f['src'],
+                               'found': real, 'en': sorted(en_src)})
+        if same:
+            shared_vocab.append({'source': src, 'term': f['term'], 'found': same,
+                                 'en': sorted(en_src)})
+    findings = classified
     for f in findings:
         toks = re.sub(r'^ال', '', norm(f['term'])).strip().split()
         f['invented'] = any(not in_dict(t, dictionary) for t in toks)
-    leaks = [f for f in findings if f.get('invented')]
-    shared = [f for f in findings if not f.get('invented')]
+    leaks = findings
+    shared = shared_vocab
 
     def sortkey(f):
         return (-sum(len(v) for v in f['found'].values()), f['source'], f['term'])
@@ -365,7 +534,8 @@ def main():
                         chapters = loaded[other][0]
                         ex = []
                         for ci, pos in oocc[:args.max_examples]:
-                            num, raw, ntext, idx = chapters[ci]
+                            num, cpath, ntext, _ = chapters[ci]
+                            raw, idx = chapter_raw(cpath, ntext)
                             ri = idx[pos] if pos < len(idx) else 0
                             ex.append('%d: %s' % (num, raw[max(0, ri - 40):ri + 60]
                                                   .replace('\n', ' ')[:70]))
@@ -387,18 +557,36 @@ def main():
         lines += out
 
     lines += table(leaks, '## مشتبه: مصطلح فيه اسم/كلمة مخترعة ظهر برّه روايته')
-    lines += table(shared, '## مفردات نوع مشتركة (كل كلماتها عادية — مش تسريب)')
+    lines += table(shared, '## مفردات مشتركة معتمدة (نفس العربي = نفس الإنجليزي — مش تسريب)')
+
+    # سجل المفردات المشتركة: مرجع دائم بدل ما البوابة تعيد اكتشافها كل مرة
+    if shared:
+        vocab = ['# مفردات مشتركة معتمدة بين الروايات', '',
+                 'العربي اللي بيرجع لنفس المعنى الإنجليزي في أكتر من رواية = مفردة نوع مشتركة،',
+                 'مش تسريب. الملف ده بيتولّد آليًا من `tools/check-glossary-leak.py`.', '',
+                 '| المصطلح | من رواية | ظهر في | الإنجليزي المشترك |', '|---|---|---|---|']
+        for f in shared:
+            vocab.append('| %s | %s | %s | %s |' % (
+                f['term'], f['source'],
+                ' · '.join(sorted(f['found'])), ' / '.join(f['en']) or '—'))
+        open(os.path.join(GUIDES, 'shared-vocabulary.md'), 'w', encoding='utf-8').write(
+            '\n'.join(vocab) + '\n')
 
     md = '\n'.join(lines)
     if args.md:
         open(args.md, 'w', encoding='utf-8').write(md)
     print(md)
+    # البوابة: وجود تسريب مشتبه = فشل. قبل كده السكربت كان بيرجع 0 دايمًا،
+    # فـ«exit 0» كان معناه «اشتغل» مش «نضيف» — وده كان بيخلي البوابة بلا معنى.
+    if leaks:
+        sys.stderr.write('فشل: %d مصطلح مشتبه تسريب\n' % len(leaks))
     if args.json:
         json.dump({'leaks': leaks, 'shared': shared, 'auto': auto_rows,
                    'terms_checked': len(prepared), 'generic_skipped': skipped_generic,
                    'positions': total_positions},
                   open(args.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return 1 if leaks else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
