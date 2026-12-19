@@ -192,9 +192,7 @@ function htmlPage(title, inner) {
     + '<meta name="robots" content="noindex, nofollow">'
     + '<meta name="theme-color" content="#f7f1e6">'
     + '<title>' + esc(title) + '</title>'
-    + '<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/shell.css">'
+    + '<link rel="stylesheet" href="/assets/css/base.css">' + '<link rel="stylesheet" href="/assets/css/components.css">' + '<link rel="stylesheet" href="/assets/css/shell.css">'
     + '</head><body class="page-offline">'
     + '<header class="site-head"><a class="brand" href="/"><span class="brand__name">FoxNovel</span></a></header>'
     + '<main class="wrap wrap--narrow">' + inner + '</main>'
