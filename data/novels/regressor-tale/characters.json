@@ -4,7 +4,7 @@
   "type": "characters",
   "policy": "شخصيات بس. المصطلحات والأماكن والتقنيات في glossary*.md. الأسماء العربية المعتمدة من مسحات الاتساق في characters.md؛ الإنجليزي كله محفوظ كـaliases.",
   "generated": "2026-12-19",
-  "count": 53,
+  "count": 55,
   "characters": [
     {
       "ar": "سيو أون-هيون",
@@ -974,6 +974,42 @@
         "المتن بيكتبها «جو يون» أكتر من «يون» لوحدها."
       ],
       "body_count": 616
+    },
+    {
+      "ar": "باك يوم",
+      "en": [
+        "Baek Yeom"
+      ],
+      "aliases_ar": [
+        "باك ييوم"
+      ],
+      "role": "صاحب «سوط دفع الجبال» (المصدر: Mountain Repelling Whip).",
+      "first_chapter": 457,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "المصدر الإنجليزي: Baek Yeom — فـ457 على wetriedtls."
+      ],
+      "body_count": 0
+    },
+    {
+      "ar": "غيو يوم",
+      "en": [
+        "Gyo Yeom"
+      ],
+      "aliases_ar": [
+        "غيو ييوم"
+      ],
+      "role": "ملك شياطين مرحلة الاندماج من عرق القرش الدموي.",
+      "first_chapter": 313,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "المصدر الإنجليزي: Gyo Yeom — ف313 على wetriedtls."
+      ],
+      "body_count": 200
     }
   ],
   "count_method": "body_count = عدد ظهور الاسم كوحدة مستقلة في المتن (حدود عربية/شرطة)، مش substring."
