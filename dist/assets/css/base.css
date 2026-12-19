@@ -192,7 +192,10 @@ body.panel-open::after {
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
-  }}
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(bottom-nav), ::view-transition-old(bottom-nav), ::view-transition-new(bottom-nav) { animation: none; }
 :root[data-theme="dark"] .chip[aria-pressed="true"] { color: #1a1210; }
 body.search-open { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
@@ -307,6 +310,3 @@ body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-botto
   animation-timing-function: ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }}::view-transition-group(bottom-nav), ::view-transition-old(bottom-nav), ::view-transition-new(bottom-nav){ animation: none; }
