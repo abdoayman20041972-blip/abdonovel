@@ -515,7 +515,9 @@
   letter-spacing: 0;
   line-height: 44px;
   color: var(--accent);
-}.site-head .head-menu, .site-head .theme-toggle, .site-head .account, .site-head .brand__logo-link{ height: 52px; line-height: 52px; }.brand__name{
+}.site-head .head-menu, .site-head .theme-toggle, .site-head .account, .site-head .brand__logo-link{ height: 52px; line-height: 52px; }
+.rhead__theme .theme-toggle { width: 44px; height: 44px; }
+.rhead__theme .theme-toggle svg { width: 24px; height: 24px; }.brand__name{
   background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -733,17 +735,6 @@
 /* الشريط السفلي مابيتلاشاش وقت التنقل بين الصفحات: ليه snapshot لوحده وثابت،
    بدل ما يدخل في الـcross-fade بتاع الصفحة كلها ويبان كأنه بيتحرك. */
 .bottom-nav { view-transition-name: bottom-nav; }
-
-/* ملاحظة آخر صفحة التحديثات (آخر 300 تحديث) */
-.updates__more {
-  margin: 1.6rem auto 2.2rem;
-  max-width: 34rem;
-  text-align: center;
-  color: var(--ink-3);
-  font-size: 0.9rem;
-  line-height: 1.9;
-}
-.updates__more a { color: var(--accent); }
 
 .wrap--home {
   display: grid;

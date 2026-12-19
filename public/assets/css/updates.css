@@ -1,8 +1,40 @@
+/* تنبيه: قاعدة body.page-updates مع page-reader/page-404 موجودة في base.css لأنها بتخدم أكتر من صفحة (شوف docs/css-ownership.md). */
 /* updates.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
 
+
+/* 11) المكتبة — قايمة الروايات وكارت الرواية */
+.library-head {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: clamp(0.5rem, 2vw, 1.25rem) 1.6rem;
+}
+.library-head h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.2; }
+.day { margin-bottom: 1.5rem; }
+.day__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.day__head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .update-row__time {
   flex: 0 0 auto;
   font-family: var(--font-ui);
   font-size: 0.7rem;
   color: var(--ink-3);
 }
+
+/* ملاحظة آخر صفحة التحديثات (آخر 300 تحديث) */
+.updates__more {
+  margin: 1.6rem auto 2.2rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.updates__more a { color: var(--accent); }
