@@ -1,13 +1,1 @@
-/* residual.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
-
-
-/* الوضع المثبّت (standalone): نفس مساحة الشريط الآمنة — شريط الجيستشرز في أندرويد
-   بيغطي آخر 10px من غير ما يبلّغ عنها كـinset في بعض الأجهزة. */
-@media (display-mode: standalone) {
-  @media (max-width: 719px) {
-    .bottom-nav {
-      height: calc(58px + max(env(safe-area-inset-bottom), 10px));
-      padding-bottom: 0;
-    }
-    body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
-  }}
+/* residual.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
