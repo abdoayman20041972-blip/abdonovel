@@ -1,143 +1,143 @@
 {
-  "note": "تعارضات معروفة ومقصودة. لو اتحل واحد منهم يتشال من هنا.",
-  "allow": [
-    {
-      "novel": "cleaver-of-sin",
-      "kind": "AR→EN",
-      "key": "التلاعب المكاني",
-      "reason": "نفس المصطلح، صف تاني مضاف له «(Morgana)» كتمييز."
-    },
-    {
-      "novel": "deep-sea-embers",
-      "kind": "AR→EN",
-      "key": "البلوط الابيض",
-      "reason": "٣ صفوف مكررة بنفس المصطلح — تكرار مش تعارض."
-    },
-    {
-      "novel": "martial-unity",
-      "kind": "EN→AR",
-      "key": "manifold",
-      "reason": "معنيين مختلفين بقصد: «المتشعب» = البناء، «نسيج» = نسيج المكان/الحضارة."
-    },
-    {
-      "novel": "sovereign-of-judgment",
-      "kind": "EN→AR",
-      "key": "eyes of distinction",
-      "reason": "الصف التاني شرح ألوان مش صف مصطلح."
-    },
-    {
-      "novel": "sss-awakening",
-      "kind": "AR→EN",
-      "key": "الاراده",
-      "reason": "نفس المصطلح، صف فيه «(within mana)» كتمييز."
-    },
-    {
-      "novel": "cleaver-of-sin",
-      "kind": "AR→EN",
-      "key": "النسخ",
-      "reason": "Versions (داميان) / clones (أزارون) — كيانين مختلفين، والعربي واحد عن قصد."
-    },
-    {
-      "novel": "cleaver-of-sin",
-      "kind": "AR→EN",
-      "key": "امبراطوريه ڤيلكارين",
-      "reason": "Velkarin / Velkrian — العربي ثابت 14."
-    },
-    {
-      "novel": "cleaver-of-sin",
-      "kind": "AR→EN",
-      "key": "نازارك",
-      "reason": "Nazark / Nazak — العربي ثابت 11."
-    },
-    {
-      "novel": "cleaver-of-sin",
-      "kind": "AR→EN",
-      "key": "وارغريف",
-      "reason": "Wargrief / Wargrave — العربي ثابت 173."
-    },
-    {
-      "novel": "crazy-lich",
-      "kind": "AR→EN",
-      "key": "اله الموت اير",
-      "reason": "Death God Ayer / God of Death Ayer — العربي ثابت 7."
-    },
-    {
-      "novel": "deep-sea-embers",
-      "kind": "AR→EN",
-      "key": "الاباده العظمي",
-      "reason": "the Great Annihilation / Great Annihilation — أداة تعريف بس."
-    },
-    {
-      "novel": "deep-sea-embers",
-      "kind": "AR→EN",
-      "key": "كاتدراييه العاصفه",
-      "reason": "Storm Cathedral / Cathedral of the Storm — العربي ثابت 102."
-    },
-    {
-      "novel": "primordial-wars",
-      "kind": "AR→EN",
-      "key": "جراب جلد",
-      "reason": "animal skin bag / hide bag — العربي ثابت 9."
-    },
-    {
-      "novel": "regressor-tale",
-      "kind": "AR→EN",
-      "key": "مدينه سوكيونغ",
-      "reason": "Seokyung / Seokyeong — العربي ثابت 45."
-    },
-    {
-      "novel": "sovereign-of-judgment",
-      "kind": "AR→EN",
-      "key": "تحالف الجناح المشتعل",
-      "reason": "Blazing / Flame Wing — العربي ثابت 26."
-    },
-    {
-      "novel": "sovereign-of-judgment",
-      "kind": "AR→EN",
-      "key": "جمعيه الرفاق في السلاح",
-      "reason": "Association / Alliance — العربي ثابت 14."
-    },
-    {
-      "novel": "sovereign-of-judgment",
-      "kind": "AR→EN",
-      "key": "حديقه يوييدو",
-      "reason": "Yeouido / Yeoido — العربي ثابت 5."
-    },
-    {
-      "novel": "sovereign-of-judgment",
-      "kind": "AR→EN",
-      "key": "موهلات السيد",
-      "reason": "صياغتين إنجليزي لنفس المصطلح."
-    },
-    {
-      "novel": "sss-awakening",
-      "kind": "AR→EN",
-      "key": "الامكانات الجينيه",
-      "reason": "Gene Potentials / Gene Potential — مفرد/جمع."
-    },
-    {
-      "novel": "worlds-end-keyword",
-      "kind": "AR→EN",
-      "key": "تحالف حفظ السلام",
-      "reason": "Coalition / Alliance — العربي ثابت 63."
-    },
-    {
-      "novel": "worlds-end-keyword",
-      "kind": "AR→EN",
-      "key": "حراس التنين الطاير",
-      "reason": "Flying Dragon Guards / Feilong Guards — العربي ثابت 2."
-    },
-    {
-      "novel": "worlds-end-keyword",
-      "kind": "AR→EN",
-      "key": "لسان الفتنه",
-      "reason": "Tongue of Discord / Tongue of Right and Wrong — العربي ثابت 7."
-    },
-    {
-      "novel": "worlds-end-keyword",
-      "kind": "AR→EN",
-      "key": "غضب الطيب",
-      "reason": "The Wrath of an Honest Person / The Wrath of an Honest Man صيغتين إنجليزيتين لنفس المصطلح، والعربي المعتمد واحد: غضب الطيب. مش تعارض — الإنجليزي بيتكتب بصيغتين في المصدر والترجمة واحدة."
-    }
-  ]
+ "note": "تعارضات معروفة ومقصودة. لو اتحل واحد منهم يتشال من هنا.",
+ "allow": [
+  {
+   "novel": "cleaver-of-sin",
+   "kind": "AR→EN",
+   "key": "التلاعب المكاني",
+   "reason": "نفس المصطلح، صف تاني مضاف له «(Morgana)» كتمييز."
+  },
+  {
+   "novel": "deep-sea-embers",
+   "kind": "AR→EN",
+   "key": "البلوط الابيض",
+   "reason": "٣ صفوف مكررة بنفس المصطلح — تكرار مش تعارض."
+  },
+  {
+   "novel": "martial-unity",
+   "kind": "EN→AR",
+   "key": "manifold",
+   "reason": "معنيين مختلفين بقصد: «المتشعب» = البناء، «نسيج» = نسيج المكان/الحضارة."
+  },
+  {
+   "novel": "sovereign-of-judgment",
+   "kind": "EN→AR",
+   "key": "eyes of distinction",
+   "reason": "الصف التاني شرح ألوان مش صف مصطلح."
+  },
+  {
+   "novel": "sss-awakening",
+   "kind": "AR→EN",
+   "key": "الاراده",
+   "reason": "نفس المصطلح، صف فيه «(within mana)» كتمييز."
+  },
+  {
+   "novel": "cleaver-of-sin",
+   "kind": "AR→EN",
+   "key": "النسخ",
+   "reason": "Versions (داميان) / clones (أزارون) — كيانين مختلفين، والعربي واحد عن قصد."
+  },
+  {
+   "novel": "cleaver-of-sin",
+   "kind": "AR→EN",
+   "key": "امبراطوريه ڤيلكارين",
+   "reason": "Velkarin / Velkrian — العربي ثابت 14."
+  },
+  {
+   "novel": "cleaver-of-sin",
+   "kind": "AR→EN",
+   "key": "نازارك",
+   "reason": "Nazark / Nazak — العربي ثابت 11."
+  },
+  {
+   "novel": "cleaver-of-sin",
+   "kind": "AR→EN",
+   "key": "وارغريف",
+   "reason": "Wargrief / Wargrave — العربي ثابت 173."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "اله الموت اير",
+   "reason": "Death God Ayer / God of Death Ayer — العربي ثابت 7."
+  },
+  {
+   "novel": "deep-sea-embers",
+   "kind": "AR→EN",
+   "key": "الاباده العظمي",
+   "reason": "the Great Annihilation / Great Annihilation — أداة تعريف بس."
+  },
+  {
+   "novel": "deep-sea-embers",
+   "kind": "AR→EN",
+   "key": "كاتدراييه العاصفه",
+   "reason": "Storm Cathedral / Cathedral of the Storm — العربي ثابت 102."
+  },
+  {
+   "novel": "primordial-wars",
+   "kind": "AR→EN",
+   "key": "جراب جلد",
+   "reason": "animal skin bag / hide bag — العربي ثابت 9."
+  },
+  {
+   "novel": "regressor-tale",
+   "kind": "AR→EN",
+   "key": "مدينه سوكيونغ",
+   "reason": "Seokyung / Seokyeong — العربي ثابت 45."
+  },
+  {
+   "novel": "sovereign-of-judgment",
+   "kind": "AR→EN",
+   "key": "تحالف الجناح المشتعل",
+   "reason": "Blazing / Flame Wing — العربي ثابت 26."
+  },
+  {
+   "novel": "sovereign-of-judgment",
+   "kind": "AR→EN",
+   "key": "جمعيه الرفاق في السلاح",
+   "reason": "Association / Alliance — العربي ثابت 14."
+  },
+  {
+   "novel": "sovereign-of-judgment",
+   "kind": "AR→EN",
+   "key": "حديقه يوييدو",
+   "reason": "Yeouido / Yeoido — العربي ثابت 5."
+  },
+  {
+   "novel": "sovereign-of-judgment",
+   "kind": "AR→EN",
+   "key": "موهلات السيد",
+   "reason": "صياغتين إنجليزي لنفس المصطلح."
+  },
+  {
+   "novel": "sss-awakening",
+   "kind": "AR→EN",
+   "key": "الامكانات الجينيه",
+   "reason": "Gene Potentials / Gene Potential — مفرد/جمع."
+  },
+  {
+   "novel": "worlds-end-keyword",
+   "kind": "AR→EN",
+   "key": "تحالف حفظ السلام",
+   "reason": "Coalition / Alliance — العربي ثابت 63."
+  },
+  {
+   "novel": "worlds-end-keyword",
+   "kind": "AR→EN",
+   "key": "حراس التنين الطاير",
+   "reason": "Flying Dragon Guards / Feilong Guards — العربي ثابت 2."
+  },
+  {
+   "novel": "worlds-end-keyword",
+   "kind": "AR→EN",
+   "key": "لسان الفتنه",
+   "reason": "Tongue of Discord / Tongue of Right and Wrong — العربي ثابت 7."
+  },
+  {
+   "novel": "worlds-end-keyword",
+   "kind": "AR→EN",
+   "key": "غضب الطيب",
+   "reason": "The Wrath of an Honest Person / The Wrath of an Honest Man صيغتين إنجليزيتين لنفس المصطلح، والعربي المعتمد واحد: غضب الطيب. مش تعارض — الإنجليزي بيتكتب بصيغتين في المصدر والترجمة واحدة."
+  }
+ ]
 }
