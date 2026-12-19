@@ -10101,6 +10101,24 @@
           "title": "حين يأسرك حضور شخص ما، فالاحتمال كبير أن يلبّي نداءك",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-211.json"
+        },
+        {
+          "number": 212,
+          "title": "طائفة النجوم السبع سريعة التوسع",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-212.json"
+        },
+        {
+          "number": 213,
+          "title": "اقتل ابني من فضلك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-213.json"
+        },
+        {
+          "number": 214,
+          "title": "حجر الطاقة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-214.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
