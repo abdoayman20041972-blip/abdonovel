@@ -1,9 +1,8 @@
-/* تنبيه: قاعدة .page-404 main موجودة في shell.css لأن سيلكتورها عنصر مش كلاس (شوف docs/css-ownership.md). */
-/* 404.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
 
-
-.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* 10) الموبايل */
 @media (max-width: 719px) {
-  .actions { width: 100%; }}.actions{ align-items: flex-end; }.actions > *{ border-radius: 12px; }
+  .actions { width: 100%; }}.actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem; align-items: flex-end; }.actions > *{ border-radius: 12px; }

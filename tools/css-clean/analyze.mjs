@@ -43,7 +43,11 @@ export function parse(text) {
         }
         dstart = k + 1;
       }
-      rules.push({ selector: head.replace(/\s+/g, ' '), decls, ctx: stack.slice(), line: lineAt(bodyStart), bodyStart, bodyEnd });
+      let rs = bodyStart - 1;
+      while (rs > 0 && /\s/.test(text[rs - 1])) rs--;
+      let q = rs;
+      while (q > 0 && text[q - 1] !== '}' && text[q - 1] !== ';' && text[q - 1] !== '{') q--;
+      rules.push({ selector: head.replace(/\s+/g, ' '), decls, ctx: stack.slice(), line: lineAt(q), ruleStart: q, bodyStart, bodyEnd });
       i = bodyEnd + 1;
       continue;
     }

@@ -1,8 +1,8 @@
 {
   "_note": "الأرقام دي هي السقف الحالي. بتنزل بس — أي زيادة بتفشل الـCI. حدّثها بـnode tools/css-budget.mjs --update بعد أي تنظيف.",
   "limits": {
-    "bytes": 395746,
-    "rules": 2877,
+    "bytes": 391865,
+    "rules": 2828,
     "duplicate_selectors": 1119,
     "important": 88,
     "media_queries": 114,

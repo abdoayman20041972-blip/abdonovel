@@ -1,18 +1,5 @@
-/* library.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
 
-
-.resume {
-  justify-content: space-between;
-  margin-bottom: 2rem;
-  padding: 0.9rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.resume__text { display: grid; gap: 0.15rem; }
 .resume__label { font-family: var(--font-ui); font-size: 0.72rem; color: var(--ink-3); }
-.resume__value { font-family: var(--font-ui); font-size: 0.95rem; }
 .chips--font button[data-font="naskh"] { font-family: "Naskh", var(--font-body); font-size: 1rem; }
 .chips--font button[data-font="kufi"] { font-family: "Kufi", var(--font-ui); }
 .chips--font button[data-font="brand"] { font-family: "Brand", var(--font-ui); }
@@ -100,7 +87,6 @@
   border-color: var(--accent);
   color: #fff;
 }
-.toolbar__row { align-items: center; }
 .toolbar__count {
   margin-inline-start: auto;
   font-family: var(--font-ui);
@@ -125,16 +111,6 @@
 }
 .sort:hover { color: var(--ink); }
 .sort__label { display: none; }
-.sort__select {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: var(--ink);
-  padding-inline-end: 1.15rem;
-  cursor: pointer;
-}
 .sort svg {
   position: absolute;
   inset-inline-end: 0;
@@ -156,26 +132,49 @@
   font-family: var(--font-ui);
   font-size: 0.82rem;
   cursor: pointer;
-}.sort__select{ min-height: 44px; }
+}.sort__select{
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  padding-inline-end: 1.15rem;
+  cursor: pointer; min-height: 44px; }
 
 /* كارت «آخر ما وقفت عنده»: شريط تقدّم + زر أكمل */
-.resume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem 1rem; }
-.resume__text { grid-column: 1; }
+.resume {
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem 1rem; }
+.resume__text {
+  display: grid;
+  gap: 0.15rem; grid-column: 1; }
 .resume__bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--paper-2, #e8e2d9); overflow: hidden; }
 .resume__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #c2571a); width: 0; transition: width .3s ease; }
-.resume__value { font-weight: 600; }.hero__actions{ align-items: flex-end; }.hero__actions > *{ border-radius: 12px; }
+.resume__value {
+  font-family: var(--font-ui);
+  font-size: 0.95rem; font-weight: 600; }.hero__actions{ align-items: flex-end; }.hero__actions > *{ border-radius: 12px; }
 
 /* قسم الأنواع: شرائح أفقية قابلة للسحب باتجاه RTL */
 .genres { margin: 0 0 0.9rem; }
 .genres__title { font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--ink); }
-.genres .chip-row { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
 .genres .chip-row::-webkit-scrollbar { display: none; }
 .genres .chip { flex: 0 0 auto; scroll-snap-align: start; }
 
 /* فلترة الرئيسية: الأنواع + الترتيب + الحالة */
 .filter-group { display: grid; gap: 0.35rem; margin-bottom: 0.7rem; }
 .filter-group .genres__title { margin: 0; }
-.toolbar__row { display: grid; gap: 0.6rem; }.genres .chip-row{
+.toolbar__row {
+  align-items: center; display: grid; gap: 0.6rem; }.genres .chip-row{
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;

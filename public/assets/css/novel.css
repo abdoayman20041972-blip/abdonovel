@@ -93,13 +93,6 @@
   font-size: clamp(1.4rem, 2.8vw, 2rem);
   max-width: 28ch;
 }
-.hero__original {
-  margin: -0.2rem 0 0.7rem;
-  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8rem;
-  color: var(--ink-3);
-  direction: ltr;
-}
 .hero__author { margin: 0 0 0.75rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 0.9rem; text-align: center; }
 .hero__cta { justify-content: center; margin: 0 0 1.1rem; width: 100%; }
 .hero__cta #resume-cta { width: 100%; }
@@ -130,15 +123,6 @@
   position: relative;
 }
 .hero__lede p:last-child { margin-bottom: 0; }
-/* رسايل النظام في النبذة: خط أحادي ولون باهت، زي ما بتظهر في الرواية */
-.hero__lede .prose__sys {
-  margin: 0 0 0.75rem;
-  padding-inline-start: 0.7rem;
-  color: var(--ink-3);
-  font-size: 0.9em;
-  line-height: 1.85;
-}
-.hero__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0 0 1rem; }
 .hero__tag {
   display: inline-flex;
   align-items: center;
@@ -181,6 +165,11 @@
   .hero__body { flex: 1 1 auto; width: 100%; display: grid; justify-items: center; }
   .hero__lede { max-width: 100%; justify-self: stretch; }}
 .hero__lede .prose__sys {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 0.7rem;
+  color: var(--ink-3);
+  font-size: 0.9em;
+  line-height: 1.85;
   padding: 0.55rem 0.75rem;
   border-inline-start: 0;
   border-radius: 10px;
@@ -190,7 +179,12 @@
 /* (جولة 4): صفحة الرواية كلها متوسّطة — الهيرو بس، الأقسام تحته يمين */
 .hero__body { text-align: center; }
 .hero__source { text-align: center; }
-.hero__original { text-align: center; }
+.hero__original {
+  margin: -0.2rem 0 0.7rem;
+  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  direction: ltr; text-align: center; }
 
 /* (جولة 4) زر المشاركة باسمه + ✕ الدرج خفيف + توسيط 404 + صف مشابهة في صفحة الفصول */
 .btn--share {
@@ -234,26 +228,23 @@
 .page-novel .hero { padding-top: 0; margin-top: 0; }.page-novel .hero__cover, .page-novel .hero__body{ margin-top: 0; padding-top: 0; }
 
 /* صفحة الرواية: المسافة بين الشرائح وسطر «الفصول» أصغر، والتنزيل نص عادي بدون بورد */
-.hero__tags { margin-bottom: 0.45rem; }
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem; margin-bottom: 0.45rem; }
 .page-novel .dl__panel { padding-block: 0.35rem 0.15rem; }
 .page-novel .dl__row { }
-.page-novel .dl__num { }
-.page-novel .dl__lab { }
 .page-novel .dl__bar { margin-top: 0.35rem; }
 
 /* كارت التنزيلات: ترتيب الصفوف + مسح أحمر */
 .page-novel .dl { }
 .page-novel .dl__row { display: flex; flex-wrap: wrap; align-items: center; }
-.page-novel .dl__row--all { }
 .page-novel .dl__state { font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink-3); }
 .page-novel .dl__state[hidden] { display: none; }
 .page-novel .dl__icon { min-width: 44px; min-height: 40px; padding: 0 0.5rem; }
-.page-novel .dl__danger { }
-.page-novel .dl__danger.is-armed { }
-.page-novel .dl__update { }
-.page-novel .dl__danger { }
 .page-novel .dl__danger.is-armed { background: #b3261e; color: #ffffff; }
-.page-novel .dl__row--all { }
 
 /* تحديث الكل: نص أسود على أزرق مملي — مسح الكل: نص أسود على أحمر مملي */
 .page-novel .dl__update { background: var(--accent); border-color: var(--accent); color: #111111; font-weight: 700; }
@@ -261,11 +252,9 @@
 
 /* كارت التنزيل: مسافات منتظمة + «التنزيل» toggle بيفتح ويقفل المحتوى */
 .page-novel .dl { display: grid; }
-.page-novel .dl__toggle { justify-self: start; }
 .page-novel .dl__panel { display: grid; }
 .page-novel .dl__panel[hidden] { display: none; }
 .page-novel .dl__row { }
-.page-novel .dl__row--all { }
 
 /* كارت التنزيل: خانات وأزرار وكلام أصغر، ومسافات أوسع */
 .page-novel .dl__num { width: 54px; min-height: 34px; font-size: 0.85rem; padding: 0 0.4rem; }
@@ -274,7 +263,8 @@
 .page-novel .dl__panel { gap: 0.85rem; }
 .page-novel .dl { gap: 0.75rem; }
 .page-novel .dl__row--all { gap: 1.1rem; }
-.page-novel .dl__toggle { font-size: 0.85rem; min-height: 34px; }
+.page-novel .dl__toggle {
+  justify-self: start; font-size: 0.85rem; min-height: 34px; }
 
 /* سطر حالة التنزيل (منزّل X من Y · الحجم) */
 .page-novel .dl__meta { margin: 0.2rem 0 0; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }

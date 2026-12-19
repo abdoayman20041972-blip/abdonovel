@@ -127,10 +127,6 @@
   }}button, input, select, textarea, a{ font: inherit; }*, *::before, *::after{ box-sizing: border-box; }
 
 [hidden] { display: none !important; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
 /* مفيش scroll-behavior: smooth عام: كان بيخلّي كل قفزة/رجوع للمكان تتحرك بحركة
    انزلاقية على الموبايل، وده اللي كان بيتحس كاهتزاز مع التنقّل. الحركة الفورية أنضف. */
 
@@ -265,7 +261,8 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
 /* لون الأزرار في الغامق بيتفتّح تلقائيًا لحد تباين مقروء */
 :root { --reader-accent: var(--reader-accent-raw, var(--accent)); }
 /* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
-html { scroll-padding-top: 56px; }
+html {
+  -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; }
 /* زر ↑ بيتشال طول ما البانر ظاهر — نفس الوظيفة */
 body.resume-pill-open .to-top { display: none; }:root{
   --track-empty: #ddd5c8;

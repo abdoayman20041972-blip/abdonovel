@@ -3,7 +3,6 @@
 
 /* زر ترتيب الفصول: نفس الكومبوننت في الدرج وفي الصفحة */
 .sort-btn { gap: 0.4rem; flex: 0 0 auto; }
-.chapter-tools { flex-wrap: wrap; }
 .sort-btn__icon { display: grid; color: var(--ink-3); }
 .sort-btn[data-order="desc"] .sort-btn__icon { color: var(--accent); }
 .chapter-list--full > li:last-child { padding-bottom: 2.5rem; }
@@ -11,6 +10,7 @@
 
 /* (جولة 4) صفحة الفصول: صندوق الانتقال والترتيب فوق القائمة */
 .chapter-tools {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 0.5rem;
