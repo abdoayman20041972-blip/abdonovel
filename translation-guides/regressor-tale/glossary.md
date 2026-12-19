@@ -54,8 +54,6 @@
 
 | الإنجليزي | العربي المعتمد | الدور |
 |---|---|---|
-|Oh Hye-seok / oh hyun-seok|أُو هيون-سيوك|زميل|
-| Jin Byuk-ho | جين بيوك-هو | الجد الأعلى لطائفة الرعد السماوي الإلهي الذهبي |
 
 ## 4. أسماء ظهرت في النص المنشور ولسه محتاجة دور
 
@@ -342,7 +340,6 @@ git checkout <main-sha> -- data/novels/regressor-tale
 | Breakthrough Before Understanding | الاختراق قبل الفهم | زي المصدر. |
 | Body Cultivation | زراعة الجسد | متسقة مع «الزراعة» = cultivation، ومختلفة عن «الجسد الخالد» (Immortal Body). |
 | Azure Tiger Saint, Cheongmun Sunwoo | قديس النمر الأزرق، تشيونغ-مون سونوو | المصدر Azure Tiger Saint (مش Blue)؛ والاسم على صيغة «تشيونغ-مون» المثبتة. |
-| Cheongmun Jung-jin / Cheongmun Ryeong | تشيونغ-مون جونغ-جين / تشيونغ-مون ريونغ | مطابق للجزء أ. |
 | Grand Method of the Blue Spirit Star Essence | الطريقة العظمى لجوهر ضوء نجوم الروح الزرقاء | الصيغة المنشورة في سجل المراجعة؛ الصيغة الجديدة اللي شالت «ضوء» مرفوضة. |
 
 ### 7.19 مصطلحات 556–557

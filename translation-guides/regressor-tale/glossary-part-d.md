@@ -136,8 +136,6 @@
 
 | الاسم | العربي |
 |---|---|
-| Seo Eun-hyun | سيو أون-هيون |
-| Yang Ji-hwang | يانغ جي-هوانغ |
 | Maek Jin | مايك جين |
 | Zhengli | تشنغلي |
 | In Ye | إن يه |
@@ -325,7 +323,6 @@
 | Flesh / Blood / Bone / Breath / Soul Restoring Flower | زهرة إعادة اللحم / الدم / العظم / النفس / الروح | إحياء الطائر الذهبي المرتجف. |
 | Southern Heavenly Venerable True Ultimate | الموقر السماوي الجنوبي الحق الأقصى | الموقر السماوي الجنوبي (صيغة مؤقتة). |
 | Serving Command (奉命), Bong Myeong's Immortal Title | بونغ ميونغ (القيادة) | اللقب الخالد؛ الاسم الحقيقي غونغ-ميو تشيون-سايك. |
-| Gongmyo Cheon-saek (孔卯 千色) | غونغ-ميو تشيون-سايك | أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق. |
 | Ra Cheon | را تشيون | اللقب الخالد الذي طرحه غواك آم. |
 | Yang Hwe (陽輝) | يانغ هوي (陽輝) | الاسم الذي حاول أول التسمية منحه للموقر الإمبراطوري، فردّه. |
 | Guide (引導) | المرشد | من يقود المنهي إلى قدره؛ مقدَّر لهم الموت دائمًا. |
@@ -465,7 +462,6 @@
 | Blue-Eyes Sea Dragon | تنين البحر الأزرق العينين | |
 | Great Sea Thousand-Li Tide | مدّ البحر ألف لي | |
 | Makli Badger | ماكلي غرير | الراكون الذي يصر أنه غرير. |
-| Makli Cheop-ja / Makli Bi-yeol | ماكلي تشوب-جا / ماكلي بي-يول | اسما الجاسوس والواعد؛ المعنى الضمني (جاسوس/دنيء) لا يُشرح في النص. |
 | Qi Gathering | جمع التشي | مستوى أدنى من صقل التشي. |
 
 ### الأسماء في النطاق 810–819
@@ -473,16 +469,10 @@
 | الاسم | العربي المعتمد |
 |---|---|
 | Ji Hwa | جي هوا |
-| Jeon Myeong-cheol | جون ميونغ-تشول |
 | Cheong-mun | تشيونغ-مون |
 | Bong Hwa | بونغ هوا |
 | Wol Ryeong | وول-ريونغ |
 |Yang Hwe / yang hwe (楊回)|يانغ هوي|
-| Makli Cheon-sa | ماكلي تشيون-سا |
-| Makli Hyun-ah (Lee Hyun-ah) | ماكلي هيون-آه (لي هيون-آه) |
 | Makli Hweol | ماكلي هول |
-| Makli Hye-seo | ماكلي هي-سيو |
 | Makli Hong / Makli Nobi / Makli Yu-chi / Makli Yoeo / Makli Young-guchi | ماكلي هونغ / ماكلي نوبي / ماكلي يو-تشي / ماكلي يويو / ماكلي يونغ-غوتشي |
-| Lee Seo-ah / Park Sung-hyun / Ahn Geum / Ahn Gyeong / Jegal Mikhail / Kim Shin-ju | لي سو-آه / بارك سونغ-هيون / آن غوم / آن غيونغ / جيغال ميخائيل / كيم شين-جو |
-| Jin Young-hoon / Jin Myeong-hoon | جين يونغ-هون / جين ميونغ-هون |
 | Torch Candle Heavenly Lord / Heavenly Void Furnace (天空爐) | السيد السماوي لشمعة الجذوة / فرن الفراغ السماوي (天空爐) | يُعرف أيضًا بأتون السيد السماوي (天公爐)؛ كنز خالد في عالم الرأس يتحكم به الإشراق. |
