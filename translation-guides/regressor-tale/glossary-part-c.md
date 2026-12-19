@@ -7,13 +7,7 @@
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
 | True Immortal | خالد حقيقي | فوق مرحلة الوعاء المقدس؛ «الخالد» مفرد الخوالد. |
-| Sacred Vessel stage | مرحلة الوعاء المقدس | و«سيد مقدس» لـSacred Master. |
-| Integration stage | مرحلة الاندماج | و«زارع كبير» لـGrand Cultivator في المرحلة دي. |
 | Grand Perfection Integration stage | مرحلة الاندماج في الكمال الأعظم | أعلى ما دون تحطيم النجوم. |
-| Star Shattering stage | مرحلة تحطيم النجوم | و«محطّم النجوم» للزارع فيها. |
-| Four-Axis stage | مرحلة المحاور الأربعة | |
-| Heavenly Being stage | مرحلة الكائن السماوي | |
-| Integrated Dao Domain | نطاق الداو المندمج | |
 | Immortal Body | الجسد الخالد | |
 | Immortal Art | الفن الخالد | و«الفنون الخالدة» للجمع. |
 | Immortal Treasures | الكنوز الخالدة | |
@@ -24,7 +18,6 @@
 | Plane of Qi / Plane of Fate | مستوى التشي / مستوى القدر | ومعهما «مستوى الروح». |
 | demon beast method | أسلوب الوحش الشيطاني | الأساليب اللي بتمتص طاقة السماء والأرض. |
 | Earth Tribe method | أسلوب قبيلة الأرض | |
-| Gang Qi | غانغ تشي | القوة الصافية اللي الفانون بيسمّوها كده. |
 | Heaven and Earth Dual Cultivation | الزراعة المزدوجة للسماء والأرض | |
 | Dao Companion | رفيق الداو | |
 
@@ -37,13 +30,10 @@
 | Radiance Ten Heavenly Lords | السادة السماويون العشرة للإشعاع | Heavenly Lord = «السيد السماوي». |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | فن خالد بيثبّت كل النتائج على [الفشل]. مش «رؤية» بمعنى البصر، بل الحكم. |
-| Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن أُو هي-سيو، اتحول من النخر للتوريث. |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | تعويذة سيو أون-هيون. |
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | سلطة غواك آم. |
 | Great Mountain Supreme Deity | الإله الأعظم للجبل الكبير | |
 | Devilish Path / Devilish (魔) | طريق الشياطين / الشيطاني (魔) | |
-| Entering Heavens | دخول السماوات | |
-| Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | |
 | Crystal Glass Realm | عالم الزجاج البلوري | العالم اللي بيحكمه سيو أون-هيون في النطاق ده. |
 | Glass True Fire | نار الزجاج الحقيقية | |
 | Sun Shooting (射日) | رمي الشمس (射日) | الفن الخالد اللي بلغته قبيلة إن. |
@@ -53,9 +43,7 @@
 | Hall of Repentant Enlightenment | قاعة تنوير التوبة | |
 | repentant enlightenment | تنوير التوبة | |
 | Orthodox Five Elements Axes / Five Blessings Axes | محاور العناصر الخمسة الأرثوذكسية / محاور البركات الخمس | |
-| consciousness domain | نطاق الوعي | |
 | yin energy | طاقة الين | |
-| attraction force | قوة الجذب | |
 
 ## 3. أسماء أعلام جديدة (581+)
 
@@ -67,7 +55,6 @@
 | Gwak Am | غواك آم | صاحب جبل الجثث وبحر الدم. |
 | Ban Ta | بان تا | حبيس عالم الذهب الأرجواني، معروف بالشكوى. |
 | Gyeong-i | كيونغ-إي | |
-| Seo Hweol | سيو هويول | إملاء تاني لـSeo Huiyul في القاموس الأساسي؛ نفس الشخص. |
 | In Yeon | إن يون | مؤسس قبيلة إن، كان في الأصل شظية من عالم سيو أون-هيون. |
 | In Clan | قبيلة إن | |
 | In Wang / In Jeon / In Wi-jeon / In Ryeok-shin / In Gwon / In Hyuk / In Hu | إن وانغ / إن جيون / إن وي-جيون / إن ريوك-شين / إن غوون / إن هيوك / إن هو | رؤساء وأبناء قبيلة إن بالترتيب الزمني. |
@@ -78,5 +65,3 @@
 - **مفيش ترجمة لأسماء الأعلام الكورية**: بتنقل بالحروف مع الشرطة زي القاموس الأساسي.
 - **أسماء الفنون الخالدة بتتكتب كاملة في أول ذكر** وبعدها بالشكل المختصر المسجل هنا.
 - **الملاحظات في آخر الفصل** (ملاحظة المؤلف / ملاحظات المترجم) بتترجم وتفضل في مكانها كفقرات، ومفصولة بفاصل مشهد زي الأصل.
-| Radiance Hall | قاعة الإشعاع | |
-| Integrated Dao Domain | نطاق الداو المندمج | |

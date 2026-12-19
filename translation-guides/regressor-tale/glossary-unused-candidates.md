@@ -258,3 +258,309 @@ aliases: [صفوف قاموس ريجريسر غير المستخدمة]
 | glossary.md | `dist/` | 2258 |
 | glossary.md | `src/` | 2 |
 | glossary-part-d.md | `Ho-yul` | هو-يول |
+
+## الدفعة 5 — دمج التكرارات (19 ديسمبر)
+
+| الصف الباقي (إنجليزي) | الصف المشال (إنجليزي) | العربي المشترك |
+|---|---|---|
+| `Inner Core` | `Inner Core` | النواة الداخلية |
+| `Gang Qi` | `Gang Qi` | غانغ تشي |
+| `Gang Sphere` | `Gang Sphere` | كرة الغانغ |
+| `Beyond the Path to Heaven` | `Beyond the Path to Heaven` | ما وراء الدرب |
+| `heart essence` | `heart essence` | جوهر القلب |
+| `Hidden Consciousness Technique` | `Hidden Consciousness Technique (隱識術)` | تقنية الوعي الخفي |
+| `Formless Sword` | `Formless Sword` | السيف بلا شكل |
+| `Formless Sword` | `Formless Sword` | السيف بلا شكل |
+| `Heaven-Treading Desert` | `Heaven-Treading Desert` | صحراء خطو السماء |
+| `Heaven-Treading Desert` | `Heaven-Treading Desert` | صحراء خطو السماء |
+| `Nascent Soul stage` | `Nascent Soul stage` | مرحلة الروح الناشئة |
+| `Nascent Soul stage` | `Nascent Soul stage` | مرحلة الروح الناشئة |
+| `Nascent Soul stage` | `Nascent Soul stage` | مرحلة الروح الناشئة |
+| `Grand Perfection` | `Grand Perfection (大成) في خالد الشبكة العظمى` | الكمال الأعظم |
+| `Flying Escape Technique` | `Flying Escape Technique` | تقنية الهروب الطائر |
+| `Enders` | `Ender / Enders` | المنهي (مفرد) · للمنهي (مفرد مجرور) · المنهون (جمع |
+| `Yin Soul Ghost Incantation` | `Yin Soul Ghost Incantation` | تعويذة شبح الروح الين |
+| `Five Elements Blood Curse Banner` | `Five Elements Blood Curse Banner` | راية لعنة الدم للعناصر الخمسة |
+| `Five Elements Blood Curse Banner` | `Five Elements Blood Curse Banner` | راية لعنة الدم للعناصر الخمسة |
+| `Foolish Old Man Moves Mountains` | `Foolish Old Man Moves Mountains` | العجوز الأحمق ينقل الجبال |
+| `Severing Mountain Swordsmanship` | `Severing Mountain Swordsmanship` | فن سيف قطع الجبل |
+| `Severing Mountain Swordsmanship` | `Severing Mountain Swordsmanship` | فن سيف قطع الجبل |
+| `Severing Mountain Swordsmanship` | `Severing Mountain Swordsmanship` | فن سيف قطع الجبل |
+| `Record of Transcending Cultivation and Exhausting ` | `Record of Transcending Cultivation and Exhausting ` | سجل تجاوز الزراعة وإجهاد فنون القتال |
+| `Record of Transcending Cultivation and Exhausting ` | `Record of Transcending Cultivation and Exhausting ` | سجل تجاوز الزراعة وإجهاد فنون القتال |
+| `Record of Transcending Cultivation and Exhausting ` | `Record of Transcending Cultivation and Exhausting ` | سجل تجاوز الزراعة وإجهاد فنون القتال |
+| `Record of Transcending Cultivation and Exhausting ` | `Record of Transcending Cultivation and Exhausting ` | سجل تجاوز الزراعة وإجهاد فنون القتال |
+| `Record of Transcending Cultivation and Exhausting ` | `Record of Transcending Cultivation and Exhausting ` | سجل تجاوز الزراعة وإجهاد فنون القتال |
+| `Nether Crossing Ship` | `Nether Crossing Ship` | سفينة عبور العالم السفلي |
+| `Nether Crossing Ship` | `Nether Crossing Ship` | سفينة عبور العالم السفلي |
+| `Seo Hweol` | `Seo Hweol` | سيو هويول |
+| `Seo Hweol` | `Seo Hweol` | سيو هويول |
+| `Seo Hweol` | `Seo Huiyul` | سيو هويول |
+| `Seo Ran` | `Seo Ran` | سيو ران |
+| `Heo Gwak` | `Heo Gwak` | هو غواك |
+| `Cheongmun Ryeong` | `Cheongmun Ryeong` | تشيونغ-مون رييونغ |
+| `Cheongmun Ryeong` | `Cheongmun Ryeong` | تشيونغ-مون رييونغ |
+| `Cheongmun Dan / Cheongmun Jeon` | `Cheongmun Dan / Cheongmun Jeon` | تشيونغ-مون دان / تشيونغ-مون جونغ |
+| `Black Ghost Valley` | `Black Ghost Valley` | وادي الأشباح السوداء |
+| `Black Ghost Valley` | `Black Ghost Valley` | وادي الأشباح السوداء |
+| `Yang Su-jin` | `Yang Su-jin` | يانغ سو-جين |
+| `Yang Su-jin` | `Yang Su-jin` | يانغ سو-جين |
+| `Yang Su-jin` | `Yang Su-jin` | يانغ سو-جين |
+| `Hon Won` | `Hon Won (Tae Won)` | هون وون |
+| `Tainted Soul Filling the Heavens` | `Tainted Soul Filling the Heavens` | الروح الملوثة تملأ السماوات |
+| `Tainted Soul Filling the Heavens` | `Tainted Soul Filling the Heavens` | الروح الملوثة تملأ السماوات |
+| `Tainted Soul Filling the Heavens` | `Tainted Soul Filling the Heavens` | الروح الملوثة تملأ السماوات |
+| `Purple Soul Filling the Heavens` | `Purple Soul Filling the Heavens` | الروح البنفسجية تملأ السماوات |
+| `Purple Soul Filling the Heavens` | `Purple Soul Filling the Heavens` | الروح البنفسجية تملأ السماوات |
+| `Azure Spirit Starlight Quintessence Great Method` | `Azure Spirit Starlight Quintessence Great Method` | طريقة الجوهر العظيم لنور روح اللازورد |
+| `Vast Cold Heavenly Circle` | `Vast Cold Heavenly Circle` | الدائرة السماوية للبرد الشاسع |
+| `Vast Cold Heavenly Circle` | `Vast Cold Heavenly Circle` | الدائرة السماوية للبرد الشاسع |
+| `Vast Cold Heavenly Circle` | `Vast Cold Heavenly Circle` | الدائرة السماوية للبرد الشاسع |
+| `Six Extremes (六極)` | `Six Extremes (六極)` | الأطراف الستة |
+| `Integrated Dao Domain` | `Integrated Dao Domain` | نطاق الداو المندمج |
+| `Integrated Dao Domain` | `Integrated Dao Domain` | نطاق الداو المندمج |
+| `Integrated Dao Domain` | `Integrated Dao Domain` | نطاق الداو المندمج |
+| `Refining Void Dharma Treasure (煉虛法寶)` | `Refining Void Dharma Treasure (煉虛法寶)` | كنز دارما تصفية الفراغ |
+| `Seated Detachment, Standing Oblivion` | `Seated Detachment, Standing Oblivion` | جلوس التجرد ووقوف النسيان |
+| `Seated Detachment, Standing Oblivion` | `Seated Detachment, Standing Oblivion` | جلوس التجرد ووقوف النسيان |
+| `Seated Detachment, Standing Oblivion` | `Seated Detachment, Standing Oblivion (座脫立亡)` | جلوس التجرد ووقوف النسيان |
+| `Seated Detachment, Entering Hope` | `Seated Detachment, Entering Hope` | جلوس التجرد ودخول الأمل |
+| `Seated Detachment, Entering Hope` | `Seated Detachment, Entering Hope (座脫入望)` | جلوس التجرد ودخول الأمل |
+| `Phenomena Extinguishing Mantra` | `Phenomena Extinguishing Mantra` | ترتيلة إفناء الظواهر |
+| `Phenomena Extinguishing Mantra` | `Phenomena Extinguishing Mantra` | ترتيلة إفناء الظواهر |
+| `Phenomena Extinguishing Mantra` | `Phenomena Extinguishing Mantra` | ترتيلة إفناء الظواهر |
+| `Phenomena Extinguishing Mantra` | `Phenomena Extinguishing Mantra` | ترتيلة إفناء الظواهر |
+| `Phenomena Extinguishing Mantra` | `Phenomena Extinguishing Mantra (滅法眞言)` | ترتيلة إفناء الظواهر |
+| `Great Mountain Splitting Emperor Technique` | `Great Mountain Splitting Emperor Technique` | فن الإمبراطور شاق الجبل |
+| `Great Mountain Splitting Emperor Technique` | `Great Mountain Splitting Emperor Technique` | فن الإمبراطور شاق الجبل |
+| `Great Mountain Splitting Emperor Technique` | `Great Mountain Splitting Emperor (Technique)` | فن الإمبراطور شاق الجبل |
+| `Great Mountain Splitting Emperor Technique` | `Great Mountain Splitting Emperor (Technique)` | فن الإمبراطور شاق الجبل |
+| `Sea of Righteousness and Mountain of Grace` | `Sea of Righteousness and Mountain of Grace` | بحر البر وجبل النعمة |
+| `Deep Mountain, Emerging Dao` | `Deep Mountain, Emerging Dao` | الجبل العميق وظهور الداو |
+| `Surpassing Path (越道)` | `Surpassing Path (越道)` | تجاوز المسار |
+| `Entering Heavens Beyond the Path Martial Arts` | `Entering Heavens Beyond the Path Martial Arts` | فنون قتال دخول السماوات ما وراء الدرب |
+| `South Polar Ritual Treasure, Yeong Seung` | `South Polar Ritual Treasure (南極寶儀), Yeong Seung (令` | كنز الطقس القطبي الجنوبي، يونغ سونغ |
+| `Black Ancient Paper` | `Black Ancient Paper` | الورق القديم الأسود |
+| `Black Ancient Paper` | `Black Ancient Paper (現古紙)` | الورق القديم الأسود |
+| `Interdimensional Void` | `Interdimensional Void` | الفراغ البينبعدي |
+| `Decaying Corpse Realm` | `Decaying Corpse Realm` | عالم الجثث المتعفنة |
+| `Wonderfully Mysterious Fortress` | `Wonderfully Mysterious Fortress` | قلعة العجيب الغامض |
+| `Wonderfully Mysterious Fortress` | `Wonderfully Mysterious Fortress` | قلعة العجيب الغامض |
+| `Heaven-Earth Palace` | `Heaven-Earth Palace` | قصر السماء والأرض |
+| `Swiftwind Domain` | `Swiftwind Domain` | نطاق الريح السريعة |
+| `Ghost Guiding Holy Mother` | `Ghost Guiding Holy Mother` | الأم المقدسة المرشدة للأشباح |
+| `Cedar Wood Grove` | `Cedar Wood Grove (杉木叢)` | غابة خشب الأرز |
+| `norigae` | `norigae` | نوريغي |
+| `norigae` | `norigae` | نوريغي |
+| `norigae` | `norigae` | نوريغي |
+| `norigae` | `norigae` | نوريغي |
+| `norigae` | `norigae` | نوريغي |
+| `Indra’s Net` | `Indra's Net` | شبكة إندرا |
+| `Void Shattering (虛空分碎)` | `Void Shattering (虛空分碎)` | تحطيم الفراغ (虛空分碎) |
+| `Void Shattering (虛空分碎)` | `Void Shattering (虛空分碎)` | تحطيم الفراغ (虛空分碎) |
+| `Void Shattering (虛空分碎)` | `Void Shattering (虛空分碎)` | تحطيم الفراغ (虛空分碎) |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Canvas of Myriad Forms and Connections` | `Canvas of Myriad Forms and Connections` | لوحة الأشكال والصلات الكثيرة |
+| `Extinguishing Divine Tribulating Heavens Technique` | `Extinguishing Divine Tribulating Heavens Technique` | تقنية الإفناء الإلهي للمحنة السماوية |
+| `Extinguishing Divine Tribulating Heavens Technique` | `Extinguishing Divine Tribulating Heavens Technique` | تقنية الإفناء الإلهي للمحنة السماوية |
+| `Bright Cold Realm` | `Bright Cold Realm` | عالم البرد المشرق |
+| `Bright Cold Realm` | `Bright Cold Realm` | عالم البرد المشرق |
+| `Bright Cold Realm` | `Bright Cold Realm` | عالم البرد المشرق |
+| `Bright Cold Realm` | `Bright Cold Realm` | عالم البرد المشرق |
+| `Daoist Seo` | `Daoist Seo` | الداوي سيو |
+| `Oh Hye-seok` | `Oh Hyun-seok` | أُو هيون-سيوك |
+| `Oh Hye-seok` | `Oh Hyun-seok` | أُو هيون-سيوك |
+| `Oh Hye-seok` | `Oh Hyun-seok` | أُو هيون-سيوك |
+| `Oh Hye-seok` | `Oh Hyun-seok` | أُو هيون-سيوك |
+| `Oh Hye-seok` | `Oh Hyun-seok` | أُو هيون-سيوك |
+| `Nether Perception` | `Nether Perception` | إدراك العالم السفلي |
+| `Sacred Vessel stage` | `Sacred Vessel stage` | مرحلة الوعاء المقدس |
+| `Sacred Vessel stage` | `Sacred Vessel stage` | مرحلة الوعاء المقدس |
+| `Sacred Vessel stage` | `Sacred Vessel stage` | مرحلة الوعاء المقدس |
+| `Karmic Fire` | `Karmic Fire` | نار الكارما |
+| `Karmic Fire` | `Karmic Fire` | نار الكارما |
+| `Karmic Fire` | `Karmic Fire` | نار الكارما |
+| `Integrated Dao Domain / Heart Essence Domain` | `Integrated Dao Domain / Heart Essence Domain` | نطاق الداو المندمج / نطاق جوهر القلب |
+| `Heart Heavenly Demon` | `Heart Heavenly Demon` | شيطان القلب السماوي |
+| `Realm Annihilation Ground-Shrinking Formation` | `Realm Annihilation Ground-Shrinking Formation` | تشكيل إفناء النطاق وتقليص الأرض |
+| `Oh Hye-seo` | `Oh Hye-seo` | أُو هي-سيو |
+| `Oh Hye-seo` | `Oh Hye-seo` | أُو هي-سيو |
+| `Oh Hye-seo` | `Oh Hye-seo` | أُو هي-سيو |
+| `Oh Hye-seo` | `Oh Hye-seo` | أُو هي-سيو |
+| `Seoak Village` | `Seoak Village` | قرية سيواك |
+| `Entering Heavens Beyond the Path` | `Entering Heavens Beyond the Path` | دخول السماوات ما وراء الدرب |
+| `Buk Hyang-hwa` | `Buk Hyang-hwa` | بوك هيانغ-هوا |
+| `Tridacna Vast Cold Heavenly King` | `Tridacna Vast Cold Heavenly King (硨磲廣寒天王)` | الملك السماوي للبرد الشاسع تريداكنا |
+| `Tridacna Vast Cold Heavenly King` | `Tridacna Vast Cold Heavenly King (硨磲廣寒天王)` | الملك السماوي للبرد الشاسع تريداكنا |
+| `Second Step Before the Throne, Void Shattering` | `Second Step Before the Throne, Void Shattering` | الخطوة الثانية قبل العرش، تحطيم الفراغ |
+| `Radiance Eight Immortals` | `Radiance Eight Immortals` | خوالد الإشعاع الثمانية |
+| `Radiance Eight Immortals` | `Radiance Eight Immortals` | خوالد الإشعاع الثمانية |
+| `Radiance Eight Immortals` | `Radiant Eight Immortals (光明八仙)` | خوالد الإشعاع الثمانية |
+| `Makli Clan` | `Makli Clan` | عشيرة ماكلي |
+| `Heavenly Being stage` | `Heavenly Being stage` | مرحلة الكائن السماوي |
+| `Grand Perfection Heavenly Being` | `Grand Perfection Heavenly Being` | الكائن السماوي في الكمال الأعظم |
+| `Four-Axis stage` | `Four-Axis stage` | مرحلة المحاور الأربعة |
+| `Four-Axis stage` | `Four-Axis stage` | مرحلة المحاور الأربعة |
+| `Integration stage` | `Integration stage` | مرحلة الاندماج |
+| `Integration stage` | `Integration stage` | مرحلة الاندماج |
+| `Middle Realm` | `Middle Realm` | العالم الأوسط |
+| `Head Realm` | `Head Realm` | عالم الرأس |
+| `Head Realm` | `Head Realm` | عالم الرأس |
+| `Nether Ghost Realm` | `Nether Ghost Realm` | عالم الأشباح السفلي |
+| `Nether Ghost Realm` | `Nether Ghost Realm` | عالم الأشباح السفلي |
+| `Nether Ghost Realm` | `Nether Ghost Realm` | عالم الأشباح السفلي |
+| `Netherworld` | `Netherworld` | العالم السفلي |
+| `Ascension Path` | `Ascension Path` | طريق الصعود |
+| `Ascension Path` | `Ascension Path (登仙鄕)` | طريق الصعود |
+| `Ghost Path Method` | `Ghost Path Method` | أسلوب درب الأشباح |
+| `Entering Heavens` | `Entering Heavens` | دخول السماوات |
+| `Tribulating Heavens` | `Tribulating Heavens` | سماوات الابتلاء |
+| `attraction force` | `attraction force` | قوة الجذب |
+| `Star Shattering stage` | `Star Shattering stage` | مرحلة تحطيم النجوم |
+| `Entering Nirvana stage` | `Entering Nirvana stage` | مرحلة دخول النيرفانا |
+| `Astral Realm` | `Astral Realm` | عالم النجوم |
+| `Ghost Immortal Kui Devilish Secrets` | `Ghost Immortal Kui Devilish Secrets` | أسرار الشبح الخالد كوي الشيطانية |
+| `Three Great Ultimates` | `Three Great Ultimates` | النهايات العظمى الثلاث |
+| `consciousness domain` | `consciousness domain` | نطاق الوعي |
+| `First Step Before the Throne` | `First Step Before the Throne` | الخطوة الأولى قبل العرش |
+| `First Step Before the Throne` | `First Step Before the Throne` | الخطوة الأولى قبل العرش |
+| `Golden Divine Heavenly Thunder Sect` | `Golden Divine Heavenly Thunder Sect` | طائفة الرعد السماوي الإلهي الذهبي |
+| `Golden Divine Heavenly Thunder Sect` | `Golden Divine Heavenly Thunder Sect` | طائفة الرعد السماوي الإلهي الذهبي |
+| `Azure Heaven Creation Sect` | `Azure Heaven Creation Sect` | طائفة خلق السماء اللازوردية |
+| `Kang Min-hee` | `Kang Min-hee` | كانغ مين-هي |
+| `Kang Min-hee` | `Kang Min-hee` | كانغ مين-هي |
+| `Kang Min-hee` | `Kang Min-hee` | كانغ مين-هي |
+| `Kim Yeon` | `Kim Yeon` | كيم يون |
+| `Kim Yeon` | `Kim Yeon` | كيم يون |
+| `Jeon Myeong-hoon` | `Jeon Myeong-hoon` | جون ميونغ-هون |
+| `Jeon Myeong-hoon` | `Jeon Myeong-hoon` | جون ميونغ-هون |
+| `Jeon Myeong-hoon` | `Jeon Myeong-hoon` | جون ميونغ-هون |
+| `Jeon Myeong-hoon` | `Jeon Myeong-hoon` | جون ميونغ-هون |
+| `Kim Young-hoon` | `Kim Young-hoon` | كيم يونغ-هون |
+| `Kim Young-hoon` | `Kim Young-hoon` | كيم يونغ-هون |
+| `Kim Young-hoon` | `Kim Young-hoon` | كيم يونغ-هون |
+| `Tae Yeol-jeon` | `Tae Yeol-jeon` | تاي يول-جيون |
+| `Hong Fan` | `Hong Fan` | هونغ فان |
+| `Hong Fan` | `Hong Fan` | هونغ فان |
+| `Baek Woon` | `Baek Woon` | بايك وون |
+| `Jin So-hae` | `Jin So-hae` | جين سو-هاي |
+| `Lapis Lazuli Protecting Heavenly King` | `Lapis Lazuli Protecting Heavenly King` | الملك السماوي الحامي اللازوردي |
+| `Seven Brilliances Kings` | `Seven Brilliances Kings` | ملوك الإشراق السبعة |
+| `Heavenly Tribulation` | `Heavenly Tribulation` | المحنة السماوية |
+| `hyung-nim` | `Hyung-nim` | هيونغ-نيم |
+| `Clear Scale Armor` | `Clear Scale Armor` | درع الحراشف الصافية |
+| `Blood Shark Race` | `Blood Shark Race` | عرق القرش الدموي |
+| `Esteemed One` | `Esteemed One (尊貴)` | المبجل |
+| `Esteemed One` | `Esteemed One (尊貴)` | المبجل |
+| `Esteemed One` | `Esteemed One (尊貴)` | المبجل |
+| `Tower of Trials` | `Tower of Trials` | برج المحاولات |
+| `Tower of Trials` | `Tower of Trials` | برج المحاولات |
+| `Reaper of the Netherworld / of the Underworld` | `Reaper (of the Netherworld / of the Underworld)` | حاصد العالم السفلي (ج. الحصدة) |
+| `Heavenly Inner / Outer Diagram Great Star` | `Heavenly Inner / Outer Diagram Great Star` | النجم العظيم للرسم السماوي الداخلي / الخارجي |
+| `Sword Spear Heavenly Lord` | `Sword Spear Heavenly Lord` | السيد السماوي رمح السيف |
+| `Sword Spear Heavenly Lord` | `Sword Spear Heavenly Lord` | السيد السماوي رمح السيف |
+| `Sword Spear Heavenly Lord` | `Sword Spear Heavenly Lord` | السيد السماوي رمح السيف |
+| `Sub-Heart Sword` | `Sub-Heart Sword` | سيف القلب الباطن |
+| `Transcending Mountain Ridge Embedment` | `Transcending Mountain Ridge Embedment` | تجاوز حيد الجبل والطمر |
+| `Lightning Sacred Sea` | `Lightning Sacred Sea` | بحر البرق المقدس |
+| `Lightning Sacred Sea` | `Lightning Sacred Sea` | بحر البرق المقدس |
+| `Golden Shaking Bird` | `Golden Shaking Bird` | الطائر الذهبي المرتجف |
+| `Great Net Immortal` | `Great Net Immortal` | خالد الشبكة العظمى |
+| `Great Net Immortal` | `Great Net Immortal` | خالد الشبكة العظمى |
+| `Three Heavens Beyond the Path` | `Three Heavens Beyond the Path` | السماوات الثلاث ما وراء الدرب |
+| `White Jade Pavilion` | `White Jade Pavilion` | جناح اليشم الأبيض |
+| `Extinguishing Divine Tribulating Heavens` | `Extinguishing Divine Tribulating Heavens Technique` | تقنية إفناء سماوات الابتلاء الإلهية |
+| `Heaven and Earth Dual Cultivation` | `Heaven and Earth Dual Cultivation` | الزراعة المزدوجة للسماء والأرض |
+| `Radiance Ten Heavens` | `Radiance Ten Heavens` | سماوات الإشعاع العشر |
+| `Radiance Hall` | `Radiance Hall` | قاعة الإشعاع |
+| `Radiance Hall` | `Radiance Hall` | قاعة الإشعاع |
+| `Radiance Hall` | `Radiance Hall` | قاعة الإشعاع |
+| `Radiance Hall` | `Radiance Hall` | قاعة الإشعاع |
+| `Radiance Hall` | `Radiance Hall` | قاعة الإشعاع |
+| `Filling the Heavens Governing View` | `Filling the Heavens Governing View` | الرؤية الحاكمة المالئة للسماوات |
+| `Filling the Heavens Governing View` | `Filling the Heavens Governing View` | الرؤية الحاكمة المالئة للسماوات |
+| `Corpse Mountain Blood Sea` | `Corpse Mountain Blood Sea` | جبل الجثث وبحر الدم |
+| `Corpse Mountain Blood Sea` | `Corpse Mountain Blood Sea` | جبل الجثث وبحر الدم |
+| `Corpse Mountain Blood Sea` | `Corpse Mountain Blood Sea` | جبل الجثث وبحر الدم |
+| `Corpse Mountain Blood Sea` | `Corpse Mountain Blood Sea` | جبل الجثث وبحر الدم |
+| `Glass True Fire` | `Glass True Fire` | نار الزجاج الحقيقية |
+| `Ham Jin` | `Ham Jin` | هام جين |
+| `Gwak Am` | `Gwak Am` | غواك آم |
+| `Gwak Am` | `Gwak Am` | غواك آم |
+| `Gwak Am` | `Gwak Am` | غواك آم |
+| `Yu Hwi / Yeo Hwi` | `Yu Hwi / Yeo Hwi` | يو هوي / يوو هوي |
+| `Azure Tiger Saint` | `Azure Tiger Saint` | قديس النمر الأزرق |
+| `Azure Tiger Saint` | `Azure Tiger Saint` | قديس النمر الأزرق |
+| `Flawless Mantra` | `Flawless Mantra` | تعويذة الخلو من العيب |
+| `Earth Upper Immortal` | `Earth Upper Immortal` | الخالد الأعلى الأرضي |
+| `Severing Heaven` | `Severing Heaven` | قطع السماء |
+| `Heavenly Venerable` | `Heavenly Venerable (天尊)` | الموقر السماوي |
+| `Governing Immortal` | `Governing Immortal` | خالد حاكم |
+| `Sal Tree Heavenly Venerable` | `Sal Tree Heavenly Venerable` | الموقر السماوي لشجرة السال |
+| `Great Forest Heavenly Lord` | `Great Forest Heavenly Lord` | السيد السماوي للغابة الكبرى |
+| `Rain Dew Heavenly Lord` | `Rain Dew Heavenly Lord` | السيد السماوي لندى المطر |
+| `Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運)` | `Emptiness Supreme Deity (虛空上帝) Myeong Woon (命運)` | الإله الأعظم للفراغ (虛空上帝) ميونغ وون (命運) |
+| `Great God of Heaven's Punishment, Do Gon` | `Heavenly Punishment Supreme Deity, Do Gon` | الإله الأعظم لعقاب السماوات، دو-غون |
+| `Heavenly Domain` | `Heavenly Domain` | النطاق السماوي |
+| `Earth Axis Heavenly Domain` | `Earth Axis Heavenly Domain` | النطاق السماوي لمحور الأرض |
+| `Divine Thunder Realm (神雷界)` | `Divine Thunder Realm (神雷界)` | عالم الرعد الإلهي |
+| `Source River` | `Source River` | نهر المنبع |
+| `Liberation Peach Garden Village` | `Liberation Peach Garden Village` | قرية بستان الخوخ للتحرر |
+| `Impermanence Sword` | `Impermanence Sword` | سيف اللاثبات |
+| `Impermanence Sword` | `Impermanence Sword` | سيف اللاثبات |
+| `Heavenly Escape` | `Heavenly Escape` | الهروب السماوي |
+| `Splitting Heaven Mantra` | `Splitting Heaven Mantra` | تعويذة شق السماء |
+| `Splitting Heaven Mantra` | `Splitting Heaven Mantra` | تعويذة شق السماء |
+| `Splitting Heaven Mantra` | `Splitting Heaven Mantra` | تعويذة شق السماء |
+| `Sword-Guided Star Rain` | `Sword-Guided Star Rain` | مطر النجوم المقتاد بالسيف |
+| `Great Desolate Path` | `Great Desolate Path` | درب القفر العظيم |
+| `Great Desolate Path` | `Great Desolate Path` | درب القفر العظيم |
+| `Glass Avidyā Advancement Light` | `Glass Avidyā Advancement Light` | ضوء التقدم اللاعلمي الزجاجي |
+| `Obsidian Devil Heavenly King` | `Obsidian Devil Heavenly King` | ملك السماء الشيطاني السبجّي |
+| `Cedarwood Painting` | `Cedarwood Painting` | لوحة خشب الأرز |
+| `Seo Eun-hyun` | `Seo Eun-hyun` | سيو أون-هيون |
+| `Seo Eun-hyun` | `Seo Eun-hyun` | سيو أون-هيون |
+| `Bong Myeong` | `Bong Myeong` | بونغ ميونغ |
+| `Cheon Woon` | `Cheon Woon` | تشيون وون |
+| `Void Perception` | `Void Perception (虛覺)` | إدراك الفراغ |
+| `Primordial Chaos` | `Primordial Chaos` | الفوضى الأولى |
+| `Primordial Chaos` | `Primordial Chaos` | الفوضى الأولى |
+| `Yama True Lord Yan Luo` | `Yama True Lord Yan Luo` | السيد الحقيقي ياما يان لو |
+| `Northern Dipper Seven Heavenly Lords` | `Northern Dipper Seven Heavenly Lords` | سادة السماء السبعة لمغرفة الشمال |
+| `Akashic Records` | `Akashic Records` | سجلات أكاشا |
+| `River of Scenes` | `River of Scenes` | نهر المشاهد |
+| `Heavenly Lightning Banner` | `Heavenly Lightning Banner` | راية البرق السماوي |
+| `Audience Chamber` | `Audience Chamber` | قاعة الجمهور |
+| `Audience Chamber` | `Audience Chamber` | قاعة الجمهور |
+| `Audience Chamber` | `Audience Chamber` | قاعة الجمهور |
+| `Heart Tribe` | `Heart Tribe` | قبيلة القلب |
+| `Immortal Beast True Blood` | `Immortal Beast True Blood` | دم الوحوش الخالدة الحقيقي |
+| `Reapers` | `Reapers` | حاصدو العالم السفلي |
+| `Dance of Emptiness` | `Dance of Emptiness` | رقصة الفراغ |
+| `Eternal Step (永劫步)` | `Eternal Step (永劫步)` | الخطوة الأبدية (永劫步) |
+| `Heuk Sa (黑蛇)` | `Heuk Sa (黑蛇)` | هيوك سا (黑蛇) |
+| `Sword Heaven (劍天) / Annihilation Advancement (滅盡)` | `Sword Heaven (劍天) / Annihilation Advancement (滅盡)` | سماء السيف (劍天) / التقدم الإفنائي (滅盡) |
+| `Araya (阿羅耶)` | `Araya (阿羅耶)` | آرايا (阿羅耶) |
+| `twilight true energy` | `twilight true energy` | طاقة الشفق الحقيقية |
+| `Vestige Liberation Immortal` | `Unfettered Immortal of the Remains` | الخالد المتحرر من الرفات |
+| `Vestige Liberation Immortal` | `Vestige Liberation Immortal (餘解仙)` | الخالد المتحرر من الرفات |
+| `Madam Ghost Mother` | `Madam Ghost Mother` | السيدة أم الأشباح |
+| `Heaven-Earth Great Net` | `Heaven-Earth Great Net` | الشبكة العظمى للسماء والأرض |
+| `Six Virtues (六德) / void (虛空)` | `Six Virtues (六德) / void (虛空)` | الفضائل الست (六德) / الفراغ (虛空) |
+| `Life Supreme Deity` | `Life Supreme Deity` | الإله الأعظم للحياة |
+| `Emptiness Supreme Deity Myeon Woon` | `Emptiness Supreme Deity Myeon Woon` | الموقر الأعظم للفراغ ميون وون |
+| `Yang Hwe` | `Yang Hwe (楊回)` | يانغ هوي |
+| `Tainted / Purple / Flower Soul Filling the Heavens` | `Tainted / Purple / Flower Soul Filling the Heavens` | الروح الملوثة تملأ السماوات / الروح البنفسجية تملأ |
+| `Colorless Glass Sword / Glass True Fire / Glass Pe` | `Colorless Glass Sword / Glass True Fire / Glass Pe` | سيف الزجاج عديم اللون / نار الزجاج الحقيقية / الطا |
+| `Emptiness Sword` | `Emptiness Sword` | سيف الفراغ |
+| `Five Energies Converging to the Origin` | `Five Energies Converging to the Origin` | الطاقات الخمس تتلاقى في الأصل |
+| `Seokyung City` | `Seokyeong City` | مدينة سوكيونغ |
+| `Record of Gazing Cultivation and Exceeding Martial` | `Record of Gazing Cultivation and Exceeding Martial` | سجل التأمل في الزراعة وتجاوز فنون القتال |
+| `Hidden Heavens Beyond the Path` | `Hidden Heavens Beyond the Path` | السماوات المخفية ما وراء الدرب |
+| `Immortal Conferment` | `Immortal Investiture` | التنصيب الخالد |
+| `dummy copy` | `puppet clone` | نسخة دمية |
