@@ -130,3 +130,14 @@ export function chapterCount(count) {
   if (count <= 10) return `${count} فصول`;
   return `${count} فصل`;
 }
+
+// تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط، البيانات تفضل زي ما هي.
+// التبديل بين فتح وقفل بالتناوب؛ أي " زوجية في الفقرة تتحول لـ« ثم ».
+export function smartQuotes(text) {
+  let open = true;
+  return String(text).replace(/"/g, () => {
+    const ch = open ? '\u00ab' : '\u00bb';
+    open = !open;
+    return ch;
+  });
+}
