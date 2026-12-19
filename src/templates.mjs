@@ -608,7 +608,7 @@ export function updatesPage({ site, novels, today, stamp }) {
   </section>`).join('\n  ');
 
   const more = hidden > 0
-    ? `<p class="updates__more">بيتم عرض آخر ${UPDATES_LIMIT} تحديث. كل فصول أي رواية موجودة في صفحتها من <a href="/">المكتبة</a>.</p>`
+    ? `<p class="updates__more">بنعرض آخر ${UPDATES_LIMIT} تحديث. كل فصول أي رواية موجودة في صفحتها من <a href="/">المكتبة</a>.</p>`
     : '';
 
   const main = `${siteHead({ site, active: 'updates' })}
