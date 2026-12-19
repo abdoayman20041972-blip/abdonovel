@@ -10287,6 +10287,36 @@
           "title": "استبعد إجابة صحيحة واحدة",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-242.json"
+        },
+        {
+          "number": 243,
+          "title": "وانغ تشونغ في عيون الآخرين",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-243.json"
+        },
+        {
+          "number": 244,
+          "title": "كرامة الرئيس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-244.json"
+        },
+        {
+          "number": 245,
+          "title": "الحكيم يذعن للظروف",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-245.json"
+        },
+        {
+          "number": 246,
+          "title": "جماعة الندوب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-246.json"
+        },
+        {
+          "number": 247,
+          "title": "اكتساح العالم",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-247.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
