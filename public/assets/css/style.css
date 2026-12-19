@@ -4919,7 +4919,7 @@ html, body { overflow-x: hidden; }
 .site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .account {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
 }
-.site-head .brand__logo { width: 44px; height: 44px; display: block; }
+.site-head .brand__logo { width: 52px; height: 52px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .10)); }
 .site-head .head-menu { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); }
 .site-head .head-menu svg { width: 24px; height: 24px; }
 .site-head .brand__name-link { flex: 1 1 auto; min-width: 0; text-decoration: none; }
@@ -4934,7 +4934,7 @@ html, body { overflow-x: hidden; }
 }
 .site-head .brand__logo-link, .site-head .head-menu,
 .site-head .site-head__end, .site-head .account, .site-head .theme-toggle { flex: 0 0 auto; }
-@media (max-width: 380px) { .site-head .brand__name { font-size: 1.25rem; } }
+@media (max-width: 380px) { .site-head .brand__name { font-size: 1.4rem; } }
 
 /* تسجيل الدخول: ممنوع أي كسر حرف أو التفاف */
 .site-head .account,
@@ -4957,14 +4957,14 @@ html, body { overflow-x: hidden; }
 }
 .site-head .brand__name {
   font-family: var(--font-ui);
-  font-size: 1.4rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 44px;
   color: var(--accent);
 }
 .site-head .head-menu, .site-head .theme-toggle, .site-head .account,
-.site-head .brand__logo-link { height: 44px; line-height: 44px; }
+.site-head .brand__logo-link { height: 52px; line-height: 52px; }
 
 /* سويتش الثيم في هيدر القارئ: الناحية الشمال */
 .rhead__theme {
