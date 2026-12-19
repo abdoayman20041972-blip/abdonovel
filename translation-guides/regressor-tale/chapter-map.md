@@ -16,7 +16,7 @@
   - 828–838: رقم الـURL = رقم العنوان **+3** (بسبب غياب الصفحة 827).
   - 840 وأعلى: رقم الـURL = رقم العنوان **+2** (بسبب غياب الصفحة 839).
   - الإزاحة مش ثابتة، فمينفعش تُحسب بجمع رقم واحد على طول المدى.
-- **عمود «ملف» في الجدول تحت 719 مكتوب برقم الـURL، مش برقم العنوان.** يعني السطر اللي مكتوب فيه `ch-719.json` بيوصف محتوى الملف `ch-715.json`. المرجع الحاسم دايمًا رقم العنوان في ترويسة الصفحة.
+- **الجدول أُعيد ترقيمه (ديسمبر 2026):** عمود «ملف» بقى = رقم العنوان، فاسم الملف هو مفتاح البحث. الصفوف اللي عنوانها «—» لم يُتحقق من رقم عنوانها فبقيت باسم رقم الـURL ومعلّمة بـ«—».
 - **قبل ترجمة أي فصل جديد: افتح صفحة المصدر واقرأ سطر العنوان، وقارن رقمه بالعنوان العربي المتوقع.** متعتمدش على رقم الـURL لوحده.
 - 770–773: لا توجد تسميات بهذه الأرقام، لأن صفحاتها الأربع مسمّاة في القائمة 774–777.
 
@@ -148,95 +148,91 @@
 | ch-716.json | 720 | 716 | Spring Before The Flowers Fall (花落以前春) | محتوى حقيقي — ليست تكرارًا |
 | ch-717.json | 721 | 717 | Seven Stars | محتوى حقيقي — ليست تكرارًا |
 | ch-718.json | 722 | 718 | Owner of Names (1) | محتوى حقيقي — ليست تكرارًا |
-| ch-719.json | 719 | 715 | Fireworks |  |
-| ch-720.json | 720 | 716 | Spring Before The Flowers Fall (花落以前春) |  |
-| ch-721.json | 721 | 717 | Seven Stars |  |
-| ch-722.json | 722 | 718 | Owner of Names (1) |  |
-| ch-723.json | 723 | 719 | Owner of Names (2) |  |
-| ch-724.json | 724 | 720 | 2012th Cycle's First Day |  |
-| ch-725.json | 725 | 721 | What Has No Name (1) |  |
-| ch-726.json | 726 | 722 | What Has No Name (2) |  |
-| ch-727.json | 727 | 723 | What Has No Name (3) |  |
-| ch-728.json | 728 | 724 | Nameless (1) |  |
-| ch-729.json | 729 | 725 | Nameless (2) |  |
-| ch-730.json | 730 | 726 | Nameless (3) |  |
-| ch-731.json | 731 | 727 | Fathers (1) |  |
-| ch-732.json | 732 | 728 | Fathers (2) |  |
-| ch-733.json | 733 | 729 | Fathers (3) |  |
-| ch-734.json | 734 | 730 | Fathers (4) |  |
-| ch-735.json | 735 | 731 | ■ ■ ■ ■ Heavenly King |  |
-| ch-736.json | 736 | 732 | Hidden (隱) (1) |  |
-| ch-737.json | 737 | 733 | Hidden (隱) (2) |  |
-| ch-738.json | 738 | 734 | Hidden (隱) (3) |  |
-| ch-739.json | 739 | 735 | Hidden (隱) (4) |  |
-| ch-740.json | 740 | 736 | Snakes (1) |  |
-| ch-741.json | 741 | 737 | Snakes (2) |  |
-| ch-742.json | 742 | 738 | Snakes (3) |  |
-| ch-743.json | 743 | 739 | Snakes (4) |  |
-| ch-744.json | 744 | 740 | Evil God (1) |  |
-| ch-745.json | 745 | 741 | Evil God (2) |  |
-| ch-746.json | 746 | 742 | Evil God (3) |  |
-| ch-747.json | 747 | 743 | Evil God (4) |  |
-| ch-748.json | 748 | 744 | Evil God (5) |  |
-| ch-749.json | 749 | 745 | Light and Salt (1) |  |
-| ch-750.json | 750 | 746 | Light and Salt (2) |  |
-| ch-751.json | 751 | 747 | Light and Salt (3) |  |
-| ch-752.json | 752 | 748 | Light and Salt (4) |  |
-| ch-753.json | 753 | 749 | Light and Salt (5) |  |
-| ch-754.json | 754 | 750 | Light and Salt (6) |  |
-| ch-755.json | 755 | 751 | Light and Salt (7) |  |
-| ch-756.json | 756 | 752 | Light and Salt (8) |  |
-| ch-757.json | 757 | 753 | Light and Salt (9) |  |
-| ch-758.json | 758 | 754 | Light and Salt (10) |  |
-| ch-759.json | 759 | 755 | Light and Salt (11) |  |
-| ch-760.json | 760 | 756 | Devil Lord (1) |  |
-| ch-761.json | 761 | 757 | Devil Lord (2) |  |
-| ch-762.json | 762 | 758 | Devil Lord (3) |  |
-| ch-763.json | 763 | 759 | Devil Lord (4) |  |
-| ch-764.json | 764 | 760 | Devil Lord (5) |  |
-| ch-765.json | 765 | 761 | Dreams and Growth (1) |  |
-| ch-766.json | 766 | 762 | Dreams and Growth (2) |  |
-| ch-767.json | 767 | 763 | Dreams and Growth (3) |  |
-| ch-768.json | 768 | 764 | Dreams and Growth (4) |  |
-| ch-769.json | 769 | 765 | Dreams and Growth (5) |  |
-| ch-774.json | 774 | 770 | Radiance (5) |  |
-| ch-775.json | 775 | 771 | My Friend |  |
-| ch-776.json | 776 | 772 | Great Mountain Battle Begins |  |
-| ch-777.json | 777 | 773 | Unsightly Fight |  |
-| ch-778.json | 778 | 774 | Will of Gold |  |
-| ch-779.json | 779 | 775 | Will of Silver |  |
-| ch-780.json | 780 | 776 | Severing Mountain |  |
-| ch-781.json | 781 | 777 | Light |  |
+| ch-719.json | 723 | 719 | Owner of Names (2) |  |
+| ch-720.json | 724 | 720 | 2012th Cycle's First Day |  |
+| ch-721.json | 725 | 721 | What Has No Name (1) |  |
+| ch-722.json | 726 | 722 | What Has No Name (2) |  |
+| ch-723.json | 727 | 723 | What Has No Name (3) |  |
+| ch-724.json | 728 | 724 | Nameless (1) |  |
+| ch-725.json | 729 | 725 | Nameless (2) |  |
+| ch-726.json | 730 | 726 | Nameless (3) |  |
+| ch-727.json | 731 | 727 | Fathers (1) |  |
+| ch-728.json | 732 | 728 | Fathers (2) |  |
+| ch-729.json | 733 | 729 | Fathers (3) |  |
+| ch-730.json | 734 | 730 | Fathers (4) |  |
+| ch-731.json | 735 | 731 | ■ ■ ■ ■ Heavenly King |  |
+| ch-732.json | 736 | 732 | Hidden (隱) (1) |  |
+| ch-733.json | 737 | 733 | Hidden (隱) (2) |  |
+| ch-734.json | 738 | 734 | Hidden (隱) (3) |  |
+| ch-735.json | 739 | 735 | Hidden (隱) (4) |  |
+| ch-736.json | 740 | 736 | Snakes (1) |  |
+| ch-737.json | 741 | 737 | Snakes (2) |  |
+| ch-738.json | 742 | 738 | Snakes (3) |  |
+| ch-739.json | 743 | 739 | Snakes (4) |  |
+| ch-740.json | 744 | 740 | Evil God (1) |  |
+| ch-741.json | 745 | 741 | Evil God (2) |  |
+| ch-742.json | 746 | 742 | Evil God (3) |  |
+| ch-743.json | 747 | 743 | Evil God (4) |  |
+| ch-744.json | 748 | 744 | Evil God (5) |  |
+| ch-745.json | 749 | 745 | Light and Salt (1) |  |
+| ch-746.json | 750 | 746 | Light and Salt (2) |  |
+| ch-747.json | 751 | 747 | Light and Salt (3) |  |
+| ch-748.json | 752 | 748 | Light and Salt (4) |  |
+| ch-749.json | 753 | 749 | Light and Salt (5) |  |
+| ch-750.json | 754 | 750 | Light and Salt (6) |  |
+| ch-751.json | 755 | 751 | Light and Salt (7) |  |
+| ch-752.json | 756 | 752 | Light and Salt (8) |  |
+| ch-753.json | 757 | 753 | Light and Salt (9) |  |
+| ch-754.json | 758 | 754 | Light and Salt (10) |  |
+| ch-755.json | 759 | 755 | Light and Salt (11) |  |
+| ch-756.json | 760 | 756 | Devil Lord (1) |  |
+| ch-757.json | 761 | 757 | Devil Lord (2) |  |
+| ch-758.json | 762 | 758 | Devil Lord (3) |  |
+| ch-759.json | 763 | 759 | Devil Lord (4) |  |
+| ch-760.json | 764 | 760 | Devil Lord (5) |  |
+| ch-761.json | 765 | 761 | Dreams and Growth (1) |  |
+| ch-762.json | 766 | 762 | Dreams and Growth (2) |  |
+| ch-763.json | 767 | 763 | Dreams and Growth (3) |  |
+| ch-764.json | 768 | 764 | Dreams and Growth (4) |  |
+| ch-765.json | 769 | 765 | Dreams and Growth (5) |  |
+| ch-770.json | 774 | 770 | Radiance (5) |  |
+| ch-771.json | 775 | 771 | My Friend |  |
+| ch-772.json | 776 | 772 | Great Mountain Battle Begins |  |
+| ch-773.json | 777 | 773 | Unsightly Fight |  |
+| ch-774.json | 778 | 774 | Will of Gold |  |
+| ch-775.json | 779 | 775 | Will of Silver |  |
+| ch-776.json | 780 | 776 | Severing Mountain |  |
+| ch-777.json | 781 | 777 | Light |  |
 | ch-781b.json | 781b | — | 2013th Cycle's First Day |  |
-| ch-782.json | 782 | 778 | End of Immortal Cultivation |  |
-| ch-783.json | 783 | 779 | Thank You For Everything Until Now |  |
-| ch-784.json | 784 | 780 | Owner of Myriad Stars |  |
+| ch-778.json | 782 | 778 | End of Immortal Cultivation |  |
+| ch-779.json | 783 | 779 | Thank You For Everything Until Now |  |
+| ch-780.json | 784 | 780 | Owner of Myriad Stars |  |
 | — | 785 | — | — | ناقص: لا توجد صفحة |
-| ch-786.json | 786 | 782 | Let's Go |  |
-| ch-787.json | 787 | 783 | Ascension (昇天) |  |
-| ch-788.json | 788 | 784 | Audience (謁見) |  |
-| ch-789.json | 789 | 785 | 16th Cycle's First Day |  |
-| ch-790.json | 790 | 786 | Protagonist (主人公) (1) |  |
-| ch-791.json | 791 | 787 | Protagonist (主人公) (2) |  |
-| ch-792.json | 792 | 788 | Protagonist (主人公) (3) |  |
-| ch-793.json | 793 | 789 | Protagonist (主人公) (4) |  |
-| ch-794.json | 794 | 790 | Protagonist (主人公) (5) |  |
-| ch-795.json | 795 | 791 | Primordial Chaos (1) |  |
-| ch-796.json | 796 | 792 | Primordial Chaos (2) |  |
-| ch-797.json | 797 | 793 | Primordial Chaos (3) |  |
-| ch-798.json | 798 | 794 | Primordial Chaos (4) |  |
-| ch-799.json | 799 | 795 | Primordial Chaos (5) |  |
+| ch-782.json | 786 | 782 | Let's Go |  |
+| ch-783.json | 787 | 783 | Ascension (昇天) |  |
+| ch-784.json | 788 | 784 | Audience (謁見) |  |
+| ch-785.json | 789 | 785 | 16th Cycle's First Day |  |
+| ch-786.json | 790 | 786 | Protagonist (主人公) (1) |  |
+| ch-787.json | 791 | 787 | Protagonist (主人公) (2) |  |
+| ch-788.json | 792 | 788 | Protagonist (主人公) (3) |  |
+| ch-789.json | 793 | 789 | Protagonist (主人公) (4) |  |
+| ch-790.json | 794 | 790 | Protagonist (主人公) (5) |  |
+| ch-791.json | 795 | 791 | Primordial Chaos (1) |  |
+| ch-792.json | 796 | 792 | Primordial Chaos (2) |  |
+| ch-793.json | 797 | 793 | Primordial Chaos (3) |  |
+| ch-794.json | 798 | 794 | Primordial Chaos (4) |  |
+| ch-795.json | 799 | 795 | Primordial Chaos (5) |  |
 | ch-800.json | 800 | — | 796: Future King (1) |  |
-| ch-801.json | 801 | 797 | Future King (2) |  |
-| ch-802.json | 802 | 798 | Future King (3) |  |
-| ch-803.json | 803 | 799 | Future King (4) |  |
-| ch-804.json | 804 | 800 | Future King (5) |  |
+| ch-797.json | 801 | 797 | Future King (2) |  |
+| ch-798.json | 802 | 798 | Future King (3) |  |
+| ch-799.json | 803 | 799 | Future King (4) |  |
+| ch-800.json | 804 | 800 | Future King (5) |  |
 | ch-804b.json | 804b | 801 | A Regressor's Tale of Cultivation |  |
 | ch-804c.json | 804c | — |  |  |
 | ch-805.json | 805 | — |  |  |
-| ch-806.json | 806 | 802 | A Regressor's Tale of Cultivation |  |
+| ch-802.json | 806 | 802 | A Regressor's Tale of Cultivation |  |
 | ch-806b.json | 806b | — |  |  |
-| ch-807.json | 807 | 803 | A Regressor's Tale of Cultivation |  |
+| ch-803.json | 807 | 803 | A Regressor's Tale of Cultivation |  |
 | ch-807b.json | 807b | — |  |  |
 | ch-808.json | 808 | — |  |  |
 | ch-809.json | 809 | — |  |  |
