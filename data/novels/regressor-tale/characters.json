@@ -991,7 +991,7 @@
       "notes": [
         "المصدر الإنجليزي: Baek Yeom — فـ457 على wetriedtls."
       ],
-      "body_count": 0
+      "body_count": 1
     },
     {
       "ar": "غيو يوم",
@@ -1009,7 +1009,7 @@
       "notes": [
         "المصدر الإنجليزي: Gyo Yeom — ف313 على wetriedtls."
       ],
-      "body_count": 200
+      "body_count": 214
     }
   ],
   "count_method": "body_count = عدد ظهور الاسم كوحدة مستقلة في المتن (حدود عربية/شرطة)، مش substring."
