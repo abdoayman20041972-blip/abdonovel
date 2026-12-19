@@ -163,7 +163,7 @@
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | Mad Lord = السيد المجنون |
 | General Seo / Black Lord | جنرال سيو / السيد الأسود | دمى السيد المجنون |
 | Nether Crossing Ship | سفينة عبور العالم السفلي | Care Layer = طبقة الرعاية |
-| Heaven-Earth Palace | قصر السماء والأرض | Flying Immortal Platform = منصة الخالد الطائر، Void Spirit Pond = بركة روح الفراغ |
+| Heaven-Earth Palace | قصر السماء والأرض | Flying Immortal Platform = منصة الخالد الطائر، Void Spirit Pond = بركة الروح الفراغية |
 | Concealment Grand Formation | التشكيل العظيم للإخفاء | |
 | Swiftwind Domain | نطاق الريح السريعة | |
 | Sky Island Archipelago | أرخبيل جزر السماء | Temporal Fate Island = جزيرة القدر الزمني |
