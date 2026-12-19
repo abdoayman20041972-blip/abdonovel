@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-595
-- الفصول المتبقية: 266
+- آخر فصل مكتمل: ch-596
+- الفصول المتبقية: 265
 
 ## ملاحظات المنهج
 
@@ -3467,4 +3467,10 @@
 - **دقة**: «تنوير التوبة» → «الاستنارة التائبة».
 - **أسطر زائدة (مؤجلة)**: 5.
 - **مصطلحات**: Outer Sea (外海) = «البحر الخارجي» · Great Salt Sea (大鹹海) = «بحر الملح العظيم» · world of true chaos antiquity (混沌上) = «عالم الفوضى العتيقة الحقيقي» · Thirty-Two Heavens = «السماوات الاثنتان والثلاثون» · Thirty-Third Heaven = «السماء الثالثة والثلاثون» · Audience Chamber = «قاعة الجمهور» · Heavenly King = «ملك السماء» · Golden Body Heavenly Kings = «ملوك السماء ذوو الجسد الذهبي» · Silver Basket Heavenly Kings = «ملوك السماء ذوو السلة الفضية» · Heavenly Venerable of Time = «الموقر السماوي للزمن».
+
+### ch-596 «القلم (2)» (323 نص / 322 ترجمة)
+- **اكتمال**: سطر ناقص أُضيف — EN7 «A distinct sword mark remains there.» (بعد «كتفها.»).
+- **دقة**: «درب القفر العظيم» → «درب الخراب العظيم» (2).
+- **ملاحظة**: المصدر فيه ملاحظتا محرر (130، 253) وسطر TL (250) — الترجمة أسقطت ملاحظتَي المحرر (صح) واحتفظت بترجمة سطر TL كسطر عادي.
+- **مصطلحات**: Surpassing Radiant Genesis Form = «شكل الإشعاع المتجاوز للبداية» · Golden Wing Defiles the Light = «الجناح الذهبي يدنّس النور» · Myriad Martial Weapons and Arts (萬武萬式) = «السلاح والأساليب اللامحدودة» · Fierce Battle of Ten Thousand Devils (萬魔熱戰) = «المعركة الضارية لعشرة آلاف شيطان» · Blood Trace of Subduing Devils (伏魔血蹟) = «أثر الدم في إخضاع الشياطين» · Brahma Nature (梵性) = «طبيعة براهما» · Narayana Nature (那羅延性) = «طبيعة نارايانا» · Mahesvara Nature (大自在性) = «طبيعة ماهيشوارا» · Annihilation Advancement (滅進) = «الإفناء المتقدم» · Dance of Emptiness = «رقصة الفراغ» · True Martial Arts = «فنون القتال الحقة» · small universe (小宇宙) = «كون صغير».
 
