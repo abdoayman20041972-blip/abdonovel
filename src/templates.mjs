@@ -577,8 +577,14 @@ function latestChapters(novels) {
   return rows;
 }
 
+// صفحة التحديثات بتعرض آخر UPDATES_LIMIT تحديث بس. القايمة الكاملة بتوصل لآلاف
+// الصفوف (صفحة 2 ميجا و251 ألف بكسل)، وده كان بيخلّي السكرول والتنقل تقيلين جدًا.
+const UPDATES_LIMIT = 300;
+
 export function updatesPage({ site, novels, today, stamp }) {
-  const rows = latestChapters(novels);
+  const all = latestChapters(novels);
+  const rows = all.slice(0, UPDATES_LIMIT);
+  const hidden = all.length - rows.length;
   const groups = [];
   for (const row of rows) {
     const last = groups[groups.length - 1];
@@ -601,12 +607,17 @@ export function updatesPage({ site, novels, today, stamp }) {
     </ol>
   </section>`).join('\n  ');
 
+  const more = hidden > 0
+    ? `<p class="updates__more">بيتم عرض آخر ${UPDATES_LIMIT} تحديث. كل فصول أي رواية موجودة في صفحتها من <a href="/">المكتبة</a>.</p>`
+    : '';
+
   const main = `${siteHead({ site, active: 'updates' })}
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
+  ${more}
 </main>
 ${bottomNav({ active: 'updates' })}`;
 

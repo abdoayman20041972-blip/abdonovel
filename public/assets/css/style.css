@@ -5699,3 +5699,21 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
     body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }
   }
 }
+
+/* الشريط السفلي مابيتلاشاش وقت التنقل بين الصفحات: ليه snapshot لوحده وثابت،
+   بدل ما يدخل في الـcross-fade بتاع الصفحة كلها ويبان كأنه بيتحرك. */
+.bottom-nav { view-transition-name: bottom-nav; }
+::view-transition-group(bottom-nav),
+::view-transition-old(bottom-nav),
+::view-transition-new(bottom-nav) { animation: none; }
+
+/* ملاحظة آخر صفحة التحديثات (آخر 300 تحديث) */
+.updates__more {
+  margin: 1.6rem auto 2.2rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.updates__more a { color: var(--accent); }
