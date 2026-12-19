@@ -2177,6 +2177,20 @@ body.sheet-open { overflow: hidden; }
     background: var(--paper);
     box-shadow: 0 -6px 18px -14px rgba(0, 0, 0, 0.35);
   }
+
+  /* آخر الشاشة: الشريط نفسه بيغطي منطقة الـsafe-area، ولو المتصفح/النظام حجز
+     مساحة تحت الشريط، الطبقة دي بترسم نفس لون الشريط لحد آخر بكسل. */
+  .bottom-nav::after {
+    content: "";
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    height: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    background: var(--paper);
+    border-top: 0;
+    z-index: 49;
+    pointer-events: none;
+  }
   .bottom-nav__item {
     position: relative;
     flex: 1;
@@ -5373,7 +5387,7 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 
 /* هيدر: أيقونات أكبر شوية والمسافة العلوية 20px */
 .site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }
-.site-head .brand__logo { width: 50px; height: 50px; }
+.site-head .brand__logo { width: 58px; height: 58px; }
 .site-head .head-menu svg, .site-head .theme-toggle svg { width: 27px; height: 27px; }
 .site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
 
@@ -5612,10 +5626,10 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
 /* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
 @media (max-width: 480px) {
   .site-head { gap: 4px; }
-  /* المقاس الأصلي قبل تعديل 17 ديسمبر: اللوجو 50px والاسم 1.2rem — رجعنا للمقاس ده */
-  .site-head .brand__logo { width: 50px; height: 50px; }
+  /* الثعلب أكبر درجتين (50 → 58) والاسم أكبر درجة (1.2 → 1.35rem) */
+  .site-head .brand__logo { width: 58px; height: 58px; }
   .site-head .brand__name-link { flex: 0 1 auto; min-width: 0; }
-  .site-head .brand__name { font-size: 1.2rem; line-height: 40px; letter-spacing: 0; }
+  .site-head .brand__name { font-size: 1.35rem; line-height: 48px; letter-spacing: 0; }
 }
 
 /* شريط التنقل في صفحة الفصل: من غير خطوط فوقه أو تحته، ومسافة فوقه وتحته نص اللي كانت */
@@ -5680,6 +5694,13 @@ button, .btn, .bottom-nav__item, .head-menu, .theme-toggle,
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
 }
+
+/* شريط التنقل جزء ثابت من الهيكل: بيفضل ظاهر طول التنقل، من غير fade out/in
+   (كان بيختفي لحظة بين الصفحتين لأن الصفحة القديمة بتتشال بالتدرّج). */
+.bottom-nav { view-transition-name: bottom-nav; }
+::view-transition-old(bottom-nav) { animation: none; opacity: 1; }
+::view-transition-new(bottom-nav) { animation: none; opacity: 1; }
+::view-transition-group(bottom-nav) { animation: none; }
 
 /* استجابة اللمس: التاب بيتلوّن في نفس لحظة اللمس (مش بعد الـclick) */
 .bottom-nav__item.is-pressing {
