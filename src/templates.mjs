@@ -42,6 +42,7 @@ const ICONS = {
   scroll: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>',
   eraser: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 6-6 7 7-3 3H8z"/><path d="M13 6l5 5"/><path d="M4 21h16"/></svg>',
   sort: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6M8 6 5 9M8 6l3 3"/><path d="M16 4v14M16 18l-3-3M16 18l3-3"/></svg>',
+  book: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2.5 2.5 0 0 1 2 1v14a2 2 0 0 0-1.6-.8H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2.5 2.5 0 0 0-2 1v14a2 2 0 0 1 1.6-.8H20z"/></svg>',
   download: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>',
 };
 
@@ -54,6 +55,7 @@ function searchIndex(novels) {
     h: novel.href,
     g: (novel.tags || []).join(' '),
     c: novel.chapters.length,
+    u: novel.updated || '',
     k: novel.coverTheme ? `cover--${novel.coverTheme}` : '',
     v: novel.cover || '',
   }));
@@ -208,9 +210,11 @@ function bottomNav({ active }) {
       ? `<button type="button" class="bottom-nav__item" data-search-open data-nav-search aria-controls="search" aria-expanded="false">${icon}<span>${label}</span></button>`
       : `<a class="bottom-nav__item" href="${href}"${current}>${icon}<span>${label}</span></a>`;
   };
+  // خمس تابات: الرئيسية في النص بالظبط، والروايات بأيقونة كتاب
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
-  ${item('/', 'الروايات', ICONS.home, 'library')}
+  ${item('/', 'الروايات', ICONS.book, 'library')}
   ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
+  ${item('/home/', 'الرئيسية', ICONS.home, 'home')}
   ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
   ${item('/updates/', 'التحديثات', ICONS.updates, 'updates')}
 </nav>`;
@@ -764,6 +768,74 @@ ${bottomNav({ active: '' })}`;
     description: 'حسابك وإعدادات الموقع.',
     bodyClass: 'page-settings', main, scripts: ['site.js', 'settings.js'], stamp, novels,
     siteName: site, url: '/settings/',
+  });
+}
+
+
+// ===== الرئيسية =====
+// ترويسة مختلفة عن باقي الصفحات: لوجو + اسم + وضع ليلي، وتحتها الترحيب بالاسم
+function homeHead({ site }) {
+  return `<header class="home-head">
+  <a class="home-head__brand" href="/" aria-label="${esc(site)}">
+    <img class="home-head__logo" src="/assets/favicon.svg" alt="" width="52" height="52" decoding="async">
+    <span class="home-head__name">Fox${WM_SEP}Novel</span>
+  </a>
+  <div class="home-head__end">
+    <span class="account" id="account" hidden></span>
+    ${themeButton()}
+  </div>
+  <p class="home-hello" id="home-hello">مرحبا<span class="home-hello__name" id="home-name" hidden></span></p>
+</header>`;
+}
+
+function homeUpdateRow({ novel, chapter }) {
+  return `<li>
+    <a class="update-row" href="${chapter.href}">
+      <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
+      <span class="update-row__body">
+        <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
+        <span class="update-row__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
+      </span>
+    </a>
+  </li>`;
+}
+
+export function homePage({ site, novels, stamp, today }) {
+  const latest = latestChapters(novels).slice(0, 4);
+  const main = `${homeHead({ site })}
+<main class="wrap wrap--home">
+  <section class="home-block" aria-labelledby="home-updates">
+    <div class="home-block__head">
+      <h2 class="home-block__title" id="home-updates">آخر التحديثات</h2>
+      <a class="home-block__more" href="/updates/">كل التحديثات</a>
+    </div>
+    ${latest.length
+      ? `<ol class="update-list update-list--home">${latest.map((row) => homeUpdateRow(row)).join('\n      ')}</ol>`
+      : '<p class="home-empty">لسه مفيش تحديثات.</p>'}
+  </section>
+
+  <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
+    <div class="home-block__head">
+      <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
+    </div>
+    <ul class="home-continue" id="home-continue"></ul>
+  </section>
+
+  <section class="home-block" aria-labelledby="home-suggest-title">
+    <div class="home-block__head">
+      <h2 class="home-block__title" id="home-suggest-title">ممكن يعجبك</h2>
+    </div>
+    <ul class="novel-grid novel-grid--home" id="home-suggest"></ul>
+  </section>
+</main>
+${bottomNav({ active: 'home' })}`;
+
+  return shell({
+    title: `${site} · الرئيسية`,
+    description: 'آخر التحديثات، وكمّل قراءتك، واقتراحات على مزاجك.',
+    bodyClass: 'page-home',
+    main, scripts: ['site.js', 'home.js'], stamp, novels,
+    siteName: site, url: '/home/',
   });
 }
 

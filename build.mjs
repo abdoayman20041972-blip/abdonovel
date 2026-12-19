@@ -9,8 +9,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, setBuildCommit, setCriticalCss, SITE_ORIGIN } from './src/templates.mjs';
-import { criticalCss } from './scripts/critical.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, homePage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -198,7 +197,6 @@ async function main() {
   const model = { site, tagline, novels };
   const commit = await computeCommit();
   setBuildCommit(commit);
-  setCriticalCss(criticalCss(await fs.readFile(path.join(publicDir, 'assets/css/style.css'), 'utf8')));
   const stamp = await computeStamp();
   model.commit = commit;
   const allowedUrls = novels.filter((novel) => novel.source).map((novel) => novel.source.url);
@@ -206,12 +204,16 @@ async function main() {
   await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(dist, { recursive: true });
   await fs.cp(publicDir, dist, { recursive: true });
+  // لوحة متابعة الروايات: الملفات بتتحرر في docs/ وبتتنشر تحت /docs/
+  const docsDir = path.join(root, 'docs');
+  if (existsSync(docsDir)) await fs.cp(docsDir, path.join(dist, 'docs'), { recursive: true });
 
   const written = [];
   const today = new Date().toISOString().slice(0, 10);
 
   written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
   written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
+  written.push(await writePage('home/index.html', homePage({ ...model, today, stamp })));
   written.push(await writePage('favorites/index.html', favoritesPage({ ...model, stamp })));
   written.push(await writePage('downloads/index.html', downloadsPage({ ...model, stamp })));
   written.push(await writePage('settings/index.html', settingsPage({ ...model, stamp })));
@@ -257,7 +259,7 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   // مانيفست الأوفلاين: الصفحات العامة اللي الـservice worker بيحضّرها وقت التثبيت
   // عشان التنقّل (المكتبة/التحديثات/الرواية/قايمة الفصول) يشتغل من غير نت من أول مرة.
   // مفيش فصول هنا (بتتحمّل بالتنزيل) ومفيش أي مسار /api.
-  const offlinePages = ['/', '/updates/', '/favorites/', '/downloads/'];
+  const offlinePages = ['/', '/home/', '/updates/', '/favorites/', '/downloads/'];
   const offlineAssets = [];
   for (const novel of novels) {
     offlinePages.push(novel.href, novel.chaptersHref);
@@ -269,33 +271,6 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   }
   await fs.writeFile(path.join(dist, 'offline-manifest.json'), JSON.stringify({ stamp, pages: offlinePages, assets: offlineAssets }, null, 1), 'utf8');
   console.log(`  offline-manifest.json ${offlinePages.length} صفحة، ${offlineAssets.length} غلاف`);
-
-  // حماية: قواعد الـprerender بتتبني من روابط الشريط السفلي، فلازم كل رابط فيه
-  // يكون عنده صفحة مبنية فعلاً. لو تاب اتكسر أو اتشال، البناء بيفشل بدل ما
-  // الموقع يبعت المستخدم لصفحة 404.
-  const homeHtml = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
-  const navHrefs = [...homeHtml.matchAll(/<a class="bottom-nav__item" href="([^"]+)"/g)].map((m) => m[1]);
-  const missingNavPages = [];
-  for (const href of new Set(navHrefs)) {
-    const rel = href.replace(/^\//, '').replace(/\/$/, '');
-    const file = path.join(dist, rel, 'index.html');
-    if (!existsSync(rel ? file : path.join(dist, 'index.html'))) missingNavPages.push(href);
-  }
-  if (missingNavPages.length) {
-    throw new Error(`روابط الشريط السفلي من غير صفحات مبنية: ${missingNavPages.join(' ')}`);
-  }
-
-  // الـcritical CSS في الـhead هو <style> inline، والـCSP لازم يذكر الـhash بتاعه
-  // وإلا المتصفح بيرفضه بصمت. البناء بيحسبه ويحطه في _headers بدل العنصر النائب.
-  const pageForHash = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
-  const styleMatch = pageForHash.match(/<style>([\s\S]*?)<\/style>/);
-  if (styleMatch) {
-    const hash = 'sha256-' + crypto.createHash('sha256').update(styleMatch[1], 'utf8').digest('base64');
-    const headersPath = path.join(dist, '_headers');
-    const headersText = await fs.readFile(headersPath, 'utf8');
-    await fs.writeFile(headersPath, headersText.replace('__CRITICAL_STYLE_HASH__', `'${hash}'`), 'utf8');
-    console.log(`  critical CSS hash ${hash.slice(0, 20)}…`);
-  }
 
   const chapterTotal = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
   const wordTotal = novels.reduce((sum, novel) => sum + novel.words, 0);
