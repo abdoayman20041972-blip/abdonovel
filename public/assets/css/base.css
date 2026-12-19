@@ -1,4 +1,4 @@
-/* base.css — مقسّم من style.css (الكوميت 9242c1b7). نقل حرفي، والترتيب الداخلي محفوظ. */
+/* base.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
 /* ============================================================
    FoxNov — ستايل الموقع
    1) الخطوط   2) الألوان   3) الأساس   4) عناصر مشتركة
@@ -124,18 +124,7 @@
     --status-ongoing: #8ab4ff;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
-  }}
-
-/* 3) الأساس */
-button,
-input,
-select,
-textarea,
-a { font: inherit; }
-
-*,
-*::before,
-*::after { box-sizing: border-box; }
+  }}button, input, select, textarea, a{ font: inherit; }*, *::before, *::after{ box-sizing: border-box; }
 
 [hidden] { display: none !important; }
 
@@ -159,9 +148,7 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3 {
+}h1, h2, h3{
   font-family: var(--font-ui);
   font-weight: 700;
   line-height: 1.35;
@@ -183,8 +170,7 @@ svg { display: block; }
    ويفضل 640 على القارئ والتحديثات وصفحة 404 (اللي محتواها ضيق). */
 :root { --head-max: 640px; }
 @media (min-width: 1024px) { :root { --head-max: 940px; }}
-@media (min-width: 1280px) { :root { --head-max: 1140px; }}
-body.page-reader, body.page-updates, body.page-404 { --head-max: 640px; }
+@media (min-width: 1280px) { :root { --head-max: 1140px; }}body.page-reader, body.page-updates, body.page-404{ --head-max: 640px; }
 :root[data-theme="dark"] .btn--primary { color: #1a1210; }
 :root[data-theme="dark"] .theme-toggle__moon { display: none; }
 :root[data-theme="dark"] .theme-toggle__sun { display: block; }
@@ -282,14 +268,9 @@ body.resume-pill-open .reader-main { padding-bottom: 84px; }
 /* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
 html { scroll-padding-top: 56px; }
 /* زر ↑ بيتشال طول ما البانر ظاهر — نفس الوظيفة */
-body.resume-pill-open .to-top { display: none; }
-/* مسار التقدم الفاضي: أفتح بكتير عشان الفرق مع المملوء يبان */
-:root, [data-theme="white"], [data-theme="wood"], [data-theme="warm"] {
+body.resume-pill-open .to-top { display: none; }:root{
   --track-empty: #ddd5c8;
-}
-
-/* خط دفاع: مفيش سكرول أفقي في الصفحة */
-html, body { overflow-x: hidden; }
+}html, body{ overflow-x: hidden; }
 
 /* مسافة تحت الصفحة عشان الشريط السفلي الثابت ما يغطّيش آخر سطر */
 @media (max-width: 760px) {
@@ -297,9 +278,7 @@ html, body { overflow-x: hidden; }
 
 /* لون الأزرار المختار = --accent على مستوى الموقع كله، والافتراضي أزرق.
    نفس خصوصية بلوكات الثيمات (:root[data-theme]) عشان يغلبها — الكود ده آخر الملف. */
-:root { --accent-choice: #1f5fd0; }
-:root,
-:root[data-theme] {
+:root { --accent-choice: #1f5fd0; }:root, :root[data-theme]{
   --accent: var(--accent-choice);
   --accent-2: var(--accent-choice);
   --accent-wash: color-mix(in srgb, var(--accent-choice) 14%, var(--paper));
@@ -327,17 +306,11 @@ body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-botto
 /* ===== تنقّل بين الصفحات: انتقال قصير بدل الفراغ الأبيض =====
    View Transitions بين المستندات (كروم 126+). المتصفحات اللي مش بتدعمها
    بتعمل التنقل العادي زي ما هو، والروابط نفسها مابتتغيرش. */
-@view-transition { navigation: auto; }
-
-::view-transition-old(root),
-::view-transition-new(root) {
+@view-transition { navigation: auto; }::view-transition-old(root), ::view-transition-new(root){
   animation-duration: 110ms;
   animation-timing-function: ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }}
-::view-transition-group(bottom-nav),
-::view-transition-old(bottom-nav),
-::view-transition-new(bottom-nav) { animation: none; }
+  ::view-transition-new(root) { animation: none; }}::view-transition-group(bottom-nav), ::view-transition-old(bottom-nav), ::view-transition-new(bottom-nav){ animation: none; }
