@@ -9,6 +9,7 @@
 | تشانغ | worlds-end-keyword | regressor-tale | zhang |
 | الأوبسيديان | deep-sea-embers | extras-path · regressor-tale | — |
 | الليفياثان | deep-sea-embers | sovereign-of-judgment | the leviathan queen |
+| مالريك | cleaver-of-sin | extras-path | malrik |
 | الكريستالية | deep-sea-embers | extras-path · regressor-tale | — |
 | ليليث | crazy-lich | sovereign-of-judgment | lilith |
 | المتسامون | martial-unity | regressor-tale | transcendents |
@@ -23,5 +24,6 @@
 | غوغو | deep-sea-embers | crazy-lich | — |
 | وينستون | deep-sea-embers | extras-path | winston |
 | إكسترا | extras-path | nameless-extra | — |
+| فيكتور | extras-path | deep-sea-embers | victor |
 | مجرة أندروميدا | martial-unity | sovereign-of-judgment | — |
 | من الرتبة A | nameless-extra | extras-path | — |
