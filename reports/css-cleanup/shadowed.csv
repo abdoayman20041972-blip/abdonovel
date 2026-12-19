@@ -1,0 +1,8 @@
+file,line,selector,prop,value,shadowed_by_line,shadowed_by
+"components.css","533",".cover--card .cover__mono","border-radius","50%","534","border: 1px solid rgba(var(--cover-line), 0.34) (نفس القاعدة)"
+"components.css","620",".mini-badge","border-radius","7px","622","border: 1px solid var(--cover-2, var(--line)) (نفس القاعدة)"
+"components.css","1102",".chapter-act__btn","border-radius","10px","1102","border: 0 (نفس القاعدة)"
+"home.css","43",".home-continue__link","border-radius","12px","45","border: 1px solid var(--line) (نفس القاعدة)"
+"novel.css","169",".hero__lede .prose__sys","padding-inline-start","0.7rem","173","padding: 0.55rem 0.75rem (نفس القاعدة)"
+"reader.css","1522",".panel input[type=""range""]::-webkit-slider-thumb","border-radius","50%","1857","border: 0 !important"
+"shell.css","270",".account__avatar","border-radius","50%","271","border: 0 (نفس القاعدة)"
