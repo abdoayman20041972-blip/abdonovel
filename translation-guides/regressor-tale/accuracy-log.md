@@ -5,8 +5,8 @@
 ## حالة العمل
 
 - المدى: كل الكتاب، بالترتيب من ch-000 إلى ch-861.
-- آخر فصل مكتمل: ch-585
-- الفصول المتبقية: 276
+- آخر فصل مكتمل: ch-586
+- الفصول المتبقية: 275
 
 ## ملاحظات المنهج
 
@@ -3400,4 +3400,9 @@
 - **أسطر زائدة (مؤجلة)**: 1 — «"…"» (199).
 - **مصطلحات**: Hunter, Hunted = «الصائد، المصيد» · Candle Shadow (燭陰) = «ظل الشمعة» · Candle Dragon = «تنين الشمعة» · Candle Dragon Race = «عرق تنين الشمعة» · Purple Soul Filling the Heavens = «الروح البنفسجية تملأ السماوات» · Immortal Beast = «الوحش الخالد» · Great Net Immortal = «خالد الشبكة الكبرى» · Good Sight Heavenly Domain = «النطاق السماوي للرؤية الحسنة» · Earth Axis Heavenly Domain = «نطاق المحور الأرضي السماوي» · Sun and Moon Heavenly Domain = «نطاق الشمس والقمر السماوي» · Penglai Island = «جزيرة بنغلاي» · Five Elements Blood Curse Banner = «راية لعنة الدم للعناصر الخمسة» · Seeking Freedom = «السعي إلى الحرية» · True Martial Great Emperor = «الإمبراطور الأعظم للفنون القتال» · 1002nd cycle = «الدورة الـ1002» · Martial God = «إله القتال».
 - **⚠ مفتوح**: الاسم المختصر للصبي In Ye لا يزال «يون» في النص (مئات المواضع) بعد اعتماد «إن يي» — محتاج قرار.
+
+### ch-586 «الصائد، المصيد (2)» (306 نص / 307 ترجمة)
+- **دقة**: «السيف بلا شكل» → «سيف اللادوام» (7؛ نفس سيف 585) · «نطاق الرؤية الطيبة السماوي» → «النطاق السماوي للرؤية الحسنة» (4) · «الغايات الثلاث الكبرى» → «القمم الثلاث العظمى» (5).
+- **أسطر زائدة (مؤجلة)**: 1 — «"…!"» (187).
+- **مصطلحات**: Severing Heaven Sword Form = «صيغة سيف قطع السماء» · Entering Heaven(s) = «دخول السماء/السماوات» · Source River = «نهر المنبع» · Heart Tribe = «قبيلة القلب» · Heaven and Earth Tribes = «قبيلتا السماء والأرض» · Divine Descent = «التجلي الإلهي» · Three Great Ultimates = «القمم الثلاث العظمى» · Udumbara = «أودومبارا» · Triple Divinity (三神性) = «الألوهية الثلاثية» · seventh stage of Manifestation = «المرحلة السابعة من التجلي» · Western/Eastern Heaven Flower Field = «حقل زهور السماء الغربية/الشرقية» · Sal Tree Heavenly Venerable = «الموقر السماوي لشجرة السال» · Heavenly Venerable of Time = «الموقر السماوي للزمن» · Astral Realm = «عالم النجوم» · First Light = «النور الأول» · Head Realm = «عالم الرأس» · 1003rd return = «العودة الـ1003».
 
