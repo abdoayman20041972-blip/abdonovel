@@ -161,7 +161,7 @@
 | Liberation Peach Garden Village | قرية بستان الخوخ للتحرر | |
 | Cedarwood Painting | لوحة خشب الأرز | |
 | Golden Divine Heavenly Thunder Sect | طائفة الرعد السماوي الإلهي الذهبي | الأساسي. |
-| Radiance Hall | قاعة الإشراق | |
+| Radiance Hall | قاعة الإشعاع | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية |
 | Envoy of the Final Age of Dharma | مبعوث العصر الأخير للدارما | |
 | Underworld / God of Death / Judge / Reaper | العالم السفلي / إله الموت / قاضٍ / حاصد | |
@@ -263,7 +263,7 @@
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | |
 | Earth Axis Heavenly Domain | النطاق السماوي لمحور الأرض | |
 | Audience Chamber | قاعة الجمهور | |
-| Radiance Hall | قاعة الإشراق | |
+| Radiance Hall | قاعة الإشعاع | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
 | Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
 | Palace of Radiance | قصر الإشعاع | Radiance = «الإشعاع» (FINAL-TABLE:105)؛ «قصر الإشراق» ممنوعة |
