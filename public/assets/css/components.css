@@ -376,12 +376,6 @@
 
 .chapter-head { margin-bottom: 2.2rem; text-align: center; }
 .chapter-head h1 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-.chapter-head__meta {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  color: var(--ink-2);
-}.prose .chapter-head p.chapter-head__kicker, .prose .chapter-head p.chapter-head__meta{ text-align: center; unicode-bidi: isolate; }
 .chapter-head::after {
   content: "";
   display: block;
@@ -400,32 +394,6 @@
   margin-inline: auto;
   padding: 0 clamp(1.1rem, 5vw, 1.6rem);
 }
-.chapter-nav__btn {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.1rem;
-  min-height: 52px;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-}
-.chapter-nav__btn small { font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
-.chapter-nav__btn strong {
-  max-width: 100%;
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  font-weight: 400;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.chapter-nav__btn--prev { align-items: flex-start; text-align: start; }
-.chapter-nav__btn--next { align-items: flex-end; text-align: end; }
-.chapter-nav__btn.is-disabled { background: var(--paper-2); border-style: dashed; color: var(--ink-3); }
 .chapter-nav__all {
   display: block;
   max-width: var(--reading-width);
@@ -435,21 +403,8 @@
   font-size: 0.82rem;
   color: var(--ink-2);
 }
-.field__steps { display: inline-flex; align-items: center; gap: 0.4rem; }
-.field__steps output { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
-.field__steps .step { min-width: 34px; min-height: 34px; }
 
 .field { display: grid; gap: 0.55rem; }
-.field__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  color: var(--ink-2);
-}
-.field__head output { color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.field__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.5rem; }
 
 .step {
   width: 40px;
@@ -466,7 +421,6 @@
 
 /* 10) الموبايل */
 @media (max-width: 719px) {
-  .site-foot { padding-bottom: calc(58px + env(safe-area-inset-bottom) + 1.2rem); }
   .meta { justify-content: flex-start; justify-self: stretch; }
   .actions .btn { flex: 1 1 auto; }
 
@@ -749,15 +703,6 @@
   line-height: 1.6;
 }
 .chapter-row[data-downloaded="1"] .chapter-row__arrow { color: var(--accent); }
-.chapter-head__kicker {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-ui);
-  font-size: 0.78rem; color: var(--reader-accent, var(--accent)); }
-.chapter-nav__btn:hover { border-color: var(--reader-accent, var(--accent)); }
-
-/* التنقل أوفلاين: الفصل اللي جنبه مش منزّل */
-.chapter-nav__btn.is-hop small { color: var(--reader-accent, var(--accent)); }
-.chapter-nav__btn.is-hop strong { color: var(--ink-2); }
 .dl__chips .pchip { flex: 0 0 auto; min-width: 44px; min-height: 34px; }
 .dl__custom { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-ui); font-size: 0.74rem; color: var(--ink-2); }
 .dl__custom input {
@@ -1158,7 +1103,7 @@
 .chapter-act__del[data-armed="1"] {
   border-color: #b3261e;
   color: #b3261e; font-size: 0.72rem; font-family: var(--font-ui); padding: 0 6px; }
-.chapter-act .chapter-row__dl { margin: 0; }.novel-actions{ align-items: flex-end; }.novel-actions > *{ border-radius: 12px; }.hero__cta > .btn, .hero__cta > .fav-btn{
+.chapter-act .chapter-row__dl { margin: 0; }.hero__cta > .btn, .hero__cta > .fav-btn{
   min-height: 46px;
   padding: 0.6rem 1rem;
   border-radius: 12px;

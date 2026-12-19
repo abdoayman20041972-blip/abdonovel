@@ -29,10 +29,21 @@ function collectCss(txt, label) {
 for (const f of readdirSync(CSS_DIR).filter((n) => n.endsWith('.css') && n !== 'style.css').sort()) {
   collectCss(readFileSync(join(CSS_DIR, f), 'utf8'), f);
 }
-// الـCSS اللي متولّد جوه الـworker/الـsw/الأوفلاين (loginCss وصفحة الأوفلاين) — مصدره ملفات JS، فبيتحسب هنا
+// الـCSS اللي متولّد جوه الـworker/الـsw/الأوفلاين — بناخد منه بلوكات الستايل بس،
+// مش الكود كله (وإلا أسماء JS زي forEach/length تتقرا كأنها كلاسات).
+function cssRegions(text) {
+  const out = [];
+  for (const m of text.matchAll(/<style>([\s\S]*?)<\/style>/g)) out.push(m[1]);
+  const i = text.indexOf('function loginCss');
+  if (i >= 0) {
+    const slice = text.slice(i, text.indexOf('\nfunction ', i + 10) + 1 || undefined);
+    for (const m of slice.matchAll(/`([^`]*)`/g)) out.push(m[1]);
+  }
+  return out.join('\n');
+}
 for (const p of ['public/_worker.js', 'public/sw.js', 'public/offline.html']) {
   const abs = join(ROOT, p);
-  if (existsSync(abs)) collectCss(readFileSync(abs, 'utf8'), p);
+  if (existsSync(abs)) collectCss(cssRegions(readFileSync(abs, 'utf8')), p);
 }
 
 // ---------- 2) منتِجات الكلاسات في الكود ----------
@@ -104,10 +115,21 @@ if (existsSync(distDir)) pushDir(distDir, (n) => n.endsWith('.html'));
 for (const file of SOURCES) scan(file, readFileSync(file, 'utf8'));
 
 const IGNORE = new Set(['current', 'none', 'inherit', 'initial', 'unset']);
+// طبقة أمان: الكلاس بيتحسب حي لو اسمه موجود كنص في أي مصدر (JS/قالب/worker/sw/HTML)،
+// حتى لو اتبني كوسيط دالة (`make('div','citem__body')`) أو جوه ternary في قالب نصي.
+const corpus = SOURCES.map((f) => readFileSync(f, 'utf8')).join('\n');
+const escRe = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const produced = (c) => {
   if (literal.has(c)) return true;
   for (const p of dynamic.keys()) if (c.startsWith(p) && c.length > p.length) return true;
-  return false;
+  if (new RegExp(`(^|[^\\w-])${escRe(c)}($|[^\\w-])`).test(corpus)) return true;
+  // اسم مركّب في الكود: 'sheet__' + part — البادئة (لحد __ أو --) موجودة كبداية نص
+  const stems = [];
+  for (const sep of ['__', '--']) {
+    const i = c.indexOf(sep);
+    if (i > 0) stems.push(c.slice(0, i + 2));
+  }
+  return stems.some((st) => corpus.includes(`'${st}`) || corpus.includes(`"${st}`) || corpus.includes('`' + st));
 };
 
 // ---------- 3) القوايم ----------

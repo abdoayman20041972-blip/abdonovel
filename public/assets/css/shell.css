@@ -35,36 +35,6 @@
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
-.brand-latin {
-  font-family: "Brand", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.site-nav { display: flex; align-items: center; gap: 0.2rem; }
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 0.8rem;
-  border-radius: 10px;
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-.site-nav a:hover { background: var(--paper-2); color: var(--ink); }
-.site-nav .nav-logout { color: var(--ink-3); }
-.site-nav .nav-logout:hover { color: var(--ink); }
-.site-foot {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding: 1.6rem max(var(--gutter), calc((100% - 640px) / 2 + var(--gutter))) 2.4rem;
-  color: var(--ink-3);
-  font-size: 0.85rem;
-  text-align: center;
-}
-.site-foot p { margin: 0.25rem 0; }
-.site-foot__links a { color: var(--ink-2); }
 
 /* 10) الموبايل */
 @media (max-width: 719px) {
@@ -82,8 +52,6 @@
   text-decoration: none;
 }
 .back-link:hover { color: var(--accent); }
-.head-search:hover { border-color: var(--accent); color: var(--ink); }
-.site-nav a[aria-current="page"] { color: var(--accent); }
 
 .search {
   position: fixed;
@@ -232,7 +200,7 @@
   .bottom-nav__item[aria-current="page"] {
     color: var(--accent);
     font-weight: 700;
-  }}button, input, select, textarea, a{ font: inherit; }.site-nav a:focus:not(:focus-visible), .bottom-nav__item:focus:not(:focus-visible), .site-nav a:active{ outline: none; background: none; }
+  }}button, input, select, textarea, a{ font: inherit; }.bottom-nav__item:focus:not(:focus-visible) { outline: none; background: none; }
 .bottom-nav__item:active { background: var(--accent-wash); }
 .page-404 main {
   min-height: calc(100dvh - 200px);
@@ -355,18 +323,6 @@
   color: var(--ink); cursor: pointer;
 }
 .head-menu svg { width: 28px; height: 28px; }
-.head-menu__list {
-  position: absolute; inset-inline-start: 0.9rem; top: calc(100% + 4px);
-  z-index: 70; min-width: 170px; padding: 6px;
-  display: grid; gap: 2px;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 14px; box-shadow: var(--shadow-md);
-}
-.head-menu__list a {
-  padding: 10px 12px; border-radius: 10px;
-  color: var(--ink); text-decoration: none; font-family: var(--font-ui); font-size: 0.95rem;
-}
-.head-menu__list a:hover { background: var(--paper-2); }
 .site-head { position: relative; }.page-note a, .page-note a:visited{
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
   color: var(--ink); text-decoration: none; font-weight: 600;
@@ -376,12 +332,6 @@
 
 /* الشريط السفلي 4 عناصر + زر البحث في قايمة التلات خطوط */
 .bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.head-menu__list .head-menu__search {
-  padding: 10px 12px; border: 0; border-radius: 10px; text-align: start;
-  background: transparent; color: var(--ink);
-  font-family: var(--font-ui); font-size: 0.95rem; cursor: pointer;
-}
-.head-menu__list .head-menu__search:hover { background: var(--paper-2); }
 
 /* «تسجيل دخول» في الترويسة: سطر واحد، مش مقطوع بالطول */
 .site-head .account { white-space: nowrap; flex: 0 0 auto; }
@@ -581,9 +531,6 @@
 .page-novel .site-head--novel { justify-content: space-between; align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 0.2rem; }
 .page-novel .site-head--novel .back-link { margin: 0; padding: 0; }
 .page-novel .wrap { padding-top: 0.2rem; }
-
-/* الرئيسية: مفيش فاصل/فوتر تحت آخر صف كروت، والفراغ قبل البار السفلي 60% */
-.page-library .site-foot { display: none; }
 .page-library .wrap { padding-bottom: 1rem; }
 
 /* توست التحديث ما ياخدش أي ضغطة */
@@ -629,8 +576,7 @@
 }
 
 /* الموبايل: فوتر الموقع بدون خط/حشو عشان المحتوى يلزق في البار السفلي (الديسكتوب زي ما هو) */
-@media (max-width: 719px) {
-  .site-foot { border-top: 0; padding: 0; margin-top: 0; }}
+@media (max-width: 719px) {}
 
 /* صفحة الفصول: اسم الرواية بلون الأزرار، أكبر مرتين، وفي النص */
 .page-chapters .back-link {

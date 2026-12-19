@@ -16,15 +16,28 @@
     "wm"
   ],
   "state_classes": [
-    "is-open",
+    "has-selection",
     "is-active",
-    "is-visible",
-    "is-hidden",
-    "is-loading",
-    "is-selected",
+    "is-armed",
+    "is-clamped",
+    "is-compact",
     "is-current",
+    "is-danger",
+    "is-disabled",
     "is-dragging",
+    "is-error",
+    "is-hidden",
+    "is-hop",
+    "is-loading",
+    "is-on",
+    "is-open",
     "is-playing",
-    "has-selection"
+    "is-pressing",
+    "is-selected",
+    "is-soon",
+    "is-visible",
+    "panel-open",
+    "search-open",
+    "sheet-open"
   ]
 }
