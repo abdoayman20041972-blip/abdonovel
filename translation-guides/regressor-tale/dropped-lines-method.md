@@ -30,3 +30,14 @@
 - `wdual.py <ch> <start> [budget]` — محاذاة على المصدر الكامل (wetriedtls). دي الأداء الصح.
 - `dual.py` — المحاذاة القديمة على `/tmp/src` (سقف 50 ألف) — **متستخدمهاش**، مصدرها ممكن يكون مقطوع.
 - `align2.py` — محرك المحاذاة (NW على طول الفقرة + الأرقام + علامات الاقتباس).
+
+## مصدر بديل لـ807 وطالع — إزاحة novelphoenix (19 ديسمبر 2026)
+
+- **wetriedtls مفيهاش chapter-807 ولا chapter-808** (الاتنين 404)، مع إن 806 و809 موجودين.
+- **novelphoenix** فيه الفصلين، بإزاحة ثابتة: **رقمنا + 4 = رقم novelphoenix**.
+  - `https://novelphoenix.com/novel/a-regressors-tale-of-cultivation/chapter-810` = EN 806 (يبدأ «Chwarararak—»، ينتهي «In the desert, rain is falling.»).
+  - `chapter-811` = EN 807 (آخر فصل في الرواية، ينتهي بعلامة ⟨End (完)⟩، 816 فقرة).
+  - `chapter-812` = كلمة المؤلف (207 فقرة) = ملفنا ch-808.
+- التحقق من الإزاحة لازم يكون **بالمحتوى**: رقم العنوان في ترويسة novelphoenix بيطلع رقمًا مختلف (np 810 عنوانه «Final Day»، وnp 806 عنوانه «Chapter 802»)، فممنوع الاعتماد على رقم الصفحة وحده. قارن أول وآخر 3 فقرات.
+- استخراج الفقرات من novelphoenix: عناصر `<p>` داخل أول `div` فيه class يحتوي chapter/content/entry، مع استبعاد 3 أسطر ذيل ثابتة: «If you find any errors…»، «Crafted with ♥ for Novel Lovers»، «NovelPhoenix does not store any files…».
+- **بنية النهاية**: 807 = الخاتمة (⟨End (完)⟩). 808 = كلمة المؤلف. 809 وطالع = فصول جانبية، وعناوينها في الريبو أصلًا مسبوقة بـ«قصة جانبية».

@@ -60,4 +60,4 @@
 - **الحالة: 806 خلص** (737 فقرة، عنوان «اليوم الأخير» = Final Day). المصدر 741 فقرة لكن أول 3 سطور ترويسة المترجم (`WeTried Translations` / `Editor: BlueMangoAde` / خط فاصل) وآخر سطر رابط ديسكورد — الباقي 737 فقرة محتوى.
 - **807: المصدر اتحل.** صفحة 807 مش موجودة على wetriedtls (404) كمان 808، لكن **novelphoenix** عنده الفصل: `https://novelphoenix.com/novel/a-regressors-tale-of-cultivation/chapter-811` = EN 807 (يبدأ «With a dazed expression, he walks through the city»، ينتهي «I am Seo Eun-hyun…civilized society» + ⟨End (完)⟩، 816 فقرة). إزاحة novelphoenix = +4 (np 810 = EN 806، np 811 = EN 807).
 - **807 هو آخر فصل في الرواية** (علامة End). ما بعده (np 812 = كلمة المؤلف) مش فصول.
-- **الحالة: 807 قيد الترجمة.**
+- **الحالة: 807 خلص** — 816 فقرة، ترجمة كاملة من novelphoenix ch-811، والعنوان زي ما هو «سيو أون-هيون ⟨النهاية⟩».
