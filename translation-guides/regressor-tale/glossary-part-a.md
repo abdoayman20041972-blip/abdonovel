@@ -35,8 +35,6 @@
 | Flying Escape Technique | تقنية الهروب الطائر | |
 | Seven Stars Ritual | طقس النجوم السبعة | |
 | blood follower / blood corpse | تابع دموي / جثة دموية | |
-| fate (attraction of fate) | القدر (جذب القدر) | |
-| Ender / Enders | المنهي (مفرد) · للمنهي (مفرد مجرور) · المنهون (جمع رفع) · المنهين (جمع نصب/جر) · للمنهين (جمع مجرور باللام) | «المنهي» مفرد · «للمنهي» مفرد مجرور · «المنهون» جمع رفع · «المنهين» جمع نصب/جر · «للمنهين» جمع مجرور باللام. الصيغة تتبع موقعها الإعرابي، وممنوع أي تحويل جماعي بين «المنهون» و«المنهين». الممنوع: «المهنين» · «للمهنين» (ناقصة نون) · «المُنهون» · «المُنهين» (بالتشكيل). |
 
 ## 2. أسماء القوى والتقنيات (نطاق 87–136)
 
@@ -52,7 +50,6 @@
 | Foolish Old Man Moves Mountains | العجوز الأحمق ينقل الجبال |
 | Endless Mountains Beyond Mountains | جبال بلا نهاية خلف الجبال |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل |
-| Severing Vein Saber Method | فن سيف قطع العروق |
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال |
 | Nether Crossing Ship | سفينة عبور العالم السفلي |
 
@@ -86,7 +83,6 @@
 | --- | --- | --- |
 | Penglai Island / Penglai Kingdom | جزيرة بنغلاي / مملكة بنغلاي | 蓬萊 |
 | Wuji Religious Order | طائفة ووجي الدينية | cult leader = قائد الطائفة؛ الصيغة القديمة «الطائفة الدينية ووجي» اتوحّدت (قرار 17 ديسمبر). |
-| demon spirit (yaoguai) | روح شيطانية (ج. أرواح شيطانية) | متميزة عن «وحش شيطاني» = demon beast |
 | Salt Mountain | جبل الملح | مركز التشكيل |
 | Taiyi Village / Little Yi Village | قرية تاييي / قرية يي الصغيرة | 太乙村 |
 | Yuk Rin / Yuk Yo / Yuk Ung | يوك رين / يوك يو / يوك أونغ | يوك يو أميرة، يوك أونغ سيد قصر تنين أزهار الكرز |
@@ -107,7 +103,6 @@
 | jiangshi demon spirit / water ghost demon spirit | روح الجيانغشي الشيطانية / روح الماء الشيطانية | |
 | Azure Spirit Starlight Quintessence Great Method | طريقة الجوهر العظيم لنور روح اللازورد | أول ظهور بالاسم في هذا المدى |
 | All-Heavens Sword | سيف كل السماوات | |
-| Great Bandit of the Underworld | قاطع طريق عالم العالم السفلي الأكبر | |
 
 تصحيحات التزام: Treading Heaven = «خطو السماء»، Beyond the Path to Heavens = «ما وراء الدرب» (قرار 18 ديسمبر 2026، في أي تركيب). الصيغ الملغية: «ما بعد الطريق إلى السماء» · «ما بعد درب السماء» · «ما بعد طريق السماوات» · «تجاوز المسار» · «بما وراء الطريق» · «وراء الدرب» · «وراء الطريق». ومش «وطء السماء» ولا «خلف الطريق إلى السماوات».
 
@@ -126,7 +121,6 @@
 | Integrated Dao Domain | نطاق الداو المندمج | |
 | Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والداو المندمج |
 | Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
-| Three Enclosures and Twenty-Eight Stars | الحواجز الثلاثة والنجوم الثمانية والعشرون | |
 | Seated Detachment, Standing Oblivion (座脫立亡) | جلوس التجرد ووقوف النسيان | نطاق كيم يونغ-هون |
 | Seated Detachment, Entering Hope (座脫入望) | جلوس التجرد ودخول الأمل | نطاق سيو أون-هيون؛ تغيّر عن «وقوف النسيان» في 409 |
 | Phenomena Extinguishing Mantra (滅法眞言) | ترتيلة إفناء الظواهر | تُقلب أحيانًا فتصير تقنية «تجاوز المسار» |
@@ -152,14 +146,12 @@
 | Sacred Master | السيد المقدس | مدير عالم؛ Sacred Vessel stage = مرحلة الوعاء المقدس |
 | Esteemed One / Star Shattering stage | المبجل / مرحلة تحطيم النجوم | |
 | Quasi-Immortal / Entering Nirvana | شبه خالد / دخول النيرفانا | |
-| Vestige | البقية (ج. البقايا) | جثث/قشور الأشخاص الحقيقيين في الفراغ البيني |
 | Interdimensional Void | الفراغ البينبعدي | |
 | Decaying Corpse Realm | عالم الجثث المتعفنة | |
 | Astral Realm (星界) / Astral Sea (星海) | عالم النجوم / بحر النجوم | |
 | Chaos Realm / Stable Realm | عالم الفوضى / العالم المستقر | Heart Tribe territory = أراضي قبيلة القلب |
 | Heart Tribe / Heaven Tribe / Earth Tribe | قبيلة القلب / قبيلة السماء / قبيلة الأرض | |
 | Wonderfully Mysterious Innate Heart Canon | قانون القلب الفطري العجيب الغامض | |
-| Entering Heavens sight | بصر دخول السماوات | |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | Mad Lord = السيد المجنون |
 | General Seo / Black Lord | جنرال سيو / السيد الأسود | دمى السيد المجنون |
 | Nether Crossing Ship | سفينة عبور العالم السفلي | Care Layer = طبقة الرعاية |
@@ -190,14 +182,10 @@
 | Shrimp Shell Race | عرق قشرة الجمبري | |
 | Miniature Monkey Race | عرق القرد القزم | |
 | Tiny Fungal Race | عرق الفطر الضئيل | |
-| High Person (高人) | الشخص الرفيع (高人) | لقب تكريم أعلى من «زارع كبير» |
 | Extraordinary Pattern Law Talent | موهبة قانون النمط الاستثنائي | «لعنة» مرتبطة بالدم؛ في عالم الرأس = عقوبة سماوية |
-| Heavenly Penalty (天刑) | العقوبة السماوية (天刑) | |
 | Heaven-Collapsing Esteemed One | المبجل محطم السماء | لقب جانغ إيك |
 | Surpassing Radiant Divine Demon | الشيطان الإلهي المتجاوز المشرق | يُقبل مع سيو أون-هيون في غابة خشب الأرز |
-| Grand Cultivator Association | رابطة الزراع الكبار | منحت لقب «شيطان السيف» |
 | podao | سيف البوداو | سلاح جانغ إيك المغروس في جوهر قلوب تلاميذه |
-| Transcending Rivers Embedment (川涉越深) | تجاوز الأنهار والانغراس (川涉越深) | تطبيق لتجاوز سلسلة الجبل والانغراس |
 | gayageum | كاياغوم | آلة وترية كورية |
 | Gyeong Chang | غيونغ تشانغ | شيخ عرق الصغار، نائب قائد المجلس الأعلى |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
@@ -206,7 +194,6 @@
 | Dok Young | دوك يونغ | الشيخ الأكبر في عرق الفطر الضئيل |
 | Yu Yeon | يو يون | الأقوى في عرق قشرة الجمبري |
 | River Bend | منعطف النهر | تجلي غيونغ تشانغ: «الريح المفاجئة والمطر المفاجئ» |
-| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | out-of-standard dharma treasure | كنز دارما خارج المعيار | مستوى المحاور الأربعة وما فوق |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
 | Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
@@ -223,48 +210,35 @@
 | Within Heavens Star / Within Heavens Esteemed One | نجم داخل السماوات / المبجل داخل السماوات | منحة بايك وون لسيو أون-هيون |
 | Sacred Vessel stage | مرحلة الوعاء المقدس | مستوى السيد المقدس |
 | Karmic Fire | نار الكارما | |
-| Extinguishing Realm Demonic Curse Banner (滅界妖魔呪旛) | راية لعنة الشياطين المبيدة للعالم (滅界妖魔呪旛) | تطوّر رايتَي اللعنة |
 | Five Elements Blood Curse Banner / Black Ghost Curse Banner | راية لعنة الدم بالعناصر الخمسة / راية لعنة الشبح الأسود | |
 | Ascending Lightning Curse Banner | راية لعنة البرق الصاعد | من فنون يانغ سو-جين الشيطانية |
 | Lofty Dragon | التنين الشامخ | |
-| 21-headed Ghost King | ملك الأشباح ذو الـ21 رأسًا | |
 | Swiftwind Domain / Dead Earth Domain | نطاق الريح السريعة / نطاق الأرض الميتة | |
 | Purple Gold Realm / True Devil Realm / Nether Ghost Realm | عالم الذهب الأرجواني / عالم الشيطان الحقيقي / عالم الأشباح الشباحية | |
 | Golden Divine | الذهبي الإلهي | لقب يانغ سو-جين |
 | Integrated Dao Domain / Heart Essence Domain | نطاق الداو المندمج / نطاق جوهر القلب | |
 | Pinnacle / Three Flowers Gather at the Summit / Five Energies Converging to the Origin | القمة / تجمع الزهور الثلاث في القمة / تلاقي الطاقات الخمس في الأصل | مراتب قبل التجلي |
 | Treading Heavens / Tribulating Heavens | دوس السماوات / تعذيب السماوات | المرتبتان الثانية والثالثة من التجلي |
-| Heart Demon Tribulation (心魔劫) | محنة شياطين القلب (心魔劫) | من مرحلة الاندماج في الكمال الأعظم |
 | Heart Heavenly Demon | شيطان القلب السماوي | |
-| Great Yin Soul (大陰魂) | الروح الينّية العظمى (大陰魂) | وراء منع تقدم زراعي الاندماج |
-| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
-| Immortal Seat (仙座) | مقعد خالد (仙座) | عرض الوجود الغامض في 439 |
 | Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب الدائرة السماوية للبرد الشاسع / المحكمة | |
-| Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
 | Sukhavati | سوخافاتي | يراه غيونغ تشانغ ويو يون |
-| Realm Annihilation Ground-Shrinking Formation | تشكيل إفناء النطاق وتقليص الأرض | في قلعة العجيب الغامض |
 | Yeon's Play | مسرحية يون | تُنشَّط عبر قانون القلب الفطري العجيب الغامض |
 | Gliding Technique of the Demon Race | تقنية انزلاق عرق الشياطين | |
 | Celestial Energy Calculation Device | جهاز حساب الطاقة السماوية | صنعه السيد المجنون |
 | World Shield Force | قوة درع العالم | حاجز أبعاد عالم البرد المشرق |
 | Operation Exorcize the Mad Lord | عملية إخراج السيد المجنون | |
 | Black Ghost Valley / Ghost Kings | وادي الأشباح السوداء / ملوك الأشباح | |
-| Jo Yeon (早緣) | جو يون (早緣) | الاسم الحقيقي للسيد المجنون |
 | Tainted Soul Filling the Heavens | الروح الملوثة تملأ السماوات | فن سيو هويول السري |
 | Flower Soul Filling the Heavens | روح الزهرة تملأ السماوات | فن سيو أون-هيون (لا «أرواح الزهور») |
 | Purple Soul Filling the Heavens / Purple Soul Jade Seal | الروح البنفسجية تملأ السماوات / ختم اليشم الأرجواني للروح | أصلهما من الدم الينّي |
 | Yuan Yu | يوان يو | |
-| Hyeon Go (玄古) | هيون غو (玄古) | الوحش الخالد للعرق البشري، إله الأسماء |
 | God of Names / Ancestor God / Giant God | إله الأسماء / الإله السلف / الإله العملاق | |
 | Yu Hao Te / Hae Nyeong / Yu Soo Ryeon | يو هاو تي / هاي نيونغ / يو سو-ريونغ | |
-| Vast Cold Heavenly Lord (廣寒) | السيد السماوي للبرد الشاسع (廣寒) | حيّ في حال غيبوبة؛ Heavenly Lord = «السيد السماوي» (天君). |
 | Sae Eum | ساي إيوم | كنز يو هاو تي الخالد، أول سيد مقدس لعالم الشيطان الحقيقي |
 | Serving Command Axe | فأس القيادة | |
 | Seat of Evil / Seat of Abundant Offspring (子孫衆多) | مقعد الشر / مقعد النسل الوفير (子孫衆多) | |
-| Blood Yin Realm (血陰界) | عالم الدم الينّي (血陰界) | |
 | Oh Hye-seo | أُو هي-سيو | صديقة كيم يون |
 | Black Dragon Race / Sea Dragon Race | عرق التنين الأسود / عرق تنين البحر | أسماء القادة تحمل «إيوم» (ين) |
-| Seven Esteemed Ones Of An Era (七代尊者) | مبجلو الأجيال السبعة (七代尊者) | أسماء: سواي ريونغ، غيوك هال، وي أون، يوك نيونغ، غوي ريوك، هيل غي، غيو تشيون |
 | Blood Body | الجسد الدموي | جسم سيو هويول في يوان يو |
 | Collapsing Immortals Annihilating Heavens | إسقاط الخالدين وإفناء السماوات | ضربة سيف بوداو جانغ إيك |
 | Yellow Dragon Race | عرق التنين الأصفر | |
@@ -273,11 +247,8 @@
 | Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | مرتبة قبل تحطيم الخلاء |
 | Jo Clan / Byeokra | عشيرة جو / بيوكرا | |
 | Qi Spear Pavilion | جناح رمح التشي | |
-| Wol Bi (月比) / Wol Ha-eun (月下恩) | وول بي (月比) / وول ها-أون (月下恩) | الرمح الأول تحت السماوات وتلميذته |
 | Paired Wings Spear Technique | تقنية رمح الجناحين المقترنين | |
 | quince tree | شجرة السفرجل | |
-| Seoak Village | قرية سيواك | |
-| Sect Annihilation (滅門) | إبادة الطائفة (滅門) | |
 
 ### §5-د — مصطلحات 452–454
 
@@ -286,16 +257,11 @@
 | One-Pattern Law Talent | موهبة النمط الواحد | مقابل «موهبة الأنماط الأربعة» |
 | Two-Pattern Law / Three-Pattern Law | قانون النمطين / قانون الأنماط الثلاثة | |
 | Council of Elders | مجلس الشيوخ | |
-| Supreme Grand Elder | الشيخ الكبير الأعلى | Grand Elder = الشيخ الكبير |
 | Entering Heavens Beyond the Path | دخول السماوات ما وراء الدرب | مرتبة تاقت إليها وول ها-أون |
-| Heart of Love (戀心) | قلب الحب (戀心) | |
 | Yeon (然 / 緣 / 戀) | يون (然/هذكاء، 緣/القدر، 戀/الشوق) | ثلاثة قلوب تُجمع في قلب الحب |
 | Vast Cold | البرد الشاسع | |
-| Tridacna (硨磲) | المحارة العملاقة (硨磲) | مرجان وقوقعة |
 | Purple Soul Filling the Heavens | الروح البنفسجية تملأ السماوات | |
-| Six Harmonies Fully Blooming (六合滿開) | انسجام الوحدات الست يزهر تمامًا (六合滿開) | |
 | Heavenly Lotus Mountain | جبل اللوتس السماوي | |
-| Blood Yin Realm / Owner of the Blood Yin Realm | عالم يين الدموي / مالك عالم يين الدموي | |
 | Owner of Salt Mountain / Owner of Great Mountain | مالك جبل الملح / مالك الجبل الكبير | |
 | Cheongmun Ryeong | تشيونغ-مون رييونغ | |
 | Buk Hyang-hwa | بوك هيانغ-هوا | |
@@ -307,9 +273,6 @@
 
 | الأصل | العربية | ملاحظات |
 | --- | --- | --- |
-| Full Blossom (滿開花) | التفتح الكامل (滿開花) | عنوان 455 |
-| Liberation Law Talent (解放法才) | موهبة قانون التحرر (解放法才) | «قانون التحرير» اتوحّدت (قرار 17 ديسمبر). |
-| Seat Holder of End (終命座主) | حامل مقعد النهاية (終命座主) | |
 | Tridacna Vast Cold Heavenly King (硨磲廣寒天王) | الملك السماوي للبرد الشاسع تريداكنا | |
 | Vast Cold Heavenly Circle | الدائرة السماوية للبرد الشاسع | |
 | Intertwined Branches Heart Method | طريقة القلب المتشابك الأغصان | |
@@ -320,7 +283,6 @@
 | Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الفراغ | |
 | Chief Judge of the Netherworld, Nether Devil True Lord | قاضي العالم السفلي الأكبر، سيد الشياطين الحقيقي | يو هاو تي |
 | Accumulating Virtue Dharma King | ملك دارما تجميع الفضيلة | |
-| Reapers of the Underworld | حصّادو العالم السفلي | |
 | Karmic Fire | نار الكارما | |
 | Collapsing Immortals / Annihilating Heavens | إسقاط الخالدين / إفناء السماوات | ضربتا جانغ إيك |
 | Sudden Wind, Sudden Rain (不時風雨) | ريح مفاجئة، مطر مفاجئ (不時風雨) | غيونغ تشانغ |
@@ -335,12 +297,7 @@
 | الأصل | العربية | ملاحظات |
 | --- | --- | --- |
 | Twin-Head | ذو الرأسين | أفعى، محظية الشي هو |
-| Three Powers (三強) of the Continent | القوى الثلاث (三強) في القارة | سونوو، ريونغ، شي هو |
-| Rising Cloud Saint (漲雲子) | قديس السحاب الصاعد (漲雲子) | تشيونغ-مون سونوو |
-| Salt Sea Master (鹹海子) | سيد البحر الملحي (鹹海子) | تشيونغ-مون-ريونغ |
-| Heavenly Chess Piece (天棋子) | قطعة الشطرنج السماوية (天棋子) | لقب الشي هو |
 | Heaven-Treading Desert | صحراء خطو السماء | |
-| Manli (万里) | مانلي (万里) | تحالف قبائل شرقية |
 | Myeonrin Tribe | قبيلة ميونرين | |
 | Makli Clan | عشيرة ماكلي | |
 | Five Elements Body Tempering | تقوية الجسد بالعناصر الخمسة | |
@@ -358,13 +315,8 @@
 | --- | --- | --- |
 | Immortal Arts / Immortal Cultivation | الفنون الخالدة / الزراعة الخالدة | «الزراعة الخالدة نفسها فن خالد لأحدهم» |
 | Six primal forms of the heart | الأشكال البدائية الستة للقلب | المطر، الضياء، الحرارة، البرد، الريح، الزمن |
-| Rain 雨 / Sunlight 陽 / Heat 燠 / Cold 寒 / Wind 風 / Time 時 | المطر (雨) / الضياء (陽) / الحرارة (燠) / البرد (寒) / الريح (風) / الزمن (時) | |
-| Clearing 霽 / Cloudiness 蒙 / Want of Connection 驛 / Crossing 克 / Outer Diagram 悔 / Inner Diagram 貞 | الصحو (霽) / الغيم (蒙) / الحاجة إلى الصلة (驛) / العبور (克) / الرسم الخارجي (悔) / الرسم الداخلي (貞) | فن العرافة |
-| Divination 卜筮 | العرافة (卜筮) | |
-| Various Omens 庶徵 / Examination of Doubts 稽疑 / Five Epochs, Three Spirits 五紀三靈 / Eight Paths, One Extreme 八道一極 | العلامات المتنوعة (庶徵) / فحص الشكوك (稽疑) / الخمسة عصور والأرواح الثلاثة (五紀三靈) / المسارات الثمانية والقطب الواحد (八道一極) | الفنون الخالدة الأربعة |
 | Five Affairs 五事 / Ten Heavenly Stems | الأمور الخمسة (五事) / السوق السماوية العشرة | |
 | Minor / Middle / Great Boundary | الحد الأدنى / الأوسط / الأعظم | |
-| Granny Baek (皤皤) | الجدة باك (皤皤) | باك ران = بوك هيانغ-هوا |
 | White Lotus Valley | وادي اللوتس الأبيض | |
 | Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء خطو السماء | |
 
@@ -372,17 +324,11 @@
 
 | الأصل | العربية | ملاحظات |
 | --- | --- | --- |
-| Crystal Glass to Treading Sea (玻瓈蹈海成) | من الزجاج البلوري إلى دوس البحر (玻瓈蹈海成) | الفن الخالد الخاص بسيو أون-هيون |
 | Seo Eun-hyun’s Innate True Method | الطريقة الحقيقية الفطرية لسيو أون-هيون | |
-| Glass Forest (琉璃) | الغابة الزجاجية (琉璃) | |
-| Salt Sea Supreme Deity (鹹海上帝) | الإله الأعظم لبحر الملح (鹹海上帝) | تشيونغ-مون-ريونغ |
-| Great Mountain Supreme Deity (太山上帝) | الإله الأعظم للجبل الكبير (太山上帝) | غواك آم |
 | gravekeeper / administrator | حارس القبر / المدير | |
 | Go (古) | غو (古/القديم) | «حلم انتهى» |
 | Black Ancient Paper | الورق القديم الأسود | |
 | Dimensional Sea | بحر الأبعاد | |
-| enormous misfortune (巨凶) | شؤم هائل (巨凶) | |
-| desecrate (凌蔑) heavenly fate (天命) | ازدراء (凌蔑) القدر السماوي (天命) | |
 | Tribulation Fire | نار البلاء | |
 | Great Desert to Dead Sea | من الصحراء الكبرى إلى البحر الميت | |
 
@@ -425,8 +371,6 @@
 - «الإمبراطور العظيم لإفناء ظواهر الحياة في الجبل الكبير لقمة القرمز» (彤岳太山天齊大生滅法大帝)؛ بحر الدم لجبل الجثث (屍山血海)؛ [التلاعب بالحقيقة] سلطة أُو هي-سيو؛ لوحة تانغهوا.
 - «الحياة (生)» كاسم مؤجل لطاقة سيو أون-هيون الذاتية؛ «الاستنارة التائبة» كطريق خلود؛ النجم الثابت = عالم أوسط فطري/خالد حقيقي فطري.
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | مخزن الزراعة؛ اندمجت مع سيف الزجاج عديم اللون |
-| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
-| Void Shattering (虛空分碎) | تحطيم الفراغ (虛空分碎) | الاسم الحقيقي للخطوة الثانية قبل العرش |
 | Yu Hao Te / Hae Nyeong / Yu Soo Ryeon | يو هاو تي / هاي نيونغ / يو سو-ريون | |
 | Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | مرتبة قبل تحطيم الفراغ |
 | Second Step Before the Throne, Void Shattering | الخطوة الثانية قبل العرش، تحطيم الفراغ | |
