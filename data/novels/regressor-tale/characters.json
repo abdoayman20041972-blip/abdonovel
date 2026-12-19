@@ -1,0 +1,978 @@
+{
+  "novel": "a-regressors-tale-of-cultivation",
+  "novel_ar": "حكاية المتراجع",
+  "type": "characters",
+  "policy": "شخصيات بس. المصطلحات والأماكن والتقنيات في glossary*.md. الأسماء العربية المعتمدة من مسحات الاتساق في characters.md؛ الإنجليزي كله محفوظ كـaliases.",
+  "generated": "2026-12-19",
+  "count": 53,
+  "characters": [
+    {
+      "ar": "يون",
+      "en": [],
+      "aliases_ar": [],
+      "role": "تحت السيد المجنون.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 4705
+    },
+    {
+      "ar": "سيو أون-هيون",
+      "en": [
+        "Seo Eun-hyun"
+      ],
+      "aliases_ar": [],
+      "role": "البطل والراوي. عاد من حياة كاملة إلى أول يوم له في «طريق الصعود»، فصار متراجعًا.",
+      "first_chapter": 0,
+      "status": "عايش",
+      "titles": "«سيد قمة»، «نائب المدير» (في حياته الأولى).",
+      "relations": "رفيق كيم يونغ-هون (بيعتبره أخًا وبيقول له «هيونغ-نيم»)؛ زميل لجون ميونغ-هون وكانغ مين-هي وأُو هيون-سيوك وأُو هي-سيو؛ بيأسس تحالف الوولين.",
+      "notes": [],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 4786
+    },
+    {
+      "ar": "سيو هويول",
+      "en": [
+        "Seo Huiyul"
+      ],
+      "aliases_ar": [],
+      "role": "ملك تنين البحر، ظهر متتبعًا طقسًا غير طبيعي.",
+      "first_chapter": 2,
+      "status": "",
+      "titles": "«ملك تنين البحر».",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 4267
+    },
+    {
+      "ar": "جون ميونغ-هون",
+      "en": [
+        "Jeon Myeong-hoon",
+        "Section Chief Jeon"
+      ],
+      "aliases_ar": [
+        "ميونغ-هيون"
+      ],
+      "role": "زميل متكبر في العمل، وخصم مبكر.",
+      "first_chapter": 1,
+      "status": "عايش",
+      "titles": "",
+      "relations": "بيتنمّر على سيو أون-هيون؛ سيو أون-هيون بيضربه في أول يوم.",
+      "notes": [
+        "رئيس القسم، زميل"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 3693
+    },
+    {
+      "ar": "كيم يونغ-هون",
+      "en": [
+        "Kim Young-hoon",
+        "Director Kim",
+        "Manager Kim"
+      ],
+      "aliases_ar": [
+        "يونغ-هيون"
+      ],
+      "role": "مدير سيو أون-هيون في العمل، ورفيقه في العالم الجديد، وبيبقى سيفًا من أعظم سيافين العالم.",
+      "first_chapter": 1,
+      "status": "عايش",
+      "titles": "«المدير كيم»، «سيد قمة»، وأحد أعظم ثلاثة سيافين.",
+      "relations": "أخو سيو أون-هيون بالاختيار (بيقول له «هيونغ-نيم»)؛ بطل في عالم فنون القتال.",
+      "notes": [
+        "المدير كيم"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 2793
+    },
+    {
+      "ar": "أُو هيون-سيوك",
+      "en": [
+        "Oh Hye-seok",
+        "oh hyun-seok"
+      ],
+      "aliases_ar": [
+        "هيون-سوك"
+      ],
+      "role": "زميل في العمل.",
+      "first_chapter": 1,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "زميل"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 1539
+    },
+    {
+      "ar": "كانغ مين-هي",
+      "en": [
+        "Kang Min-hee"
+      ],
+      "aliases_ar": [],
+      "role": "نائبة المدير في العمل.",
+      "first_chapter": 1,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الشيخة الكبرى السوداء في وادي الأشباح السوداء، حبيبة سابقة"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 1485
+    },
+    {
+      "ar": "أُو هي-سيو",
+      "en": [
+        "Oh Hye-seo"
+      ],
+      "aliases_ar": [
+        "هي-سيووتُحدث"
+      ],
+      "role": "زميلة في العمل.",
+      "first_chapter": 2,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "صديقة كيم يون"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 1269
+    },
+    {
+      "ar": "بوك هيانغ-هوا",
+      "en": [
+        "Buk Hyang-hwa"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 706
+    },
+    {
+      "ar": "يانغ سو-جين",
+      "en": [
+        "Yang Su-jin"
+      ],
+      "aliases_ar": [],
+      "role": "مُنهي القدر السابق.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "حامل الرعد الذهبي."
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 597
+    },
+    {
+      "ar": "غيو-ريون",
+      "en": [
+        "Gyu Ryeon"
+      ],
+      "aliases_ar": [
+        "غيو-رييون"
+      ],
+      "role": "شيخة في تحالف التنين الحقيقي، مشرفة اندماج دم الوحوش الخالدة، مغرمة بسيو هويول.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 488
+    },
+    {
+      "ar": "سونغ جين",
+      "en": [
+        "Song Jin"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 441
+    },
+    {
+      "ar": "جين بيوك-هو",
+      "en": [
+        "Jin Byuk-ho"
+      ],
+      "aliases_ar": [],
+      "role": "الجد الأعلى لطائفة الرعد السماوي الإلهي الذهبي، وعرض على الثلاثة الانضمام لطائفته.",
+      "first_chapter": 2,
+      "status": "",
+      "titles": "",
+      "relations": "من قبيلة جين اللي بيحكم إمبراطورية يانغو.",
+      "notes": [
+        "الجد الأعلى لطائفة الرعد السماوي الإلهي الذهبي"
+      ],
+      "sources": [
+        "characters.md",
+        "glossary"
+      ],
+      "body_count": 420
+    },
+    {
+      "ar": "يوان يو",
+      "en": [
+        "Yuan Yu"
+      ],
+      "aliases_ar": [],
+      "role": "شيطان مذاب في جسد الراوي عبر درع الجلد والجسد الدموي.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 265
+    },
+    {
+      "ar": "جين ما-يول",
+      "en": [
+        "Jin Ma-yeol"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "نسل عشيرة جين"
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 267
+    },
+    {
+      "ar": "بونغ ميونغ",
+      "en": [
+        "Bong Myeong"
+      ],
+      "aliases_ar": [],
+      "role": "خالد حقيقي، خالق سفينة أوامر الخدمة، «سيد التحرير».",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 241
+    },
+    {
+      "ar": "تشيونغ-مون جونغ-جين",
+      "en": [
+        "Cheongmun Jung-jin"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "مطابق للجزء أ."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 198
+    },
+    {
+      "ar": "هونغ سو-ريونغ",
+      "en": [
+        "Hong Su-ryeong"
+      ],
+      "aliases_ar": [
+        "سو-رييونغ",
+        "سو-ريونغ"
+      ],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 180
+    },
+    {
+      "ar": "جين سو-هاي",
+      "en": [
+        "Jin So-hae"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 179
+    },
+    {
+      "ar": "آن غوم",
+      "en": [
+        "Ahn Geum"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 173
+    },
+    {
+      "ar": "ماكلي تشيون-سا",
+      "en": [
+        "Makli Cheon-sa"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 171
+    },
+    {
+      "ar": "تاي يول-جيون",
+      "en": [
+        "Tae Yeol-jeon"
+      ],
+      "aliases_ar": [
+        "يول-جون"
+      ],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "راهبة في معبد النيرفانا العظمى، زارعة كبيرة"
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 138
+    },
+    {
+      "ar": "لي سو-آه",
+      "en": [
+        "Lee Seo-ah"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 122
+    },
+    {
+      "ar": "هو غواك",
+      "en": [
+        "Heo Gwak"
+      ],
+      "aliases_ar": [],
+      "role": "شيخ أسود كبير.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 107
+    },
+    {
+      "ar": "يانغ جي-هوانغ",
+      "en": [
+        "Yang Ji-hwang"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 121
+    },
+    {
+      "ar": "جيغال ميخائيل",
+      "en": [
+        "Jegal Mikhail"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 112
+    },
+    {
+      "ar": "يو هاو تي",
+      "en": [
+        "Yu Hao Te"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 104
+    },
+    {
+      "ar": "هيون وون",
+      "en": [],
+      "aliases_ar": [],
+      "role": "المستشار الأعلى لقوة الغزو",
+      "first_chapter": 163,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 55
+    },
+    {
+      "ar": "هو رييونغ",
+      "en": [
+        "Heo Ryeong"
+      ],
+      "aliases_ar": [],
+      "role": "أحد أسلاف وادي الأشباح السوداء ومرشد في مرحلة المحاور الأربعة، يقود سفينة عبور أسلاف الوادي. **مش هو غواك**: هو غواك الشيخ الأسود الكبير اللي بقى في الساحة (ف426)، والاتنين بيظهروا مع بعض في 8 فصول (149 · 150 · 293 · 309 · 310 · 336 · 415 · 426).",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 45
+    },
+    {
+      "ar": "ماكلي هي-سيو",
+      "en": [
+        "Makli Hye-seo"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 46
+    },
+    {
+      "ar": "غيون شين",
+      "en": [],
+      "aliases_ar": [],
+      "role": "قائد عرق الشياطين الأسير",
+      "first_chapter": 166,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 43
+    },
+    {
+      "ar": "هيون شين",
+      "en": [],
+      "aliases_ar": [],
+      "role": "رسول التحالف الأعظم للعرق البشري",
+      "first_chapter": 171,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 39
+    },
+    {
+      "ar": "ماكلي تشوب-جا",
+      "en": [
+        "Makli Cheop-ja"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "اسما الجاسوس والواعد؛ المعنى الضمني (جاسوس/دنيء) لا يُشرح في النص."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 25
+    },
+    {
+      "ar": "غونغ-ميو تشيون-سايك",
+      "en": [
+        "Gongmyo Cheon-saek",
+        "Gongmyo Cheon-saek (孔卯 千色)"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "كيمياء وإكسيرات / أدوات سحرية.",
+        "أحد الشخصيات الثلاث العظمى في مرحلة بناء التشي؛ نصف بونغ ميونغ المشقوق."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 22
+    },
+    {
+      "ar": "ماكلي بي-يول",
+      "en": [
+        "Makli Bi-yeol"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "اسما الجاسوس والواعد؛ المعنى الضمني (جاسوس/دنيء) لا يُشرح في النص."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 18
+    },
+    {
+      "ar": "يو سو-ريون",
+      "en": [
+        "Yu Soo Ryeon",
+        "Yu Soo Ryeong",
+        "Yu Hao Te",
+        "Hae Nyeong"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الصف كان 3 صفوف بإملاءين (Yu Soo Ryeon / Yu Soo Ryeong) — اتدموا. المتن بيستخدم «يو سو-ريون» (21 موضع)، «يو سو-ريونغ» صفر. Yu Hao Te / Hae Nyeong أسماء تانية كانت متجمّعة في نفس الصف — محتاجين أدوارهم."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 20
+    },
+    {
+      "ar": "ماكلي هيون-جوك",
+      "en": [],
+      "aliases_ar": [],
+      "role": "من عائلة ماكلي في القصة الجانبية",
+      "first_chapter": 817,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 19
+    },
+    {
+      "ar": "بارك سونغ-هيون",
+      "en": [
+        "Park Sung-hyun"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 16
+    },
+    {
+      "ar": "جون ميونغ-تشول",
+      "en": [
+        "Jeon Myeong-cheol"
+      ],
+      "aliases_ar": [
+        "ميونغ-تشيول"
+      ],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 15
+    },
+    {
+      "ar": "آن غيونغ",
+      "en": [
+        "Ahn Gyeong"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 9
+    },
+    {
+      "ar": "ماكلي يون-ريو",
+      "en": [
+        "Makli Yeun-ryo"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "كيمياء وإكسيرات / أدوات سحرية."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 1
+    },
+    {
+      "ar": "جوك رو",
+      "en": [],
+      "aliases_ar": [],
+      "role": "السيدة المقدسة في الوعاء المقدس، التنين الفيضاني الأحمر، أُسرت قبل 40 ألف سنة",
+      "first_chapter": 504,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 1
+    },
+    {
+      "ar": "ري هيون-جوك",
+      "en": [],
+      "aliases_ar": [],
+      "role": "صاحب معرف في القصة الجانبية، يخاطب «نونا»",
+      "first_chapter": 814,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 8
+    },
+    {
+      "ar": "جين يونغ-هون",
+      "en": [
+        "Jin Young-hoon"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 5
+    },
+    {
+      "ar": "كيم شين-جو",
+      "en": [
+        "Kim Shin-ju"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 5
+    },
+    {
+      "ar": "جوك راي-هو",
+      "en": [],
+      "aliases_ar": [],
+      "role": "مدرب فنون قتال، يخاطب الراوي بصفته سيدًا من الزهور الثلاث",
+      "first_chapter": 27,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 4
+    },
+    {
+      "ar": "تايك جوك-يوب",
+      "en": [],
+      "aliases_ar": [],
+      "role": "الشيخ الأول في الفصيل، خصم الراوي في مبارزة السيف",
+      "first_chapter": 14,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 3
+    },
+    {
+      "ar": "جين ميونغ-هون",
+      "en": [
+        "Jin Myeong-hoon"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 3
+    },
+    {
+      "ar": "جون رول",
+      "en": [],
+      "aliases_ar": [],
+      "role": "شيخ في عرق تنانين البحر مهتم بمراسم البشر.",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 1
+    },
+    {
+      "ar": "غيوم-جوك",
+      "en": [],
+      "aliases_ar": [],
+      "role": "اسم في قائمة أسماء مرشحين، بلا دور بعد",
+      "first_chapter": 30,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "الرومنة الإنجليزية مش موثقة في المصادر — محتاجة تأكيد قبل أي استخدام."
+      ],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 1
+    },
+    {
+      "ar": "تشيونغ-مون ريونغ",
+      "en": [
+        "Cheongmun Ryeong"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [
+        "مطابق للجزء أ."
+      ],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 0
+    },
+    {
+      "ar": "تلاتة أسماء متشابهة ومختلفة (سُجلت 18 ديسمبر",
+      "en": [
+        "مسحة 100–199)"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "characters.md"
+      ],
+      "body_count": 0
+    },
+    {
+      "ar": "ماكلي هيون-آه (لي هيون-آه)",
+      "en": [
+        "Makli Hyun-ah (Lee Hyun-ah)"
+      ],
+      "aliases_ar": [],
+      "role": "",
+      "first_chapter": null,
+      "status": "",
+      "titles": "",
+      "relations": "",
+      "notes": [],
+      "sources": [
+        "glossary"
+      ],
+      "body_count": 0
+    }
+  ],
+  "count_method": "body_count = عدد ظهور الاسم كوحدة مستقلة في المتن (حدود عربية/شرطة)، مش substring."
+}
