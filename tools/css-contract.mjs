@@ -38,12 +38,18 @@ for (const p of ['public/_worker.js', 'public/sw.js', 'public/offline.html']) {
 // ---------- 2) منتِجات الكلاسات في الكود ----------
 const literal = new Map();   // class -> Set(files)
 const dynamic = new Map();   // prefix -> Set(files)  (regex: ^prefix[\w-]*$)
-const addLit = (c, f) => { if (!literal.has(c)) literal.set(c, new Set()); literal.get(c).add(f); };
+// كلاس بينتهي بـ- ده بادئة ديناميكية (hl--c + رقم)، مش كلاس كامل
+const addLit = (c, f) => { if (c.endsWith('-')) { addDyn(c, f); return; } if (!literal.has(c)) literal.set(c, new Set()); literal.get(c).add(f); };
 const addDyn = (p, f) => { if (p.length < 2) return; if (!dynamic.has(p)) dynamic.set(p, new Set()); dynamic.get(p).add(f); };
 
 const VALID = /^-?[a-zA-Z][\w-]*$/;
-function addToken(raw, file) {
-  for (const tok of raw.split(/\s+/)) {
+function addToken(raw, file, tailConcat = false) {
+  const toks = raw.split(/\s+/).filter(Boolean);
+  if (tailConcat && toks.length) {                     // 'hl hl--c' + i : آخر توكن بادئة
+    const last = toks.pop();
+    if (VALID.test(last)) addDyn(last, file);
+  }
+  for (const tok of toks) {
     if (!tok) continue;
     const dynAt = tok.search(/\$\{|'/);          // أول قالب/اقتباس جوه التوكن
     if (dynAt === 0) continue;                       // يبدأ بمتغير: مش كلاس معروف
@@ -59,7 +65,7 @@ function addToken(raw, file) {
 function scan(file, text) {
   const f = relative(ROOT, file);
   // class="..." / className = '...' / classList.add('a b')
-  for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*["'`]([^"'`]*)["'`]/g)) addToken(m[1], f);
+  for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*["'`]([^"'`]*)["'`](\s*\+)?/g)) addToken(m[1], f, Boolean(m[2]));
   for (const m of text.matchAll(/classList\.(?:add|remove|toggle|contains)\(([^)]*)\)/g)) {
     const arg = m[1];
     const quoted = [...arg.matchAll(/["'`]([^"'`]*)["'`]/g)].map((x) => x[1]);
@@ -75,8 +81,11 @@ function scan(file, text) {
     for (const q of quoted) addToken(q, f);
   }
   // querySelector/closest/matches('.a .b')
-  for (const m of text.matchAll(/(?:querySelector(?:All)?|closest|matches)\(\s*["'`]([^"'`]*)["'`]/g)) {
-    for (const c of m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) addLit(c[1], f);
+  for (const m of text.matchAll(/(?:querySelector(?:All)?|closest|matches)\(\s*["'`]([^"'`]*)["'`](\s*\+)?/g)) {
+    const all = [...m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((x) => x[1]);
+    const lastSel = all.pop();
+    for (const c of all) addLit(c, f);
+    if (lastSel) { if (m[2]) addDyn(lastSel, f); else addLit(lastSel, f); }
   }
 }
 

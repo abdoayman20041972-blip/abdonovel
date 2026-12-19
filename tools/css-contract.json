@@ -3,8 +3,11 @@
   "allowlist_unstyled": [
     "hero__translated",
     "home-continue__item",
+    "page-admin",
     "page-favorites",
     "page-home",
+    "page-offline",
+    "page-privacy",
     "page-settings",
     "prose__more",
     "prose__text",
