@@ -9759,6 +9759,36 @@
           "title": "ما زال فوقه أربعة",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-154.json"
+        },
+        {
+          "number": 155,
+          "title": "عشية الحرب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-155.json"
+        },
+        {
+          "number": 156,
+          "title": "فرقة الرقص البحرية",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-156.json"
+        },
+        {
+          "number": 157,
+          "title": "جدّك سيسعدك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-157.json"
+        },
+        {
+          "number": 158,
+          "title": "حيواني الأليف",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-158.json"
+        },
+        {
+          "number": 159,
+          "title": "أهو إله البحر؟",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-159.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
