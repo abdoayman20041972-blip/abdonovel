@@ -10081,6 +10081,48 @@
           "title": "طريق النهب خطأ",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-197.json"
+        },
+        {
+          "number": 198,
+          "title": "موعظة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-198.json"
+        },
+        {
+          "number": 199,
+          "title": "طائفة النجوم السبع المحدودة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-199.json"
+        },
+        {
+          "number": 200,
+          "title": "لنصنع مستقبلًا مجيدًا معًا",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-200.json"
+        },
+        {
+          "number": 201,
+          "title": "الحذر في الاستثمار",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-201.json"
+        },
+        {
+          "number": 202,
+          "title": "مخطط مكشوف",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-202.json"
+        },
+        {
+          "number": 203,
+          "title": "لا يمكن إلا الصعود، لا النزول",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-203.json"
+        },
+        {
+          "number": 204,
+          "title": "القيام مقام السماء",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-204.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
