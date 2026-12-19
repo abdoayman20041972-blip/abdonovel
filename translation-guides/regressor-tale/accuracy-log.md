@@ -1449,3 +1449,8 @@
 - **دقة** (3): ف111 «بنور إزهار درب القلب» → «بنور إزهار داو القلب» (الشكل المعتمد) · ف197 «ليسمع نجومي التي لا تُحصى» → «ليسمع النجوم التي لا تُحصى» (نفس 779 ف711) · **«الموقر السماوي» للـHeavenly Lord** في ف4 — السكربت صلّحه، وساب موضعين صح (Venerable: ف177 و202).
 - **سكربت الفحص**: `check_heavenly_lord.py` — تصحيح واحد.
 - **مصطلحات**: Star Genesis Supreme Deity = «الإله الأعظم لبداية النجوم» · Turning Wheel Mantra = «تعويذة العجلة الدوارة» · Galaxy with Three Tails = «المجرة ذات الأذيال الثلاثة» · Black Snake Biting Its Tail = «الأفعى السوداء التي تعضّ ذيلها» · White Three Great Ultimates = «القمم الثلاث العظمى البيضاء» · God-Killing Spear = «رمح قتل الإله» · taenghwa = «لوحة التاينغهوا».
+
+### فحص «ملك الشياطين» مقابل Sword Mountain Devil Lord (سؤال وكيل 1–620)
+لقيت **3 مواضع** في النطاق 741–861 (مش 5)، وراجعت الأصل الإنجليزي لكل واحد:
+- **ch-753 ف6** و**ch-753 ف25**: الأصل **«Devil King»** (مش Devil Lord) — «the friend of the Devil King who, long ago, invaded the Human Race» و«the one whom you call the Mountain Divine Spirit or Devil King». **كيان/مصطلح مختلف → سايب زي ما هو.**
+- **ch-756 ف42**: الأصل **«Candle Mountain Devil Lord»** (نفس مصطلح Devil Lord في تسمية قيود الخوالد الثمانية) → اتصلح «ملك الشياطين جبل الشمعة» → **«سيد شياطين جبل الشمعة»**.
