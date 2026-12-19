@@ -9699,6 +9699,36 @@
           "title": "مال كبير سعيد",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-144.json"
+        },
+        {
+          "number": 145,
+          "title": "الصيد في الماء العكر",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-145.json"
+        },
+        {
+          "number": 146,
+          "title": "الساحرة بول",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-146.json"
+        },
+        {
+          "number": 147,
+          "title": "تقاسموا الساحرة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-147.json"
+        },
+        {
+          "number": 148,
+          "title": "حرب لا تفسير لها",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-148.json"
+        },
+        {
+          "number": 149,
+          "title": "لا بد أنه مرتبك",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-149.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
