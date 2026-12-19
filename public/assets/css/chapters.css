@@ -30,8 +30,6 @@
   white-space: nowrap;
 }
 .chapter-jump__input {
-  width: 100%;
-  min-width: 0;
   height: 44px;
   font-size: 16px;
   padding: 0 0.7rem;
@@ -49,7 +47,7 @@
   font-size: 0.8rem;
   color: var(--accent);
 }.sort-btn, .chapter-jump__input{ min-height: 44px; }
-.chapter-jump__input { width: 44px; }.chapter-jump__input{ min-width: 44px; width: auto; }
+.chapter-jump__input { }.chapter-jump__input{ min-width: 44px; width: auto; }
 
 /* صفحة الفصول: خانة «انتقال إلى فصل» تبان كاملة من غير ما الكلمة تتقطع */
 .page-chapters .chapter-jump__input { flex: 1 1 auto; min-width: 5rem; padding: 0 0.4rem; font-size: 0.82rem; }

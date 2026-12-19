@@ -130,7 +130,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--bar-h) + 8px);
 }
 /* مفيش scroll-behavior: smooth عام: كان بيخلّي كل قفزة/رجوع للمكان تتحرك بحركة
    انزلاقية على الموبايل، وده اللي كان بيتحس كاهتزاز مع التنقّل. الحركة الفورية أنضف. */

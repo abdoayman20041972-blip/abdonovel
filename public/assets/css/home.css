@@ -54,7 +54,7 @@
 }
 .home-continue__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-continue__chapter { flex: 0 0 auto; font-size: 0.8rem; color: var(--accent); }
-.novel-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.novel-grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; }
 .home-empty { color: var(--ink-3); font-size: 0.9rem; margin: 0; }
 
 /* الرئيسية: شبكة الترشيح جوه كارت — أغلفة بنسبة 2:3 ومتساوية، ومفيش خروج عن الحشوة */

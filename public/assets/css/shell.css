@@ -3,7 +3,7 @@
 /* ترويسة: قواعد كانت inline في القالب (كانت بتتحمّل قبل كل ملفات الستايل).
    اتنقلت هنا في أول الملف عشان ترتيب التحميل ما يتغيّرش: أي قاعدة بعدها في الملف
    بتفضل تغلبها زي الأول. القواعد اللي كانت مكرّرة بنفس القيم في الملف اتشالت. */
-.site-head .account, .site-head .account * { flex: 0 0 auto; min-width: max-content; white-space: nowrap; word-break: keep-all; overflow-wrap: normal; writing-mode: horizontal-tb; }
+.site-head .account, .site-head .account * { }
 .site-head .account, .site-head .account__link { display: inline-flex; align-items: center; gap: 4px; }
 .site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .site-head__end { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
 
@@ -30,14 +30,8 @@
 .site-head {
   /* جزء من جسم الصفحة: بيطلع بره الشاشة مع النزول، مفيش تثبيت ولا طفو */
   position: static;
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  height: auto;
   min-height: 72px;
-  padding-block: 0.35rem;
-  padding-inline: max(var(--gutter), calc((100% - var(--head-max, 640px)) / 2 + var(--gutter)));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
@@ -66,7 +60,7 @@
   text-decoration: none;
 }
 .site-nav a:hover { background: var(--paper-2); color: var(--ink); }
-.site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a[aria-current="page"] { }
 .site-nav .nav-logout { color: var(--ink-3); }
 .site-nav .nav-logout:hover { color: var(--ink); }
 .site-foot {
@@ -99,7 +93,6 @@
 .head-search:hover { border-color: var(--accent); color: var(--ink); }
 .site-head__end {
   display: flex;
-  align-items: center;
   gap: 0.15rem;
   margin-inline-start: auto;
 }
@@ -244,14 +237,13 @@
     background: none;
     color: var(--ink-3);
     font-family: var(--font-ui);
-    font-size: 0.7rem;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  .bottom-nav__item svg { width: 22px; height: 22px; }
+  .bottom-nav__item svg { }
   /* لمسة واضحة تحت الصباع: من غيرها الضغط على تاب مش بيبان إنه اتسجّل */
   .bottom-nav__item:active { background: var(--accent-wash); }
   /* التاب النشط: لون أغمق + وزن أعلى + شرطة فوق + أيقونة أسمك */
@@ -260,11 +252,9 @@
     font-weight: 700;
   }
   .bottom-nav__item[aria-current="page"] svg {
-    width: 23px;
-    height: 23px;
     stroke-width: 2.3;
   }
-  .site-foot { padding-bottom: 2.2rem; }}button, input, select, textarea, a{ font: inherit; }.site-nav a:focus:not(:focus-visible), .bottom-nav__item:focus:not(:focus-visible), .site-nav a:active{ outline: none; background: none; }
+  .site-foot { }}button, input, select, textarea, a{ font: inherit; }.site-nav a:focus:not(:focus-visible), .bottom-nav__item:focus:not(:focus-visible), .site-nav a:active{ outline: none; background: none; }
 .bottom-nav__item:active { background: var(--accent-wash); }
 .page-404 main {
   min-height: calc(100dvh - 200px);
@@ -302,65 +292,54 @@
 .account__link:hover { color: var(--accent); border-bottom-color: currentColor; }
 .account__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 @media (max-width: 560px) {
-  .account__name { max-width: 4.5rem; }}.brand{ min-height: 44px; display: inline-flex; align-items: center; }.theme-toggle{ min-width: 44px; min-height: 44px; }
+  .account__name { max-width: 4.5rem; }}.brand{ min-height: 44px; }.theme-toggle{ min-width: 44px; min-height: 44px; }
 
 /* safe-area: مع viewport-fit=cover لازم مساحة فوق للهيدرين الملزوقين ومساحة جانبية للّوحة */
-.site-head { padding-top: env(safe-area-inset-top); }
+.site-head { }
 
 /* ---------- دايرة أول حرف + قايمة الحساب ---------- */
-.account { position: relative; }
+.account { }
 .account__avatar {
   width: 34px; height: 34px; border-radius: 50%;
   border: 0; cursor: pointer;
-  background: #1a73e8; color: #fff;
-  font-family: inherit; font-size: 0.95rem; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center;
-  line-height: 1;
+  font-family: inherit; font-weight: 700; align-items: center; justify-content: center;
 }
 .account__avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.account__menu {
-  position: absolute; inset-inline-start: 0; top: calc(100% + 6px);
-  min-width: 10rem; background: var(--surface);
+.account__menu { background: var(--surface);
   border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 28px -18px rgba(0,0,0,.5);
-  padding: 0.3rem; z-index: 60;
+  padding: 0.3rem;
 }
 .account__menu[hidden] { display: none; }
-.account__menu a {
-  display: block; padding: 0.55rem 0.7rem; border-radius: 8px;
-  color: var(--ink); text-decoration: none; font-size: 0.82rem;
+.account__menu a { padding: 0.55rem 0.7rem; border-radius: 8px;
+  color: var(--ink); text-decoration: none;
 }
 .account__menu a:hover { background: var(--paper-2); }
 
 /* ===== إصلاحات 16/12: اللوجو في الترويسة، المنيو، ثبات الأزرار، المسافة تحت ===== */
 
 /* اللوجو جنب الاسم في ترويسة الموقع — في RTL أول عنصر بيبقى على اليمين */
-.brand { display: inline-flex; align-items: center; gap: 0.45rem; }
-.brand__logo { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
-.brand__name { color: var(--accent); }
+.brand { display: inline-flex; }
+.brand__logo { display: block; flex: 0 0 auto; }
+.brand__name { }
 
 /* منيو الحساب ما يخرجش بره الشاشة: يتثبت على حد الشاشة الداخلي وعرضه محدود */
 .account__menu {
-  inset-inline-start: auto;
-  inset-inline-end: 0;
-  max-width: calc(100vw - 1.5rem);
 }
 
 /* الأفاتار: توسيط دقيق للحرف في الدايرة + لون من بالِت الموقع بدل الأزرق */
 .account__avatar {
   display: grid; place-items: center;
   padding: 0; line-height: 1; text-align: center;
-  background: var(--accent); color: var(--accent-ink);
-  font-size: 0.95rem;
 }
 
 /* اللوجو على يمين الاسم في صف واحد (RTL: أول عنصر = يمين) — ترويسة الموقع والقارئ */
-.brand { flex-direction: row; align-items: center; gap: 0.5rem; line-height: 1.1; }
-.brand__logo { width: 36px; height: 36px; }
+.brand { line-height: 1.1; }
+.brand__logo { }
 
 /* الأفاتار: أزرق هادي بدل الفاقع، تباين كويس مع الحرف الأبيض */
-.account__avatar { background: #3b6ea5; color: #fff; }
-@media (prefers-color-scheme: dark) { .account__avatar { background: #4a7fba; color: #0f0d0c; }}
+.account__avatar { }
+@media (prefers-color-scheme: dark) { .account__avatar { }}
 
 /* أفاتار: لون عميق بتدرّج، حرف أبيض، ودرجة مناسبة للوضع الغامق */
 .account__avatar {
@@ -374,8 +353,6 @@
 
 /* الترويسة: مسافة علوية آمنة عشان الأفاتار واللوجو ما يتقطعوش فوق */
 .site-head {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
-  align-items: center;
 }
 .site-head .brand { min-height: 44px; }
 .site-head__end { align-items: center; }#prose > p:first-child{ margin-top: 1.4rem; }
@@ -384,7 +361,7 @@
 .brand { flex-direction: row; align-items: center; gap: 0.75rem; height: auto; }
 .brand__logo { width: 68px; height: 68px; }
 .brand__name { font-size: 1.7rem; font-weight: 800; letter-spacing: 0; }
-.site-head { height: auto; padding-block: 0.55rem; padding-top: calc(0.55rem + env(safe-area-inset-top)); }
+.site-head { height: auto; padding-block: 0.55rem; }
 
 /* تابات الشريط السفلي: الليبل والأيقونة بمقاس مقروء وملموس */
 @media (max-width: 719px) {
@@ -455,45 +432,44 @@
   .site-head .account { font-size: 0.72rem; }}
 
 /* الترويسة: «تسجيل دخول» في سطر واحد مهما ضاق العرض */
-.site-head__end { flex: 0 0 auto; min-width: 0; }.site-head .account, .site-head .account *{ flex: 0 0 auto; white-space: nowrap; }.site-head .account a, .site-head .account button{ display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.site-head__end { flex: 0 0 auto; min-width: 0; }.site-head .account, .site-head .account *{ }.site-head .account a, .site-head .account button{ display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
 /* الترويسة: هامش داخلي كامل ومفيش عنصر مقطوع على الحافة */
 .site-head {
   padding-inline: max(12px, env(safe-area-inset-left));
-  gap: 6px;
 }
 .site-head__end { margin-inline-end: 0; padding-inline-end: 2px; }
 .site-head .theme-toggle { flex: 0 0 auto; }
 
 /* الترويسة على الموبايل: الاسم أصغر شوية عشان الصف يبقى مرتاح */
 @media (max-width: 480px) {
-  .site-head .brand__name { font-size: 1.45rem; }
-  .site-head .brand__logo { width: 40px; height: 40px; }
+  .site-head .brand__name { }
+  .site-head .brand__logo { }
   .site-head .account { font-size: 0.7rem; }}
 
 /* ترويسة موحّدة في كل الصفحات: نفس المقاسات والمسافات */
-.site-head { display: flex; align-items: center; gap: 8px; }
+.site-head { }
 .site-head .brand { flex: 1 1 auto; min-width: 0; }
-.site-head .brand__logo { width: 44px; height: 44px; }
-.site-head .brand__name { font-size: 1.5rem; }.site-head .head-menu, .site-head .theme-toggle, .site-head .account{
+.site-head .brand__logo { }
+.site-head .brand__name { }.site-head .head-menu, .site-head .theme-toggle, .site-head .account{
   flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex;
   align-items: center; justify-content: center; padding: 0;
 }.site-head .head-menu svg, .site-head .theme-toggle svg, .site-head .account svg{ width: 24px; height: 24px; }
 .site-head .account { width: auto; }
 
 /* ترتيب الترويسة من اليمين: الثعلب · البحث · FoxNovel · الأفاتار · الدارك */
-.site-head { display: flex; align-items: center; gap: 10px; }.site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .account{
+.site-head { display: flex; gap: 10px; }.site-head .brand__logo-link, .site-head .head-menu, .site-head .theme-toggle, .site-head .account{
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
 }
-.site-head .brand__logo { width: 52px; height: 52px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .10)); }
+.site-head .brand__logo { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .10)); }
 .site-head .head-menu { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); }
 .site-head .head-menu svg { width: 24px; height: 24px; }
-.site-head .brand__name-link { flex: 1 1 auto; min-width: 0; text-decoration: none; }
-.site-head .brand__name { font-size: 1.5rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.site-head .brand__name-link { text-decoration: none; }
+.site-head .brand__name { }
 .site-head .site-head__end { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
 
 /* منع أي تصادم في الترويسة: الاسم يتقصّر بأمان ومش بيتغطى */
-.site-head { flex-wrap: nowrap; overflow: hidden; }
+.site-head { flex-wrap: nowrap; }
 .site-head .brand__name-link { flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .site-head .brand__name {
   display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -549,7 +525,7 @@
   overflow: hidden;
 }
 .drawer[hidden] { display: none; }
-.drawer__top { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding-block-end: 10px; border-bottom: 1px solid var(--line); }
+.drawer__top { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid var(--line); }
 .drawer__close { position: absolute; inset-inline-end: 0; top: -4px; }
 .drawer__mark { width: 30px; height: 30px; display: block; flex: 0 0 auto; }
 .drawer__brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -590,11 +566,7 @@
 /* قايمة الأفاتار: من حافة الشمال، بعرض المحتوى، وما تتقصّش من الهيدر */
 .site-head { overflow: visible; }
 .account__menu {
-  inset-inline-start: auto;
-  inset-inline-end: 0;
   min-width: 0;
-  width: max-content;
-  max-width: min(22rem, 92vw);
   z-index: 90;
 }
 .account__menu a { font-size: 0.85rem; white-space: nowrap; }
@@ -643,7 +615,7 @@
 .account__menu a { display: flex; align-items: center; }
 
 /* فراغ الهيدر العلوي: 22px فوق الـsafe-area في كل الشاشات ما عدا القارئ */
-.site-head { padding-top: calc(env(safe-area-inset-top, 0px) + 27px); }#search-empty[hidden], .drawer[hidden], .searchdrawer[hidden]{ display: none !important; }
+.site-head { }#search-empty[hidden], .drawer[hidden], .searchdrawer[hidden]{ display: none !important; }
 
 /* صفحة الرواية: مفيش هيدر كامل — اللوجو لوحده على الشمال */
 .site-head--novel { justify-content: flex-end; border-bottom: 0; }
@@ -654,8 +626,8 @@
 .site-head .account__avatar { width: 38px; height: 38px; font-size: 1.02rem; }
 
 /* صفحة الرواية: اللوجو وزرار الرجوع في نفس السطر، ومفيش فراغ كبير تحت اللوجو */
-.page-novel .site-head--novel { padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 0; align-items: center; justify-content: space-between; }
-.page-novel .wrap { padding-top: 0.2rem; }
+.page-novel .site-head--novel { }
+.page-novel .wrap { }
 .page-novel .back-link { margin: 0; }
 .page-novel .back-link { margin-block: 0 0.5rem; }
 
@@ -717,8 +689,8 @@
 #tag-filters { gap: 6px; padding-left: 12px; }
 
 /* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
-.drawer__top { padding-block-end: 16px; }
-.drawer__brand { transform: scale(1.4); transform-origin: left top; }
+.drawer__top { }
+.drawer__brand { }
 
 /* الدراور: اللوجو والورد مارك أكبر، بنفس الحد الشمال ونفس الحد العلوي، والكبر بينزل لتحت */
 .drawer__top { padding-block-end: 16px; }
