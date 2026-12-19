@@ -1,14 +1,22 @@
-/* Service worker — المرحلة أ: كاش الهيكل + رجوع للكاش وقت انقطاع النت.
+/* Service worker — كاش الهيكل + تنقّل بيستحمل الشبكة البطيئة.
    النسخة بتتغيّر مع كل نشر من الـstamp اللي بيتبعت في ?v= عند التسجيل،
-   فأي نشر جديد بيمسح كاش قديم وبيجيب الملفات الجديدة. */
+   فأي نشر جديد بيمسح كاش قديم وبيجيب الملفات الجديدة.
+
+   قاعدة التنقّل: الصفحة المخزّنة بتتعرّض فورًا، والشبكة بتحدّثها في الخلفية
+   (stale-while-revalidate) بسقف زمني. من غير السقف ده، شبكة بتفتح الاتصال
+   ومش بترد بتخلّي التطبيق واقف على شاشة البداية لحد ما نظام التشغيل يستسلم. */
 const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
 const SHELL = 'shell-' + VERSION;
 const PAGES = 'pages-' + VERSION;
+const NAV_DEADLINE_MS = 2000;
+const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/style.css',
   '/assets/js/site.js',
+  '/assets/js/no-menu.js',
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
+  '/assets/js/highlight-core.js',
   '/assets/js/comments.js',
   '/assets/js/theme-init.js',
   '/assets/fonts/naskh-regular.woff2',
@@ -21,6 +29,28 @@ const SHELL_URLS = [
   '/downloads/',
 ];
 
+// صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول) — مفيش أي رد API ولا صفحة حساب
+function safePage(pathname) {
+  const path = String(pathname || '');
+  if (!path.startsWith('/')) return false;
+  if (path === '/login' || path.startsWith('/login?')) return false;
+  if (path.startsWith('/admin') || path.startsWith('/api/') || path.startsWith('/auth/')) return false;
+  if (path.startsWith('/settings')) return false;
+  return true;
+}
+
+function abs(pathname) {
+  try { return new URL(pathname, self.location.origin).href; } catch (e) { return pathname; }
+}
+
+async function putPage(url, response) {
+  if (!response || !response.ok || response.type === 'opaqueredirect') return;
+  try {
+    const cache = await caches.open(PAGES);
+    await cache.put(abs(url), response.clone());
+  } catch (e) { /* الكاش مقفول أو الرد مش قابل للتخزين */ }
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     try {
@@ -32,6 +62,32 @@ self.addEventListener('install', function (event) {
         } catch (e) { /* ملف واحد فشل مش مشكلة */ }
       }));
     } catch (e) { /* لو الكاش نفسه فشل، القراءة العادية تفضل شغالة */ }
+    // الصفحات العامة (المكتبة والتحديثات وصفحات الروايات وقوايم الفصول) عشان
+    // التنقّل يشتغل من غير نت من أول تثبيت، مش بعد ما المستخدم يزورها مرة.
+    try {
+      const res = await fetch(MANIFEST_URL, { cache: 'reload' });
+      if (res && res.ok) {
+        const data = await res.json();
+        const pages = (data && Array.isArray(data.pages) ? data.pages : []).filter(safePage);
+        await Promise.all(pages.map(async function (url) {
+          try {
+            const page = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
+            if (!page || !page.ok || page.redirected) return;
+            await putPage(url, page);
+          } catch (e) { /* صفحة واحدة فشلت مش مشكلة */ }
+        }));
+        // أغلفة المكتبة المصغّرة: بتتخزّن في الهيكل عشان الكروت تبان أوفلاين من أول مرة
+        const assets = (data && Array.isArray(data.assets) ? data.assets : [])
+          .filter(function (url) { return typeof url === 'string' && (url.indexOf('/covers/') === 0 || url.indexOf('/assets/') === 0); });
+        const shell = await caches.open(SHELL);
+        await Promise.all(assets.map(async function (url) {
+          try {
+            const res = await fetch(url, { cache: 'reload' });
+            if (res && res.ok) await shell.put(abs(url), res);
+          } catch (e) { /* غلاف واحد فشل مش مشكلة */ }
+        }));
+      }
+    } catch (e) { /* مفيش مانيفست: التنقّل هيشتغل بالكاش العادي */ }
     try { await self.skipWaiting(); } catch (e) {}
   })());
 });
@@ -88,47 +144,86 @@ function nearestStoredChapter(slug, num) {
   });
 }
 
-function offlineShell(title, paragraph, action) {
-  const link = action
-    ? '<a href="' + action.href + '" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;'
-      + 'padding:0 18px;border-radius:12px;background:#8d4b2c;color:#fff;text-decoration:none;font-weight:700">'
-      + action.label + '</a>'
-    : '';
+function esc(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function htmlPage(title, inner) {
   return new Response(
     '<!doctype html><html lang="ar-EG" dir="rtl"><head><meta charset="utf-8">'
-    + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title></head>'
-    + '<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f7f1e6;color:#221e19;'
-    + 'display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px">'
-    + '<div><h1 style="font-size:1.3rem;margin:0 0 10px">' + title + '</h1>'
-    + '<p style="color:#5d5446;line-height:1.8;margin:0 0 18px">' + paragraph + '</p>' + link + '</div></body></html>',
-    { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<meta name="robots" content="noindex, nofollow">'
+    + '<meta name="theme-color" content="#f7f1e6">'
+    + '<title>' + esc(title) + '</title>'
+    + '<link rel="stylesheet" href="/assets/css/style.css">'
+    + '</head><body class="page-offline">'
+    + '<header class="site-head"><a class="brand" href="/"><span class="brand__name">FoxNovel</span></a></header>'
+    + '<main class="wrap wrap--narrow">' + inner + '</main>'
+    + '</body></html>',
+    { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Foxnovel-Offline': '1' } }
   );
 }
 
-function offlinePage(pathname) {
-  const key = chapterKeyFromPath(pathname || '');
-  if (!key) {
-    return offlineShell('مفيش إنترنت دلوقتي', 'الصفحة دي مش متخزّنة على جهازك.<br>الفصول اللي نزّلتها هتفتح عادي من غير نت.', null);
-  }
-  const parts = key.split('#');
-  const slug = parts[0];
-  const num = Number(parts[1]);
-  return nearestStoredChapter(slug, num).then(function (info) {
-    if (!info || !info.total) {
-      return offlineShell(
-        'الفصل ' + num + ' مش منزّل',
-        'إنت أوفلاين ومفيش فصول منزّلة للرواية دي على الجهاز.',
-        { href: '/novel/' + slug + '/chapters/', label: 'الفصول' }
-      );
-    }
+function actionButton(href, label, primary) {
+  return '<a class="btn ' + (primary ? 'btn--primary' : 'btn--ghost') + '" href="' + esc(href) + '">' + esc(label) + '</a>';
+}
+
+// عنوان الرواية من صفحة الرواية المخزّنة (لو اتخزّنت) — من غير أي طلب شبكة
+async function cachedNovelTitle(slug) {
+  try {
+    const res = await caches.match(abs('/novel/' + slug + '/'));
+    if (!res) return '';
+    const html = await res.text();
+    const match = /<h1[^>]*class="[^"]*hero__title[^"]*"[^>]*>([\s\S]*?)<\/h1>/.exec(html);
+    if (!match) return '';
+    return match[1].replace(/<[^>]+>/g, '').trim();
+  } catch (e) { return ''; }
+}
+
+function genericOfflinePage() {
+  return htmlPage('مفيش إنترنت — FoxNovel',
+    '<header class="page-head"><h1>مفيش إنترنت دلوقتي</h1>'
+    + '<p class="page-note">الصفحة دي مش متخزّنة على جهازك. الفصول اللي نزّلتها بتفتح من غير نت، والمكتبة والروايات بتفتح من النسخة المحفوظة.</p></header>'
+    + '<div class="actions">'
+    + actionButton('/', 'المكتبة', true)
+    + actionButton('/downloads/', 'التنزيلات')
+    + actionButton('/favorites/', 'المفضلة')
+    + '</div>');
+}
+
+// صفحة الفصل وقت انقطاع النت: نفس مسار الفصل، ورسالة واضحة، ورجوع شغّال
+async function offlineChapterPage(slug, num) {
+  const title = await cachedNovelTitle(slug);
+  const info = await nearestStoredChapter(slug, num);
+  const novelHref = '/novel/' + slug + '/';
+  const chaptersHref = novelHref + 'chapters/';
+  let body = '<header class="page-head"><h1>الفصل ' + esc(num) + (title ? ' — ' + esc(title) : '') + '</h1>'
+    + '<p class="page-note">الفصل ده مش منزّل على جهازك، ومفيش اتصال بالإنترنت دلوقتي.</p></header>';
+  const actions = [];
+  if (info && info.total) {
     const target = info.after !== null ? info.after : info.before;
-    const label = info.after !== null ? 'أقرب فصل منزّل بعده: ' + info.after : 'أقرب فصل منزّل قبله: ' + info.before;
-    return offlineShell(
-      'الفصل ' + num + ' مش منزّل',
-      'إنت أوفلاين. ' + label + '.',
-      { href: '/novel/' + slug + '/' + target + '/', label: 'افتح الفصل ' + target }
-    );
-  });
+    body += '<p class="page-note">' + (info.after !== null
+      ? 'أقرب فصل منزّل بعده: ' + esc(info.after)
+      : 'أقرب فصل منزّل قبله: ' + esc(info.before)) + '</p>';
+    actions.push(actionButton(novelHref + target + '/', 'افتح الفصل ' + target, true));
+  } else {
+    body += '<p class="page-note">مفيش فصول منزّلة من الرواية دي على الجهاز.</p>';
+    actions.push(actionButton(chaptersHref, 'فصول الرواية', true));
+    actions.push(actionButton('/downloads/', 'التنزيلات'));
+  }
+  actions.push(actionButton(novelHref, 'صفحة الرواية'));
+  actions.push(actionButton('/', 'المكتبة'));
+  return htmlPage('الفصل ' + num + ' مش منزّل — FoxNovel',
+    body + '<div class="actions">' + actions.join('') + '</div>');
+}
+
+function offlinePageFor(pathname) {
+  const key = chapterKeyFromPath(pathname || '');
+  if (!key) return genericOfflinePage();
+  const parts = key.split('#');
+  return offlineChapterPage(parts[0], Number(parts[1]));
 }
 
 // الفصل المنزّل: مفتاحه <slug>#<رقم مخزَّن> في IndexedDB
@@ -176,6 +271,35 @@ function storedChapter(pathname) {
   });
 }
 
+function matchCachedPage(request) {
+  return caches.match(request).then(function (hit) {
+    if (hit) return hit;
+    // نفس الصفحة ببارامترات مختلفة (?tag= / ?sort=): الصفحة المخزّنة كفاية والفلترة بتتم في المتصفح
+    return caches.match(request, { ignoreSearch: true });
+  });
+}
+
+// تحويل (308 لرابط من غير شرطة، أو 302 لصفحة الدخول): بنمشي وراه بنفسنا عشان
+// نعرف نوصل فين. التحويل العادي (زي /novel/x ← /novel/x/) ممنوع يمسح الكاش،
+// والمسح بيحصل بس لما الوجهة تبقى /login (يعني الجلسة انتهت).
+async function followRedirect(request) {
+  try {
+    const followed = await fetch(request, { redirect: 'follow' });
+    if (!followed) return null;
+    let path = '';
+    try { path = new URL(followed.url).pathname; } catch (e) { path = ''; }
+    if (path === '/login' || path === '/login/') {
+      try { await caches.delete(PAGES); } catch (e) {}
+      return { response: followed, login: true };
+    }
+    return { response: followed, login: false };
+  } catch (e) { return null; }
+}
+
+function storeNav(request, response) {
+  return putPage(request.url || request, response);
+}
+
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -195,35 +319,73 @@ self.addEventListener('fetch', function (event) {
     })());
     return;
   }
-  // التعليقات بتتقرا من الشبكة على طول — مفيش كاش لطلبات /api
+  // التعليقات وإعدادات الحساب وموضع القراءة: شبكة على طول — مفيش أي تخزين لطلبات /api
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  // التنقّل: شبكة أولًا، ولو النت وقع نرجّع النسخة المخزّنة
+  // التنقّل: النسخة المخزّنة فورًا + تحديث في الخلفية، والشبكة ليها سقف زمني
   if (req.mode === 'navigate') {
     event.respondWith((async function () {
-      try {
-        const res = await fetch(req);
-        // صفحات الدخول (بعد تحويل) مش بتتخزّن، عشان مايحصلش إن فصل يفتح على صفحة الدخول أوفلاين
-        // طلبات التنقّل بتيجي بـ redirect:'manual'، فالسيرفر بيرجّع opaqueredirect مش res.redirected
-        const redirected = !!res && (res.redirected || res.type === 'opaqueredirect');
-        if (res && res.ok && !redirected) {
-          try { const c = await caches.open(PAGES); await c.put(req, res.clone()); } catch (e) {}
-        } else if (redirected) {
-          // الجلسة انتهت والطلب اتحوّل لصفحة الدخول: الكاش القديم بيتشال معاه
-          try { await caches.delete(PAGES); } catch (e) {}
-        }
-        return res;
-      } catch (e) {
-        // النت قطع: لو الفصل منزّل نرجّعه من التخزين، وبعده الكاش العادي
+      const cached = await matchCachedPage(req);
+      if (self.navigator && self.navigator.onLine === false) {
+        if (cached) return cached;
         const stored = await storedChapter(url.pathname);
         if (stored) return stored;
-        const cached = await caches.match(req);
-        if (cached) return cached;
-        // صفحة «مفيش إنترنت» الثابتة (متخزّنة مع الهيكل) قبل الصفحة اللي بتتولّد هنا
-        const fallback = await caches.match('/offline.html', { ignoreSearch: true });
-        if (fallback) return fallback;
-        return await offlinePage(url.pathname);
+        return await offlinePageFor(url.pathname);
       }
+
+      let network;
+      try {
+        network = await Promise.race([
+          fetch(req).then(function (res) { return { res: res }; }),
+          new Promise(function (resolve) { setTimeout(function () { resolve({ timeout: true }); }, NAV_DEADLINE_MS); }),
+        ]);
+      } catch (error) {
+        network = { failed: true };
+      }
+
+      if (network && network.res) {
+        const res = network.res;
+        if (res.type === 'opaqueredirect' || res.redirected) {
+          const followed = await followRedirect(req);
+          if (followed) {
+            if (!followed.login && followed.response.ok && !followed.response.redirected) await storeNav(req, followed.response);
+            return followed.response;
+          }
+          return res;
+        }
+        if (res.ok) await storeNav(req, res);
+        return res;
+      }
+
+      // الشبكة بطيئة أو فشلت: لو فيه نسخة مخزّنة نعرضها فورًا
+      if (cached) {
+        if (network && network.timeout) {
+          event.waitUntil((async function () {
+            try {
+              const res = await fetch(req);
+              if (res && res.ok && !res.redirected) await storeNav(req, res);
+            } catch (e) {}
+          })());
+        }
+        return cached;
+      }
+
+      // مفيش نسخة مخزّنة: نستنى الشبكة (البطء مش سبب كفاية لصفحة «مفيش إنترنت»)
+      if (network && network.timeout) {
+        try {
+          const res = await fetch(req);
+          if (res && res.ok && !res.redirected) await storeNav(req, res);
+          return res;
+        } catch (e) {}
+      }
+
+      const stored = await storedChapter(url.pathname);
+      if (stored) return stored;
+      // مسار فصل: صفحة الفصل نفسها برسالة واضحة (مش صفحة الخطأ العامة)
+      if (chapterKeyFromPath(url.pathname)) return await offlinePageFor(url.pathname);
+      const fallback = await caches.match(abs('/offline.html'), { ignoreSearch: true });
+      if (fallback) return fallback;
+      return await offlinePageFor(url.pathname);
     })());
     return;
   }
