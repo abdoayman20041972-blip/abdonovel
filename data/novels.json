@@ -9549,6 +9549,36 @@
           "title": "دو قه القديس",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-119.json"
+        },
+        {
+          "number": 120,
+          "title": "حقل محاكاة منهار",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-120.json"
+        },
+        {
+          "number": 121,
+          "title": "فضائي بخيل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-121.json"
+        },
+        {
+          "number": 122,
+          "title": "معاملة خاصة",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-122.json"
+        },
+        {
+          "number": 123,
+          "title": "معلومات من الداخل",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-123.json"
+        },
+        {
+          "number": 124,
+          "title": "تصور هوا قو يون",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-124.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
