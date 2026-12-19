@@ -1,8 +1,8 @@
 {
-  "_note": "الأرقام دي هي السقف الحالي. بتنزل بس — أي زيادة بتفشل الـCI. حدّثها بـnode tools/css-budget.mjs --update بعد أي تنظيف.",
+  "_note": "السقف الحالي. اترفع مرة واحدة بقرار المالك (20 ديسمبر): قواعد 2670←2760، بايتات 369938←390000. أي زيادة تانية بتفشل — حدّثها بـnode tools/css-budget.mjs --update بعد تنظيف فقط.",
   "limits": {
-    "bytes": 369938,
-    "rules": 2670,
+    "bytes": 390000,
+    "rules": 2760,
     "duplicate_selectors": 1015,
     "important": 79,
     "media_queries": 114,

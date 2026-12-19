@@ -5,12 +5,12 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.4rem;
-  padding: calc(env(safe-area-inset-top, 0px) + 18px) min(18px, calc(10px + (100vw - 320px) * 0.13333)) 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px 12px;
 }
 .home-head__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 .home-head__logo { width: 46px; height: 46px; }
 .home-head__name { font-family: var(--font-ui); font-weight: 800; font-size: 1.12rem; }
-.home-head__end { display: inline-flex; align-items: center; gap: min(6px, calc(4px + (100vw - 320px) * 0.03333)); }
+.home-head__end { display: inline-flex; align-items: center; gap: 6px; }
 .home-hello {
   grid-column: 1 / -1;
   margin: 8px 0 0;
@@ -54,3 +54,6 @@
 .novel-grid--home {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none; margin: 0; padding: 0; gap: 0.8rem 0.7rem; }
+
+/* ≤380: حشوة أضيق وفراغ أقل عشان الهيدر يفضل سطر واحد على 320 */
+@media (max-width:380px){.home-head{padding-inline:10px}.home-head__end{gap:4px}}
