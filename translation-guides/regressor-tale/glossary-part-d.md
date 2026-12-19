@@ -266,7 +266,7 @@
 | Radiance Hall | قاعة الإشراق | |
 | Radiance Eight Immortals | خوالد الإشعاع الثمانية | «خوالد الإشراق الثمانية» ممنوعة (قرار 17 ديسمبر). |
 | Great Forest / Rain Dew / Sword Spear Heavenly Lord | السيد السماوي للغابة الكبرى / لندى المطر / رمح السيف | |
-| Palace of Radiance | قصر الإشراق | |
+| Palace of Radiance | قصر الإشعاع | Radiance = «الإشعاع» (FINAL-TABLE:105)؛ «قصر الإشراق» ممنوعة |
 | Bright Cold Realm / Bright Cold Martial Alliance | عالم البرد الساطع / تحالف البرد الساطع القتالي | |
 | Cedar Wood Grove | غابة خشب الأرز | |
 | Heart Tribe | قبيلة القلب | |
