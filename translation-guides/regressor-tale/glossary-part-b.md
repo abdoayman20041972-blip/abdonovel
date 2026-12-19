@@ -24,8 +24,11 @@
 | Buddhist Family Methods | أساليب العائلة البوذية | |
 | Immortal Family Methods | أساليب العائلة الخالدة | |
 | Ghost Path Method | أسلوب درب الأشباح | |
+| devilish art | فن شيطاني (ج: فنون شيطانية) | |
 | Manifestation | التجلي | |
 | Entering Heavens | دخول السماوات | من قاموس الجزء ج |
+| Tribulating Heavens | سماوات الابتلاء | |
+| Four Realms (四界) | العوالم الأربعة (四界) | |
 | Earthly Bearings | الأسس الأرضية | مقابل Heavenly Circle = الدائرة السماوية |
 | Great Earth | الأرض الكبرى | «unification with the Great Earth» = الاتحاد بالأرض الكبرى |
 | true form (本身) | الشكل الحقيقي | |
@@ -41,10 +44,12 @@
 | الإنجليزي | العربي المعتمد | ليه |
 |---|---|---|
 | Formless Sword | السيف بلا شكل | زي المنشور في 0–27 |
+| Treading/Entering Heavens Formless Sword | سيف دخول السماوات اللاشكلي | |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل | من القاموس الأساسي |
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | حركة من فن سيف قطع الجبل |
 | Mountain Lord’s Soaring Flight | طيران سادة الجبال | من القاموس الأساسي |
 | Ghost Immortal Kui Devilish Secrets | أسرار الشبح الخالد كوي الشيطانية | أسلوب بي يول/سيو لي |
+| Six Extremes Yin Thunder Body | جسد رعد الين ذي الأطراف الستة | سبع مراحل؛ رموز الأطراف: الموت العنيف (橫死)، المرض، الهم، الفقر، الشر، الضعف |
 | Taiji Quaking Lightning Body | جسد البرق المرتجف للتايجي | أسلوب طائفة الرعد السماوي الإلهي الذهبي |
 | Purple Yang Madness Devilish Art | فن يانغ الأرجواني الشيطاني للجنون | |
 | Expending Soul True Devil Method | أسلوب الشيطان الحقيقي المُنفِد للروح | |
@@ -52,9 +57,12 @@
 | Corpse Devouring Secret Ritual Tome | كتاب الطقوس السرية لالتهام الجثث | |
 | Serene Soul True Secrets | أسرار الروح الصافية الحقيقية | |
 | Silver Basket Devil Technique | تقنية الشيطان السلة الفضية | |
+| Great Desert to Dead Sea (大漠死海成) | الصحراء الكبرى إلى بحر الموت (大漠死海成) | فن شيطاني من خلق سيو لي، بيضحّي بالأرض مش بالناس |
+| Spirit Sealing Bodkin (封靈觿) | مخرز ختم الروح (封靈觿) | |
 | Five Elements Blood Curse Banner | راية لعنة الدم للعناصر الخمسة | |
 | Black Ghost Curse Banner | راية لعنة الأشباح السوداء | |
 | Yin Soul Ghost Incantation | تعويذة شبح الروح الين | |
+| Art of Tainted Soul Killing Sight (濁魂煞目) | فن بصر الروح الملوثة القاتل (濁魂煞目) | |
 | Tainted Soul Killing Life | الروح الملوثة القاتلة للحياة | فن سيو هويول |
 | Canvas of Myriad Forms and Connections | لوحة الأشكال والصلات الكثيرة | «المتنوعة» ممنوعة |
 | Colorless Glass Sword | سيف الزجاج عديم اللون | |
@@ -94,6 +102,7 @@
 | Heaven-Earth Palace | قصر السماء والأرض | |
 | Penglai Palace | قصر بنغلاي | |
 | Wonderfully Mysterious Fortress | قلعة العجيب الغامض | |
+| Yanguo (鸢國) | يانغو (鸢國) | من القاموس الأساسي |
 
 ## 4. أسماء أعلام جديدة
 
@@ -126,6 +135,7 @@
 | Seven Brilliances Kings | ملوك الإشراق السبعة | |
 | Future King | الملك المستقبلي | |
 | General Fairy | الجنرال الجنّية | شامانة في قصة كانغ مين-هي |
+| Enders | المنهي (مفرد) · للمنهي (مفرد مجرور) · المنهون (جمع رفع) · المنهين (جمع نصب/جر) · للمنهين (جمع مجرور باللام) | «المنهي» مفرد · «للمنهي» مفرد مجرور · «المنهون» جمع رفع · «المنهين» جمع نصب/جر · «للمنهين» جمع مجرور باللام. الصيغة تتبع موقعها الإعرابي، وممنوع أي تحويل جماعي بين «المنهون» و«المنهين». الممنوع: «المهنين» · «للمهنين» (ناقصة نون) · «المُنهون» · «المُنهين» (بالتشكيل). |
 
 ## 5. قرارات ومصطلحات متفرقة
 
@@ -137,6 +147,8 @@
 | merit point | نقطة استحقاق | |
 | secluded cultivation | الخلوة | |
 | Heavenly Tribulation | المحنة السماوية | |
+| Golden Heavenly Tribulation | الابتلاء السماوي الذهبي | |
+| streak (of tribulation) | شعبة (من الابتلاء) | |
 | Pure Human | الإنسان الخالص | |
 | Human-Devil War | حرب البشر والشياطين | |
 | frenemies / evil friends | أعداء لطفاء / صديقان شريران | |
@@ -155,10 +167,16 @@
 
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
+| Chaos Realm (亂界) / Stable Realm (安界) | عالم الفوضى (亂界) / العالم المستقر (安界) | تقسيم عالم البرد المشرق |
+| Dead Earth Domain (死土域) | نطاق الأرض الميتة (死土域) | |
 | Hyeon Gwi / Hyeon Eum | هيون غوي / هيون إيم | هيون إيم سيد الطائفة |
+| Four Symbols Nascent Soul | الروح الوليدة للرموز الأربعة | أسلوب طائفة السمكة |
+| Flood Dragon | تنين طوفاني | |
 | Human Offering Altar / Sea Offering Altar | مذبح القرابين البشرية / مذبح قرابين البحر | |
 | Dao Departure Layer / Care Layer / Water Flow Layer / Xiezhi Worship Layer | طبقة مغادرة الداو / طبقة الرعاية / طبقة تدفق الماء / طبقة عبادة الشيه جي | طبقات عالم التنين السامي |
+| Fire Corpse (火尸) | جثة نار (火尸) | |
 | Turbid Devil Liquid | سائل الشيطان العكر | |
+| Calamity Flame (災炎) | لهب الكارثة (災炎) | |
 | Sea Orchid Fruit | ثمرة الأوركيد البحرية | |
 | White Orchid Blessing Incantation | تعويذة بركة الأوركيد البيضاء | |
 | Clear Scale Armor | درع الحراشف الصافية | |
@@ -171,8 +189,12 @@
 | Leaf Race / Spirit Scale Race / Cold Spirit Race | عرق الورق / عرق الحراشف الروحية / عرق الروح الباردة | |
 | Blood Shark Race | عرق القرش الدموي | |
 | Two Heads / Two Difficulties / Two Evils | الرأسان / الصعوبتان / الشرّان | تقسيم أعراق قبيلة السماء |
+| Asura Race (修羅族) | عرق الأسورا (修羅族) | لقب عرق الأشباح المقاتلة + البشر |
 | Gyo Yeom / Nok Ju / Baek Wi-ik / Nok Gab | غيو يوم / نوك جو / بايك وي-إيك / نوك غاب | |
+| Black Night (暗夜) / New Moon (朔月) | الليلة السوداء (暗夜) / القمر الجديد (朔月) | |
+| Immortal Arts (仙術) | الفنون الخالدة (仙術) | |
 | Heterodox Axis Foundation | أساس المحور غير الأرثوذكسي | مقابل أساس المحور الأرثوذكسي |
+| recognising sin Taenghwa (識罪幀畫圖) | لوحة تاينغهوا لتقدير الذنب (識罪幀畫圖) | |
 | Quasi-Immortal / Great Net Divine Immortal | شبه خالد / خالد إلهي من الشبكة العظمى | |
 | Yang Su-jin | يانغ سو-جين | |
 | Hong Su-ryeong | هونغ سو-ريونغ | |
@@ -185,36 +207,52 @@
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
 | Esteemed One (尊貴) | المبجل | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «مبجل السقوط»، «مبجل التحطيم»، «مبجل السماء»، «مبجل الأشباح». |
+| Tower of Trials | برج المحاولات | «الابتلاء» محجوزة للـHeavenly Tribulation. |
+| Reaper (of the Netherworld / of the Underworld) | حاصد العالم السفلي (ج. الحصدة) | صيغة واحدة تغطي الاثنين. |
 | Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصحو السماوي العظيم / نجم الغيم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
 | Heavenly Inner / Outer Diagram Great Star | النجم العظيم للرسم السماوي الداخلي / الخارجي | |
+| Crystal Glass to Treading Sea (Star) | الزجاج البلوري إلى (نجم) دوس البحر | «دوس البحر» هنا اسم مستقل، مش «عبور البحر». |
 | Sword Sea / Avīci Hell / Mysterious Bizarre / Wind-Painting / Heavenly Shatter Star Body | جسد نجم بحر السيف / جسد نجم جحيم أفيتشي / جسد نجم العجيب الغريب / جسد نجم رسم الريح / جسد نجم تحطيم السماوات | صيغة «جسد نجم X». |
 | Sword Spear Heavenly Lord | السيد السماوي رمح السيف | المقعد الخامس من خوالد الإشعاع الثمانية. |
 | Sub-Heart Sword | سيف القلب الباطن | |
 | Transcending Mountain Ridge Embedment | تجاوز حيد الجبل والطمر | «الحيد» زي «الحيد المنساب». |
+| Bound God | الإله المقيّد | عنوان الفصول 481–483. |
 | Origin Star | نجم الأصل | |
 | Combat Technique Form | شكل التقنية القتالية | |
 | winged garments | ثياب مجنّحة | تحول «حلقات» نجوم الأصل عند الضغط في شكل التقنية القتالية. |
 | Full Body Sword Draw | سحب السيف بكامل الجسد | |
+| All-Heavens (Sword) | (سيف) كل السماوات | |
+| Thunder Bee (雷蜂) | نحلة البرق (雷蜂) | وملكتها «ملكة نحل البرق». |
 | Thunder Corpse / Thunder Peng / Thunder Bear (雷尸/雷鵬/雷熊) | جثة برق / بنغ برقي / دب برقي | سادة الطوابق 96–98. |
 | Lightning Sacred Sea | بحر البرق المقدس | |
 | Ancient Force Realm / Purple Gold Realm | عالم القوة القديمة / عالم الذهب الأرجواني | زي القواميس. |
+| Great Desolate Path (洪荒道) | درب الخراب العظيم (洪荒道) | كنز خالد، مخرج طوارئ للعوالم. |
+| Myriad Realms emergency exit | مخرج طوارئ العوالم التي لا تُحصى | |
 | Heavenly Craftsman / Owner of Heavenly Punishment | الصانع السماوي / مالك العقاب السماوي | |
 | Thunder Bird Golden Shaking Sect | طائفة الطائر الذهبي المرتجف البرقي | |
 | Golden Shaking Bird | الطائر الذهبي المرتجف | |
+| Immortal Talent (仙才) | الموهبة الخالدية (仙才) | |
 | Great Net Immortal | خالد الشبكة العظمى | زي «خالد إلهي من الشبكة العظمى» في الجزء ب. |
+| Great Immortal (大仙) | خالد عظيم (大仙) | |
 | Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
 | Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |
 | Three Heavens Beyond the Path | السماوات الثلاث ما وراء الدرب | |
 | Three Flowers Wuji | الزهور الثلاث واللاحد | |
 | Land and Will Dual Cultivation | الزراعة المزدوجة للأرض والإرادة | |
+| Tribulating Heavens | سماوات الابتلاء | زي الجزء ب. |
 | Void Shattering | تحطيم الفراغ | |
 | Great Nature | الطبيعة العظمى | |
 | dharma form | شكل دارما | |
 | Sumeru Sword Dance / Sumeru | رقصة سيف سوميرو / سوميرو | الحركة 33 من فن سيف قطع الجبل. |
 | Tree Halberd | رمح الشجرة | فن بايك وون. |
+| Heavenly Black Banner (天玄旗) / Earthly Yellow Banner (地黃幡) | الراية السوداء السماوية (天玄旗) / الراية الصفراء الأرضية (地黃幡) | |
 | Heaven Earth Twin Banner | راية السماء والأرض التوأم | |
 | Thunderous Roar Rebuking Non-Human | زئير الرعد الموبّخ لغير البشر | |
+| Great Sea Heavenly Lord (大海天君) | السيد السماوي للبحر العظيم (大海天君) | المقعد السابع من خوالد الإشعاع الثمانية. |
+| Navy Light (藍光) | الضوء النيلي (藍光) | |
 | White Jade Pavilion | جناح اليشم الأبيض | مقر السيد المقدس بايك وون. |
+| Ice Age (氷河期) | العصر الجليدي (氷河期) | |
+| Extinguishing Divine Tribulating Heavens | تقنية إفناء سماوات الابتلاء الإلهية | زي الجزء ب. |
 | miangun / mianguan | ميانغون (تاج) | |
 | Golden Divine / Golden Divine Yang Su-jin | الإله الذهبي / الإله الذهبي يانغ سو-جين | |
 | Blood Yin | بلود-ين | اسم منقول، زي المنشور في 581+. |
