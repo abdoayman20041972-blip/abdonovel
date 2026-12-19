@@ -2,12 +2,16 @@
    النسخة بتتغيّر مع كل نشر من الـstamp اللي بيتبعت في ?v= عند التسجيل،
    فأي نشر جديد بيمسح كاش قديم وبيجيب الملفات الجديدة.
 
-   قاعدة التنقّل: الصفحة المخزّنة بتتعرّض فورًا، والشبكة بتحدّثها في الخلفية
-   (stale-while-revalidate) بسقف زمني. من غير السقف ده، شبكة بتفتح الاتصال
-   ومش بترد بتخلّي التطبيق واقف على شاشة البداية لحد ما نظام التشغيل يستسلم. */
+   قاعدة التنقّل: الشبكة الأول (network-first). مفيش أي نسخة مخزّنة تتعرض قبل
+   الشبكة، عشان النشر الجديد يوصل من أول تحميل مش بعد اتنين. الكاش بديل بس
+   لما الشبكة تفشل، أو تسكت أكتر من السقف الزمني، أو الجهاز أوفلاين. */
 const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
-const SHELL = 'shell-' + VERSION;
-const PAGES = 'pages-' + VERSION;
+// بصمة إصدار الكاش: أي تغيير هنا بيمسح كاش كل الأجهزة القديمة في activate
+const CACHE_VERSION = 'n2-network-first';
+const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;
+const PAGES = 'pages-' + CACHE_VERSION + '-' + VERSION;
+// صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن كبديل أوفلاين بس
+const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
 const NAV_DEADLINE_MS = 2000;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
@@ -25,8 +29,6 @@ const SHELL_URLS = [
   '/assets/icons/icon-192.png',
   '/manifest.webmanifest',
   '/offline.html',
-  '/favorites/',
-  '/downloads/',
 ];
 
 // صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول) — مفيش أي رد API ولا صفحة حساب
@@ -68,7 +70,9 @@ self.addEventListener('install', function (event) {
       const res = await fetch(MANIFEST_URL, { cache: 'reload' });
       if (res && res.ok) {
         const data = await res.json();
-        const pages = (data && Array.isArray(data.pages) ? data.pages : []).filter(safePage);
+        const pages = (data && Array.isArray(data.pages) ? data.pages : [])
+          .filter(safePage)
+          .filter(function (url) { return NO_PRECACHE.indexOf(url) === -1; });
         await Promise.all(pages.map(async function (url) {
           try {
             const page = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
@@ -96,7 +100,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(function (k) { return k.indexOf(VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
+      await Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
     } catch (e) {}
     try { await self.clients.claim(); } catch (e) {}
   })());
@@ -322,14 +326,15 @@ self.addEventListener('fetch', function (event) {
   // التعليقات وإعدادات الحساب وموضع القراءة: شبكة على طول — مفيش أي تخزين لطلبات /api
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  // التنقّل: النسخة المخزّنة فورًا + تحديث في الخلفية، والشبكة ليها سقف زمني
+  // التنقّل: الشبكة الأول. الكاش بديل بس (فشل/سكوت الشبكة/أوفلاين)
   if (req.mode === 'navigate') {
     event.respondWith((async function () {
-      const cached = await matchCachedPage(req);
+      // أوفلاين معروف: مفيش داعي نستنى الشبكة أصلًا
       if (self.navigator && self.navigator.onLine === false) {
-        if (cached) return cached;
-        const stored = await storedChapter(url.pathname);
-        if (stored) return stored;
+        const offlineCached = await matchCachedPage(req);
+        if (offlineCached) return offlineCached;
+        const offlineStored = await storedChapter(url.pathname);
+        if (offlineStored) return offlineStored;
         return await offlinePageFor(url.pathname);
       }
 
@@ -357,7 +362,8 @@ self.addEventListener('fetch', function (event) {
         return res;
       }
 
-      // الشبكة بطيئة أو فشلت: لو فيه نسخة مخزّنة نعرضها فورًا
+      // الشبكة سكتت: نعرض المخزّن (لو موجود) ونكمّل التحديث في الخلفية
+      const cached = await matchCachedPage(req);
       if (cached) {
         if (network && network.timeout) {
           event.waitUntil((async function () {
