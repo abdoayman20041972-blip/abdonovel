@@ -37,7 +37,8 @@ const overlap = (x, y) => { const a = tokens(x); for (const t of tokens(y)) if (
 
 const unmerged = [];
 const report = [];
-for (const f of readdirSync(CSS_DIR).filter((n) => n.endsWith('.css') && n !== 'style.css').sort()) {
+const ONLY = process.argv.slice(2).filter((a) => a.endsWith('.css'));
+for (const f of readdirSync(CSS_DIR).filter((n) => n.endsWith('.css') && n !== 'style.css' && (!ONLY.length || ONLY.includes(n))).sort()) {
   const path = join(CSS_DIR, f);
   let text = readFileSync(path, 'utf8');
   for (let pass = 0; pass < 6; pass++) {
@@ -61,11 +62,10 @@ for (const f of readdirSync(CSS_DIR).filter((n) => n.endsWith('.css') && n !== '
       let blocked = null;
       for (const src of sources) {
         for (const d of src.decls) {
+          // فحص متحفظ جدًا: أي قاعدة بين الاتنين (أي سيلكتور) بتعلن نفس الخاصية = بلوك
           for (let k = rules.indexOf(src) + 1; k < rules.indexOf(target); k++) {
             const C = rules[k];
-            if (!overlap(C.selector, src.selector)) continue;
-            if (!ge(spec(C.selector), spec(src.selector))) continue;
-            if (C.decls.some((e) => related(e.prop, d.prop))) { blocked = `تعارض مع \`${C.selector}\` (سطر ${C.line}) على \`${d.prop}\``; break; }
+            if (C.decls.some((e) => related(e.prop, d.prop))) { blocked = `قاعدة بينهم (سطر ${C.line}) بتعلن \`${d.prop}\``; break; }
           }
           if (blocked) break;
           movable.push(d);
