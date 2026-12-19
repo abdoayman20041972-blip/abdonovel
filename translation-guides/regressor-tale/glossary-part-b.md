@@ -147,7 +147,7 @@
 | merit point | نقطة استحقاق | |
 | secluded cultivation | الخلوة | |
 | Heavenly Tribulation | المحنة السماوية | |
-| Golden Heavenly Tribulation | الابتلاء السماوي الذهبي | |
+| Golden Heavenly Tribulation | المحنة السماوية الذهبية | الاسم من «المحنة» (glossary:289)؛ «الابتلاء السماوي» مرفوض. |
 | streak (of tribulation) | شعبة (من الابتلاء) | |
 | Pure Human | الإنسان الخالص | |
 | Human-Devil War | حرب البشر والشياطين | |
@@ -207,7 +207,7 @@
 | الإنجليزي | العربي المعتمد | ملاحظة |
 |---|---|---|
 | Esteemed One (尊貴) | المبجل | مش «الموقر» لأن «الموقر» محجوز لـVenerable في الجزء ج. والألقاب المركبة بالإضافة: «مبجل السقوط»، «مبجل التحطيم»، «مبجل السماء»، «مبجل الأشباح». |
-| Tower of Trials | برج المحاولات | «الابتلاء» محجوزة للـHeavenly Tribulation. |
+| Tower of Trials | برج المحنة | «برج المحن» و«برج المحاولات» ممنوعتين (FINAL-TABLE §تنين الشمع وبرج المحنة). |
 | Reaper (of the Netherworld / of the Underworld) | حاصد العالم السفلي (ج. الحصدة) | صيغة واحدة تغطي الاثنين. |
 | Heavenly Rain / Clearing / Cloudiness / Want of Connection / Crossing Great Star | نجم المطر السماوي العظيم / نجم الصحو السماوي العظيم / نجم الغيم السماوية العظيم / نجم الشوق السماوي إلى الوصل العظيم / نجم العبور السماوي العظيم | نجوم مرحلة تحطيم النجوم. |
 | Heavenly Inner / Outer Diagram Great Star | النجم العظيم للرسم السماوي الداخلي / الخارجي | |
