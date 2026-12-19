@@ -28,9 +28,9 @@
 | Radiance Ten Heavens | سماوات الإشعاع العشر | اسم المنظومة اللي بيبنيها سيو أون-هيون. |
 | Radiance Hall | قاعة الإشعاع | |
 | Radiance Ten Heavenly Lords | السادة السماويون العشرة للإشعاع | Heavenly Lord = «السيد السماوي». |
-| Radiance Eight Immortals | خوالد الإشعاع الثمانية |
+|Radiance Eight Immortals / radiant eight immortals (光明八仙)|خوالد الإشعاع الثمانية|
 | Filling the Heavens Governing View | الرؤية الحاكمة المالئة للسماوات | فن خالد بيثبّت كل النتائج على [الفشل]. مش «رؤية» بمعنى البصر، بل الحكم. |
-| Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | تعويذة سيو أون-هيون. |
+|Phenomena Extinguishing Mantra / phenomena extinguishing mantra (滅法眞言)|ترتيلة إفناء الظواهر|تعويذة سيو أون-هيون.|
 | Corpse Mountain Blood Sea | جبل الجثث وبحر الدم | سلطة غواك آم. |
 | Great Mountain Supreme Deity | الإله الأعظم للجبل الكبير | |
 | Devilish Path / Devilish (魔) | طريق الشياطين / الشيطاني (魔) | |

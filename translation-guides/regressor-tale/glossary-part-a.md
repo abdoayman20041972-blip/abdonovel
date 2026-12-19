@@ -21,7 +21,7 @@
 | heart essence | جوهر القلب | القدرة على قراءته تبدأ من «ما وراء الدرب». |
 | vision of intent / colors of intent | رؤية الإرادة / ألوان الإرادة | |
 | demon senses | حواس الشيطان | |
-| Hidden Consciousness Technique | تقنية الوعي الخفي | تقنية الوعي المخفي (ممنوعة من 18 ديسمبر — «الخفي» هي الغالبة في الكتاب: 195 مقابل 102) |
+|Hidden Consciousness Technique / hidden consciousness technique (隱識術)|تقنية الوعي الخفي|تقنية الوعي المخفي (ممنوعة من 18 ديسمبر — «الخفي» هي الغالبة في الكتاب: 195 مقابل 102)|
 | Surpassing Radiant Saber | سيف الإشراق المتجاوز | الصيغة المنشورة في 0–27. |
 | Formless Sword | السيف بلا شكل | |
 | Lightning Predicting Eye | عين توقّع البرق | |
@@ -31,7 +31,7 @@
 | Longevity Tree / Longevity Fruit | شجرة طول العمر / ثمرة طول العمر | |
 | arboretum | المشتل | |
 | Nascent Soul stage | مرحلة الروح الناشئة | |
-| Grand Perfection | الكمال الأعظم | |
+|Grand Perfection / grand perfection (大成) في خالد الشبكة العظمى|الكمال الأعظم||
 | Flying Escape Technique | تقنية الهروب الطائر | |
 | Seven Stars Ritual | طقس النجوم السبعة | |
 | blood follower / blood corpse | تابع دموي / جثة دموية | |
@@ -52,7 +52,7 @@
 | Endless Mountains Beyond Mountains | جبال بلا نهاية خلف الجبال |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل |
 | Severing Vein Saber Method | فن سيف قطع العروق |
-| Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال |
+|Record of Transcending Cultivation and Exhausting Martial Arts / record of transcending cultivation and exhausting martial arts (越修窮武錄)|سجل تجاوز الزراعة وإجهاد فنون القتال|
 | Nether Crossing Ship | سفينة عبور العالم السفلي |
 
 ## 3. أعلام جديدة
@@ -61,7 +61,7 @@
 |---|---|---|
 | Yuan Li | يوان لي | ممارس الخشب الدموي، زارع روح وليدة متخفٍّ. |
 | Mad Lord | السيد المجنون | كائن سماوي مجنون، اسمه منشور كده. |
-| Seo Hweol | سيو هويول | ملك تنين البحر. |
+|Seo Hweol / seo huiyul|سيو هويول|ملك تنين البحر.|
 | Seo Ran | سيو ران | نصف تنين، **مذكّر** في الترجمة (المصدر يستخدم he؛ المنشور 301+ خلط، ونُوحّد على المذكر). |
 | Song Jin | سونغ جين | روح باقية لزارع كائن سماوي في وادي الأشباح السوداء. |
 | Chang-ho | تشانغ-هو | مؤسس طائفة خلق السماء وجد قبيلة تشيونغ-مون. |
@@ -125,7 +125,7 @@
 | Refining Void Dharma Treasure (煉虛法寶) | كنز دارما تصفية الفراغ | Refining Void Integrated Dao = تصفية الفراغ والداو المندمج |
 | Six Lightnings (六雷) | البروق الستة | برق اختراق مرحلة الاندماج |
 | Three Enclosures and Twenty-Eight Stars | الحواجز الثلاثة والنجوم الثمانية والعشرون | |
-| Great Mountain Splitting Emperor Technique | فن الإمبراطور شاق الجبل | المقلوب: فن الإمبراطور شاق الجبل المعكوس |
+|Great Mountain Splitting Emperor Technique / great mountain splitting emperor (technique)|فن الإمبراطور شاق الجبل|المقلوب: فن الإمبراطور شاق الجبل المعكوس|
 | Accumulating Dust Forms a Mountain (積塵成山) | تكديس الغبار يشكل جبلًا | الحركة 31 من فن سيف قطع الجبل؛ ثم 32 «سيف القلب الفرعي (亞心劍)» |
 | Accumulation (積) | التراكم | اسم مؤقت لضربة في 409 |
 | Sea of Righteousness and Mountain of Grace | بحر البر وجبل النعمة | الحركة 25 |
@@ -139,7 +139,7 @@
 | Heavenly Venerable of Time / God of Calendar / Owner of Time | الموقر السماوي للزمن / إله التقويم / مالك الزمن | «Owner» بتتكتب «مالك» زي «مالك المصير» (Owner of Fate 27)؛ واتوحّدت 3 مواضع كانت «صاحب الزمن». |
 | Reforming Calendar (改曆) / Calendar Calculations (曆數) | تقويم التعديل / حساب التقويم | سيفان إلهيان يندمجان في البوصلة |
 | gak (刻) | غاك | 15 دقيقة |
-| Ender (終者) | المنتهي | يُتراجع به بسلطة خادم الزمن |
+|Ender (終者)|المنهي|الجمع: المنهون (77 موضع في المتن). القاموس للمصطلح مش للنحو — مفيش جدول تصريف هنا. (اتصلح 19 ديسمبر)|
 | Heavenly Craftsman | الصانع السماوي | |
 | Sacred Master | السيد المقدس | مدير عالم؛ Sacred Vessel stage = مرحلة الوعاء المقدس |
 | Esteemed One / Star Shattering stage | المبجل / مرحلة تحطيم النجوم | |
@@ -166,7 +166,7 @@
 | Chief Judge of the Netherworld / Reaper | القاضي الأكبر للعالم السفلي / الحصاد | |
 | Heavenly Lotus Fruit | ثمرة اللوتس السماوية | |
 | norigae | نوريغي | حلية كورية؛ المصدر norigae (221). |
-| Indra’s Net | شبكة إندرا | |
+|Indra’s Net / indra's net|شبكة إندرا||
 
 تصحيحات التزام (386–429): «يانغ سو-جين» لا «ليانغ سو-جين»؛ «الروح البنفسجية تملأ السماوات» (لا «الروح الملوثة») لسيو هويول، و«روح ملوثة» وصفًا عامًا فقط؛ «المبجل» لمستوى تحطيم النجوم و«السيد المقدس» لمدير العالم.
 
@@ -200,7 +200,7 @@
 | Extinguishing Divine Tribulating Heavens Technique | تقنية الإفناء الإلهي للمحنة السماوية | الصيغة المنشورة سابقًا؛ لا تُكتب «تقنية إفناء الظواهر السماوية» |
 | Bright Cold Realm | عالم البرد المشرق | لا «اللامع» |
 | Daoist Seo | الداوي سيو | «الطاوي سيو» ممنوعة (قرار 18 ديسمبر: «الداوي» هي المعتمدة) |
-| Black Ancient Paper | الورق القديم الأسود | |
+|Black Ancient Paper / black ancient paper (現古紙)|الورق القديم الأسود||
 | Sacred Master Baek Woon | السيد المقدس بايك وون | يمنح ألقاب المبجلين |
 | Hong Su-ryeong / Song Jin | هونغ سو-ريونغ / سونغ جين | |
 | Source River / Fate Realm (運界) | نهر المنبع / عالم القدر (運界) | نطاق الموقر السماوي للزمن |
@@ -253,7 +253,7 @@
 | Yellow Dragon Race | عرق التنين الأصفر | |
 | Reforming Calendar | التقويم المُصلِح | نسخة كنز الخالد يونغ سونغ، بلور ملح |
 | Surpassing Radiant Genesis Form / Golden Dawn Unfolds (金曉爲開) | هيئة النشأة للإشراق المتجاوز / الفجر الذهبي ينفتح (金曉爲開) | حركة كيم يونغ-هون |
-| Seated Detachment, Standing Oblivion | جلوس التجرد ووقوف النسيان | مرتبة قبل تحطيم الخلاء |
+|Seated Detachment, Standing Oblivion / seated detachment, standing oblivion (座脫立亡)|جلوس التجرد ووقوف النسيان|مرتبة قبل تحطيم الخلاء|
 | Jo Clan / Byeokra | عشيرة جو / بيوكرا | |
 | Qi Spear Pavilion | جناح رمح التشي | |
 | Paired Wings Spear Technique | تقنية رمح الجناحين المقترنين | |
