@@ -50,8 +50,8 @@
 | Sword Silk | خيوط السيف |
 | unity of sword and body (劍身合一) | وحدة السيف والجسد |
 | Cheonji Heart Method | طريقة قلب تشيونجي (السماء والأرض) |
-| Palace of Martial Extremity | قصر منتهى القتال |
-| Palace of Heavenly Demons | قصر شياطين السماء |
+| Palace of Martial Extremity | قصر متطرفي القتال | ممنوع «قصر منتهى القتال» (قرار 19 ديسمبر 2026). |
+| Palace of Heavenly Demons | قصر الشياطين السماوية | ممنوع «قصر شياطين السماء» (قرار 19 ديسمبر 2026). |
 | Shadow Guards | الحرس الظلي |
 
 ## 3. أسماء الأعلام (كوري منقول)
@@ -529,7 +529,7 @@ git checkout <main-sha> -- data/novels/regressor-tale
 | Blessing Pills | حبوب البركات | 1 | 38 (وفي 39 «حبة البركات») |
 | Ascension Path (登仙鄕) | طريق الصعود | 364 | — |
 | Tu-Ho gang | عصابة تو-هو | 12 | 37 · 554 |
-| Chicken Canal Fortress | حصن قناة الدجاج | 1 | 37 |
+| Chicken Waterway Fort (鷄湖水路砦) | حصن ممر بحيرة الدجاجة | 1 | 37 |
 | Seokyeong City | مدينة سوكيونغ | 45 | 11 فصلًا |
 | crystal beads (holding spirits) | الخرزات البلورية | 3 | 37:211 · 216 · 217 — الشريك كتبها «خرزات بلورية للأرواح»، والصيغة المنشورة «الخرزات البلورية» |
 
