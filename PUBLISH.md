@@ -13,6 +13,29 @@ node tools/publish/verify-live.mjs        # اللايف على نفس الكو�
 
 `wrangler` محتاج `CLOUDFLARE_API_TOKEN` (Pages: Edit + D1: Edit). التوكن مش في الـvault — اللي بينشر بيوفّره في البيئة. لو رجع Actions شغال، الـworkflow بيعمل نفس الحاجة تلقائيًا، ووقتها `preflight` و`verify-live` لسه لازم يتشغلوا.
 
+## 0) بوابة إلزامية قبل أي بناء: `skip-worktree`
+
+أي وكيل بيبني الموقع من clone ضيق (sparse checkout) لازم يتأكد من الاتنين دول **قبل** `node build.mjs`:
+
+```bash
+git status --porcelain        # لازم يطلع فاضي
+git ls-files -v | grep '^S'   # لازم يطلع فاضي كمان
+```
+
+ليه: الـsparse checkout بيعلّم الملفات اللي بره النطاق بـ`skip-worktree`، وده بيخلي git **مش بيكتب نسخ الكوميت الجديد على القرص ولا بيبلّغ عن الفرق**. النتيجة: الشجرة بتبان نضيفة وهي فعليًا بنسخ قديمة، والبيلد بيقرأ من القديم ويكتب `dist` بيرجّع روايات تانية لورا. حصل فعلًا (19 ديسمبر 2026): 4,829 ملف كانوا معلّمين، منهم `build.mjs` نفسه و`data/novels.json` و573 ملف من `data/novels/regressor-tale`.
+
+لو ظهر أي `S`:
+
+```bash
+git config core.sparseCheckout false
+git ls-files -v | grep '^S' | cut -c3- | xargs -n 300 git update-index --no-skip-worktree
+git checkout -- .              # يرجّع الشجرة من الكوميت
+git status --porcelain          # لازم يبقى فاضي دلوقتي
+```
+
+**قبل أي دفع لـ`dist`:** `git status --porcelain` بعد البيلد لازم يوري تغييرات في الرواية اللي إنت شغال عليها **بس**. لو ظهرت رواية تانية، يبقى البيلد قرأ من شجرة بايظة: **متدفعش، ارمي البيلد وابدأ من الأول** بعد بوابة `skip-worktree` فوق.
+
+
 ## 1) التوكن (سر — متكتبهوش في أي ملف ولا رسالة)
 
 - مكانه: إدخال الـvault باسم **`GITHUB_TOKEN abdonovel`** (توكن fine-grained)، ونسخته في صندوق العمل: `/home/sandbox/.vault/github-token-abdonovel-77d8e4/password` (صلاحيات 600).
