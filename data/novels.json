@@ -9519,6 +9519,36 @@
           "title": "بلا خط رئيسي، نصنع خطًا رئيسيًا",
           "date": "2026-12-18",
           "file": "worlds-end-keyword/ch-114.json"
+        },
+        {
+          "number": 115,
+          "title": "إن أردت أن تكون، فكن أكبر مشاغب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-115.json"
+        },
+        {
+          "number": 116,
+          "title": "إن صرتم أغنياء فلا تنسوني",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-116.json"
+        },
+        {
+          "number": 117,
+          "title": "مصير دو قه",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-117.json"
+        },
+        {
+          "number": 118,
+          "title": "أحباء وأقارب",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-118.json"
+        },
+        {
+          "number": 119,
+          "title": "دو قه القديس",
+          "date": "2026-12-19",
+          "file": "worlds-end-keyword/ch-119.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
