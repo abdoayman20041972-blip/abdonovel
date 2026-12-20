@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Pre-push gate for worlds-end-keyword batches.
+
+Usage: python3 scripts/check-batch.py 373 377 [--src-dir /tmp]
+
+Fails (exit 1) when a chapter breaks a hard rule:
+  1. zero Latin letters anywhere (the absolute rule)
+  2. dialogue must use " (ASCII double quote), never «» only
+     - if the source text is available (src-<n>.json), the number of
+       paragraphs carrying " is compared with the source
+     - otherwise a ratio heuristic is used: a chapter with >= 20 paragraphs
+       and 0 double quotes is rejected
+  3. approved terminology: banned variants are rejected
+"""
+import json, os, re, sys
+
+BANNED = {
+    "ساحة المعركة النجمية الغريبة": "ساحة معركة النجوم الغريبة",
+    "ساحة النجم الغريب": "ساحة معركة النجوم الغريبة",
+    "تنمية/ممارس": "تمرين/متدرب",
+    "ساحة المحاكاة": "حقل المحاكاة",
+}
+
+def source_quote_paragraphs(n, src_dir):
+    path = os.path.join(src_dir, f"src-{n}.json")
+    if not os.path.exists(path):
+        return None
+    raw = json.load(open(path))
+    text = raw[0]["text"] if isinstance(raw, list) else raw["text"]
+    blocks, cur = [], []
+    for line in text.replace("\r", "").split("\n"):
+        line = line.strip()
+        if line == "":
+            if cur:
+                blocks.append(" ".join(cur)); cur = []
+        else:
+            cur.append(line)
+    if cur:
+        blocks.append(" ".join(cur))
+    blocks = [b for b in blocks if not b.startswith("World’s End:") and "Novel Phoenix" not in b]
+    return sum(1 for b in blocks if '"' in b)
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    start, end = int(args[0]), int(args[1])
+    src_dir = "/tmp"
+    for i, a in enumerate(sys.argv):
+        if a == "--src-dir":
+            src_dir = sys.argv[i + 1]
+    bad = False
+    for n in range(start, end + 1):
+        path = f"data/novels/worlds-end-keyword/ch-{n}.json"
+        if not os.path.exists(path):
+            print(f"FAIL {n}: missing {path}"); bad = True; continue
+        paras = json.load(open(path))["paragraphs"]
+        problems = []
+        latin = [i for i, p in enumerate(paras) if re.search(r"[A-Za-z]", p)]
+        if latin:
+            problems.append(f"Latin letters in paragraphs {latin[:5]}")
+        dq = sum(p.count('"') for p in paras)
+        dq_paras = sum(1 for p in paras if '"' in p)
+        src_dq = source_quote_paragraphs(n, src_dir)
+        if src_dq is None:
+            if len(paras) >= 20 and dq == 0:
+                problems.append("no double quotes at all in a dialogue-heavy chapter")
+        else:
+            if src_dq > 0 and dq_paras < max(1, src_dq // 2):
+                problems.append(f"dialogue quotes: {dq_paras} paragraphs vs source {src_dq}")
+        for bad_term, good in BANNED.items():
+            hits = [i for i, p in enumerate(paras) if bad_term in p]
+            if hits:
+                problems.append(f"banned term «{bad_term}» in {len(hits)} paragraphs (use «{good}»)")
+        if problems:
+            bad = True
+            print(f"FAIL {n}: " + " | ".join(problems))
+        else:
+            print(f"ok   {n}: {len(paras)} paragraphs, {dq_paras} quoted paragraphs")
+    print("RESULT:", "REJECTED" if bad else "PASS")
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main()
