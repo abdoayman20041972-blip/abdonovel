@@ -11487,6 +11487,36 @@
           "title": "إبادة تامة",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-442.json"
+        },
+        {
+          "number": 443,
+          "title": "صنع آلهة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-443.json"
+        },
+        {
+          "number": 444,
+          "title": "شركة الترفيه التي لا تراعي أخلاق القتال",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-444.json"
+        },
+        {
+          "number": 445,
+          "title": "التوبيخ",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-445.json"
+        },
+        {
+          "number": 446,
+          "title": "أمل محا",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-446.json"
+        },
+        {
+          "number": 447,
+          "title": "أصل حقل المحاكاة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-447.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
