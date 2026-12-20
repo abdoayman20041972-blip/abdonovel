@@ -1131,3 +1131,15 @@
 | نيو جيانغ شنغ من طائفة النية الإلهية · ليو جيون | Niu Jiangsheng · Liu Jun | خبيران كبيران في السرعة. | 355 |
 | تدبير البشر لا يغلب تدبير السماء | Human plans can't beat divine will | عنوان 356. | 356 |
 | لقاء حقيقي بين النحس والحظ | True encounter of misfortune turning into fortune | عنوان 357. | 357 |
+| «اللسان الفضي» | Silver Tongue | مهارة غاو مينغ الأولى. | 358 |
+| تحويل الخيال إلى حقيقة | Turning fiction into reality | عنوان 358 ومهارة غاو مينغ الثانية. | 358 |
+| غاو مينغ في جسد يونياو | Gao Ming in Yunyao's body | استحواذ غاو مينغ على جسد يونياو. | 358 |
+| يي شيان | Yixian | الخبير الكبير بالسيف، يُقتل في 358. | 358 |
+| نجم السيف السماوي | Heavenly Sword Star | لقب غاو مينغ. | 358 |
+| فاي جو | Fei Zhu | جنرال من تشو يدخل العاشر. | 359 |
+| دو شيو · شي جي | Dou Xiu · Shi Ji | خبيران كبيران عند لين تشينغ. | 360-361 |
+| «تقنية سيف الروح السماوية بثلاثة وعشرين أسلوبًا» · «عودة عشرة آلاف سيف إلى الطائفة» | Twenty-Three Styles of the Heavenly Spirit Sword Technique · Ten Thousand Swords Return to the Sect | تقنيات منسوبة إلى يونياو. | 360 |
+| التأليه | Deification | عنوان 360. | 360 |
+| جيانغ يان · جانغ تينغ | Jiang Yan · Zhang Ting | نائبان في جيش لين تشينغ. | 361 |
+| تغير مفاجئ في الموقف | Sudden change in the situation | عنوان 361. | 361 |
+| اقتحام المعسكر | Charge camp | عنوان 362. | 362 |
