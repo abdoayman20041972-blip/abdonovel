@@ -1108,3 +1108,13 @@
 | سيف تشينغ قانغ · مروحة العنقاء الذهبية · النصل الجامح | Qinggang Sword · Golden Phoenix Fan · Berserk Blade | أسلحة النجوم. | 347 |
 | الجنرال لين تشينغ | General Lin Qing | قائد جيش الثلاث مئة ألف. | 347 |
 | رياح التغيير تهب من كل اتجاه | Winds of change were stirring from all directions | عنوان 347. | 347 |
+| جيش الشقاوة الأرضي · جيش الغرابة الأرضي · جيش الحكمة الأرضي | Earthly Mischief/Alien/Wisdom Army | الجيوش الثلاثة. | 348 |
+| روح الجيش المنحرف | Perverse Army Soul | مهارة شيانغ لي المتقدمة. | 348 |
+| العدوى السخيفة | Absurd Contagion | مهارة قه تسونغ المتقدمة. | 349 |
+| سيف الغزل · نصل العشق | Flirtatious Sword · Affectionate Blade | تقنيتان لقه تسونغ. | 349 |
+| لين جيانغ · جيانغ بي | Linjiang · Jiangbei | مدينتان حدوديتان. | 348-349 |
+| يو جانغ · شن يو · رن شاو رونغ | Yu Zhang · Shen Yu · Ren Shaorong | كلماتهم «الابتذال» و«الدقة» و«الجمال». | 350 |
+| غوان تشيونغ | Guan Qiong | جنرال تشو. | 351 |
+| حر كخالد | Carefree as an Immortal | مهارة مياو بو تشي. | 351 |
+| طريق الخبير الكبير غير التقليدي | The Path of the Unconventional Grandmaster | عنوان 352. | 352 |
+| مهووس نزع الثياب | Clothes Stripping Maniac | لقب يخشاه دو قه. | 352 |
