@@ -725,3 +725,103 @@
     }
   };
 })();
+
+/* تحديث نسخة الفصل المنزّل في الخلفية.
+   الصفحة بتتعرض من الكاش فورًا، والفetch بيحصل بعد التحميل، والسجل بيتحدّث بس
+   لو نص الفصل اتغيّر فعلًا — عشان تصحيحات اللايف توصل للفصول المنزّلة من غير
+   ما نمسح أي تنزيل، ومن غير داتا زيادة على اتصال محدود. فصل واحد في المرة. */
+(function () {
+  var body = document.body;
+  if (!window.indexedDB || !body || !body.classList.contains('page-reader')) return;
+  var slug = body.getAttribute('data-slug');
+  var num = parseInt(body.getAttribute('data-chapter'), 10);
+  if (!slug || !num) return;
+  var conn = navigator.connection || {};
+  if (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') return;
+  if (navigator.onLine === false) return;
+
+  var key = slug + '#' + num;
+
+  function proseOf(html) {
+    var m = /<article class="prose"[^>]*>([\s\S]*?)<\/article>/.exec(html || '');
+    var raw = m ? m[1] : (html || '');
+    return raw.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function openDb() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open('abdonovel-dl', 1);
+      req.onupgradeneeded = function () {
+        try {
+          var db = req.result;
+          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+        } catch (e) {}
+      };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error('blocked')); };
+      req.onsuccess = function () { resolve(req.result); };
+    });
+  }
+
+  function getRecord(db) {
+    return new Promise(function (resolve) {
+      var out = null;
+      try {
+        var tx = db.transaction(['chapters', 'meta'], 'readonly');
+        var one = tx.objectStore('chapters').get(key);
+        one.onsuccess = function () { out = one.result || null; };
+        tx.oncomplete = function () { resolve(out); };
+        tx.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function putRecord(db, html) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(['chapters', 'meta'], 'readwrite');
+        var now = Date.now();
+        var commit = body.getAttribute('data-commit') || '';
+        var fetchedCommit = (/data-commit="([^"]*)"/.exec(html) || [])[1] || commit;
+        tx.objectStore('chapters').put({ key: key, slug: slug, num: num, html: html, ts: now });
+        var metaGet = tx.objectStore('meta').get(key);
+        metaGet.onsuccess = function () {
+          var prev = metaGet.result || {};
+          tx.objectStore('meta').put({
+            key: key, slug: slug, num: num, bytes: html.length, stamp: fetchedCommit, ts: now,
+            label: prev.label || body.getAttribute('data-label') || '',
+            novel: prev.novel || body.getAttribute('data-novel') || ''
+          });
+        };
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+        tx.onabort = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  function run() {
+    var db = null;
+    openDb().then(function (opened) {
+      db = opened;
+      return getRecord(db);
+    }).then(function (record) {
+      if (!record || !record.html) return;
+      var before = proseOf(record.html);
+      return fetch(location.pathname, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (res) { return res && res.ok ? res.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          var after = proseOf(html);
+          if (!after || after === before) return;
+          return putRecord(db, html);
+        });
+    }).catch(function () { /* فشل التحديث: الكاش القديم بيفضل شغال */ })
+      .then(function () { try { if (db) db.close(); } catch (e) {} });
+  }
+
+  if (document.readyState === 'complete') setTimeout(run, 1200);
+  else window.addEventListener('load', function () { setTimeout(run, 1200); });
+})();
