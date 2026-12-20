@@ -1522,3 +1522,15 @@
 | خطة البذور · عقدة صينية | Seed plan · Chinese knot | غطاء التنظيم، وعلامة القوة الإلهية. | 541 |
 | الجسد الفطري النقي | Innate Immaculate Body | ما ظنه الإمبراطور الجنوبي. | 542 |
 | سادة السماء العشرة · أباطرة الموظفين الثلاثة | Ten Directions Heavenly Lords · Three Officials Emperors | مناصب البلاط السماوي. | 542 |
+| تشينغ تشنغ · تشينغ لوان | Qingcheng · Qingluan | اسم دو قه عند الإمبراطور الجنوبي، وأخوه الأكبر. | 543 |
+| حبوب الشمس التسعة | Nine Yang Pills | حبوب زراعة الإمبراطور الجنوبي. | 543 |
+| فن السماء الغامضة · فن الفوضى | Xuantian · Hunyuan Technique | تقنية الإمبراطور الجنوبي وتقنية الجبل. | 543 |
+| ماء اليوان الثقيل | One Yuan Heavy Water | بلور ماء بعد مرتبة الاندماج. | 544 |
+| سيف ماء الخريف · خرزات نجم العون السماوي | Autumn Water Sword · Heavenly Assistant Star Beads | هدايا الخالدين لدو قه. | 544 |
+| تقنية جبل سوميرو وحبة الخردل | Sumeru Mustard Seed Technique | تخزين الأشياء في الكم. | 544 |
+| تشينغ شان · تشينغ خه · تشينغ فنغ · تشينغ يون · تشينغ مينغ | Qingshan · Qinghe · Qingfeng · Qingyun · Qingming | أخوة دو قه. | 545 |
+| التحولات الستة والثلاثون · الاثنتان والسبعون | Thirty-Six / Seventy-Two Transformations | أقوى فنون التحول. | 545 |
+| إمبراطور البشر · خطة إمبراطور البشر | Human Emperor · Human Emperor Plan | فصل عالم البشر عن العوالم الثلاثة. | 546 |
+| زونغ بين · منغ داو نيان · هوو شو | Zong Bin · Meng Daonian · Huo Shu | إله المدينة وقائدا أرواح التجوال. | 546 |
+| هه يان تشاو · تشي مو تشي · تشيو شي وانغ | He Yanzhao · Chi Muzhi · Qiu Shiwang | إمبراطور الهلال الجديد ووزيره وقائده. | 546 |
+| يد الدم وقلب بوذا · قاعة العرش الذهبي | Blood Hand Buddha Heart · Golden Throne Hall | مهارة القسوة، وقاعة البلاط. | 546–547 |
