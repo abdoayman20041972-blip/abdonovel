@@ -56,7 +56,11 @@ def source_quote_paragraphs(n, src_dir, exclusions=None):
     blocks = source_blocks(n, src_dir, exclusions)
     if blocks is None:
         return None
-    return sum(1 for b in blocks if '"' in b)
+    n_q = sum(1 for b in blocks if '"' in b)
+    # a chapter may quote titles/IDs rather than speech; those are declared per chapter
+    if exclusions and str(n) in exclusions:
+        n_q -= int(exclusions[str(n)].get("non_dialogue_quotes", 0))
+    return max(n_q, 0)
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
