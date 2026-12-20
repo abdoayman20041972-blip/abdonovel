@@ -415,7 +415,6 @@
               return;
             }
             writeStore(NAME_KEY, name);
-          showNameState();
             showNameState();
             var reply = result.data.comment;
             var listNode = $('.clist--replies', li);
