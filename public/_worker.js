@@ -1016,23 +1016,24 @@ const ADMIN_TABS = [
 function adminPage(user, active = 'comments') {
   const current = ADMIN_TABS.some((tab) => tab.key === active) ? active : 'comments';
   const tabs = ADMIN_TABS.map((tab) => `<a class="admin__tab${tab.key === current ? ' is-on' : ''}${tab.live ? '' : ' is-soon'}"
-    href="/admin/${tab.key === 'comments' ? '' : tab.key + '/'}">${tab.label}${tab.live ? '' : '<span class="admin__soon">قريب</span>'}</a>`).join('\n    ');
+    href="/admin/${tab.key === 'comments' ? '' : tab.key + '/'}"${tab.key === current ? ' aria-current="page"' : ''}>${tab.label}${tab.live ? '' : '<span class="admin__soon">قريب</span>'}</a>`).join('\n    ');
 
   const body = current === 'comments'
     ? `<section class="admin__panel" data-panel="comments">
     <div class="admin__toolbar">
-      <input type="search" id="admin-q" class="admin__search" placeholder="دوّر في النص أو الاسم…" aria-label="بحث في التعليقات">
+      <input type="search" id="admin-q" class="admin__search" placeholder="بحث" aria-label="بحث في التعليقات">
       <span class="admin__count" id="admin-count"></span>
     </div>
     <nav class="admin__tabs admin__tabs--sub" aria-label="فلتر">
-      <button type="button" class="admin__tab is-on" data-filter="reported">مبلَّغ عنها</button>
-      <button type="button" class="admin__tab" data-filter="hidden">مخفية</button>
-      <button type="button" class="admin__tab" data-filter="all">كلها</button>
+      <button type="button" class="admin__tab is-on" data-filter="reported" aria-pressed="true">مبلَّغ عنها</button>
+      <button type="button" class="admin__tab" data-filter="hidden" aria-pressed="false">مخفية</button>
+      <button type="button" class="admin__tab" data-filter="all" aria-pressed="false">كلها</button>
     </nav>
     <p class="admin__state" id="admin-state" role="status">بيحمّل…</p>
+    <div class="admin__empty" id="admin-empty" hidden></div>
     <ul class="admin__list" id="admin-list"></ul>
   </section>`
-    : `<section class="admin__panel"><p class="admin__state">الشاشة دي في مرحلة جاية — مكانها محجوز في اللوحة.</p></section>`;
+    : `<section class="admin__panel"><div class="admin__empty">قيد البناء</div></section>`;
 
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
@@ -1048,7 +1049,7 @@ __CSS_LINKS_ALL__
 <main class="wrap admin">
   <header class="admin__head">
     <h1>لوحة الأدمن</h1>
-    <p class="admin__who">${user.name ? `داخل باسم ${user.name}` : ''} · <a href="/">الموقع</a> · <a href="/logout">خروج</a></p>
+    <div class="admin__who">${user.name ? `<span>${user.name}</span>` : ''}<a class="admin__home" href="/">الموقع</a></div>
   </header>
   <nav class="admin__tabs admin__tabs--main" aria-label="أقسام اللوحة">
     ${tabs}

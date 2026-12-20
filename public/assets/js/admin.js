@@ -5,6 +5,7 @@
 
   var state = document.getElementById('admin-state');
   var list = document.getElementById('admin-list');
+  var empty = document.getElementById('admin-empty');
   var tabs = document.querySelectorAll('[data-filter]');
   if (!state || !list) return;
 
@@ -42,10 +43,21 @@
     }).then(function (response) { return response.json().catch(function () { return { ok: false }; }); });
   }
 
-  function line(label, value) {
+  function setEmpty(text) {
+    if (!empty) return;
+    empty.textContent = text || '';
+    empty.hidden = !text;
+  }
+
+  function meta(values) {
     var p = document.createElement('p');
     p.className = 'admin__meta';
-    p.textContent = label + ': ' + value;
+    values.forEach(function (value) {
+      if (!value) return;
+      var span = document.createElement('span');
+      span.textContent = value;
+      p.appendChild(span);
+    });
     return p;
   }
 
@@ -79,9 +91,11 @@
     body.textContent = comment.body;
     li.appendChild(body);
 
-    li.appendChild(line('الحالة', comment.status === 'hidden' ? 'مخفي' : 'ظاهر'));
-    li.appendChild(line('التاريخ', String(comment.created_at || '').slice(0, 16).replace('T', ' ')));
-    if (comment.user_id) li.appendChild(line('حساب', '#' + comment.user_id));
+    li.appendChild(meta([
+      comment.status === 'hidden' ? 'مخفي' : 'ظاهر',
+      String(comment.created_at || '').slice(0, 16).replace('T', ' '),
+      comment.user_id ? '#' + comment.user_id : '',
+    ]));
 
     var actions = document.createElement('div');
     actions.className = 'admin__actions';
@@ -93,15 +107,18 @@
       btn.textContent = label;
       btn.addEventListener('click', function () {
         btn.disabled = true;
+        btn.classList.add('is-busy');
         setState('بيتنفّذ…');
         api('POST', { id: comment.id, action: action }).then(function (data) {
           if (data && data.ok) {
             load();
           } else {
+            btn.classList.remove('is-busy');
             setState((data && data.message) || 'الطلب فشل.', true);
             btn.disabled = false;
           }
         }).catch(function () {
+          btn.classList.remove('is-busy');
           setState('مش قادرين نوصل للسيرفر.', true);
           btn.disabled = false;
         });
@@ -110,11 +127,11 @@
     }
 
     if (comment.status === 'hidden') {
-      actions.appendChild(button('رجّعه', 'publish'));
+      actions.appendChild(button('رجّعه', 'publish', 'admin__btn--primary'));
     } else {
-      actions.appendChild(button('اخفيه', 'hide'));
+      actions.appendChild(button('اخفيه', 'hide', 'admin__btn--primary'));
     }
-    actions.appendChild(button('امسحه', 'delete', 'is-danger'));
+    actions.appendChild(button('امسحه', 'delete', 'admin__btn--danger'));
     li.appendChild(actions);
 
     return li;
@@ -122,6 +139,7 @@
 
   function load() {
     setState('بيحمّل…');
+    setEmpty('');
     api('GET').then(function (data) {
       list.textContent = '';
       if (!data || !data.ok) {
@@ -131,7 +149,8 @@
       var comments = data.comments || [];
       last = comments;
       if (!comments.length) {
-        setState(current === 'reported' ? 'مفيش تعليقات مبلَّغ عنها.' : 'مفيش حاجة هنا.');
+        setState('');
+        setEmpty(current === 'hidden' ? 'مفيش تعليقات مخفية' : current === 'all' ? 'مفيش تعليقات' : 'مفيش تعليقات مبلَّغ عنها');
         return;
       }
       paint(comments);
@@ -141,7 +160,8 @@
   function paint(comments) {
     list.textContent = '';
     var shown = (comments || []).filter(matches);
-    setState(shown.length ? '' : 'مفيش نتايج مطابقة.');
+    setState('');
+    setEmpty(shown.length ? '' : 'مفيش نتايج مطابقة');
     if (count) count.textContent = shown.length + ' من ' + (comments || []).length;
     shown.forEach(function (comment) { list.appendChild(item(comment)); });
   }
@@ -149,7 +169,11 @@
   for (var i = 0; i < tabs.length; i += 1) {
     tabs[i].addEventListener('click', function (event) {
       current = event.currentTarget.getAttribute('data-filter');
-      for (var j = 0; j < tabs.length; j += 1) tabs[j].classList.toggle('is-on', tabs[j] === event.currentTarget);
+      for (var j = 0; j < tabs.length; j += 1) {
+        var on = tabs[j] === event.currentTarget;
+        tabs[j].classList.toggle('is-on', on);
+        tabs[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
       load();
     });
   }
