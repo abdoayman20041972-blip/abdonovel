@@ -145,7 +145,7 @@ check('فصل غير منزّل: روابط رجوع شغالة', links.includes
 await shot('offline-chapter-not-downloaded');
 
 // ---------- منع قائمة الضغط المطوّل ----------
-await nav(SITE + '/', 15000);
+await nav(SITE + '/novels/', 15000);
 const cm = await evalJs(`(()=>{
   const nav=document.querySelector('.bottom-nav__item');
   const e=new MouseEvent('contextmenu',{bubbles:true,cancelable:true}); nav.dispatchEvent(e);

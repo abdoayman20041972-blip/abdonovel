@@ -7,7 +7,10 @@
    بيبدأ في السباق بيكمّل في الخلفية (waitUntil) — بس الصفحة نفسها بترد
    من المحلي فورًا بعد السقف. ده اللي بيمنع «الشاشة البيضا» على شبكة
    بتقبل الاتصال ومش بترد (واي فاي متوصل ومفيش نت). */
-const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
+// بصمة النشر بتتحقن هنا وقت البناء (build.mjs). وجودها في الملف نفسه هو اللي
+// بيخلّي المتصفح يلاقي «سكربت جديد» بعد كل نشر ويعمل update للـservice worker.
+const BUILD = '__BUILD_STAMP__';
+const VERSION = (new URL(self.location.href).searchParams.get('v') || BUILD || '1').replace(/[^A-Za-z0-9._-]/g, '');
 // بصمة إصدار الكاش: أي تغيير هنا بيمسح كاش كل الأجهزة القديمة في activate
 const CACHE_VERSION = 'n4-root-redirect';
 const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;

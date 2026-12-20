@@ -24,6 +24,11 @@ const treeStatusAtStart = (() => {
   }
 })();
 
+// بصمة المحتوى: أي فصل جديد أو تصحيح نصي لازم يغيّر بصمة النشر، وإلا الأجهزة
+// اللي عندها الموقع محفوظ مش هتعرف إن فيه نشر جديد أصلًا (البصمة القديمة كانت
+// على الأصول بس: CSS/JS/القوالب — نشر فصل جديد مكانش بيغيّرها).
+const contentHash = crypto.createHash('sha1');
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const publicDir = path.join(root, 'public');
@@ -66,6 +71,10 @@ async function loadChapters(entry) {
     });
     const texts = items.flatMap((item) => (item.text !== undefined ? [item.text] : (item.panel || [])));
     const words = texts.reduce((sum, text) => sum + countWords(text), 0);
+    // بصمة المحتوى: أي فصل جديد أو تصحيح نصي بيغيّرها، فبصمة النشر بتتغيّر
+    // والأجهزة بتعرف إن فيه نشر جديد.
+    contentHash.update(JSON.stringify(items));
+    contentHash.update(number + '|' + (chapter.title || '') + '|' + (chapter.date || ''));
     chapters.push({
       number,
       // تاريخ الفصل لازم يتحفظ: صفحة التحديثات بتجمّع بيه. من غيره كل فصول الرواية
@@ -162,6 +171,8 @@ async function computeStamp() {
   hash.update(await fs.readFile(path.join(root, 'src', 'templates.mjs')));
   // خريطة الصفحة→ملفات الستايل بتحكم الروابط نفسها، فتغيّرها لازم يغيّر البصمة
   hash.update(await fs.readFile(path.join(root, 'src', 'css-files.mjs')));
+  // محتوى الفصول والروايات: نشر فصل جديد لازم يغيّر البصمة
+  hash.update(contentHash.digest());
   return hash.digest('hex').slice(0, 8);
 }
 
@@ -253,6 +264,16 @@ async function main() {
     // في sw.js الـplaceholder جوه نص JS بين علامتي تنصيص: أي سطر جديد بيكسر الملف
     // والـservice worker مابيسجّلش خالص (حصل مع تقسيم الـCSS). فبنكتبه سلسلة JS صحيحة.
     const shellLinksJs = shellLinkList.map((link) => `'${link}'`).join(' + ');
+    // بصمة النشر بتتحقن في sw.js عشان ملفه يتغيّر مع كل نشر (حتى نشر فصل واحد).
+    // من غيرها المتصفح مش بيلاقي سبب يعمل update للـservice worker، فالكاش
+    // القديم بيفضل زي ما هو والنشر الجديد ما بيوصلش للجهاز.
+    {
+      const swPath = path.join(dist, 'sw.js');
+      if (existsSync(swPath)) {
+        const text = await fs.readFile(swPath, 'utf8');
+        await fs.writeFile(swPath, text.split("'__BUILD_STAMP__'").join(`'${stamp}'`), 'utf8');
+      }
+    }
     for (const name of ['sw.js', 'offline.html', '_worker.js']) {
       const target = path.join(dist, name);
       if (!existsSync(target)) continue;
@@ -322,7 +343,7 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   // مفيش فصول هنا (بتتحمّل بالتنزيل) ومفيش أي مسار /api.
   // /settings/ كمان: التاب والزرار في الهيدر بيوصلوا لها، وكانت بتعلّق أوفلاين
   // لأنها مش في المانيفست ومش متخزّنة. صفحتها ثابتة (الإيميل بيتحط بالجافاسكريبت).
-  const offlinePages = ['/', '/home/', '/updates/', '/favorites/', '/downloads/', '/settings/'];
+  const offlinePages = ['/', '/novels/', '/home/', '/updates/', '/favorites/', '/downloads/', '/settings/'];
   const offlineAssets = [];
   for (const novel of novels) {
     offlinePages.push(novel.href, novel.chaptersHref);

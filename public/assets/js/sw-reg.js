@@ -21,6 +21,9 @@
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (!hadController) { hadController = true; return; }
     if (reloading) return;
+    // وانت وسط فصل: مفيش reload. النسخة الجديدة بتاخد التحكم، والفصل الجاي
+    // بيفتح منها — أحسن من إن الصفحة تنط من تحت إيدك وانت بتقرا.
+    if (document.body && document.body.classList.contains('page-reader')) return;
     reloading = true;
     toast();
     window.setTimeout(function () { window.location.reload(); }, 700);
