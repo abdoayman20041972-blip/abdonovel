@@ -1,13 +1,36 @@
 {
   "generated_for": "tools/css-contract.mjs",
   "counts": {
-    "css_classes": 503,
-    "literal": 402,
+    "css_classes": 507,
+    "literal": 404,
     "dynamic": 15,
-    "dead": [],
+    "dead": [
+      "is-read",
+      "novel-head__name",
+      "upd-fav"
+    ],
     "unstyled": []
   },
-  "dead_candidates": [],
+  "dead_candidates": [
+    {
+      "class": "is-read",
+      "files": [
+        "updates.css"
+      ]
+    },
+    {
+      "class": "novel-head__name",
+      "files": [
+        "updates.css"
+      ]
+    },
+    {
+      "class": "upd-fav",
+      "files": [
+        "updates.css"
+      ]
+    }
+  ],
   "unstyled_in_code": [],
   "allowlisted_unstyled": [
     "hero__translated",
