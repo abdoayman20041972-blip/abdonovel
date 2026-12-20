@@ -60,6 +60,16 @@ cd /workspace/pub
 لو عندك نسخة قديمة: `git fetch "$URL" main && git reset --hard FETCH_HEAD` قبل كل دفعة.
 لو ظهر خطأ `inflate: data stream error` أو `not a valid object`، الـ`.git` اتلف (غالبًا fetch اتقطع): اعمل clone جديد في مجلد تاني بدل ما تحاول تصلّحه.
 
+## 2.5) نسخ فصول من فرع ترجمة
+
+قبل ما تنسخ أي فصل من فرع (زي `content/worlds-end-*`) لـmain، شغّل بوابة الفصول المحمية:
+
+```bash
+node tools/publish/protected-chapters.mjs --ref origin/<الفرع> --slug <slug>
+```
+
+بتقارن **كل فصل رقمه ≤ 302** (المستقر على main) بايت-بايت مع `origin/main` — بالرقم من اسم الملف مش بـglob، لأن `ch-0*`/`ch-1*`/`ch-2*` بتسيب `ch-300..302` بره الفحص. وبتقارن كمان مدخلات `novels.json` للفصول دي. أي فرق = وقف، حتى لو «تصحيح» — الفصول دي منشورة ومحمية.
+
 ## 3) نشر فصول جديدة
 
 الملفات بتنزل في `/downloads/` بأسماء زي `dse-ch-771-reviewed-<hash>.json` (صيغة الملف: `{number, title, paragraphs:[...]}`).
