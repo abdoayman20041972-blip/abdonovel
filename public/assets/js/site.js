@@ -233,7 +233,6 @@
     var sortSelect = document.getElementById('sort');
     var countLabel = document.getElementById('list-count');
     var emptyState = document.getElementById('list-empty');
-    var _collator = typeof Intl !== 'undefined' && Intl.Collator ? new Intl.Collator('ar') : null;
 
     var params = new URLSearchParams(window.location.search);
     var state = {
@@ -300,14 +299,6 @@
       var query = search.toString();
       var next = window.location.pathname + (query ? '?' + query : '');
       try { window.history.replaceState(null, '', next); } catch (error) { /* بعض المتصفحات القديمة */ }
-    }
-
-    var emptyReset = document.getElementById('list-empty-reset');
-    if (emptyReset) {
-      emptyReset.addEventListener('click', function () {
-        state.tag = '';
-        apply();
-      });
     }
 
     if (chips) {
@@ -586,6 +577,7 @@
     return path ? String(path).replace('/covers/', '/covers/thumbs/') : '';
   }
 
+  // نسخة تانية من نفس الدالة: المفضلة في IIFE منفصل، فمفيش نطاق مشترك.
   function esc(text) {
     return String(text || '').replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -658,29 +650,6 @@
   else start();
 
   window.addEventListener('storage', function (event) { if (event.key === KEY) start(); });
-})();
-
-/* أيقونة التلات خطوط في صفحة التنزيلات */
-(function () {
-  var btn = document.getElementById('head-menu-btn');
-  var menu = document.getElementById('head-menu');
-  if (!btn || !menu) return;
-  function setOpen(open) {
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  btn.addEventListener('click', function (event) {
-    event.stopPropagation();
-    setOpen(menu.hidden);
-  });
-  document.addEventListener('click', function (event) {
-    if (menu.hidden) return;
-    if (menu.contains(event.target) || btn.contains(event.target)) return;
-    setOpen(false);
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !menu.hidden) setOpen(false);
-  });
 })();
 
 /* صفحة التحديثات: عرض مفصّل/مجمّع + تمييز المقروء + شارة المفضلة */
