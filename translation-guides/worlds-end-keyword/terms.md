@@ -1591,3 +1591,8 @@
 | تشكيلة الشبكة السماوية · راية لهب الأرض | Heavenly Net Formation · Ground Flame Banner | حصار السماء وراية تشانغ شنغ. | 577 |
 | غوان تيان جيون · مبعوث الصواعق الخمس | Guan Tianjun · Five Thunder Envoy | أقدر أعوان بو هوا. | 577 |
 | ملك الطائر العملاق · ملك الفيل · ملك الأسد الأصفر · ملك الفهد · ملك التنين الطوفي | Great Peng King · Elephant Demon King · Yellow Lion King · Leopard King · Flood Dragon King | ملوك الشياطين في جيش سوميرو. | 577 |
+| تشانغ ده لو · وانغ تشون · غو تشانغ فنغ · ليو ليان شان | Zhang Delu · Wang Chun · Guo Changfeng · Liu Lianshan | جنود سماويون ينشقون. | 578 |
+| السيد السماوي قاهر الشياطين · الإمبراطور الموظف السماوي · السيد السماوي يوان شنغ | Demon Subduing Heavenly Lord · Heavenly Official Emperor · Yuan Sheng Heavenly Lord | قيادات البلاط السماوي. | 581 |
+| شجرة جيانمو النافذة إلى السماء · انحلالات السماء والإنسان الخمسة | Tongtian Jianmu · five decays of heaven and man | مقر الحكام وعقوبة المحنة. | 581 |
+| قاو مينغ · يين إر تشوان · يو شيا | Gao Ming · Yin Erchuan · Yu Xia | تلامذة الجد الطاوي من تشي يوان. | 582 |
+| الجسر المتأرجح · أنا الأكثر تأرجحًا · الاختلال | Swinging Bridge · I'm the Most Swinging · imbalance | مشروع قاو مينغ ومهارته وكلمته. | 582 |
