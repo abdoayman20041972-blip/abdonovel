@@ -61,10 +61,13 @@ def main():
         dq_paras = sum(1 for p in paras if '"' in p)
         src_dq = source_quote_paragraphs(n, src_dir)
         if src_dq is None:
-            if len(paras) >= 20 and dq == 0:
-                problems.append("no double quotes at all in a dialogue-heavy chapter")
+            # no source available: a real chapter of this novel is dialogue-heavy
+            if dq_paras < max(2, len(paras) // 3):
+                problems.append(
+                    f"only {dq_paras} paragraphs use \" out of {len(paras)}; "
+                    "dialogue must use \" (provide --src-dir for a precise check)")
         else:
-            if src_dq > 0 and dq_paras < max(1, src_dq // 2):
+            if src_dq > 0 and dq_paras < src_dq - 2:
                 problems.append(f"dialogue quotes: {dq_paras} paragraphs vs source {src_dq}")
         for bad_term, good in BANNED.items():
             hits = [i for i, p in enumerate(paras) if bad_term in p]

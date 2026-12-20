@@ -1190,3 +1190,15 @@
 | طفل القدر | Child of Destiny | وصف دو قه لنفسه، وتبنّاه مجلس تشي يوان. | 376-377 |
 | مكتب الأبحاث · إدارة الدعاية | Research Office · Propaganda Department | مؤسسات على كوكب تشي يوان. | 377 |
 | مقارنة الناس ببعضهم تقتل | Comparing people leads to death | عنوان 377؛ مثل صيني. | 377 |
+
+| روس | Ross | المدير العام المسؤول عن ملف دو قه. | 378 |
+| إدارات الشركة | Risk · Marketing · Technical · Casino · Exploration · Operations · Network | إدارات شركة ترفيه الكون الشامل. | 378 |
+| هولي أرلاوس · عائلة أرلاوس | Holly Arlaus · Araus family | جسد دو قه وعائلته النبيلة. | 379-382 |
+| شيما لينش · الدوق الأكبر لينش · الأمير نيلسون · مملكة لوسيرن | Xima Lynch · Grand Duke Lynch · Prince Nelson · Lucerne Kingdom | بلاط مملكة لوسيرن. | 379 |
+| سيمون سيس · لين | Simon Sis · Leen | حارس السجن وسجين مجاور. | 380-382 |
+| شينغ مو | Xing Mo | طالب من معجبي دو قه. | 379 |
+| الاستقامة · الانقسام | Integrity · Division | كلمتا دو قه المفتاحيتان في هذه الساحة. | 379-382 |
+| الروح القتالية · قديس قتال | martial soul · Martial Saint | نظام قوة المحاربين في عالم هذه الساحة. | 380-382 |
+| إله الكوارث | god of disasters | تسمية دو قه لقانون الكوارث. | 381 |
+| «عبور الوادي» · «عالمي وقوانيني» · «محاكاة الحياة» · «عبور خط الحياة والموت» | Crossing the Canyon · My World, My Rules · The Sims · Crossing the Line of Life and Death | ألعاب ينشرها دو قه. | 378 |
+| دو قه مستقيم جدًّا | Du Ge is very upright | عنوان 382. | 382 |
