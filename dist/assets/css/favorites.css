@@ -1,18 +1,30 @@
-/* صفحة المفضلة: أدوات + شارات + شريط التراجع */
+/* صفحة المفضلة: أدوات + شارات + تقدّم + شريط التراجع */
 .fav-tools { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
-.fav-progress { display: block; font-size: 0.72rem; color: var(--ink-3); margin-top: 0.1rem; }
-.mini-badge {
+.page-favorites .novel-card .novel-card__title {
+  min-height: calc(2 * 1.4em);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.page-favorites .novel-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.fav-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.05rem 0.4rem;
+  justify-content: center;
+  height: 1.35rem;
+  padding: 0 0.5rem;
   border-radius: 999px;
   background: var(--paper-2);
   color: var(--ink-2);
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
-.mini-badge--new { background: var(--accent-wash); color: var(--accent); }
+.fav-badge--new { background: var(--accent); color: #fdf8f0; }
+.fav-progress { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--ink-3); }
 .page-favorites .toast {
   position: fixed;
   inset-inline: 1rem;
@@ -42,4 +54,32 @@
   font-size: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+/* أدوات الترتيب: نفس شكل المكتبة بس محليًا لأن library.css مش محمّل في المفضلة */
+.page-favorites .sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.6rem 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.page-favorites .sort__select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  padding-inline-end: 1.1rem;
+  min-height: 38px;
+}
+.page-favorites .sort svg {
+  position: absolute;
+  inset-inline-end: 0.45rem;
+  pointer-events: none;
+  color: var(--ink-3);
 }

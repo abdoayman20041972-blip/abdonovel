@@ -605,8 +605,8 @@
     var isNew = Boolean(prog.updated && row.u && String(row.u) > String(prog.updated).slice(0, 10));
     var status = String(row.s || '');
     var extra = '';
-    if (status) extra += `<span class="mini-badge">${esc(status)}</span>`;
-    if (isNew) extra += '<span class="mini-badge mini-badge--new">فيه جديد</span>';
+    if (status) extra += `<span class="fav-badge">${esc(status)}</span>`;
+    if (isNew) extra += '<span class="fav-badge fav-badge--new">فيه جديد</span>';
     var progressLine = lastNum
       ? `<span class="fav-progress">وصلت للفصل ${lastNum}${Number(row.c) ? ` من ${Number(row.c)}` : ''}</span>`
       : '';
