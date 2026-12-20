@@ -808,7 +808,7 @@ function homeHead({ site }) {
   </a>
   <div class="home-head__end">
     ${themeButton()}
-    <span class="account" id="account" data-icon-only hidden></span>
+    <span class="account" id="account" data-icon-only><a class="account__link" href="/login" aria-label="تسجيل دخول"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg></a></span>
   </div>
 </header>
 <button class="home-search" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث عن رواية">
