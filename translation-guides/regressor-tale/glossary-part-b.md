@@ -101,7 +101,7 @@
 | Yeopta Tribe | قبيلة يوبتا | قبيلة سماء تشبه الزواحف |
 | Heaven-Earth Palace | قصر السماء والأرض | |
 | Penglai Palace | قصر بنغلاي | |
-| Wonderfully Mysterious Fortress | قلعة العجيب الغامض | |
+| Wonderfully Mysterious Fortress | قلعة العجيب الغامض (بانتظار قرار عبده) | |
 | Yanguo (鸢國) | يانغو (鸢國) | من القاموس الأساسي |
 
 ## 4. أسماء أعلام جديدة
@@ -252,7 +252,7 @@
 | Navy Light (藍光) | الضوء النيلي (藍光) | |
 | White Jade Pavilion | جناح اليشم الأبيض | مقر السيد المقدس بايك وون. |
 | Ice Age (氷河期) | العصر الجليدي (氷河期) | |
-| Extinguishing Divine Tribulating Heavens | تقنية إفناء سماوات الابتلاء الإلهية | زي الجزء ب. |
+| Extinguishing Divine Tribulating Heavens | تقنية الإفناء الإلهي للمحنة السماوية | زي الجزء ب. |
 | miangun / mianguan | ميانغون (تاج) | |
 | Golden Divine / Golden Divine Yang Su-jin | الإله الذهبي / الإله الذهبي يانغ سو-جين | |
 | Blood Yin | بلود-ين | اسم منقول، زي المنشور في 581+. |
