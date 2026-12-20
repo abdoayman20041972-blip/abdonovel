@@ -1222,3 +1222,8 @@
 | ساحر كبير · ساحر أكبر | Magus · Grand Magus | مراتب السحرة. | 392 |
 | «كتاب الحقيقة الأعلى» | Shangqing True Scripture | تقنية صقل الروح عند دو قه. | 390 |
 | الكاريزما · المعركة الأولى · لا يُهزم من البداية؟ · تتويج قسري على طريقة ساحة النجوم · رجل له حكاية | Charisma · The First Battle · Invincible at the start? · crowned with a yellow robe · Someone with a story | عناوين 388-392. | 388-392 |
+
+| أستاذ السحر | Magister | مرتبة ساحر تؤهل للتعليم في الأكاديمية. | 393-394 |
+| قفص العقل · القفل العنصري | mental cage · elemental lock | نظام ختم القوة الذهنية والأرواح القتالية. | 395-396 |
+| موريس · السيكلوب · العنقاء | Morris · cyclops · phoenix | ساحر وروحان قتاليتان في قصر الدوق. | 396 |
+| عبقري في السحر · إله يسير على الأرض · قفص العقل · حين تكون لا تُهزم يمكنك التواضع · مفاوضات | Magical Genius · God walking the earth · Mental cage · When invincible one can afford to be humble · Negotiation | عناوين 393-397. | 393-397 |
