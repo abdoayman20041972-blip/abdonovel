@@ -45,6 +45,11 @@ def source_blocks(n, src_dir, exclusions=None):
     if cur:
         blocks.append(" ".join(cur))
     blocks = [b for b in blocks if not b.startswith("World\u2019s End:") and "Novel Phoenix" not in b]
+    # page-level boilerplate: machine-translation preambles, ads, licence lines
+    if exclusions:
+        drop_lines = exclusions.get("boilerplate", {}).get("drop_lines", [])
+        for pat in drop_lines:
+            blocks = [b for b in blocks if not b.startswith(pat)]
     drop = 0
     if exclusions and str(n) in exclusions:
         drop = int(exclusions[str(n)].get("drop_tail_blocks", 0))
@@ -60,7 +65,11 @@ SPEECH = re.compile(
 def is_dialogue(block):
     """True when a source block's double quotes carry speech rather than a name or title."""
     if block.lstrip().startswith('"'):
-        return True
+        # a short quoted name at the head of a sentence ("Plucking feathers…" required…) is not speech
+        if re.match(r'^"([^"]{1,60})"\s+[a-z]', block.strip()):
+            pass
+        else:
+            return True
     for m in re.finditer(r'"([^"]*)"', block):
         before = block[max(0, m.start() - 30):m.start()].rstrip()
         if before.endswith(':') or SPEECH.search(before):
