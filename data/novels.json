@@ -11307,6 +11307,36 @@
           "title": "اتصال غير منقطع",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-412.json"
+        },
+        {
+          "number": 413,
+          "title": "النسخة القوية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-413.json"
+        },
+        {
+          "number": 414,
+          "title": "تنظيم سري",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-414.json"
+        },
+        {
+          "number": 415,
+          "title": "ثغرة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-415.json"
+        },
+        {
+          "number": 416,
+          "title": "راية دو قه الساطعة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-416.json"
+        },
+        {
+          "number": 417,
+          "title": "تجديف",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-417.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
