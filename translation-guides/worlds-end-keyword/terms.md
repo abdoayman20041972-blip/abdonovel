@@ -1552,3 +1552,13 @@
 | الاتحاد بالطاو · قرص الخلق اليشمي · نصف قديس | Merging with the Dao · Creation Jade Disc · Semi-Saint | هوية دو قه المختلقة. | 556 |
 | السحب · اسحب من الشرق واجذب من الغرب · الإحجام · الدالو | Pull · East Pull West Tug · Reluctance · Da Luo | كلمات ومهارات ومرتبة. | 557 |
 | تشانغ نينغ | Changning | جاسوس العالم السفلي. | 557 |
+| الكتاب الحقيقي للفراغ الأعظم · فن تحول الأرواح السماوية والشياطين الأرضية | Great Void True Scripture · Heavenly Spirits and Earthly Demons Transformation Art | تقنية الإمبراطور الشرقي وفن التحول الذي أراده دو قه. | 558 |
+| راية زهرة اللوتس الزرقاء · تشكيل قفل الأرض بالعناصر الخمسة | Blue Lotus Flag · Five Elements Earth Lock Formation | كنز فطري واحد لكل إمبراطور حارس، والرايات الخمس تقفل القارات. | 558 |
+| الإمبراطور تشانغ شنغ · جبل سوميرو · الشذا السماوي | Emperor Changsheng · Mount Sumeru · Heavenly Fragrance | حامي قارة الجنوب الزِن ومقرّه وشايه. | 560 |
+| الحكمة العظمى · الرحمة العظمى · العمل العظيم · العهد العظيم | Great Wisdom · Great Compassion · Great Action · Great Vow | تلامذة تشانغ شنغ الأربعة الخالدون الذهبيون الأعظم. | 560 |
+| طائفة البشر · طائفة جيه · طائفة تشان · الطائفة الغربية | Human Sect · Jie Sect · Chan Sect · Western Sect | طوائف رواية دو قه عن الطرق الثلاثة آلاف. | 560 |
+| بوذا الحياة اللانهائية · أرض النعيم النقية | Infinite Life Buddha · Pure Land of Ultimate Bliss | اسم تشانغ شنغ بعد التأسيس وأرضه الموعودة. | 561 |
+| بُودِيساتفا مانجوشري · سامانتابهادرا · أفالوكيتيشفارا · كشيتيغاربا | Manjushri · Samantabhadra · Avalokiteshvara · Ksitigarbha Bodhisattva | أسماء التلامذة الأربعة بعد تغييرها. | 561 |
+| شد الحبل | Tug of War | مهارة نينغ شيان بينغ الثانية. | 561 |
+| باي دا · مملكة تشينغ تشيو | Bai Da · Kingdom of Qingqiu | ثعلبة السماء ذات الأذيال التسعة وأمتها. | 562 |
+| الموافقة على مضض | Reluctantly Agree | مهارة فنغ شوان. | 562 |
