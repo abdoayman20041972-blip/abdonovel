@@ -366,7 +366,7 @@
 | Minor / Middle / Great Boundary | الحد الأدنى / الأوسط / الأعظم | |
 | Granny Baek (皤皤) | الجدة باك (皤皤) | باك ران = بوك هيانغ-هوا |
 | White Lotus Valley | وادي اللوتس الأبيض | |
-| Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء خطو السماء | |
+| Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء وطء السماء | |
 
 ### §5-ح — مصطلحات 466
 
