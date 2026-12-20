@@ -11,6 +11,17 @@ import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
 import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, homePage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
 
+// لقطة حالة الشجرة **قبل** أي كتابة: البناء نفسه بيكتب ملفات مولّدة، فلو قرينا
+// `git status` بعد الكتابة هنحسب شغل البناء على إنه تعديل من المستخدم — ده اللي كان
+// بيخلي بصمة الـCI تطلع `-dirty` وهي بتبني من checkout نضيف.
+const treeStatusAtStart = (() => {
+  try {
+    return execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
+  } catch (error) {
+    return '';
+  }
+})();
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const publicDir = path.join(root, 'public');
@@ -194,8 +205,7 @@ async function computeCommit() {
     // الشجرة من غير dist وnode_modules:
     // dist مخرَج بناء مش مصدر (متجاهَل في .gitignore)، وnode_modules symlink متكومت
     // بيستبدله `npm ci` في الـCI بمجلد حقيقي، فكان بيوسّخ البصمة كل نشرة من الـCI.
-    const dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
-    return dirty ? `${sha}-dirty` : sha;
+    return treeStatusAtStart ? `${sha}-dirty` : sha;
   } catch (error) {
     return 'unknown';
   }
