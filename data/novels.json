@@ -19341,6 +19341,36 @@
           "title": "مقاتل الحرية",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-597.json"
+        },
+        {
+          "number": 598,
+          "title": "الحرية الحقيقية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-598.json"
+        },
+        {
+          "number": 599,
+          "title": "الجميع ينضم",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-599.json"
+        },
+        {
+          "number": 600,
+          "title": "إلهان للبحر",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-600.json"
+        },
+        {
+          "number": 601,
+          "title": "الخضوع للإله",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-601.json"
+        },
+        {
+          "number": 602,
+          "title": "اتحاد كوكب الإمبراطور",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-602.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
