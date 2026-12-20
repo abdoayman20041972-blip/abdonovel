@@ -19551,6 +19551,24 @@
           "title": "الدعم يتجمع",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-632.json"
+        },
+        {
+          "number": 633,
+          "title": "الطعم في لالون",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-633.json"
+        },
+        {
+          "number": 634,
+          "title": "مطاردة ملك الآلهة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-634.json"
+        },
+        {
+          "number": 635,
+          "title": "ملك الآلهة يستسلم",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-635.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
