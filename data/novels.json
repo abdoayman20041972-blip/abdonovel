@@ -9870,7 +9870,7 @@
         },
         {
           "number": 173,
-          "title": "ريش إله البحر",
+          "title": "ريش المحيط",
           "date": "2026-12-19",
           "file": "worlds-end-keyword/ch-173.json"
         },
@@ -11547,6 +11547,12 @@
           "title": "حظ إلهي",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-452.json"
+        },
+        {
+          "number": 453,
+          "title": "مرشد الإعلام الجديد",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-453.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
