@@ -837,7 +837,7 @@ export function favoritesPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>المفضلة</h1>
   </header>
-  <div class="fav-tools">
+  <div class="filter-group fav-tools">
     <label class="sort">
       <select class="sort__select" id="fav-sort" aria-label="ترتيب المفضلة">
         <option value="added">ترتيب الإضافة</option>
