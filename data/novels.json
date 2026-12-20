@@ -19281,6 +19281,36 @@
           "title": "بلاط سماوي متغير التكتيكات",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-587.json"
+        },
+        {
+          "number": 588,
+          "title": "اختيار أضعف نقطة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-588.json"
+        },
+        {
+          "number": 589,
+          "title": "قوة الكلمات",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-589.json"
+        },
+        {
+          "number": 590,
+          "title": "قطع الفوضى بسكين حاد",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-590.json"
+        },
+        {
+          "number": 591,
+          "title": "الحبل الذي قلب المعركة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-591.json"
+        },
+        {
+          "number": 592,
+          "title": "نزول الملكة الأم",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-592.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",

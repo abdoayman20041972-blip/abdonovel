@@ -1605,3 +1605,12 @@
 | احتضان كل الأنهار · مقابلة الشر بالخير | embrace all rivers · repay evil with good | مهارتا يو شيا. | 587 |
 | المارشال الأعظم لجيش السماء · جنرال هيبة النمر · جنرال هيبة التنين | Grand Marshal of the Celestial Army · Tiger Might General · Dragon Might General | ألقاب دوان تسه وتشانغ ده شنغ وفنغ تشانغ. | 587 |
 | الجليل السماوي · الآلهة الين | Celestial Venerable · yin deities | مرتبة في البلاط السماوي، ورسل نقل الصحيفة. | 587 |
+| عجلة التناسخ · الراية البدئية | Wheel of Reincarnation · Primordial Banner | كنزا إمبراطور العالم السفلي وإمبراطور الشياطين. | 588 |
+| قارورة البحار الأربعة · الماء الضعيف | Four Seas Bottle · weak water | كنز إمبراطور الموظف المائي والماء الذي يتحكم به. | 591 |
+| عيناك لا تريان غيري · العين بالعين | Your Eyes Only See Me · An Eye for an Eye | مهارتا تشانغ ده شنغ ويين كاي يون. | 592 |
+| ألف وجه وألف يد · مروحة أوراق الموز | Thousand Faces and Thousand Hands · plantain fan | هيئة الملكة الأم وأداتها. | 592 |
+| برج لينغ لونغ · ختم الإمبراطور السماوي | Linglong Tower · Celestial Emperor's Seal | كنزا إمبراطور الموظف الأرضي والإمبراطور السماوي. | 590 |
+| يوان شنغ · يينغ هوا · تشينغ شنغ · دانغ مو · وان فو | Yuan Sheng · Ying Hua · Qing Sheng · Dang Mo · Wan Fu Heavenly Lords | سادة سماويون في الحملة. | 588 |
+| هان شينغ فا · يه وان · فو تشياو · تشي وي · يان زيان · نيه غو شينغ · تشه شو تشون | Han Xingfa · Ye Wan · Fu Qiao · Qi Wei · Yan Zian · Nie Guoxing · Che Shouchun | قادة فيالق البشر ومحاربون بكلمات. | 588 |
+| قارة زن الجنوبية · قارة لينغ فنغ الغربية · قارة الشرق الإلهية · القارة الشمالية المقدسة | Southern Zen · Western Ling Feng · Eastern Divine · Northern Sacred | قارات الجنس البشري الأربع. | 588 |
+| تثبيت الآلهة · الطفل الأصلي | Investiture of the Gods · Elemental Infant | مرجع أسطوري ومرتبة زراعة دنيا. | 588 |
