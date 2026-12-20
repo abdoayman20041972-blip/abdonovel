@@ -40,7 +40,25 @@
 
   function paintName() {
     var name = readName();
-    if (greet) greet.textContent = name ? 'مرحبًا ' + name : 'مرحبًا بكم في فوكس نوفل';
+    if (greet) {
+      // «مرحبًا» والاسم على نفس المقاس، والاسم لوحده بألوان فوكس (تدرّج العلامة)
+      greet.textContent = '';
+      var label = document.createElement('span');
+      label.className = 'home-hello__label';
+      label.textContent = name ? 'مرحبًا ' : 'مرحبًا بكم في ';
+      greet.appendChild(label);
+      if (name) {
+        var who = document.createElement('span');
+        who.className = 'home-hello__name';
+        who.textContent = name;
+        greet.appendChild(who);
+      } else {
+        var brand = document.createElement('span');
+        brand.className = 'home-hello__name';
+        brand.textContent = 'فوكس نوفل';
+        greet.appendChild(brand);
+      }
+    }
     if (avatar) {
       avatar.textContent = '';
       if (name) {

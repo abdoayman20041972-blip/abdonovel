@@ -20,7 +20,14 @@
   line-height: 1.35;
   color: var(--ink);
 }
-.home-hello__name { color: var(--accent); }
+.home-hello__name {
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+[data-theme="dark"] .home-hello__name {
+  background-image: linear-gradient(90deg, #ffab5e 0%, #ffc08a 38%, #8fb0ee 68%, #7aa2f0 100%);
+}
 .home-block__head {
   display: flex;
   align-items: baseline;
@@ -67,14 +74,22 @@
 
 /* ===== الرئيسية — التصميم المعتمد (20 ديسمبر 2026) ===== */
 .page-home .wrap--home { padding-inline: 14px; }
-.page-home .home-block { margin-top: 18px; }
+.page-home .home-block { margin-top: 16px; }
 .page-home .home-block__head { margin-bottom: 8px; }
 
 /* الشريط العلوي: لوجو + الاسم يمين، وزر الوضع الليلي بس شمال */
-.page-home .home-head { align-items: center; padding: 10px 14px 6px; }
+.page-home .home-head { align-items: center; padding: 14px 14px 6px; }
 .page-home .home-head__brand { gap: 8px; }
-.page-home .home-head__logo { width: 52px; height: 52px; }
-.page-home .home-head__name { font-size: 20px; font-weight: 600; }
+.page-home .home-head__logo { width: 64px; height: 64px; }
+.page-home .home-head__name {
+  font-size: 26px; font-weight: 800;
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+[data-theme="dark"] .page-home .home-head__name {
+  background-image: linear-gradient(90deg, #ffab5e 0%, #ffc08a 38%, #8fb0ee 68%, #7aa2f0 100%);
+}
 .page-home .home-head__end { gap: 4px; }
 .page-home .home-head__end .account { display: inline-flex; align-items: center; }
 .page-home .home-head__end .account__link,
@@ -129,8 +144,8 @@
   gap: 6px;
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 700;
   color: var(--ink);
   min-width: 0;
 }
@@ -183,7 +198,14 @@
   font-weight: 700;
   cursor: pointer;
 }
-.page-home .home-hello__name { color: var(--accent); }
+.page-home .home-hello__name {
+  background-image: linear-gradient(90deg, #f28c28 0%, #e07a34 38%, #4a72c4 68%, #1f5fd0 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+[data-theme="dark"] .home-hello__name {
+  background-image: linear-gradient(90deg, #ffab5e 0%, #ffc08a 38%, #8fb0ee 68%, #7aa2f0 100%);
+}
 .page-home .home-hello__name {
   display: inline-block;
   max-width: 60vw;
@@ -212,9 +234,9 @@
 .page-home .home-continue__link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 236px;
-  padding: 10px;
+  gap: 11px;
+  width: 260px;
+  padding: 11px;
   border: 0.5px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -223,7 +245,7 @@
 }
 .page-home .home-continue__cover {
   flex: none;
-  width: 44px; height: 62px;
+  width: 48px; height: 68px;
   border-radius: 6px;
   overflow: hidden;
   background: var(--paper-2);
