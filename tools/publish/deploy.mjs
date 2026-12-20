@@ -20,7 +20,7 @@ if (stamp.includes('-dirty')) fail(`البصمة ${stamp} فيها -dirty — ا
 
 let dirty = '';
 try {
-  dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
+  dirty = execFileSync('git', ['status', '--porcelain', '--untracked-files=no', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
 } catch (error) {
   fail('مش قادر أقرا git status');
 }

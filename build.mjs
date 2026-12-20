@@ -16,7 +16,9 @@ import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFound
 // بيخلي بصمة الـCI تطلع `-dirty` وهي بتبني من checkout نضيف.
 const treeStatusAtStart = (() => {
   try {
-    return execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
+    // --untracked-files=no: الملفات غير المتتبَّعة مش جزء من المصدر المتكومت.
+    // الـCI بينزّل gitleaks في جذر الريبو قبل البناء، وكان بيوسّخ البصمة من غير أي تعديل حقيقي.
+    return execFileSync('git', ['status', '--porcelain', '--untracked-files=no', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
   } catch (error) {
     return '';
   }
