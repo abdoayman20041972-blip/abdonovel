@@ -73,9 +73,9 @@ def main():
             print(f"FAIL {n}: missing {path}"); bad = True; continue
         paras = json.load(open(path))["paragraphs"]
         problems = []
-        latin = [i for i, p in enumerate(paras) if re.search(r"[A-Za-z]", p)]
+        latin = [i for i, p in enumerate(paras) if re.search(r"[A-Za-z\u0400-\u04FF\u0370-\u03FF\u0590-\u05FF]", p)]
         if latin:
-            problems.append(f"Latin letters in paragraphs {latin[:5]}")
+            problems.append(f"Latin/Cyrillic/Greek letters in paragraphs {latin[:5]}")
         dq = sum(p.count('"') for p in paras)
         dq_paras = sum(1 for p in paras if '"' in p)
         src_dq = source_quote_paragraphs(n, src_dir, exclusions)

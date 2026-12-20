@@ -18,5 +18,13 @@
       "أسطر السياج ``` وما بداخلها (إعلانات)",
       "سطر عنوان الصفحة: World’s End: My Keyword is One More Than Others - Chapter N: ..."
     ]
+  },
+  "434": {
+    "drop_tail_blocks": 10,
+    "paragraphs": "158-167 (10 فقرات من آخر الفصل)",
+    "reason": "نص novelphoenix يضيف في نهاية 434 عشر فقرات دخيلة تبدأ بـ«With a swift motion…» وتنتهي بنهاية بطولية («As the sun set on the horizon…»)، وهي تلخّص موت إله الشمس وتشييع جنازته. الفصل 435 يفتح بحوار مباشر مع إله الشمس («I didn't lie to you») وقبض دو قه على رأسه، أي أن المشهد لم ينتهِ. الأسلوب أيضًا مختلف (جمل طويلة عاطفية).",
+    "last_kept_paragraph_ar": "ابتسم دو قه ببرود: \"بوديرونا، أنت جلبت هذا على نفسك. العالم لا يحتاج إلهًا يهمل واجباته.\"",
+    "next_chapter_first_paragraph_ar": "\"لم أكذب عليك.\" قال دو قه: \"بوديرونا، لا جدال في أنك قوي، لكن القوة وحدها لا تكفي محاربًا حقيقيًّا...\"",
+    "archive": "translation-guides/worlds-end-keyword/source-notes/ch-434-alternate-ending.md"
   }
 }
