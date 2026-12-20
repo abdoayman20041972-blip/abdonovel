@@ -11724,9 +11724,39 @@
         },
         {
           "number": 482,
-          "title": "من يبقى إلى النهاية",
+          "title": "الإصرار على البقاء",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-482.json"
+        },
+        {
+          "number": 483,
+          "title": "المراهنة على العودة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-483.json"
+        },
+        {
+          "number": 484,
+          "title": "فنغ تشونغ",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-484.json"
+        },
+        {
+          "number": 485,
+          "title": "الراية الفريدة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-485.json"
+        },
+        {
+          "number": 486,
+          "title": "رسم السجن",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-486.json"
+        },
+        {
+          "number": 487,
+          "title": "منخفض الظهور",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-487.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
