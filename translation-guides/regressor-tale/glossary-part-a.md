@@ -26,7 +26,7 @@
 | Formless Sword | السيف بلا شكل | |
 | Lightning Predicting Eye | عين توقّع البرق | |
 | Ascension Path / Ascension Gate | طريق الصعود / بوابة الصعود | «طريق» هي الصيغة المنشورة؛ ممنوع «درب الصعود» في النثر. |
-| Heaven-Treading Desert | صحراء خطو السماء | |
+| Heaven-Treading Desert | صحراء وطء السماء | |
 | Serving Command Palace / Seal | قصر القيادة / ختم القيادة | |
 | Longevity Tree / Longevity Fruit | شجرة طول العمر / ثمرة طول العمر | |
 | arboretum | بستان الأشجار | «المشتل» ممنوعة (قرار 19 ديسمبر 2026). |
@@ -42,17 +42,17 @@
 
 | الإنجليزي | العربي المعتمد |
 |---|---|
-| Thousand Lustrous Forest Sea | بحر الغابة اللامع الألف |
+| Thousand Lustrous Forest Sea | بحر غابة الألف بريق |
 | Yin Soul Ghost Incantation | تعويذة شبح الروح الين |
 | Five Elements Blood Curse Banner | راية لعنة الدم للعناصر الخمسة |
 | Blood Shattering Formation | تشكيل تحطيم الدم |
 | One Emotion Method | طريقة المشعر الواحد |
 | Silica Earth Great Wall Practice | تمرين السور العظيم للأرض السيليسية |
 | Devil Legion Terracotta Scroll | كتاب الطين لفيالق الشياطين |
-| Foolish Old Man Moves Mountains | العجوز الأحمق ينقل الجبال |
+| Foolish Old Man Moves Mountains | عجوز الحماقة يزحزح الجبال |
 | Endless Mountains Beyond Mountains | جبال بلا نهاية خلف الجبال |
 | Severing Mountain Swordsmanship | فن سيف قطع الجبل |
-| Severing Vein Saber Method | فن سيف قطع العروق |
+| Severing Vein Saber Method | فن نصل قطع العرق |
 | Record of Transcending Cultivation and Exhausting Martial Arts | سجل تجاوز الزراعة وإجهاد فنون القتال |
 | Nether Crossing Ship | سفينة عبور العالم السفلي |
 
@@ -167,7 +167,7 @@
 | Concealment Grand Formation | التشكيل العظيم للإخفاء | |
 | Swiftwind Domain | نطاق الريح السريعة | |
 | Sky Island Archipelago | أرخبيل جزر السماء | Temporal Fate Island = جزيرة القدر الزمني |
-| Heaven-Treading Desert | صحراء خطو السماء | |
+| Heaven-Treading Desert | صحراء وطء السماء | |
 | Realm Annihilation Heavenly Void Formation | تشكيل الفراغ السماوي المبيد للعالم | + تشكيل تقليص الأرض المبيد للعالم |
 | Ghost Guiding Holy Mother | الأم المقدسة المرشدة للأشباح | Kang Min-hee |
 | Three Great Disasters (災殃) | الكوارث الثلاث العظمى | السيد المجنون، الأم الشبحيّة، شيطان السيف |
@@ -200,7 +200,7 @@
 | Transcending Rivers Embedment (川涉越深) | تجاوز الأنهار والانغراس (川涉越深) | تطبيق لتجاوز سلسلة الجبل والانغراس |
 | gayageum | كاياغوم | آلة وترية كورية |
 | Gyeong Chang | غيونغ تشانغ | شيخ عرق الصغار، نائب قائد المجلس الأعلى |
-| Wonderfully Mysterious Fortress | قلعة العجيب الغامض | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
+| Wonderfully Mysterious Fortress | قلعة العجيب الغامض (بانتظار قرار عبده) | توحيد: النسخة الأحدث في glossary-part-b تتقدم على «حصن» في part-a |
 | Ryeo Hwa (麗花) | رييو هوا | عرق الزهور والنبات، نائبة قائد المجلس الأعلى بعد غيونغ تشانغ |
 | Jae Hu | جاي هو | المحارب الأعظم في عرق القرد القزم |
 | Dok Young | دوك يونغ | الشيخ الأكبر في عرق الفطر الضئيل |
@@ -242,7 +242,7 @@
 | Vast Cold / Owner of the Vast Cold Heavenly Circle / Tribunal | البرد الشاسع / صاحب الدائرة السماوية للبرد الشاسع / المحكمة | |
 | Gu Ju (九疇) | غو جو (九疇) | اسم سيو أون-هيون في الدورة السادسة عشرة |
 | Sukhavati | سوخافاتي | يراه غيونغ تشانغ ويو يون |
-| Realm Annihilation Ground-Shrinking Formation | تشكيل إفناء النطاق وتقليص الأرض | في قلعة العجيب الغامض |
+| Realm Annihilation Ground-Shrinking Formation | تشكيل تقليص الأرض المبيد للعالم | في قلعة العجيب الغامض |
 | Yeon's Play | مسرحية يون | تُنشَّط عبر قانون القلب الفطري العجيب الغامض |
 | Gliding Technique of the Demon Race | تقنية انزلاق عرق الشياطين | |
 | Celestial Energy Calculation Device | جهاز حساب الطاقة السماوية | صنعه السيد المجنون |
@@ -339,7 +339,7 @@
 | Rising Cloud Saint (漲雲子) | قديس السحاب الصاعد (漲雲子) | تشيونغ-مون سونوو |
 | Salt Sea Master (鹹海子) | سيد البحر الملحي (鹹海子) | تشيونغ-مون-ريونغ |
 | Heavenly Chess Piece (天棋子) | قطعة الشطرنج السماوية (天棋子) | لقب الشي هو |
-| Heaven-Treading Desert | صحراء خطو السماء | |
+| Heaven-Treading Desert | صحراء وطء السماء | |
 | Manli (万里) | مانلي (万里) | تحالف قبائل شرقية |
 | Myeonrin Tribe | قبيلة ميونرين | |
 | Makli Clan | عشيرة ماكلي | |
@@ -366,7 +366,7 @@
 | Minor / Middle / Great Boundary | الحد الأدنى / الأوسط / الأعظم | |
 | Granny Baek (皤皤) | الجدة باك (皤皤) | باك ران = بوك هيانغ-هوا |
 | White Lotus Valley | وادي اللوتس الأبيض | |
-| Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء خطو السماء | |
+| Demon King of the Heaven-Treading Desert | ملك الشياطين في صحراء وطء السماء | |
 
 ### §5-ح — مصطلحات 466
 
