@@ -55,6 +55,9 @@ async function loadChapters(entry) {
     const words = texts.reduce((sum, text) => sum + countWords(text), 0);
     chapters.push({
       number,
+      // تاريخ الفصل لازم يتحفظ: صفحة التحديثات بتجمّع بيه. من غيره كل فصول الرواية
+      // بتاخد تاريخ آخر تحديث للرواية، فرواية واحدة بتزحم الصفحة كلها.
+      date: chapter.date || ref.date || '',
       title: chapter.title || ref.title || '',
       paragraphs: items,
       words,

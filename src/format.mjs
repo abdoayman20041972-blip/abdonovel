@@ -76,6 +76,16 @@ export function dayLabel(iso, todayIso) {
   return formatDate(iso);
 }
 
+// وقت نسبي مختصر للتحديثات: اليوم/أمس/منذ N أيام
+export function relativeDay(iso, todayIso) {
+  const gap = dayGap(todayIso, iso);
+  if (gap === null) return formatDate(iso);
+  if (gap === 0) return 'اليوم';
+  if (gap === 1) return 'أمس';
+  if (gap < 7) return `منذ ${gap} أيام`;
+  return formatDate(iso);
+}
+
 export function countWords(text) {
   const trimmed = String(text || '').trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;

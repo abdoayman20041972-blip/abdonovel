@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
+import { esc, formatDate, dayLabel, relativeDay, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
 import { cssFilesFor } from './css-files.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
@@ -579,18 +579,20 @@ export function updatesPage({ site, novels, today, stamp }) {
     else groups.push({ date: row.date, rows: [row] });
   }
 
-  const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
-    <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
-    <ol class="update-list">
-      ${group.rows.map(({ novel, chapter }) => `<li>
-        <a class="update-row" href="${chapter.href}">
+  const rowMarkup = ({ novel, chapter, date }) => `<li>
+        <a class="update-row" href="${chapter.href}" data-novel="${esc(novel.slug)}" data-num="${esc(String(chapter.number))}" data-date="${esc(date)}">
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
             <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
             <span class="update-row__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
+            <span class="update-row__time">${esc(relativeDay(date, today))}</span>
           </span>
         </a>
-      </li>`).join('\n      ')}
+      </li>`;
+  const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
+    <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
+    <ol class="update-list">
+      ${group.rows.map((row) => rowMarkup(row)).join('\n      ')}
     </ol>
   </section>`).join('\n  ');
 
@@ -602,6 +604,10 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
+    <div class="chip-row upd-modes" role="group" aria-label="طريقة العرض">
+      <button class="chip" type="button" data-upd-mode="day" aria-pressed="true">مفصّل</button>
+      <button class="chip" type="button" data-upd-mode="novel" aria-pressed="false">مجمّع</button>
+    </div>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
   ${more}
