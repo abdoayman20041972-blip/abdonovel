@@ -1,8 +1,8 @@
 {
   "generated_for": "tools/css-contract.mjs",
   "counts": {
-    "css_classes": 502,
-    "literal": 401,
+    "css_classes": 503,
+    "literal": 402,
     "dynamic": 15,
     "dead": [],
     "unstyled": []
