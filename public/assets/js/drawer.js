@@ -120,8 +120,7 @@
     try { saved = localStorage.getItem('abdonovel:comment-name') || ''; } catch (error) { saved = ''; }
     if (saved) { slot.textContent = saved; return; }
     if (!window.fetch) { slot.textContent = 'زائر'; return; }
-    fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-      .then(function (response) { return response.ok ? response.json() : null; })
+    (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (response) { return response.ok ? response.json() : null; }))
       .then(function (data) {
         if (!data || !data.ok || !data.signedIn) { slot.textContent = 'زائر'; return; }
         var fromMail = String(data.email || '').split('@')[0].trim();
