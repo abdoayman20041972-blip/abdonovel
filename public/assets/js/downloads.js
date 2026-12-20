@@ -162,11 +162,12 @@
       if (num === undefined) return Promise.resolve();
       var url = '/novel/' + encodeURIComponent(slug) + '/' + num + '/';
       return fetch(url, { credentials: 'same-origin' }).then(function (res) {
-        if (!res || !res.ok) throw new Error('http ' + (res ? res.status : 0));
+        // تحويل (زي صفحة الدخول لما الجلسة تنتهي) مش فصل: مانخزّنوش
+        if (!res || !res.ok || res.redirected) throw new Error('http ' + (res ? res.status : 0));
         return res.text();
       }).then(function (html) {
-        // صفحة ناقصة أو صفحة خطأ مش بنخزّنها
-        if (!html || html.length < 2000) throw new Error('short');
+        // صفحة ناقصة أو صفحة خطأ أو صفحة مش فيها نص الفصل مش بنخزّنها
+        if (!html || html.length < 2000 || html.indexOf('<article class="prose"') === -1) throw new Error('short');
         return save(slug, num, html, stamp);
       }).then(function () { state.done++; tick(); }, function () { state.failed++; tick(); })
         .then(worker);
@@ -811,9 +812,11 @@
       if (!record || !record.html) return;
       var before = proseOf(record.html);
       return fetch(location.pathname, { credentials: 'same-origin', cache: 'no-store' })
-        .then(function (res) { return res && res.ok ? res.text() : null; })
+        .then(function (res) { return res && res.ok && !res.redirected ? res.text() : null; })
         .then(function (html) {
           if (!html) return;
+          // مانكتبش فوق الفصل المنزّل غير بصفحة فصل فيها النص (مش صفحة دخول/خطأ)
+          if (html.indexOf('<article class="prose"') === -1) return;
           var after = proseOf(html);
           if (!after || after === before) return;
           return putRecord(db, html);
