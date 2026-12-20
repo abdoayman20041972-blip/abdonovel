@@ -508,6 +508,12 @@
     paint();
     if (document.body.classList.contains('page-favorites')) render();
 
+    // إزالة من المفضلة: بنأجّل طلب الحذف ونعرض «تراجع»
+    if (!on && document.body.classList.contains('page-favorites')) {
+      scheduleUndo(slug, before);
+      return;
+    }
+
     if (!signedIn) return;
 
     // السيرفر هو الأصل: لو الطلب فشل بنرجّع الحالة اللي كانت.
@@ -527,6 +533,49 @@
     });
   }, true);
 
+  // تراجع: بنأجّل الحذف الفعلي 5 ثواني؛ لو اتراجع بنرجّع القايمة ومفيش طلب بيتنفّذ
+  var pending = null;
+  function toastNode() {
+    var el = document.getElementById('fav-toast');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'fav-toast';
+    el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+    return el;
+  }
+  function scheduleUndo(slug, before) {
+    if (pending) { window.clearTimeout(pending.timer); commitPending(); }
+    var el = toastNode();
+    el.textContent = 'اتشالت من المفضلة — ';
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'toast__undo';
+    undo.textContent = 'تراجع';
+    el.appendChild(undo);
+    el.classList.add('is-on');
+    var item = { slug: slug, before: before };
+    item.timer = window.setTimeout(function () { el.classList.remove('is-on'); commitPending(); }, 5000);
+    undo.addEventListener('click', function () {
+      window.clearTimeout(item.timer);
+      write(item.before);
+      paint();
+      render();
+      el.classList.remove('is-on');
+      pending = null;
+    });
+    pending = item;
+  }
+  function commitPending() {
+    var item = pending;
+    pending = null;
+    if (!item || !signedIn) return;
+    api('POST', '/api/favorites', { slug: item.slug, on: false }).then(function (data) {
+      if (data && data.ok && data.slugs) { write(data.slugs); paint(); render(); }
+    }).catch(function () { write(item.before); paint(); render(); });
+  }
+
   function index() {
     var node = document.getElementById('search-index');
     if (!node) return [];
@@ -543,14 +592,30 @@
     });
   }
 
+  // تقدّم القراءة محفوظ في localStorage (نفس المفتاح اللي القارئ بيكتبه)
+  function progressMap() {
+    try { return JSON.parse(localStorage.getItem('foxnov.progress') || '{}') || {}; } catch (error) { return {}; }
+  }
+
   function card(row) {
     var slug = slugOf(row.h);
     var cover = thumb(row.v);
+    var prog = progressMap()[slug] || {};
+    var lastNum = parseInt(String(prog.chapter || '').replace(/\D+/g, ''), 10);
+    var isNew = Boolean(prog.updated && row.u && String(row.u) > String(prog.updated).slice(0, 10));
+    var status = String(row.s || '');
+    var extra = '';
+    if (status) extra += `<span class="mini-badge">${esc(status)}</span>`;
+    if (isNew) extra += '<span class="mini-badge mini-badge--new">فيه جديد</span>';
+    var progressLine = lastNum
+      ? `<span class="fav-progress">وصلت للفصل ${lastNum}${Number(row.c) ? ` من ${Number(row.c)}` : ''}</span>`
+      : '';
     return `<li class="novel-grid__item">
       <a class="novel-card" href="${esc(row.h)}">
         <span class="novel-card__cover">${cover ? `<img class="fav-cover" src="${esc(cover)}" alt="" loading="lazy">` : ''}</span>
         <span class="novel-card__title" title="${esc(row.t)}">${esc(row.t)}</span>
-        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span></span>
+        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span>${extra}</span>
+        ${progressLine}
       </a>
       <button class="fav-btn is-on" type="button" data-fav="${esc(slug)}" aria-pressed="true" aria-label="شيل من المفضلة">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>
@@ -564,7 +629,19 @@
     if (!grid) return;
     var list = read();
     var rows = index().filter(function (row) { return list.indexOf(slugOf(row.h)) >= 0; });
-    rows.sort(function (a, b) { return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h)); });
+    var mode = (document.getElementById('fav-sort') || {}).value || 'added';
+    var prog = progressMap();
+    rows.sort(function (a, b) {
+      if (mode === 'updated') return String(b.u || '').localeCompare(String(a.u || ''));
+      if (mode === 'progress') {
+        var pa = parseInt(String((prog[slugOf(a.h)] || {}).chapter || '').replace(/\D+/g, ''), 10) || 0;
+        var pb = parseInt(String((prog[slugOf(b.h)] || {}).chapter || '').replace(/\D+/g, ''), 10) || 0;
+        var ra = Number(a.c) ? pa / Number(a.c) : 0;
+        var rb = Number(b.c) ? pb / Number(b.c) : 0;
+        return rb - ra;
+      }
+      return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h));
+    });
     grid.innerHTML = rows.map(card).join('');
     var empty = document.getElementById('fav-empty');
     if (empty) empty.hidden = rows.length > 0;

@@ -57,6 +57,7 @@ function searchIndex(novels) {
     g: (novel.tags || []).join(' '),
     c: novel.chapters.length,
     u: novel.updated || '',
+    s: novel.status || '',
     k: novel.coverTheme ? `cover--${novel.coverTheme}` : '',
     v: novel.cover || '',
   }));
@@ -836,7 +837,18 @@ export function favoritesPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>المفضلة</h1>
   </header>
+  <div class="fav-tools">
+    <label class="sort">
+      <select class="sort__select" id="fav-sort" aria-label="ترتيب المفضلة">
+        <option value="added">ترتيب الإضافة</option>
+        <option value="updated">آخر تحديث</option>
+        <option value="progress">الأقرب للانتهاء</option>
+      </select>
+      ${ICONS.caret}
+    </label>
+  </div>
   <ul class="novel-grid" id="fav-list"></ul>
+  <div class="empty" id="fav-empty" hidden><p class="empty__title">لسه مفيش روايات في المفضلة.</p></div>
 </main>
 ${bottomNav({ active: 'favorites' })}`;
 
