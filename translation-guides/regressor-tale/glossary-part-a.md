@@ -342,7 +342,7 @@
 | Heaven-Treading Desert | صحراء خطو السماء | |
 | Manli (万里) | مانلي (万里) | تحالف قبائل شرقية |
 | Myeonrin Tribe | قبيلة ميونرين | |
-| Makli Clan | عشيرة ماكلي | |
+| Makli Clan | قبيلة ماكلي | |
 | Five Elements Body Tempering | تقوية الجسد بالعناصر الخمسة | |
 | sexagenary cycle (60 years) | دورة ستين سنة | وحدة قياس الطاقة الداخلية |
 | Heavenly Silkworm Controlling Ghost Art | فن دودة القز السماوية المسخّرة للأشباح | ابتكره سيو أون-هيون |
