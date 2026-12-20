@@ -649,7 +649,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   const more = novel.chapters.length > shown.length;
 
   const main = `<header class="site-head site-head--novel">
-  <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
+  <a class="back-link" href="/" data-back>${ICONS.prev}<span>كل الروايات</span></a>
   <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
 </header>
 <main class="wrap">
@@ -659,7 +659,9 @@ export function novelPage({ site, novels, novel, stamp }) {
     <div class="hero__body">
       <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
-      ${novel.author ? `<p class="hero__author">${esc(novel.author)}</p>` : ''}
+      ${novel.author ? `<p class="hero__author">الكاتب: ${esc(novel.author)}</p>` : ''}
+      ${metaLine({ novel, withCount: true, withCounter: false })}
+      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="hero__cta">
         ${first ? `<a class="btn btn--primary" id="start-read" href="${first.href}">ابدأ القراءة</a>` : ''}
         <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>أكمل</a>
@@ -669,8 +671,6 @@ export function novelPage({ site, novels, novel, stamp }) {
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} · <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${translatedCounter(novel) ? `<p class="hero__source hero__translated" dir="auto">${esc(translatedCounter(novel))}</p>` : ''}
-      ${metaLine({ novel, withCount: false, withCounter: false })}
-      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
     </div>
   </section>
 

@@ -775,3 +775,16 @@
     applyMode(next);
   });
 })();
+
+/* زر الرجوع في صفحة الرواية: يرجّع للخلف لو الدخول كان من جوّه الموقع، وإلا href="/" هو اللي بيشتغل */
+(function () {
+  var link = document.querySelector('[data-back]');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var ref = document.referrer || '';
+    if (!ref || ref.indexOf(location.origin) !== 0) return;
+    event.preventDefault();
+    window.history.back();
+  });
+})();

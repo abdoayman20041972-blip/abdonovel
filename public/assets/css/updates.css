@@ -20,7 +20,7 @@
 .day .update-row { border-color: color-mix(in srgb, var(--line) 60%, transparent); box-shadow: none; }
 .update-row.is-read .update-row__novel,
 .update-row.is-read .update-row__chapter { color: var(--ink-3); }
-.upd-fav { color: var(--accent); font-size: 0.9rem; line-height: 1; }
+.upd-fav { margin-inline-start: 0.35rem; color: var(--accent); font-size: 0.9rem; line-height: 1; }
 .novel-head__name { font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700; }
 .day__head {
   display: flex;
