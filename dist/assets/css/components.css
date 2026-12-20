@@ -306,7 +306,7 @@
   color: var(--ink-2);
 }
 .meta > span { unicode-bidi: isolate; }
-.meta__dot { color: var(--line); }
+.meta > span:not(:last-child)::after { content: "·"; margin-inline: 0.3rem; color: var(--line); }
 
 .block { margin-top: 0.5rem; }
 .block__head {
