@@ -191,7 +191,8 @@ async function writePage(relative, html, prose = [], allowedUrls = []) {
 async function computeCommit() {
   try {
     const sha = execFileSync('git', ['rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim();
-    const dirty = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim();
+    // الشجرة من غير dist: dist مخرَج بناء مش مصدر، ومتجاهَل في .gitignore
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist'], { encoding: 'utf8' }).trim();
     return dirty ? `${sha}-dirty` : sha;
   } catch (error) {
     return 'unknown';

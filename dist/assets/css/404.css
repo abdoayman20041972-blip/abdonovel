@@ -1,8 +1,0 @@
-
-
-/* 10) الموبايل */
-@media (max-width: 719px) {
-  .actions { width: 100%; }}.actions{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem; align-items: flex-end; }.actions > *{ border-radius: 12px; }
