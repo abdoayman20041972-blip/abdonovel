@@ -380,7 +380,9 @@
 
 /* منع أي تصادم في الترويسة: الاسم يتقصّر بأمان ومش بيتغطى */
 .site-head { flex-wrap: nowrap; }
-.site-head .brand__name-link { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+/* اللينك بعرض النص بس: قبل كده كان بيتمدّد ويغطي وسط الترويسة كلها،
+   فأي ضغطة جنب الأيقونات كانت بتودّي لصفحة الروايات */
+.site-head .brand__name-link { flex: 0 1 auto; min-width: 0; max-width: max-content; overflow: hidden; }
 .site-head .brand__name {
   display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }.site-head .brand__logo-link, .site-head .head-menu, .site-head .site-head__end, .site-head .account, .site-head .theme-toggle{ flex: 0 0 auto; }

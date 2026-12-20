@@ -73,8 +73,16 @@
 /* الشريط العلوي: لوجو + الاسم يمين، وزر الوضع الليلي بس شمال */
 .page-home .home-head { align-items: center; padding: 10px 14px 6px; }
 .page-home .home-head__brand { gap: 8px; }
-.page-home .home-head__logo { width: 40px; height: 40px; }
-.page-home .home-head__name { font-size: 16px; font-weight: 500; }
+.page-home .home-head__logo { width: 52px; height: 52px; }
+.page-home .home-head__name { font-size: 20px; font-weight: 600; }
+.page-home .home-head__end { gap: 4px; }
+.page-home .home-head__end .account { display: inline-flex; align-items: center; }
+.page-home .home-head__end .account__link,
+.page-home .home-head__end .account__avatar {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: var(--ink); text-decoration: none;
+}
+.page-home .home-head__end .account__avatar { background: var(--accent); color: #fff; font-weight: 700; }
 .page-home .home-head__end { gap: 0; }
 
 /* شريط البحث */
@@ -248,33 +256,37 @@
   color: var(--accent);
 }
 
-/* آخر التحديثات: حاوية واحدة بفواصل */
+/* آخر التحديثات: كروت مستقلة، كل كارت على قد محتواه بالظبط (من غير طول زيادة) */
 .page-home .home-upd {
   margin: 0; padding: 0; list-style: none;
-  border: 0.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  align-items: start;
 }
-.page-home .home-upd__item + .home-upd__item .home-upd__row { border-top: 0.5px solid var(--line); }
 .page-home .home-upd__row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 56px;
+  gap: 12px;
   padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
   color: inherit;
   text-decoration: none;
 }
-.page-home .home-upd__cover { flex: none; width: 40px; height: 56px; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
+.page-home .home-upd__cover { flex: none; width: 76px; height: 100px; border-radius: 8px; overflow: hidden; background: var(--paper-2); }
 .page-home .home-upd__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* الغلاف جوه الإطار بيملاه بالظبط: الـmini-badge عنده مقاس ثابت 44×66 وaspect-ratio،
+   فكان بيسيب فراغ بيج حوالين الصورة جوه إطار 76×100. */
+.page-home .home-upd__cover { position: relative; }
+.page-home .home-upd__cover .mini-badge { display: block; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
 .page-home .home-upd__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .page-home .home-upd__novel,
 .page-home .home-upd__chapter {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .page-home .home-upd__novel { font-size: 12px; color: var(--ink-3); }
-.page-home .home-upd__chapter { font-size: 14px; font-weight: 500; color: var(--ink); }
+.page-home .home-upd__chapter { font-size: 15px; font-weight: 600; color: var(--ink); }
 .page-home .home-upd__arrow { flex: none; color: var(--ink-3); opacity: 0.7; display: inline-flex; }
 .page-home .home-upd__arrow svg { width: 16px; height: 16px; }
 
@@ -308,6 +320,8 @@
   .page-home .home-search,
   .page-home .home-welcome { max-width: 580px; margin-inline: auto; }
   .page-home .home-search { width: 100%; box-sizing: border-box; }
+  /* الغلاف أصغر على الديسكتوب عشان الكارت ما يطولش */
+  .page-home .home-upd__cover { width: 48px; height: 64px; }
 }
 
 /* سهم صف التحديث في RTL يشاور شمال (زي «‹») مش لتحت */

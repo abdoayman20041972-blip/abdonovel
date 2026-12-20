@@ -31,3 +31,96 @@
 }
 .dlgroup__foot { display: flex; justify-content: flex-end; padding: 0.45rem 0.8rem; border-top: 1px solid var(--line); }
 .dlgroup__new { margin-inline-start: auto; }
+
+/* ===== بطاقات صفحة التنزيلات (تصميم 20 ديسمبر) ===== */
+.dlcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.dlcard__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+.dlcard__cover {
+  flex: none;
+  width: 52px;
+  height: 72px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.dlcard__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dlcard__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.dlcard__title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dlcard__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.dlcard__count svg { flex: none; width: 14px; height: 14px; }
+.dlcard__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.dlcard__badge svg { flex: none; width: 12px; height: 12px; }
+.dlcard__sep { height: 1px; background: var(--line); }
+.dlcard__actions { display: flex; gap: 8px; padding: 8px 10px; }
+.dlbtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 0;
+}
+.dlbtn svg { flex: none; width: 16px; height: 16px; }
+.dlbtn__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlbtn--primary {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+}
+.dlbtn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.dlbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dlbtn[disabled] { opacity: 0.72; cursor: default; }
+.dlbtn.is-ok { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.dlbtn.is-error { color: #c0392b; border-color: color-mix(in srgb, #c0392b 40%, transparent); }
+.dlbtn.is-busy svg { animation: dlspin 0.9s linear infinite; }
+@keyframes dlspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dlbtn.is-busy svg { animation: none; } }
+.page-downloads .page-head h1 { font-size: 20px; font-weight: 500; margin: 0 0 10px; }

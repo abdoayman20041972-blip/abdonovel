@@ -639,15 +639,21 @@
         var cover = meta.v ? String(meta.v).replace('/covers/', '/covers/thumbs/') : '';
         var have = group.rows.map(function (row) { return row.num; });
         var maxHave = Math.max.apply(null, have);
-        return '<section class="dlgroup">'
-          + '<a class="dlgroup__head" href="/downloads/?novel=' + encodeURIComponent(group.slug) + '">'
-          + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
-          + '<span class="dlgroup__title">' + escText(title) + '</span>'
-          + '<span class="dlgroup__count">' + countText(group.rows.length) + '</span>'
-          + '<span class="dl-offline-badge">متاح دون إنترنت</span>'
+        return '<article class="dlcard">'
+          + '<a class="dlcard__head" href="/downloads/?novel=' + encodeURIComponent(group.slug) + '">'
+          + '<span class="dlcard__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
+          + '<span class="dlcard__body">'
+          + '<span class="dlcard__title">' + escText(title) + '</span>'
+          + '<span class="dlcard__count">' + FOLDER + escText(countText(group.rows.length)) + '</span>'
+          + '<span class="dlcard__badge">' + WIFI_OFF + 'متاح دون إنترنت</span>'
+          + '</span>'
           + '</a>'
-          + '<div class="dlgroup__foot"><button class="btn btn--ghost btn--sm dlgroup__new" type="button" data-dl-new="' + escText(group.slug) + '" data-dl-max="' + maxHave + '">تنزيل الجديد</button></div>'
-          + '</section>';
+          + '<div class="dlcard__sep"></div>'
+          + '<div class="dlcard__actions">'
+          + '<button class="dlbtn dlbtn--primary" type="button" data-dl-new="' + escText(group.slug) + '" data-dl-max="' + maxHave + '" aria-label="تنزيل الفصول الجديدة من ' + escText(title) + '">' + DOWNLOAD + '<span class="dlbtn__txt">تنزيل الجديد</span></button>'
+          + '<button class="dlbtn dlbtn--ghost" type="button" data-dl-update="' + escText(group.slug) + '" aria-label="تحديث الفصول المنزّلة من ' + escText(title) + '">' + REFRESH + '<span class="dlbtn__txt">تحديث الفصول</span></button>'
+          + '</div>'
+          + '</article>';
       }).join('');
     }).catch(function () {
       host.innerHTML = '<div class="empty"><p class="empty__title">مش قادرين نقرا التنزيلات على المتصفح ده.</p></div>';
@@ -666,6 +672,65 @@
     stub.setAttribute('data-slug', slug);
     stub.setAttribute('data-total', String(rows.length));
     initBlock(stub);
+  }
+
+  var FOLDER = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  var WIFI_OFF = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M8.5 12.5a6 6 0 0 1 7 0"/><path d="M5 9a11 11 0 0 1 3.2-1.9"/><path d="M15.8 7.1A11 11 0 0 1 19 9"/><circle cx="12" cy="17.5" r="1"/></svg>';
+  var DOWNLOAD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19h14"/></svg>';
+  var REFRESH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
+
+  // «تحديث الفصول»: بنعيد قراءة كل فصل منزّل ونقارنه بالنسخة المخزّنة،
+  // وبنعيد تنزيل اللي اتغيّر بس. مفيش تنزيل لفصول جديدة هنا — دي شغل «تنزيل الجديد».
+  function setBtnState(button, state, text) {
+    if (!button) return;
+    var label = button.querySelector('.dlbtn__txt');
+    if (label) label.textContent = text;
+    button.classList.toggle('is-busy', state === 'busy');
+    button.classList.toggle('is-ok', state === 'ok');
+    button.classList.toggle('is-error', state === 'error');
+    button.disabled = state === 'busy';
+  }
+
+  function storedHtml(slug, num) {
+    return read(function (chapters) { return chapters.get(keyOf(slug, num)); })
+      .then(function (row) { return row && row.html ? row.html : ''; });
+  }
+
+  function updateChapters(slug, button) {
+    setBtnState(button, 'busy', 'بيتحدّث...');
+    var changed = 0;
+    var failed = 0;
+    listMeta(slug).then(function (rows) {
+      rows.sort(function (a, b) { return a.num - b.num; });
+      var index = 0;
+      function next() {
+        if (index >= rows.length) return Promise.resolve();
+        var row = rows[index++];
+        return fetch('/novel/' + encodeURIComponent(slug) + '/' + row.num + '/', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.text() : null; })
+          .then(function (html) {
+            if (!html || html.length < 2000) { failed += 1; return null; }
+            return storedHtml(slug, row.num).then(function (old) {
+              if (old && old === html) return null;
+              return save(slug, row.num, html, currentStamp()).then(function () { changed += 1; });
+            });
+          })
+          .catch(function () { failed += 1; })
+          .then(next);
+      }
+      return next();
+    }).then(function () {
+      if (failed && !changed) { setBtnState(button, 'error', 'تعذّر التحديث'); }
+      else if (changed) { setBtnState(button, 'ok', 'اتحدّث ' + changed); }
+      else { setBtnState(button, 'ok', 'كله محدّث'); }
+      window.setTimeout(function () {
+        if (changed) { renderPage(); return; }
+        setBtnState(button, '', 'تحديث الفصول');
+      }, 1500);
+    }).catch(function () {
+      setBtnState(button, 'error', 'تعذّر التحديث');
+      window.setTimeout(function () { setBtnState(button, '', 'تحديث الفصول'); }, 1800);
+    });
   }
 
   // «تنزيل الجديد»: بنقرا أرقام فصول الرواية من صفحة فهرسها (طلب واحد عند الضغط بس)
@@ -696,7 +761,15 @@
   }
 
   document.addEventListener('click', function (event) {
-    var btn = event.target.closest ? event.target.closest('[data-dl-new]') : null;
+    if (!event.target.closest) return;
+    var upd = event.target.closest('[data-dl-update]');
+    if (upd) {
+      event.preventDefault();
+      if (upd.disabled) return;
+      updateChapters(upd.getAttribute('data-dl-update'), upd);
+      return;
+    }
+    var btn = event.target.closest('[data-dl-new]');
     if (!btn) return;
     event.preventDefault();
     downloadNew(btn.getAttribute('data-dl-new'), parseInt(btn.getAttribute('data-dl-max'), 10) || 0, btn);

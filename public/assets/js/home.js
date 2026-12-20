@@ -177,7 +177,7 @@
     var dateB = b.row.u || '';
     if (dateA !== dateB) return dateA < dateB ? 1 : -1;
     return b.chapters - a.chapters;
-  }).slice(0, 6);
+  }).slice(0, 3);
 
   var grid = document.getElementById('home-suggest');
   if (grid) {

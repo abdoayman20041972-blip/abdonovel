@@ -525,7 +525,6 @@ function _sortControl() {
           <option value="new">جديد</option>
           <option value="popular">شائع</option>
         </select>
-        ${ICONS.caret}
       </label>
     </div>`;
 }
@@ -569,7 +568,7 @@ ${bottomNav({ active: 'library' })}`;
   return shell({
     title: `${site} · ${tagline}`,
     description: `${site}: ${tagline}.`,
-    bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
+    bodyClass: 'page-library', main, scripts: ['site.js', 'ui-select.js'], stamp, novels,
     siteName: site, url: '/novels/', image: '/assets/og/default.png',
   });
 }
@@ -809,6 +808,7 @@ function homeHead({ site }) {
   </a>
   <div class="home-head__end">
     ${themeButton()}
+    <span class="account" id="account" data-icon-only hidden></span>
   </div>
 </header>
 <button class="home-search" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث عن رواية">
@@ -903,7 +903,6 @@ export function favoritesPage({ site, novels, stamp }) {
         <option value="updated">آخر تحديث</option>
         <option value="progress">الأقرب للانتهاء</option>
       </select>
-      ${ICONS.caret}
     </label>
   </div>
   <ul class="novel-grid" id="fav-list"></ul>
@@ -914,7 +913,7 @@ ${bottomNav({ active: 'favorites' })}`;
   return shell({
     title: `المفضلة — ${site}`,
     description: 'الروايات المحفوظة على جهازك.',
-    bodyClass: 'page-favorites', main, scripts: ['site.js'], stamp, novels,
+    bodyClass: 'page-favorites', main, scripts: ['site.js', 'ui-select.js'], stamp, novels,
     siteName: site, url: '/favorites/',
   });
 }
