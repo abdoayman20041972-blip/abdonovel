@@ -64,9 +64,13 @@ SPEECH = re.compile(
 
 def is_dialogue(block):
     """True when a source block's double quotes carry speech rather than a name or title."""
-    if block.lstrip().startswith('"'):
+    stripped = block.strip()
+    if stripped.startswith('"'):
         # a short quoted name at the head of a sentence ("Plucking feathers…" required…) is not speech
-        if re.match(r'^"([^"]{1,60})"\s+[a-z]', block.strip()):
+        if re.match(r'^"([^"]{1,60})"\s+[a-z]', stripped):
+            pass
+        # a whole paragraph that is one quoted title with no speech punctuation is a title, not dialogue
+        elif re.match(r'^"[^"]{25,}"$', stripped) and not re.search(r"[.!?…,]", stripped[1:-1]):
             pass
         else:
             return True
