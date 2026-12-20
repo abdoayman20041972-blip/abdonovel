@@ -54,3 +54,6 @@
 
 /* صفحة الفصول: مربع «الأقدم أولًا» أصغر شوية */
 .page-chapters .sort-btn { height: 40px; min-height: 40px; padding: 0 0.55rem; font-size: 0.78rem; }
+/* قائمة الفصول الكاملة (مئات الصفوف): الصفوف خارج الشاشة ما بتتحسبش إلا لما توصلها.
+   الارتفاع التقديري = ارتفاع الصف الفعلي (≈86px)، و«auto» بيحفظ الارتفاع الحقيقي بعد أول رسم. */
+.chapter-list--full > .chapter-item { content-visibility: auto; contain-intrinsic-size: auto 86px; }
