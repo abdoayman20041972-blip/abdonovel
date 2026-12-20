@@ -19581,6 +19581,18 @@
           "title": "الصفقة مع ملك الآلهة",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-637.json"
+        },
+        {
+          "number": 638,
+          "title": "نداء الروح المشقوقة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-638.json"
+        },
+        {
+          "number": 639,
+          "title": "الكون المرافق",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-639.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
