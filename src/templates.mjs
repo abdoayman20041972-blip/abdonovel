@@ -740,7 +740,7 @@ export function settingsPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>حسابي</h1>
   </header>
-  <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">…</span></p>
+  <p class="set__account"><span class="set__val" id="set-email" dir="ltr">…</span></p>
   <section class="set">
     <h2>اسم المستخدم</h2>
     <div class="set__namerow">
@@ -752,16 +752,15 @@ export function settingsPage({ site, novels, stamp }) {
   <section class="set">
     <h2>إعدادات الموقع</h2>
     <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
-    <p class="set__note">إعدادات القراءة (حجم الخط، الخلفية، لون الأزرار) جوه وضع القراءة من فهرس الفصول.</p>
   </section>
   <section class="set">
     <h2>نسخة احتياطية</h2>
-    <p class="set__note">بتصدّر المفاتيح المحفوظة على الجهاز (المفضلة، موضع القراءة، الوضع الليلي، إعدادات القارئ، اسم التعليقات). الفصول المنزّلة مش داخلة — دي محفوظة على الجهاز ومش بتتصدّر.</p>
     <div class="set__namerow">
       <button class="btn btn--primary btn--sm" type="button" id="set-export">صدّر نسخة</button>
       <label class="btn btn--sm" for="set-import">استورد نسخة</label>
       <input id="set-import" type="file" accept="application/json,.json" hidden>
     </div>
+    <p class="set__note set__note--tiny">التنزيلات مش بتتصدّر</p>
     <p class="set__note" id="set-backup-note" hidden></p>
   </section>
   <a class="set__out" href="/logout">تسجيل الخروج</a>
