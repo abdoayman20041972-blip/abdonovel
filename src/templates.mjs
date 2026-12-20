@@ -378,7 +378,8 @@ function novelCard({ novel, eager = false }) {
   const countUnit = countText;
   const meta = [`<span dir="auto">${esc(countUnit)}</span>`];
   if (novel.status) meta.push(statusBadge(novel.status));
-  const tags = (novel.tags || []).join(' ');
+  // الفاصل «|» مش مسافة: فيه وسوم من كلمتين (نهاية العالم / خارق للطبيعة) وكانت بتتقسم غلط
+  const tags = (novel.tags || []).join('|');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-status="${esc(novel.status || '')}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
@@ -507,8 +508,8 @@ function statusControl() {
       <h2 class="genres__title">الحالة</h2>
       <div class="chip-row" id="status-filters" role="group" aria-label="فلترة بالحالة">
         <button class="chip" type="button" data-status="" aria-pressed="true">الكل</button>
-        <button class="chip" type="button" data-status="مكتمل" aria-pressed="false">مكتمل</button>
-        <button class="chip" type="button" data-status="مستمر" aria-pressed="false">مستمر</button>
+        <button class="chip" type="button" data-status="مكتملة" aria-pressed="false">مكتملة</button>
+        <button class="chip" type="button" data-status="مستمرة" aria-pressed="false">مستمرة</button>
       </div>
     </div>`;
 }

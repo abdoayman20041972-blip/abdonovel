@@ -260,11 +260,11 @@
     function apply() {
       var shown = 0;
       items.forEach(function (item) {
-        var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+        var tags = (item.getAttribute('data-tags') || '').split('|');
         var okTag = !state.tag || tags.indexOf(state.tag) >= 0;
         var itemStatus = item.getAttribute('data-status') || '';
         var okStatus = !state.status
-          || (state.status === 'مكتمل' ? /مكتمل|منته/.test(itemStatus) : /مستمر/.test(itemStatus));
+          || (state.status === 'مكتملة' ? /مكتمل|منته/.test(itemStatus) : /مستمر/.test(itemStatus));
         var visible = okTag && okStatus;
         item.hidden = !visible;
         if (visible) shown += 1;

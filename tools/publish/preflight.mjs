@@ -91,6 +91,14 @@ try {
   add('syntax الـservice worker', false, String(error.stdout || error.stderr || '').slice(0, 200));
 }
 
+// 6) تناقض القاموس: صيغة معتمدة وممنوعة في نفس الوقت = مسحة آلية هتقلب النص
+try {
+  const out = sh('python3', ['tools/publish/check-dictionary-conflicts.py']);
+  add('تناقض القاموس', true, out.trim().split('\n').filter(Boolean).pop());
+} catch (error) {
+  add('تناقض القاموس', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
 // 6) سلامة CSS: أقواس متوازنة + بلوكات الثيمات مش جوه @media
 try {
   const out = sh('node', ['tools/publish/css-sanity.mjs']);
