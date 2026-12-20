@@ -463,7 +463,7 @@ function metaLine({ novel, withCount = true, withCounter = true }) {
   const counter = withCounter ? translatedCounter(novel) : '';
   if (counter) spans.push(`<span dir="auto">${esc(counter)}</span>`);
   if (novel.status) spans.push(statusBadge(novel.status, { dir: true }));
-  return `<p class="meta">${spans.join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
+  return `<p class="meta">${spans.join('')}</p>`;
 }
 
 // فلاتر الأنواع: بتتبني من تاجات الروايات نفسها، فمفيش قايمة يدوية بتقدم
@@ -659,7 +659,7 @@ export function novelPage({ site, novels, novel, stamp }) {
     <div class="hero__body">
       <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
-      ${novel.author ? `<p class="hero__author">الكاتب: ${esc(novel.author)}</p>` : ''}
+      ${novel.author ? `<p class="hero__author">الكاتب: <bdi>${esc(novel.author)}</bdi></p>` : ''}
       ${metaLine({ novel, withCount: true, withCounter: false })}
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="hero__cta">
