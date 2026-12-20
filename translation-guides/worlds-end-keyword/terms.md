@@ -1534,3 +1534,13 @@
 | زونغ بين · منغ داو نيان · هوو شو | Zong Bin · Meng Daonian · Huo Shu | إله المدينة وقائدا أرواح التجوال. | 546 |
 | هه يان تشاو · تشي مو تشي · تشيو شي وانغ | He Yanzhao · Chi Muzhi · Qiu Shiwang | إمبراطور الهلال الجديد ووزيره وقائده. | 546 |
 | يد الدم وقلب بوذا · قاعة العرش الذهبي | Blood Hand Buddha Heart · Golden Throne Hall | مهارة القسوة، وقاعة البلاط. | 546–547 |
+| القلب الأدبي · طاقة الأدب · الشجاعة القتالية | Literary Heart · literary qi · Martial Courage | نظاما زراعة البشر: تسع درجات وتسع مراتب. | 548 |
+| قديس الأدب · قديس القتال | Literary Saint · Martial Saint | أعلى الدرجات، تضارع القديس الأصلي. | 548 |
+| التفويض السماوي | Heavenly Mandate | مهارة: الكلام يصير حقيقة بكثرة المؤمنين. | 548 |
+| شين نونغ · شوان يوان · شينغ تيان · هو يي · قونغ قونغ | Shen Nong · Xuanyuan · Xingtian · Hou Yi · Gonggong | أبطال البشرية القدامى. | 548 |
+| منغ ون شوان · تشانغ ينغ | Meng Wenxuan · Zhang Ying | قلب أدبي مزيف، وأول قلب أدبي حقيقي. | 550 |
+| قسم الشعر الجديد · قاعة القتال | New Poetry Department · Martial Hall | مؤسستان للنهضة. | 550 |
+| لين شياو تيان · جبال العشرة آلاف · باي تسي مي | Lin Xiaotian · Ten Thousand Mountains · Bai Zi Mei | ملك الشياطين ومعقله وجاسوسة. | 550 |
+| يان تسي آن · تشو ران | Yan Zian · Zhuoran | محارب نجوم غريبة وعالم من تشو. | 551 |
+| غسق الآلهة · دورة المحن | Twilight of the Gods · cycle of tribulation | سر القديسين. | 552 |
+| جو رونغ · تشي سونغ تسي · يينغ لونغ · فنغ هو · كونغ شنغ | Zhu Rong · Chi Songzi · Ying Long · Feng Hou · Kong Sheng | وزراء إمبراطورَي البشر. | 552 |
