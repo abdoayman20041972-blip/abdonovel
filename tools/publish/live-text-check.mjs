@@ -6,6 +6,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ORIGIN = process.argv[2] || 'https://abdonovel.pages.dev';
+const HASH_ONLY = process.argv.includes('--hash');
 const BROKEN = [
   /الال[\u0621-\u064A]/,            // «الال» في أول كلمة
   /[\u0621-\u064A]المستقبليي(?!ن)/,  // «المستقبليي» (المفرد المعطوب؛ الجمع «المستقبليين» سليم)
@@ -31,6 +32,21 @@ for (const slug of readdirSync('dist/novel')) {
   if (pages.length) samples.push(pages[Math.floor(pages.length / 2)]);
 }
 const picked = ['/', ...samples.slice(0, 20)];
+
+// --hash: بصمة نص الصفحات (عشان نقارن المحتوى قبل/بعد أي إعادة نشر)
+if (HASH_ONLY) {
+  const { createHash } = await import('node:crypto');
+  const h = createHash('sha1');
+  for (const path of picked.slice(0, 5)) {
+    try {
+      const html = await (await fetch(ORIGIN + path)).text();
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      h.update(text);
+    } catch (e) { h.update('ERR:' + path); }
+  }
+  console.log(h.digest('hex').slice(0, 12));
+  process.exit(0);
+}
 
 let bad = 0;
 for (const path of picked) {
