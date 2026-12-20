@@ -12871,6 +12871,36 @@
           "title": "محاولة الاستيلاء",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-647.json"
+        },
+        {
+          "number": 648,
+          "title": "طُعم الدم",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-648.json"
+        },
+        {
+          "number": 649,
+          "title": "الغزو",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-649.json"
+        },
+        {
+          "number": 650,
+          "title": "مفاوضات الوعي",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-650.json"
+        },
+        {
+          "number": 651,
+          "title": "صفقة التريليون",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-651.json"
+        },
+        {
+          "number": 652,
+          "title": "لكمة في الفراغ",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-652.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
