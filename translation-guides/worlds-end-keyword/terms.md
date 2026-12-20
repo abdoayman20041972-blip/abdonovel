@@ -1572,3 +1572,14 @@
 | الطموح البطولي | Heroic Ambition | مهارة يان تسي آن. | 566 |
 | هود · قسم التخطيط · قسم الشبكة · بذرة الروح | Hod · Planning Department · Network Department · soul seed | قيادات الشركة ومطمع الجمهور. | 566 |
 | قارة لينغ فنغ الغربية · الإمبراطور تاي تشينغ · الإمبراطور تسي وي | Western Ling Feng Continent · Taiqing Emperor · Ziwei Emperor | القارة الغربية وإمبراطوراها. | 567 |
+| راية عالم السحاب الصافي · راية التحكم بالماء شوان تيان | Plain Cloud Realm Flag · Xuantian Water Control Flag | رايتان من رايات العناصر الخمس. | 568 |
+| ماء السامادهي الحقيقي · نار السامادهي الحقيقية | Samadhi True Water · Samadhi True Fire | سلاحان من عنصر الماء والنار. | 568 |
+| جبل وان لينغ | Wanling Mountain | مقر الإمبراطور تاي تشينغ. | 568 |
+| القارة الوسطى القصوى · كهف سماء تاي شوان · الإمبراطور تاي شوان | Central Extreme Continent · Taixuan Cave Heaven · Taixuan Emperor | أكبر القارات وأقدم الأباطرة. | 570 |
+| الراية الصفراء المشمشية | Apricot Yellow Flag | راية الإمبراطور تاي شوان. | 570 |
+| جد نهر الظلمات · آبي · يوان تو · جنس الأسورا | Ancestor of the Nether River · Abi · Yuantu · Asura race | قديس الدم في رواية دو قه. | 571 |
+| تشين خه تشينغ · فو شو · نيو تشي | Qin Heqing · Fu Xu · Niu Qi | تلميذان وملك شياطين. | 570 |
+| قصر لينغ شياو · السيد السماوي بو هوا · دائرة الرعد · المعلم السماوي غه | Lingxiao Palace · Pu Hua Heavenly Lord · Thunder Department · Celestial Master Ge | بلاط السماء وقادته. | 569 |
+| مارشال أعظم لقمع الشياطين | Grand Marshal of Demon Suppression | لقب السيد الحقيقي شيان يو. | 569 |
+| مملكة جينغ · مأدبة الخوخ · السادة السماويون الخمسة | Jing Kingdom · Peach Banquet · Five Heavenly Lords | مملكة قرب الكهف، ومأدبة الملكة الأم، وحكام القارة الوسطى. | 570 |
+| تقنية الدم | blood technique | طريق جد الدم الذي زرعه الإمبراطور تاي شوان سرًا. | 571 |
