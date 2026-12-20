@@ -1,13 +1,22 @@
 {
   "generated_for": "tools/css-contract.mjs",
   "counts": {
-    "css_classes": 494,
-    "literal": 378,
+    "css_classes": 496,
+    "literal": 394,
     "dynamic": 15,
-    "dead": [],
+    "dead": [
+      "dl-offline-badge"
+    ],
     "unstyled": []
   },
-  "dead_candidates": [],
+  "dead_candidates": [
+    {
+      "class": "dl-offline-badge",
+      "files": [
+        "downloads.css"
+      ]
+    }
+  ],
   "unstyled_in_code": [],
   "allowlisted_unstyled": [
     "hero__translated",
