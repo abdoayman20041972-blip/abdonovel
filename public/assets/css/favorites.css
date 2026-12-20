@@ -23,7 +23,7 @@
   line-height: 1;
   white-space: nowrap;
 }
-.fav-badge--new { background: var(--accent); color: #fdf8f0; }
+.fav-badge--new { background: var(--accent-warm); color: #fdf8f0; }
 .fav-progress { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--ink-3); }
 .page-favorites .toast {
   position: fixed;

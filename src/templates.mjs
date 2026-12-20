@@ -35,7 +35,7 @@ const ICONS = {
   comment: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a7.4 7.4 0 0 1-10.9 6.6L4 19.6l1.4-4.5A7.4 7.4 0 1 1 20 11.6Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
-  updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
+  updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.1 1.9"/></svg>',
   caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   bookmark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
   bookmarkFill: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
@@ -109,6 +109,10 @@ export function setBuildCommit(value) {
 }
 
 function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', imageW = 1200, imageH = 630, ogType = 'website' }) {
+  // كل صفحة لازم يبقى ليها صورة مشاركة: الافتراضية لو الصفحة ملهاش غلاف
+  const ogImage = image || '/assets/og/default.png';
+  // اسم الموقع في المشاركة ثابت وبمسافة عادية (شعار الواجهة فيه فاصل خفي)
+  const ogSiteName = 'Fox Novel';
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -120,16 +124,16 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <meta name="description" content="${esc(description)}">
 ${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(siteName)}">
+<meta property="og:site_name" content="${esc(ogSiteName)}">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
-${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
+${ogImage ? `<meta property="og:image" content="${SITE_ORIGIN}${ogImage}">
 <meta property="og:image:width" content="${imageW}">
 <meta property="og:image:height" content="${imageH}">
-<meta property="og:image:alt" content="${esc(siteName)}">` : ''}
-<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+<meta property="og:image:alt" content="${esc(ogSiteName)}">` : ''}
+<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -749,6 +753,16 @@ export function settingsPage({ site, novels, stamp }) {
     <h2>إعدادات الموقع</h2>
     <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
     <p class="set__note">إعدادات القراءة (حجم الخط، الخلفية، لون الأزرار) جوه وضع القراءة من فهرس الفصول.</p>
+  </section>
+  <section class="set">
+    <h2>نسخة احتياطية</h2>
+    <p class="set__note">بتصدّر المفاتيح المحفوظة على الجهاز (المفضلة، موضع القراءة، الوضع الليلي، إعدادات القارئ، اسم التعليقات). الفصول المنزّلة مش داخلة — دي محفوظة على الجهاز ومش بتتصدّر.</p>
+    <div class="set__namerow">
+      <button class="btn btn--primary btn--sm" type="button" id="set-export">صدّر نسخة</button>
+      <label class="btn btn--sm" for="set-import">استورد نسخة</label>
+      <input id="set-import" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="set__note" id="set-backup-note" hidden></p>
   </section>
   <a class="set__out" href="/logout">تسجيل الخروج</a>
   <div class="set__back">
