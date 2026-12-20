@@ -130,13 +130,3 @@
     reader.readAsText(file);
   });
 })();
-
-/* قسم «إعدادات الموقع» ملوش محتوى غير لينك الأدمن: لو مش أدمن، القسم يتشال
-   بدل ما يفضل عنوان فاضي */
-setTimeout(function () {
-  var link = document.getElementById('set-admin');
-  if (link && link.hidden) {
-    var section = link.closest ? link.closest('.set') : null;
-    if (section) section.hidden = true;
-  }
-}, 1500);

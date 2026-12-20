@@ -741,6 +741,7 @@ export function settingsPage({ site, novels, stamp }) {
     <h1>حسابي</h1>
   </header>
   <p class="set__account"><span class="set__val" id="set-email" dir="ltr">…</span></p>
+  <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
   <section class="set">
     <h2>اسم المستخدم</h2>
     <div class="set__namerow">
@@ -749,10 +750,7 @@ export function settingsPage({ site, novels, stamp }) {
     </div>
     <p class="set__note" id="set-name-note" hidden>اتحفظ — نفس الاسم هيظهر في القايمة والتعليقات.</p>
   </section>
-  <section class="set">
-    <h2>إعدادات الموقع</h2>
-    <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
-  </section>
+
   <section class="set">
     <h2>نسخة احتياطية</h2>
     <div class="set__namerow">
