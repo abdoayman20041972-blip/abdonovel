@@ -1583,3 +1583,11 @@
 | مارشال أعظم لقمع الشياطين | Grand Marshal of Demon Suppression | لقب السيد الحقيقي شيان يو. | 569 |
 | مملكة جينغ · مأدبة الخوخ · السادة السماويون الخمسة | Jing Kingdom · Peach Banquet · Five Heavenly Lords | مملكة قرب الكهف، ومأدبة الملكة الأم، وحكام القارة الوسطى. | 570 |
 | تقنية الدم | blood technique | طريق جد الدم الذي زرعه الإمبراطور تاي شوان سرًا. | 571 |
+| شيانغ تشينغ فنغ | Xiang Qingfeng | أكبر تلامذة الجيل الثالث عند تاي شوان. | 573 |
+| التاريخ الحقيقي للعوالم الثلاثة | The True History of the Three Realms | تاريخ دو قه المصنف. | 576 |
+| صحيفة الجنس البشري · دائرة الدعاية · محاضر التاريخ | Human Race Daily · Propaganda Department · history lecturer | أدوات نشر طريق إمبراطور البشر. | 576 |
+| مملكة تانغ العظمى · مدينة فنغ مينغ | Great Tang Kingdom · Fengming City | مملكة ومدينة في القارة الوسطى القصوى. | 576 |
+| العجوز فنغ · العجوز تشانغ | Old Feng · Old Zhang | محاربان من تشي يوان صارا تلميذي الجد الطاوي. | 576 |
+| تشكيلة الشبكة السماوية · راية لهب الأرض | Heavenly Net Formation · Ground Flame Banner | حصار السماء وراية تشانغ شنغ. | 577 |
+| غوان تيان جيون · مبعوث الصواعق الخمس | Guan Tianjun · Five Thunder Envoy | أقدر أعوان بو هوا. | 577 |
+| ملك الطائر العملاق · ملك الفيل · ملك الأسد الأصفر · ملك الفهد · ملك التنين الطوفي | Great Peng King · Elephant Demon King · Yellow Lion King · Leopard King · Flood Dragon King | ملوك الشياطين في جيش سوميرو. | 577 |
