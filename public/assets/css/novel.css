@@ -98,8 +98,7 @@
 .hero__cta #resume-cta { width: 100%; }
 /* أزرار الهيرو بتكبر بالتساوي: لو الكلام ضاق ولفّ، الزرار اللي لوحده بيملأ سطره بدل ما يبقى صغير في النص */
 .hero__cta > .btn, .hero__cta > .fav-btn { flex: 1 1 auto; }
-/* الفواصل بقت جوّه العناصر نفسها، فمفيش داعي لـgap بينها */
-.hero .meta { gap: 0; }
+
 .btn--block { width: 100%; }
 .hero__lede {
   max-width: 65ch;

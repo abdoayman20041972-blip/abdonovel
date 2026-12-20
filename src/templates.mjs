@@ -906,7 +906,7 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   <div class="chapter-tools">
     <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-min="${minNumber}" data-max="${maxNumber}" novalidate>
       <label class="chapter-jump__label" for="jump-input">انتقال إلى فصل</label>
-      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="${minNumber}" max="${maxNumber}" placeholder="رقم الفصل">
+      <input class="chapter-jump__input" id="jump-input" type="text" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" placeholder="رقم الفصل">
       <button class="btn btn--ghost btn--sm" type="submit">اذهب</button>
     </form>
     ${sortButton()}
@@ -1111,7 +1111,7 @@ function chapterSheet({ novel, chapter }) {
     <div class="sheet__tools">
       <form class="sheet__jump" id="sheet-jump-form" novalidate>
         <label for="sheet-jump">انتقال إلى فصل</label>
-        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.length}" id="sheet-jump" placeholder="رقم الفصل">
+        <input type="text" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" id="sheet-jump" placeholder="رقم الفصل">
         <button class="sheet__go" type="submit">اذهب</button>
       </form>
     </div>
