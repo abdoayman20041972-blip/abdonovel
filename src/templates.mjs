@@ -1303,7 +1303,7 @@ export function rootRedirectPage({ stamp }) {
 <meta http-equiv="refresh" content="0; url=/home/">
 <script>location.replace('/home/');</script>
 </head>
-<body>
+<body class="page-redirect" data-stamp="${esc(stamp)}"${BUILD_COMMIT ? ` data-commit="${esc(BUILD_COMMIT)}"` : ''}>
 <p><a href="/home/">الرئيسية</a> · <a href="/novels/">كل الروايات</a></p>
 </body>
 </html>`;
