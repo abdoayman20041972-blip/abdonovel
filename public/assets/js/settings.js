@@ -35,8 +35,7 @@
   }
 
   if (!window.fetch) return;
-  fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-    .then(function (response) { return response.ok ? response.json() : null; })
+  (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (response) { return response.ok ? response.json() : null; }))
     .then(function (data) {
       if (!data || !data.ok || !data.signedIn) return;
       if (mail) mail.textContent = String(data.email || '').trim() || '—';

@@ -119,9 +119,9 @@
     // مزامنة اسم الحساب: بناخد الاسم **كامل** (بحد ٢٤ حرف) مش أول كلمة بس.
     // وبنصلّح كمان أي قيمة قديمة اتخزنت مقصوصة قبل كده («صاحب الموقع» كانت بتتحفظ «صاحب»)،
     // بشرط إنها تكون أول كلمة من اسم الحساب فعلًا — عشان ما نمسحش اسم كتبه المستخدم بإيده.
+    // والطلب نفسه مشترك مع باقي الصفحات عن طريق window.FoxMe.
     if (readNameSrc() !== 'manual') {
-      fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-        .then(function (res) { return res.ok ? res.json() : null; })
+      (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (res) { return res.ok ? res.json() : null; }))
         .then(function (data) {
           var serverName = String((data && data.name) || '').trim().slice(0, 24);
           if (!serverName || serverName === 'مستخدم' || serverName === '؟') return;

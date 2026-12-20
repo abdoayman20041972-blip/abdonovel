@@ -150,8 +150,7 @@
     nameInput.value = readStore(NAME_KEY);
 
     if (!nameInput.value && window.fetch) {
-      fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-        .then(function (response) { return response.ok ? response.json() : null; })
+      (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (response) { return response.ok ? response.json() : null; }))
         .then(function (data) {
           if (!data || !data.ok || !data.signedIn || nameInput.value) return;
           var fromMail = String(data.email || '').split('@')[0].trim();
