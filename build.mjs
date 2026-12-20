@@ -81,6 +81,8 @@ async function loadChapters(entry) {
       // بتاخد تاريخ آخر تحديث للرواية، فرواية واحدة بتزحم الصفحة كلها.
       date: chapter.date || ref.date || '',
       title: chapter.title || ref.title || '',
+      // وقت إضافة الفصل للريبو (ثانية) — بيحكم ترتيب الروايات في صفحة التحديثات
+      publishedAt: chapter.publishedAt || ref.publishedAt || 0,
       paragraphs: items,
       words,
       minutes: readingMinutes(words),

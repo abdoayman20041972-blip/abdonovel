@@ -583,7 +583,12 @@ function latestChapters(novels) {
   }
   rows.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-    // نفس اليوم: الأحدث نشرًا (رقم الفصل الأعلى) الأول، مش ترتيب أبجدي ثابت للروايات
+    // نفس اليوم: الأحدث نشرًا فعليًا الأول. publishedAt = وقت إضافة الفصل للريبو (ثانية دقيقة)،
+    // والروايات اللي ليها نفس اللحظة بيتفصلوا برقم الفصل الأعلى. الترتيب ده بيتحسب من البيانات
+    // كل بناء، فمفيش أي ترتيب ثابت في الإعدادات.
+    const at = a.chapter.publishedAt || 0;
+    const bt = b.chapter.publishedAt || 0;
+    if (at !== bt) return bt - at;
     if (a.chapter.number !== b.chapter.number) return b.chapter.number - a.chapter.number;
     return a.novel.slug < b.novel.slug ? -1 : 1;
   });
