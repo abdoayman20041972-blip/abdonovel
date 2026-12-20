@@ -11583,6 +11583,24 @@
           "title": "الصيد بالصنارة المستقيمة",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-458.json"
+        },
+        {
+          "number": 459,
+          "title": "الاسم يسبق صاحبه",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-459.json"
+        },
+        {
+          "number": 460,
+          "title": "استفزاز",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-460.json"
+        },
+        {
+          "number": 461,
+          "title": "رائحة دو قه قوية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-461.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
