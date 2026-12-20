@@ -7,7 +7,7 @@
 ```bash
 npx wrangler d1 execute abdonovel-comments --remote --file=worker/schema-settings.sql   # مرة واحدة: جداول الإعدادات والموضع
 node tools/publish/preflight.mjs          # بوابة: أسرار + lint + تستات + بناء + جرد العلامات
-npx wrangler pages deploy dist --project-name abdonovel --branch main
+node tools/publish/deploy.mjs              # بيرفض النشر لو البصمة فيها -dirty أو الشجرة موسخة
 node tools/publish/verify-live.mjs        # اللايف على نفس الكوميت؟
 ```
 
