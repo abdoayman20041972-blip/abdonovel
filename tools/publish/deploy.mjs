@@ -1,38 +1,30 @@
 #!/usr/bin/env node
-/* النشر الآمن: بيرفض يرفع أي بناء بصمته فيها `-dirty`.
-   ليه: حصلت مرتين النهاردة (20 ديسمبر) إن حد نشر بناء من شجرة موسخة على نفس الكوميت،
-   فالبصمة على اللايف بقت `-dirty` ومش بتقول أي كوميت اتبني منها بالظبط.
-   الاستخدام: node tools/publish/deploy.mjs   (المتغيرات: CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID)
+/* فحص ما قبل الدفع (مش أداة نشر).
+   النشر بقى مسؤولية GitHub Actions (.github/workflows/deploy.yml) — ناشر واحد بس.
+   السكربت ده بيتأكد إن اللي هيتدفع يستحق يتدفع: بصمة dist نضيفة، والشجرة مفيهاش تعديلات معلّقة.
+   الاستخدام: node tools/publish/deploy.mjs
 */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 function fail(msg) {
-  console.error(`✗ النشر مرفوض: ${msg}`);
+  console.error(`✗ الدفع مرفوض: ${msg}`);
   process.exit(1);
 }
 
 if (!existsSync('dist/index.html')) fail('مفيش dist/index.html — شغّل node build.mjs أو preflight الأول');
 
-const html = readFileSync('dist/index.html', 'utf8');
-const stamp = (html.match(/data-commit="([^"]*)"/) || [])[1] || '';
+const stamp = (readFileSync('dist/index.html', 'utf8').match(/data-commit="([^"]*)"/) || [])[1] || '';
 if (!stamp) fail('مفيش بصمة كوميت في dist/index.html');
-if (stamp.includes('-dirty')) fail(`البصمة ${stamp} فيها -dirty — البناء من شجرة موسخة. اعمل commit الأول وبعدين ابنِ تاني.`);
+if (stamp.includes('-dirty')) fail(`البصمة ${stamp} فيها -dirty — البناء من شجرة موسخة. اعمل commit وابنِ تاني.`);
 
 let dirty = '';
 try {
-  dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist'], { encoding: 'utf8' }).trim();
+  dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
 } catch (error) {
   fail('مش قادر أقرا git status');
 }
 if (dirty) fail(`الشجرة فيها ${dirty.split('\n').length} ملف متغيّر لسه ما اتكومتش`);
 
-if (!process.env.CLOUDFLARE_API_TOKEN) fail('CLOUDFLARE_API_TOKEN مش موجود في البيئة');
-
-console.log(`✓ البصمة ${stamp} نضيفة — بنشر`);
-try {
-  execFileSync('npx', ['--yes', 'wrangler@4', 'pages', 'deploy', 'dist', '--project-name', 'abdonovel', '--branch', 'main'], { stdio: 'inherit' });
-} catch (error) {
-  console.error('✗ wrangler فشل');
-  process.exit(1);
-}
+console.log(`✓ البصمة ${stamp} نضيفة والشجرة نضيفة.`);
+console.log('  ادفع لـmain وسيب الـCI ينشر — ما تنشرش بـwrangler بإيدك.');

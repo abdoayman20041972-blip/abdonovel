@@ -2,16 +2,17 @@
 
 الموقع: https://abdonovel.pages.dev
 الريبو: `abdoayman20041972-blip/abdonovel` (خاص) — الفرع `main`
-**النشر دلوقتي يدوي.** GitHub Actions واقف على الحساب (رسالة spending limit)، فالـworkflow `.github/workflows/deploy.yml` موجود بس مش بيشتغل. النشر الفعلي:
+**النشر بقى من GitHub Actions** (`.github/workflows/deploy.yml`): أي push لـmain بيعدّي على البوابات (review-gate + preflight) وبعدين ينشر. مفيش نشر يدوي بـwrangler — ناشر واحد بس عشان البصمة تبقى ليها معنى. الخطوات:
 
 ```bash
 npx wrangler d1 execute abdonovel-comments --remote --file=worker/schema-settings.sql   # مرة واحدة: جداول الإعدادات والموضع
 node tools/publish/preflight.mjs          # بوابة: أسرار + lint + تستات + بناء + جرد العلامات
-node tools/publish/deploy.mjs              # بيرفض النشر لو البصمة فيها -dirty أو الشجرة موسخة
-node tools/publish/verify-live.mjs        # اللايف على نفس الكوميت؟
+node tools/publish/deploy.mjs              # فحص قبل الدفع: يرفض لو البصمة -dirty أو الشجرة موسخة
+git push origin HEAD:main                 # GitHub Actions هي اللي بتنشر (deploy.yml) — مفيش wrangler بالإيد
+node tools/publish/verify-live.mjs        # بعد ما الـrun يخلص: اللايف على نفس الكوميت؟
 ```
 
-`wrangler` محتاج `CLOUDFLARE_API_TOKEN` (Pages: Edit + D1: Edit). التوكن مش في الـvault — اللي بينشر بيوفّره في البيئة. لو رجع Actions شغال، الـworkflow بيعمل نفس الحاجة تلقائيًا، ووقتها `preflight` و`verify-live` لسه لازم يتشغلوا.
+التوكن (`CLOUDFLARE_API_TOKEN` بـPages: Edit) بقى في GitHub Secrets بتاع الريبو، والـworkflow هو اللي بيستخدمه. مفيش توكن في الـvault ولا في الريبو. لو الـrun فشل: البلاغ لصاحب المهمة، ومفيش نشر بالإيد.
 
 ## 0) بوابة إلزامية قبل أي بناء: `skip-worktree`
 

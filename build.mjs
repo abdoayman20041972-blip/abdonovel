@@ -191,8 +191,10 @@ async function writePage(relative, html, prose = [], allowedUrls = []) {
 async function computeCommit() {
   try {
     const sha = execFileSync('git', ['rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim();
-    // الشجرة من غير dist: dist مخرَج بناء مش مصدر، ومتجاهَل في .gitignore
-    const dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist'], { encoding: 'utf8' }).trim();
+    // الشجرة من غير dist وnode_modules:
+    // dist مخرَج بناء مش مصدر (متجاهَل في .gitignore)، وnode_modules symlink متكومت
+    // بيستبدله `npm ci` في الـCI بمجلد حقيقي، فكان بيوسّخ البصمة كل نشرة من الـCI.
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', '.', ':(exclude)dist', ':(exclude)node_modules'], { encoding: 'utf8' }).trim();
     return dirty ? `${sha}-dirty` : sha;
   } catch (error) {
     return 'unknown';
