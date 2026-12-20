@@ -365,3 +365,27 @@
 | Waterverse | فيرس الماء | ما ظنّ روي أنه فيرسه، وليس كذلك. |
 | universal constants | الثوابت الكونية | |
 | pocket space | فضاء الجيب | |
+
+## إضافات 4790-4792 (20 ديسمبر 2026)
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| Cyberthesis | السايبرثيسيس | تجسيد روي الافتراضي. يُنقل صوتيًا زي «البيوندر» و«الأبستاكي»، وبالتعريف دايمًا. |
+| Omega Continuum Splicer | مِشبك أوميغا للزمكان المتصل | آلة البيوندر الأول اللي بتعيد منطقة من الفضاء لحالتها السابقة. |
+| Apostachian Star Federation | الاتحاد النجمي الأبستاكي | اسم كيان الأبستاكيين. |
+| Prophecy of Causality | نبوة السببية | قدرة ريا اللي روي بيكبّرها بفيرسه. |
+| Law of Conservation of Energy | قانون حفظ الطاقة | الحد اللي بيمنع المِشبك من المحو الكبير. |
+| integrated information | المعلومات المتكاملة | هدف آلات البيوندر الأول. |
+| information dimension | بُعد المعلومات | |
+| hyperdimensional singularities | تفردات فوق الأبعاد | |
+| entropy | الإنتروبيا | |
+| metaphysical stamina | الرصيد الميتافيزيقي | مقابل «الرصيد الظاهراتي» (phenomenological). |
+| Martial Artist | فنان قتالي | |
+| noob | مبتدئ | «مبتدئ في الهجمات الإلكترونية». |
+| sandboxing / air-gapping | العزل الرملي / الفصل الهوائي | |
+| moving target defenses / ASLR | دفاعات الهدف المتحرك / التوزيع العشوائي لعناوين الذاكرة | |
+| honeypots / tar pits | مصائد العسل / حفر القطران | |
+| deep packet inspection | فحص الحزم العميق | |
+| cyber-flush protocols | بروتوكولات التطهير السيبراني | |
+| zero-day exploits · buffer overflows · code injections · fork bombs · DDoS | استغلالات اليوم الصفري · طفح المخازن · حقن الشيفرة · قنابل التفرع · هجمات الحجب الموزع | ممنوع أي حروف لاتينية في المتن، فـ«DDoS» تتكتب «هجمات الحجب الموزع». |
+| polymorphic malware · AI poisoning · cryptolocking | برمجيات خبيثة متعددة الأشكال · تسميم الذكاء الاصطناعي · قفل التشفير | |
