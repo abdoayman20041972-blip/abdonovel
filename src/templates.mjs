@@ -1,7 +1,7 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, relativeDay, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
+import { esc, formatDate, dayLabel, relativeDay, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, numComma, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
 import { cssFilesFor } from './css-files.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
@@ -275,6 +275,8 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
 // النبذة فيها فواصل سطور ورسايل نظام بين أقواس مربعة (زي [خطأ!]) —
 // بتتقري زي ما هي في الرواية: فقرة فقرة، ورسايل النظام بشكل مختلف.
 const SYS_LINE = /^\s*(\[[^\]]*\]\s*)+$/;
+// أسطر المنظور: قوس واحد فيه «منظور …» وبس
+const POV_LINE = /^\s*\[منظور[^\]]*\]\s*$/;
 
 function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
   const blocks = String(text || '')
@@ -291,9 +293,12 @@ function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
         html: lines.map((line) => `<li>${esc(line.replace(/^\s*>\s?/, ''))}</li>`).join(''),
       };
     }
-    const isSys = lines.every((line) => SYS_LINE.test(line));
+    // سطر منظور ([منظور فلان]) مش رسالة نظام: بياخد كلاس خاص بيه عشان يبان أهدى
+    const isPov = lines.every((line) => POV_LINE.test(line));
+    const isSys = !isPov && lines.every((line) => SYS_LINE.test(line));
     const body = lines.map((line) => esc(line)).join('<br>');
-    return { isSys, isList: false, html: `<p class="${isSys ? 'prose__sys' : 'prose__text'}">${body}</p>` };
+    const cls = isPov ? 'prose__pov' : (isSys ? 'prose__sys' : 'prose__text');
+    return { isSys, isList: false, html: `<p class="${cls}">${body}</p>` };
   });
 
   // رسايل النظام في أول النبذة بتتطوى في بلوك واحد
@@ -1189,7 +1194,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
   <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}</span> ${esc(chapter.title)}` : esc(label)}</h1>
-  <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
+  <p class="rhead__meta">${numComma(chapter.words)} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     ${navBtn(next, 'next')}
     <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
@@ -1203,7 +1208,9 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     ${(() => { const qs = makeQuoteState(); return chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
-      return `<p>${isolateBrackets(smartQuotes(item.text, qs))}</p>`;
+      // سطر المنظور ([منظور فلان]): كلاس خاص عشان يبان أهدى من نص الفصل
+      const pov = /^\s*\[منظور[^\]]*\]\s*$/.test(item.text || '');
+      return `<p${pov ? ' class="prose__pov"' : ''}>${isolateBrackets(smartQuotes(item.text, qs))}</p>`;
     }).join('\n    '); })()}
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">

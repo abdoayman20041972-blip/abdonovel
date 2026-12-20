@@ -161,3 +161,9 @@ export function smartQuotes(text, state) {
   }
   return out;
 }
+
+// فاصلة آلاف للأرقام المعروضة («1,078» مش «1078»)
+export function numComma(count) {
+  const n = Number(count) || 0;
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
