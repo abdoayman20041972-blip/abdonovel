@@ -11553,6 +11553,30 @@
           "title": "مرشد الإعلام الجديد",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-453.json"
+        },
+        {
+          "number": 454,
+          "title": "ذيوع الصيت",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-454.json"
+        },
+        {
+          "number": 455,
+          "title": "أشد ضجة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-455.json"
+        },
+        {
+          "number": 456,
+          "title": "يبلغ السماء ويُسمع",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-456.json"
+        },
+        {
+          "number": 457,
+          "title": "أعظم تواضع: محرّك الدمى من الخلف",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-457.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
