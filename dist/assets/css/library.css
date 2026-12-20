@@ -33,6 +33,9 @@
 }
 .chip-row {
   display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  scroll-snap-type: x proximity;
   gap: 0.45rem;
   overflow-x: auto;
   scrollbar-width: none;
@@ -51,14 +54,10 @@
    على الموبايل بيفضل شريط سكرول أفقي زي ما هو. */
 @media (min-width: 1024px) {
   .chip-row {
-    flex-wrap: wrap;
-    overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
   }}
-.chip {
+.chip { scroll-snap-align: start;
   flex: 0 0 auto;
   min-height: 44px;
   padding: 0 0.95rem;
@@ -150,7 +149,8 @@
   scrollbar-width: none;
   padding-bottom: 2px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.45rem;
-  overflow: visible;
+  overflow-x: auto;
+  overflow-y: hidden;
 }.genres .chip, #status-filters .chip{ flex: 0 0 auto; }
