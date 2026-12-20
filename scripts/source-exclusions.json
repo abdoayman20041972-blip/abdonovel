@@ -19,7 +19,8 @@
       "سطر عنوان الصفحة: World’s End: My Keyword is One More Than Others - Chapter N: ..."
     ],
     "drop_lines": [
-      "Sure, here is the translation:"
+      "Sure, here is the translation:",
+      "Sure, here's the translated text:"
     ],
     "drop_lines_note": "أسطر مقدمة أدوات ترجمة آلية تظهر أحيانًا في أول صفحة فصل على novelphoenix. تُحذف تلقائيًا ولا تُحتسب في عدد الفقرات. أي سطر من نوع «Here is the translation / Sure, I can help / As an AI» يُعامل المعاملة نفسها بلا سؤال.",
     "one_off": [
@@ -142,5 +143,23 @@
       116
     ],
     "reason": "علامات التنصيص في هذه الفقرات من 477 حول معرّف «عشرة خطوات لقتل واحد» واسم «أنا إله البحر» وكلمة «associated» لا حوار."
+  },
+  "481": {
+    "non_dialogue_quotes": 12,
+    "blocks": [
+      15,
+      20,
+      23,
+      24,
+      38,
+      40,
+      41,
+      56,
+      67,
+      80,
+      81,
+      85
+    ],
+    "reason": "التنصيص في هذه الفقرات حول أسماء الكلمات المفتاحية والمهارات لا حوار."
   }
 }
