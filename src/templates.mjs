@@ -576,10 +576,21 @@ function latestChapters(novels) {
 // صفحة التحديثات بتعرض آخر UPDATES_LIMIT تحديث بس. القايمة الكاملة بتوصل لآلاف
 // الصفوف (صفحة 2 ميجا و251 ألف بكسل)، وده كان بيخلّي السكرول والتنقل تقيلين جدًا.
 const UPDATES_LIMIT = 300;
+// عدد التحديثات اللي بتظهر لكل رواية في صفحة التحديثات
+const PER_NOVEL_UPDATES = 3;
 
 export function updatesPage({ site, novels, today, stamp }) {
   const all = latestChapters(novels);
-  const rows = all.slice(0, UPDATES_LIMIT);
+  // آخر PER_NOVEL تحديث من كل رواية بس — مش آخر التحديثات على مستوى الموقع كله
+  const perNovel = new Map();
+  const rows = [];
+  for (const row of all) {
+    const seen = perNovel.get(row.novel.slug) || 0;
+    if (seen >= PER_NOVEL_UPDATES) continue;
+    perNovel.set(row.novel.slug, seen + 1);
+    rows.push(row);
+    if (rows.length >= UPDATES_LIMIT) break;
+  }
   const hidden = all.length - rows.length;
   const groups = [];
   for (const row of rows) {
