@@ -1118,3 +1118,16 @@
 | حر كخالد | Carefree as an Immortal | مهارة مياو بو تشي. | 351 |
 | طريق الخبير الكبير غير التقليدي | The Path of the Unconventional Grandmaster | عنوان 352. | 352 |
 | مهووس نزع الثياب | Clothes Stripping Maniac | لقب يخشاه دو قه. | 352 |
+| طريق سيف التفاخر | Bluster Sword Dao | طريق الخبير الكبير عند يونياو. | 353 |
+| طائفة سيف تشينغ لان تغلق جبلها | The Qinglan Sword Sect of the Sealed Mountain | عنوان 353. | 353 |
+| توزيع دو قه الاستراتيجي | Du Ge's strategic layout | عنوان 354. | 354 |
+| مرتفعات لوان · ممر لونغ تشينغ | Luan Ridge · Longqing Pass | موقع جيش لين تشينغ وممر العودة لتشينغ وو. | 354 |
+| خطة لين تشينغ لاستدراج العدو | Lin Qing's strategy to lure the enemy | عنوان 355. | 355 |
+| نهر شون يانغ · ميناء سانوان | Shunyang River · Sanwan Port | مسار الحرب الخاطفة. | 355 |
+| مدينة قوي · مدينة فان · مدينة لين · مدينة يانغ | Guicheng · Fancheng · Lincheng · Yangcheng | مدن تسقط في المسار. | 355 |
+| «مكروه من الجميع» | Hated by All | مهارة يو جانغ. | 355 |
+| «مشهد جميل» | Beautiful Scenery | مهارة رن شاو رونغ. | 355 |
+| «سهام لا تخطئ» | Unerring Arrows | مهارة شن يو. | 355 |
+| نيو جيانغ شنغ من طائفة النية الإلهية · ليو جيون | Niu Jiangsheng · Liu Jun | خبيران كبيران في السرعة. | 355 |
+| تدبير البشر لا يغلب تدبير السماء | Human plans can't beat divine will | عنوان 356. | 356 |
+| لقاء حقيقي بين النحس والحظ | True encounter of misfortune turning into fortune | عنوان 357. | 357 |
