@@ -23,6 +23,14 @@ const NAV_LATE_MS = 1800;
 // بيفضل فوري بدل ما يدفع نفس التمن في كل صفحة. أي نجاح بيرجّع السقف الطبيعي.
 const NET_BACKOFF_MS = 20000;
 const NET_BACKOFF_DEADLINE_MS = 150;
+// سقف جسم الرد: سيرفر بيبعت الهيدرز وبعدها بيسكت (أو يبعت نص الصفحة ويسكت)
+// كان بيخلّي الصفحة تفضل معلّقة على جسم مش جاي، والنسخة المخزّنة موجودة وجاهزة.
+// الجسم كله لازم يوصل في المدة دي، وإلا بنرد من الكاش. الصفحات نصّية وصغيرة
+// (~40 كيلو)، فقراءة الجسم كامل قبل الرد مش بتضيف وقت محسوس على شبكة سليمة.
+const BODY_STALL_MS = 4000;
+// سقف عدد الصفحات المخزّنة. الكاش بيكبر مع كل فصل بيتزار، ومن غير سقف بياكل
+// من مساحة الجهاز اللي فيها التنزيلات. التنضيف بيحصل وقت التفعيل بس.
+const PAGE_CACHE_LIMIT = 300;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/base.css',
@@ -97,6 +105,48 @@ async function putPage(url, response) {
   } catch (e) { /* الكاش مقفول أو الرد مش قابل للتخزين */ }
 }
 
+// الصفحات العامة (المكتبة والتحديثات وصفحات الروايات وقوايم الفصول) عشان
+// التنقّل يشتغل من غير نت من أول تثبيت، مش بعد ما المستخدم يزورها مرة.
+async function precacheManifestPages() {
+  try {
+    const res = await fetch(MANIFEST_URL, { cache: 'reload' });
+    if (!res || !res.ok) return;
+    const data = await res.json();
+    const pages = (data && Array.isArray(data.pages) ? data.pages : [])
+      .filter(safePage)
+      .filter(function (url) { return NO_PRECACHE.indexOf(url) === -1; });
+    await Promise.all(pages.map(async function (url) {
+      try {
+        const page = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
+        if (!page || !page.ok || page.redirected) return;
+        await putPage(url, page);
+      } catch (e) { /* صفحة واحدة فشلت مش مشكلة */ }
+    }));
+    // أغلفة المكتبة المصغّرة: بتتخزّن في الهيكل عشان الكروت تبان أوفلاين من أول مرة
+    const assets = (data && Array.isArray(data.assets) ? data.assets : [])
+      .filter(function (url) { return typeof url === 'string' && (url.indexOf('/covers/') === 0 || url.indexOf('/assets/') === 0); });
+    const shell = await caches.open(SHELL);
+    await Promise.all(assets.map(async function (url) {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (res && res.ok) await shell.put(abs(url), res);
+      } catch (e) { /* غلاف واحد فشل مش مشكلة */ }
+    }));
+  } catch (e) { /* مفيش مانيفست: التنقّل هيشتغل بالكاش العادي */ }
+}
+
+// كاش الصفحات بيكبر مع كل فصل بيتزار. لو عدّى السقف بنمسحه ونحضّر صفحات
+// المانيفست من جديد — الكاش مش مصدر محتوى (التنزيلات في IndexedDB)، فمسحه
+// مش بيضيّع حاجة على المستخدم.
+async function prunePageCache() {
+  const cache = await caches.open(PAGES);
+  const keys = await cache.keys();
+  if (keys.length <= PAGE_CACHE_LIMIT) return 0;
+  await caches.delete(PAGES);
+  await precacheManifestPages();
+  return keys.length;
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil((async function () {
     try {
@@ -108,34 +158,7 @@ self.addEventListener('install', function (event) {
         } catch (e) { /* ملف واحد فشل مش مشكلة */ }
       }));
     } catch (e) { /* لو الكاش نفسه فشل، القراءة العادية تفضل شغالة */ }
-    // الصفحات العامة (المكتبة والتحديثات وصفحات الروايات وقوايم الفصول) عشان
-    // التنقّل يشتغل من غير نت من أول تثبيت، مش بعد ما المستخدم يزورها مرة.
-    try {
-      const res = await fetch(MANIFEST_URL, { cache: 'reload' });
-      if (res && res.ok) {
-        const data = await res.json();
-        const pages = (data && Array.isArray(data.pages) ? data.pages : [])
-          .filter(safePage)
-          .filter(function (url) { return NO_PRECACHE.indexOf(url) === -1; });
-        await Promise.all(pages.map(async function (url) {
-          try {
-            const page = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
-            if (!page || !page.ok || page.redirected) return;
-            await putPage(url, page);
-          } catch (e) { /* صفحة واحدة فشلت مش مشكلة */ }
-        }));
-        // أغلفة المكتبة المصغّرة: بتتخزّن في الهيكل عشان الكروت تبان أوفلاين من أول مرة
-        const assets = (data && Array.isArray(data.assets) ? data.assets : [])
-          .filter(function (url) { return typeof url === 'string' && (url.indexOf('/covers/') === 0 || url.indexOf('/assets/') === 0); });
-        const shell = await caches.open(SHELL);
-        await Promise.all(assets.map(async function (url) {
-          try {
-            const res = await fetch(url, { cache: 'reload' });
-            if (res && res.ok) await shell.put(abs(url), res);
-          } catch (e) { /* غلاف واحد فشل مش مشكلة */ }
-        }));
-      }
-    } catch (e) { /* مفيش مانيفست: التنقّل هيشتغل بالكاش العادي */ }
+    await precacheManifestPages();
     try { await self.skipWaiting(); } catch (e) {}
   })());
 });
@@ -163,6 +186,7 @@ self.addEventListener('activate', function (event) {
         .filter(function (key) { return keep.indexOf(key) === -1; })
         .map(function (key) { return caches.delete(key); }));
     } catch (e) {}
+    try { await prunePageCache(); } catch (e) {}
     try { await self.clients.claim(); } catch (e) {}
     // بعد التفعيل: حدّث نسخ التابات المخزّنة في الخلفية (مش شرط يفتحها المستخدم)
     try { await revalidatePrecached(); } catch (e) {}
@@ -386,6 +410,30 @@ function refreshLater(event, pending, request) {
   } catch (e) { /* مفيش waitUntil: مش مشكلة */ }
 }
 
+// جسم الرد ممكن يتعلّق بعد الهيدرز أو في نص الصفحة. بنستنى الجسم كله بسقف،
+// ولو عدّى السقف ومعانا نسخة مخزّنة بنرد بيها. من غير نسخة بنستنى الجسم
+// يخلّص (مفيش بديل أحسن)، فمفيش سلوك أسوأ من قبل.
+async function guardBody(res, getFallback) {
+  if (!res || !res.body || typeof res.arrayBuffer !== 'function') return res;
+  const bodyP = res.arrayBuffer();
+  const first = await Promise.race([bodyP.then(function (buf) { return { buf: buf }; }, function () { return { failed: true }; }),
+    deadline(BODY_STALL_MS, { stall: true })]);
+  if (first && first.buf) {
+    return new Response(first.buf, { status: res.status, statusText: res.statusText, headers: res.headers });
+  }
+  if (first && first.stall) {
+    let fallback = null;
+    try { fallback = await getFallback(); } catch (e) { fallback = null; }
+    if (fallback) {
+      try { const p = res.body && res.body.cancel(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      return fallback;
+    }
+    const late = await bodyP.catch(function () { return null; });
+    if (late) return new Response(late, { status: res.status, statusText: res.statusText, headers: res.headers });
+  }
+  return res;
+}
+
 async function handleNavigation(event, request, url) {
   const hardOffline = !!(self.navigator && self.navigator.onLine === false);
   const chapterKey = chapterKeyFromPath(url.pathname);
@@ -417,9 +465,12 @@ async function handleNavigation(event, request, url) {
       }
       return res;
     }
-    if (res.ok) await storeNav(request, res);
+    if (res.ok) {
+      // النسخة بتتخزّن في الخلفية: الصفحة مش بتستنى كتابة الكاش تخلص
+      try { event.waitUntil(putPage(request.url, res.clone())); } catch (e) {}
+    }
     netHealthy();
-    return res;
+    return await guardBody(res, async function () { return await cachedP; });
   }
 
   if (first && (first.failed || first.timeout)) netFailed();

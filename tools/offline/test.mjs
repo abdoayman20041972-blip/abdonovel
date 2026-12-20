@@ -89,7 +89,7 @@ function makeEnv({ online = true, fetchImpl, downloads = null } = {}) {
     clients: { claim: async () => {} },
   };
   const sandbox = {
-    self, caches: cachesApi, fetch: fetchStub, Response, Request, Headers, URL,
+    self, caches: cachesApi, fetch: fetchStub, Response, Request, Headers, URL, ReadableStream,
     setTimeout, clearTimeout, console, indexedDB: downloads ? fakeIdb(downloads) : undefined,
   };
   vm.runInNewContext(source, sandbox, { filename: 'sw.js' });
@@ -170,10 +170,46 @@ test('الشبكة بتفشل والمخزّن موجود: بيرجّع المخ
 
 test('الشبكة شغالة: بيرجّع الجديد ويكتبه في الكاش', async () => {
   const env = makeEnv({ fetchImpl: () => Promise.resolve(htmlResponse('<html>fresh</html>')) });
-  const { response } = await fireNavigate(env, '/');
+  const { response, waits } = await fireNavigate(env, '/');
   assert.equal(await response.text(), '<html>fresh</html>');
+  // الكتابة بتحصل في الخلفية (waitUntil) عشان الصفحة ما تستناهاش
+  await Promise.all(waits);
   const cached = await env.cachesApi.match(ORIGIN + '/');
   assert.equal(await cached.text(), '<html>fresh</html>');
+});
+
+test('جسم الرد بيتعلّق بعد الهيدرز: بترجع النسخة المخزّنة', async () => {
+  // رد بيبعت الهيدرز وبعدها مفيش جسم خالص
+  const stalled = new Response(new ReadableStream({ start() {} }), { status: 200, headers: { 'content-type': 'text/html' } });
+  const env = makeEnv({ fetchImpl: () => Promise.resolve(stalled) });
+  const cache = await env.cachesApi.open(PAGES_CACHE);
+  await cache.put(ORIGIN + '/', htmlResponse('<html>cached home</html>'));
+  const started = Date.now();
+  const { response } = await fireNavigate(env, '/');
+  const elapsed = Date.now() - started;
+  assert.equal(await response.text(), '<html>cached home</html>');
+  assert.ok(elapsed < 5200, 'المدة ' + elapsed + ' مللي لازم تكون أقل من 5200');
+});
+
+test('كاش الصفحات عدّى السقف: بيتنضّف وبيتحضّر من جديد', async () => {
+  const pages = ['/', '/home/', '/novel/x/'];
+  const env = makeEnv({
+    fetchImpl: (req) => {
+      const url = typeof req === 'string' ? req : req.url;
+      if (url.endsWith('/offline-manifest.json')) return Promise.resolve(new Response(JSON.stringify({ pages }), { status: 200 }));
+      return Promise.resolve(htmlResponse('<html>' + url + '</html>', url));
+    },
+  });
+  const cache = await env.cachesApi.open(PAGES_CACHE);
+  for (let i = 0; i < 305; i++) await cache.put(ORIGIN + '/novel/x/' + i + '/', htmlResponse('<html>c' + i + '</html>'));
+  const event = { _waits: [] };
+  event.waitUntil = (p) => event._waits.push(p);
+  for (const fn of env.listeners.activate || []) fn(event);
+  await Promise.all(event._waits);
+  const after = await env.cachesApi.open(PAGES_CACHE);
+  const keys = [...after.map.keys()];
+  assert.ok(keys.length < 305, 'الكاش اتنضّف: ' + keys.length);
+  assert.ok(keys.includes(ORIGIN + '/novel/x/'), 'صفحات المانيفست اتحضّرت تاني');
 });
 
 test('تحويل 308 عادي مابيمسحش كاش الصفحات', async () => {
