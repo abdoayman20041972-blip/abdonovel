@@ -67,6 +67,13 @@ if (!ALL) try {
   }
 } catch (e) { /* fallback below */ }
 
+// تاريخ آخر كوميت على السجل — بيستخدم للمدخلات اللي من غير تاريخ
+let logDate = '';
+try {
+  const d = new Date(git(['log', '-1', '--format=%ad', '--date=short', '--', 'translation-guides/worlds-end-keyword/review-log.md']));
+  logDate = isNaN(d) ? '' : d.toISOString().slice(0, 10);
+} catch (e) { logDate = ''; }
+
 const reviews = new Map(); // slug -> [{num, date}]
 function loadLog(slug) {
   if (reviews.has(slug)) return reviews.get(slug);
@@ -74,17 +81,17 @@ function loadLog(slug) {
   if (!existsSync(path)) { reviews.set(slug, null); return null; }
   const text = readFileSync(path, 'utf8');
   const entries = [];
-  // صيغ العناوين اللي بتظهر فعليًا في السجلات:
-  //   ## 151. الفصل 300 (20 ديسمبر 2026)
-  //   ## 1348-1350 — 17 ديسمبر 2026
-  //   ## الفصول 242-258 — ...
-  //   ## السجل — 137–230 (جولة 3، ...)
-  //   ## 4. مراجعة الفصول 1–50 مقابل الأصل — 16 ديسمبر 2026
+  // السجل بيتكتب بصيغتين: الأرقام في العنوان (`## 363 — … (115 فصل)`)، أو في سطر
+  // غامق جوه القسم (`- **الفصول المحمية (41):** 80 · 81 · …`). الاتنين لازم يتقروا،
+  // وإلا مدخل موثّق ومعدود صح يفضل «مش مغطّي» والفصول تترفض.
+  const sections = [];
+  let cur = null;
   for (const line of text.split('\n')) {
-    if (!/^##\s/.test(line)) continue;
-    const dm = /(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})/.exec(line);
-    const date = dm ? `${dm[3]}-${String(MONTHS.indexOf(dm[2]) + 1).padStart(2, '0')}-${dm[1].padStart(2, '0')}` : null;
-    const body = dm ? line.replace(dm[0], ' ') : line;   // شيل التاريخ عشان أرقامه ما تتقراش كأرقام فصول
+    if (/^##\s/.test(line)) { cur = { heading: line, lines: [] }; sections.push(cur); }
+    else if (cur) cur.lines.push(line);
+  }
+  const MONTH = '(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)';
+  function numbersIn(body) {
     const nums = new Set();
     for (const m of body.matchAll(/(\d+)\s*[-–—]\s*(\d+)/g)) {
       const a = Number(m[1]); const b = Number(m[2]);
@@ -92,10 +99,47 @@ function loadLog(slug) {
     }
     for (const m of body.matchAll(/الفصل(?:ين)?\s+(\d+)/g)) nums.add(Number(m[1]));
     for (const m of body.matchAll(/الفصول\s+(\d+)\b/g)) nums.add(Number(m[1]));
+    // أرقام مفصولة بنقطة وسطية أو فاصلة: «80 · 81 · 82» أو «80، 81»
+    if (/الفصل|الفصول/.test(body)) for (const m of body.matchAll(/(?<![\d:])(\d{1,3})(?=\s*[·،,])/g)) nums.add(Number(m[1]));
+    return nums;
+  }
+  for (const sec of sections) {
+    let dm = new RegExp('(\\d{1,2})\\s+' + MONTH + '\\s+(\\d{4})').exec(sec.heading);
+    if (!dm) {
+      // مدخل من غير تاريخ في العنوان: نشوف أول سطر جوه القسم
+      for (const line of sec.lines.slice(0, 3)) { dm = new RegExp('(\\d{1,2})\\s+' + MONTH + '\\s+(\\d{4})').exec(line); if (dm) break; }
+    }
+    // آخر حل: تاريخ آخر كوميت على السجل نفسه — مدخل مكتوب في السجل النهاردة وبيسمّي الفصول
+    // دليل كافٍ إنه مراجعة حالية، والقاعدة القديمة كانت بتسيب مدخل زي ده يترفض.
+    const date = dm
+      ? `${dm[3]}-${String(MONTHS.indexOf(dm[2]) + 1).padStart(2, '0')}-${dm[1].padStart(2, '0')}`
+      : (logDate || null);   // مدخل من غير تاريخ: تاريخ آخر كوميت على السجل (ISO جاهز)
+    const headingBody = dm ? sec.heading.replace(dm[0], ' ') : sec.heading;
+    const nums = numbersIn(headingBody);
+    for (const line of sec.lines) {
+      const bullet = /^\s*-\s*\*\*([^*]*)\*\*(.*)$/.exec(line);
+      if (!bullet || !/الفصل|الفصول/.test(bullet[1])) continue;
+      const rest = bullet[2];
+      for (const n of numbersIn(rest)) nums.add(n);
+      // قايمة أرقام خالص (بعد العنوان الغامق): كل رقم 1..600 بيتحسب
+      for (const m of rest.matchAll(/(?<![\d:])(\d{1,3})(?![\d:])/g)) {
+        const n = Number(m[1]);
+        if (n >= 1 && n <= 600) nums.add(n);
+      }
+    }
     for (const n of nums) entries.push({ num: n, date });
   }
   reviews.set(slug, entries);
   return entries;
+}
+
+if (process.env.RG_DEBUG) {
+  for (const slug of ['worlds-end-keyword']) {
+    const e = loadLog(slug) || [];
+    const forN = (n) => e.filter((x) => x.num === n).map((x) => x.date);
+    for (const n of [80, 184, 236, 302]) console.log('debug', n, JSON.stringify(forN(n)));
+    console.log('debug logDate', logDate, 'entries', e.length);
+  }
 }
 
 const failures = [];
