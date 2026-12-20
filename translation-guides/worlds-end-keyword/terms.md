@@ -1093,3 +1093,18 @@
 | إقناع الشيطان بالاستسلام | Devil's persuasion to surrender | عنوان 342. | 342 |
 | النائب نيو | Deputy General Niu | نائب تساو لين. | 342 |
 | النصر في نهر يانغ | Victory at Yang River | هتاف ما بعد الاستسلام. | 342 |
+| تشن سو | Chen Su | المعلم الإمبراطوري لتشونغ مينغ، ينشق طوعًا إلى تشينغ وو. | 343 |
+| أسرار السماء لا تُفشى | The secrets of heaven must not be revealed | عنوان 343. | 343 |
+| طائفة الطبيب الخالد | Medicine Immortal Sect | مصدر تقنيات الجراحة عند دو قه. | 343 |
+| حال الخبير الكبير | The state of grandmaster | عنوان 344. | 344 |
+| وانغ يانغ مينغ · حدسية غولدباخ | Wang Yangming · Goldbach's conjecture | أمثلة في شرح صعوبة الاستنارة. | 344 |
+| مستوى لا يُهزم | the invincible level | المستوى بعد الخبير الكبير. | 344 |
+| في القمة، أو في ذروة النجاح | At the height of one's power or success | عنوان 345. | 345 |
+| «عودة النجوم إلى مواضعها» · نجوم الأرواح السماوية والأرواح الأرضية المئة والثمانية | Stars Returning to Their Places · 108 Heavenly Spirits and Earthly Fiends | نظام ألقاب النجوم. | 346 |
+| قه تسونغ · غوان فاي بنغ · شيانغ لي | Ge Zong · Guan Feipeng · Xiang Li | محاربون بكلمات «السخف» و«الوقار» و«الانحراف». | 346 |
+| نجم الشقاوة الأرضي · نجم الغرابة الأرضي · نجم الثبات الأرضي · نجم الحكمة الأرضي · نجم الشراسة الأرضي | Earthly Mischief/Oddity/Steadfast/Wisdom/Fierce Star | ألقاب أرضية. | 346-347 |
+| نجوم القائد والمساعد والقاتل والسند والبطل السماوية | Heavenly Leader/Assistant/Killer/Support/Hero Star | ألقاب سماوية. | 346-347 |
+| نجوم الأرواح السماوية والأرواح الأرضية تنزل إلى عالم الفناء | The heavenly stems and earthly branches descend to the mortal world | عنوان 346. | 346 |
+| سيف تشينغ قانغ · مروحة العنقاء الذهبية · النصل الجامح | Qinggang Sword · Golden Phoenix Fan · Berserk Blade | أسلحة النجوم. | 347 |
+| الجنرال لين تشينغ | General Lin Qing | قائد جيش الثلاث مئة ألف. | 347 |
+| رياح التغيير تهب من كل اتجاه | Winds of change were stirring from all directions | عنوان 347. | 347 |
