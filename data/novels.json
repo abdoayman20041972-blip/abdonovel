@@ -11817,6 +11817,36 @@
           "title": "ميثاق عدم الاعتداء",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-497.json"
+        },
+        {
+          "number": 498,
+          "title": "العشرة الأوائل",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-498.json"
+        },
+        {
+          "number": 499,
+          "title": "كشف الهوية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-499.json"
+        },
+        {
+          "number": 500,
+          "title": "المؤتمر الصحفي",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-500.json"
+        },
+        {
+          "number": 501,
+          "title": "خطاب اللاعب",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-501.json"
+        },
+        {
+          "number": 502,
+          "title": "رفع نصل في وجه السماء",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-502.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
