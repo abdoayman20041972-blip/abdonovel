@@ -68,8 +68,7 @@
 
   // أول تحميل: أحدث تعديل بيكسب — الحساب لو أحدث، وإلا بنرفع اللي على الجهاز
   function pull() {
-    return fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-      .then(function (res) { return res.ok ? res.json() : null; })
+    return (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (res) { return res.ok ? res.json() : null; }))
       .then(function (me) {
         if (!me || !me.signedIn) return null;
         signedIn = true;

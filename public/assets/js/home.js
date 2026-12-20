@@ -84,8 +84,7 @@
     });
     // أول زيارة مسجّل فيها دخول: نتبنّى اسم الحساب كاسم محلي (مرة واحدة، ومايمسحش اسم اختاره بنفسه)
     if (!readName()) {
-      fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-        .then(function (res) { return res.ok ? res.json() : null; })
+      (window.FoxMe ? window.FoxMe() : fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' }).then(function (res) { return res.ok ? res.json() : null; }))
         .then(function (data) {
           var serverName = String((data && data.name) || '').trim();
           if (!serverName || serverName === 'مستخدم' || serverName === '؟') return;

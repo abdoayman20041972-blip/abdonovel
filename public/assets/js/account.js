@@ -75,8 +75,19 @@
   var cached = readCache();
   if (cached && cached.ok) render(cached);
 
-  fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-    .then(function (response) { return response.ok ? response.json() : null; })
+  // طلب /api/me واحد مشترك: account/prefs/drawer (وأحيانًا home/settings/comments) كانوا
+  // كلهم بيسألوا عنه في نفس اللحظة. بنعيد نفس الوعد ٤ ثواني بس عشان ما نعرضش حالة دخول قديمة.
+  var meShared = null;
+  window.FoxMe = function () {
+    if (!meShared) {
+      meShared = fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (response) { return response.ok ? response.json() : null; });
+      window.setTimeout(function () { meShared = null; }, 4000);
+    }
+    return meShared;
+  };
+
+  window.FoxMe()
     .then(function (data) {
       if (!data) return;            // السيرفر رد بخطأ: نسيب اللي مرسوم
       if (data.signedIn) writeCache(data);
