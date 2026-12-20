@@ -1596,3 +1596,12 @@
 | شجرة جيانمو النافذة إلى السماء · انحلالات السماء والإنسان الخمسة | Tongtian Jianmu · five decays of heaven and man | مقر الحكام وعقوبة المحنة. | 581 |
 | قاو مينغ · يين إر تشوان · يو شيا | Gao Ming · Yin Erchuan · Yu Xia | تلامذة الجد الطاوي من تشي يوان. | 582 |
 | الجسر المتأرجح · أنا الأكثر تأرجحًا · الاختلال | Swinging Bridge · I'm the Most Swinging · imbalance | مشروع قاو مينغ ومهارته وكلمته. | 582 |
+| الرجل الحقيقي دوان · دوان تسه | True Man Duan · Duan Ze | اسم قاو مينغ في البلاط السماوي، والتلميذ الأول للجد الطاوي. | 587 |
+| تشانغ ده شنغ · فنغ تشانغ · يين كاي يون · شيه تاو | Zhang Desheng · Feng Chang · Yin Kaiyun · Xie Tao | من تلامذة الجد الطاوي الاثني عشر. | 587 |
+| الجهات الخمس · جيش الجهات الخمس | Five Regions · Five Regions Army | تقسيم الجنس البشري بعد إصلاح دو قه. | 586 |
+| خلق شيء من لا شيء · ثلاثة يصنعون نمرًا | Creating Something from Nothing · Three Men Make a Tiger | مهارات الكلمات الوهمية المنسوبة لدو قه. | 586 |
+| أنا أكثرهم تمايلًا · الغني يزداد غنى والفقير يزداد فقرًا | I'm the Most Swinging · the rich get richer, the poor get poorer | مهارتا قاو مينغ. | 587 |
+| انتزاع الاقتباس من سياقه · القطع المفاجئ | quote out of context · cut off abruptly | مهارتا يين إر تشوان. | 587 |
+| احتضان كل الأنهار · مقابلة الشر بالخير | embrace all rivers · repay evil with good | مهارتا يو شيا. | 587 |
+| المارشال الأعظم لجيش السماء · جنرال هيبة النمر · جنرال هيبة التنين | Grand Marshal of the Celestial Army · Tiger Might General · Dragon Might General | ألقاب دوان تسه وتشانغ ده شنغ وفنغ تشانغ. | 587 |
+| الجليل السماوي · الآلهة الين | Celestial Venerable · yin deities | مرتبة في البلاط السماوي، ورسل نقل الصحيفة. | 587 |
