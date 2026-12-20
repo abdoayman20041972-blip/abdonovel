@@ -68,7 +68,7 @@
     helloBox.hidden = false;
   }
 
-  if (greet && avatar && nameForm && nameInput) {
+  if (greet && nameForm && nameInput) {
     paintName();
     if (editBtn) editBtn.addEventListener('click', openEditor);
     nameForm.addEventListener('submit', function (event) {

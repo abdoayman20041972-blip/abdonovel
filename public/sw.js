@@ -9,7 +9,7 @@
    بتقبل الاتصال ومش بترد (واي فاي متوصل ومفيش نت). */
 const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
 // بصمة إصدار الكاش: أي تغيير هنا بيمسح كاش كل الأجهزة القديمة في activate
-const CACHE_VERSION = 'n3-bounded-nav';
+const CACHE_VERSION = 'n4-root-redirect';
 const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;
 const PAGES = 'pages-' + CACHE_VERSION + '-' + VERSION;
 // صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن بديل أوفلاين بس

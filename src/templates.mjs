@@ -816,7 +816,6 @@ function homeHead({ site }) {
   <span class="home-search__txt">ابحث عن رواية...</span>
 </button>
 <div class="home-welcome">
-  <span class="home-avatar" id="home-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg></span>
   <div class="home-hello" id="home-hello">
     <span class="home-hello__txt" id="home-greet">مرحبًا بكم في فوكس نوفل</span>
     <button class="home-hello__edit" type="button" id="home-name-edit" aria-label="اكتب اسمك أو غيّره">
