@@ -566,6 +566,36 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   check('PUBLIC_READING=off: الستايل برضه ورا القفل', assets.status === 302, assets.status);
 }
 
+// 14) حدّ محاولات الدخول: الحجب لازم يوقف التخمين، مش يغيّر الرسالة بس
+// (F-67) قبل الإصلاح: المحاولة الـ11 المحجوبة بكلمة السر الصح كانت بتدخل.
+{
+  const env = makeEnv();
+  const form = { 'content-type': 'application/x-www-form-urlencoded', 'sec-fetch-site': 'same-origin' };
+  const login = (password) => call(env, '/login', { method: 'POST', headers: form, body: 'password=' + encodeURIComponent(password) });
+  const unlock = (password) => call(env, '/admin-unlock', { method: 'POST', headers: form, body: 'password=' + encodeURIComponent(password) });
+
+  const statuses = [];
+  for (let i = 0; i < 10; i += 1) statuses.push((await login('ghalat-' + i)).status);
+  check('حدّ الدخول: أول 10 محاولات فاشلة بترجع 200', statuses.every((status) => status === 200), statuses);
+
+  const eleventh = await login('ghalat-10');
+  check('حدّ الدخول: المحاولة الـ11 بترجع 429', eleventh.status === 429, eleventh.status);
+
+  const lucky = await login('test-pass-123');
+  check('حدّ الدخول: كلمة السر الصح وهي محجوبة مابتدخلش',
+    lucky.status === 429 && cookieOf(lucky, '__Host-abdonovel_session') === '', lucky.status);
+
+  // /admin-unlock: نفس الباب ونفس كلمة السر، ولازم يكون عليه عدّاد برضه
+  const unlockStatuses = [];
+  for (let i = 0; i < 10; i += 1) unlockStatuses.push((await unlock('ghalat-' + i)).status);
+  check('admin-unlock: أول 10 محاولات فاشلة بترجع 200', unlockStatuses.every((status) => status === 200), unlockStatuses);
+  const unlockEleventh = await unlock('ghalat-10');
+  check('admin-unlock: المحاولة الـ11 بترجع 429', unlockEleventh.status === 429, unlockEleventh.status);
+  const unlockLucky = await unlock('test-pass-123');
+  check('admin-unlock: كلمة السر الصح وهي محجوبة مابتدخلش',
+    unlockLucky.status === 429 && cookieOf(unlockLucky, '__Host-abdonovel_session') === '', unlockLucky.status);
+}
+
 /* ---------- النتيجة ---------- */
 
 console.log(`\nنجح: ${passed}`);

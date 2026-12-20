@@ -389,9 +389,9 @@ const LOGIN_GLOBAL_MAX = 60;   // سقف كل الـisolate: بيمسك التو
 const loginFails = new Map();
 const loginGlobal = { count: 0, first: Date.now(), until: 0 };
 
-async function attemptKey(request, secret) {
+async function attemptKey(request, secret, scope = 'login') {
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${secret}:${ip}`));
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${scope}:${secret}:${ip}`));
   return toBase64Url(new Uint8Array(digest)).slice(0, 24);
 }
 
@@ -1102,23 +1102,20 @@ export default {
         const next = safeNext(String(form.get('next') || '/'));
 
         const attemptKeyValue = await attemptKey(request, password);
-        const correct = timingSafeEqual(given, password);
 
-        // الحجب بيتطبق على المحاولات الغلط بس: صاحب الموقع بكلمة السر الصح بيدخل دايمًا،
-        // حتى لو حد تاني كان بيخمّن من نفس الشبكة أو من شبكات كتير (مفيش قفل على الحساب).
-        if (!correct) {
-          const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
-          if (blockedFor) {
-            return loginPage(env, {
-              error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
-              next,
-              status: 429,
-              retryAfter: blockedFor,
-            });
-          }
+        // الحجب بيتطبّق **قبل** أي مقارنة لكلمة السر: لو المحاولة اتحسبت الأول، المهاجم
+        // بيفضل يجرّب بلا نهاية (كل محاولة بتتقارن فعلًا) والحجب بيبقى رسالة بس.
+        const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
+        if (blockedFor) {
+          return loginPage(env, {
+            error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
+            next,
+            status: 429,
+            retryAfter: blockedFor,
+          });
         }
 
-        if (correct) {
+        if (timingSafeEqual(given, password)) {
           loginFails.delete(attemptKeyValue);
           const session = await sessionToken(PASSWORD_UID, password);
           return new Response(null, {
@@ -1160,6 +1157,19 @@ export default {
         }
         const given = String(form.get('password') || '');
         const wantNext = safeNext(String(form.get('next') || '/'));
+
+        // نفس باب كلمة السر بالظبط، فلازم نفس الحجب — بعدّاد لوحده عشان محاولات
+        // /login ما تقفلش /admin-unlock والعكس.
+        const unlockKey = await attemptKey(request, password, 'unlock');
+        const unlockBlockedFor = loginBlocked(unlockKey) || globalBlocked();
+        if (unlockBlockedFor) {
+          return adminUnlockPage(env, {
+            error: `محاولات كتير. جرّب تاني بعد ${Math.ceil(unlockBlockedFor / 60)} دقيقة.`,
+            next: wantNext,
+            status: 429,
+          });
+        }
+
         if (timingSafeEqual(given, password)) {
           const adminSession = await sessionToken(PASSWORD_UID, password);
           return new Response(null, {
@@ -1167,6 +1177,7 @@ export default {
             headers: withSecurity({ Location: wantNext, 'Set-Cookie': cookieHeader(adminSession.token, SESSION_SECONDS), 'cache-control': 'no-store' }),
           });
         }
+        noteLoginFail(unlockKey);
         return adminUnlockPage(env, { error: 'كلمة السر غلط. مش هتبقى أدمن.', next: wantNext });
       }
       return adminUnlockPage(env, { next });
