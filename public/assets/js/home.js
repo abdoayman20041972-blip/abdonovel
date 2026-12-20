@@ -3,13 +3,6 @@
   'use strict';
   var PROGRESS_KEY = 'foxnov.progress';
 
-  function firstName(full) {
-    var name = String(full || '').trim();
-    if (!name) return '';
-    if (name.indexOf('@') > 0) name = name.split('@')[0];
-    return name.split(/[\s._-]+/).filter(Boolean)[0] || '';
-  }
-
   function readProgress() {
     try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (error) { return {}; }
   }
@@ -20,18 +13,89 @@
     try { return JSON.parse(node.textContent) || []; } catch (error) { return []; }
   }
 
-  // الاسم الشخصي من الحساب — مش الإيميل
-  fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
-    .then(function (res) { return res.ok ? res.json() : null; })
-    .then(function (data) {
-      var name = firstName(data && data.name);
-      var el = document.getElementById('home-name');
-      if (!name || !el) return;
-      // اسم لاتيني ملزوق في تحية عربية بيبان غلط: «مرحبًا بك» بدل «مرحبًا Abdo»
-      el.textContent = /^[A-Za-z]/.test(name) ? ' بك' : ' ' + name;
-      el.hidden = false;
-    })
-    .catch(function () { /* أوفلاين: الترحيب من غير اسم */ });
+  // ===== الترحيب بالاسم: محفوظ محليًا (شغّال أوفلاين) + تعديل inline بقلم =====
+  var NAME_KEY = 'fox.name';
+  var greet = document.getElementById('home-greet');
+  var avatar = document.getElementById('home-avatar');
+  var helloBox = document.getElementById('home-hello');
+  var editBtn = document.getElementById('home-name-edit');
+  var nameForm = document.getElementById('home-name-form');
+  var nameInput = document.getElementById('home-name-input');
+  var PERSON_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg>';
+  var AR2LAT = { 'ا':'A','أ':'A','إ':'A','آ':'A','ب':'B','ت':'T','ث':'T','ج':'J','ح':'H','خ':'K',
+    'د':'D','ذ':'D','ر':'R','ز':'Z','س':'S','ش':'S','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'A','غ':'G',
+    'ف':'F','ق':'Q','ك':'K','ل':'L','م':'M','ن':'N','ه':'H','و':'W','ي':'Y','ى':'Y','ة':'H','ء':'A',
+    'ئ':'Y','ؤ':'W','ٱ':'A' };
+
+  function readName() {
+    try { return String(localStorage.getItem(NAME_KEY) || '').trim(); } catch (error) { return ''; }
+  }
+
+  function saveName(value) {
+    try {
+      if (value) localStorage.setItem(NAME_KEY, value);
+      else localStorage.removeItem(NAME_KEY);
+    } catch (error) { /* التخزين مقفول: التحية بتتحدث في الصفحة بس */ }
+  }
+
+  function paintName() {
+    var name = readName();
+    if (greet) greet.textContent = name ? 'مرحبًا ' + name : 'مرحبًا بكم في فوكس نوفل';
+    if (avatar) {
+      avatar.textContent = '';
+      if (name) {
+        var ch = name.charAt(0);
+        var lat = AR2LAT[ch] || (/[A-Za-z]/.test(ch) ? ch : '');
+        avatar.textContent = (lat || ch).toUpperCase();
+      } else {
+        avatar.innerHTML = PERSON_ICON;
+      }
+    }
+  }
+
+  function openEditor() {
+    if (!nameForm || !helloBox) return;
+    nameInput.value = readName();
+    helloBox.hidden = true;
+    nameForm.hidden = false;
+    nameInput.focus();
+    try { nameInput.setSelectionRange(nameInput.value.length, nameInput.value.length); } catch (error) {}
+  }
+
+  function closeEditor() {
+    if (!nameForm || !helloBox) return;
+    nameForm.hidden = true;
+    helloBox.hidden = false;
+  }
+
+  if (greet && avatar && nameForm && nameInput) {
+    paintName();
+    if (editBtn) editBtn.addEventListener('click', openEditor);
+    nameForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var value = String(nameInput.value || '').trim().slice(0, 24);
+      saveName(value);
+      paintName();
+      closeEditor();
+      if (editBtn) editBtn.focus();
+    });
+    nameInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); closeEditor(); if (editBtn) editBtn.focus(); }
+    });
+    // أول زيارة مسجّل فيها دخول: نتبنّى اسم الحساب كاسم محلي (مرة واحدة، ومايمسحش اسم اختاره بنفسه)
+    if (!readName()) {
+      fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var serverName = String((data && data.name) || '').trim();
+          if (!serverName || serverName === 'مستخدم' || serverName === '؟') return;
+          if (readName()) return;
+          saveName(serverName.split(/[\s._-]+/)[0].slice(0, 24));
+          paintName();
+        })
+        .catch(function () { /* أوفلاين */ });
+    }
+  }
 
   var rows = readIndex();
   var byHref = {};
@@ -51,18 +115,38 @@
     entries.forEach(function (entry) {
       var row = byHref['/novel/' + entry.slug + '/'] || {};
       var li = document.createElement('li');
-      li.className = 'home-continue__item';
+      li.className = 'home-rail__item home-continue__item';
       var link = document.createElement('a');
       link.className = 'home-continue__link';
       link.href = entry.href;
+      link.setAttribute('aria-label', (row.t || entry.slug) + ' — ' + (String(entry.chapter) === '0' ? 'المقدمة' : 'الفصل ' + entry.chapter));
+      var cover = document.createElement('span');
+      cover.className = 'home-continue__cover';
+      if (row.v) {
+        var img = document.createElement('img');
+        img.src = String(row.v).replace('/covers/', '/covers/thumbs/');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        cover.appendChild(img);
+      }
+      var body = document.createElement('span');
+      body.className = 'home-continue__body';
       var title = document.createElement('span');
       title.className = 'home-continue__title';
       title.textContent = row.t || entry.slug;
       var meta = document.createElement('span');
       meta.className = 'home-continue__chapter';
       meta.textContent = String(entry.chapter) === '0' ? 'المقدمة' : 'الفصل ' + entry.chapter;
-      link.appendChild(title);
-      link.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(meta);
+      var play = document.createElement('span');
+      play.className = 'home-continue__play';
+      play.setAttribute('aria-hidden', 'true');
+      play.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      link.appendChild(cover);
+      link.appendChild(body);
+      link.appendChild(play);
       li.appendChild(link);
       list.appendChild(li);
     });
@@ -93,19 +177,19 @@
     var dateB = b.row.u || '';
     if (dateA !== dateB) return dateA < dateB ? 1 : -1;
     return b.chapters - a.chapters;
-  }).slice(0, 2);
+  }).slice(0, 6);
 
   var grid = document.getElementById('home-suggest');
   if (grid) {
     picks.forEach(function (pick) {
       var row = pick.row;
       var li = document.createElement('li');
-      li.className = 'novel-grid__item';
+      li.className = 'home-rail__item home-suggest__item';
       var link = document.createElement('a');
-      link.className = 'novel-card';
+      link.className = 'home-suggest__link';
       link.href = row.h;
       var cover = document.createElement('span');
-      cover.className = 'novel-card__cover';
+      cover.className = 'home-suggest__cover';
       if (row.v) {
         var img = document.createElement('img');
         img.src = String(row.v).replace('/covers/', '/covers/thumbs/');
@@ -115,10 +199,10 @@
         cover.appendChild(img);
       }
       var title = document.createElement('span');
-      title.className = 'novel-card__title';
+      title.className = 'home-suggest__title';
       title.textContent = row.t || '';
       var meta = document.createElement('span');
-      meta.className = 'novel-card__meta';
+      meta.className = 'home-suggest__meta';
       meta.textContent = row.c ? row.c + ' فصل' : '';
       link.appendChild(cover);
       link.appendChild(title);

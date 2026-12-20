@@ -793,26 +793,41 @@ ${bottomNav({ active: '' })}`;
 function homeHead({ site }) {
   return `<header class="home-head">
   <a class="home-head__brand" href="/" aria-label="${esc(site)}">
-    <img class="home-head__logo" src="/assets/favicon.svg" alt="" width="52" height="52" decoding="async">
+    <img class="home-head__logo" src="/assets/favicon.svg" alt="" width="40" height="40" decoding="async">
     <span class="home-head__name">Fox${WM_SEP}Novel</span>
   </a>
   <div class="home-head__end">
-    <span class="account" id="account" hidden></span>
-    <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
     ${themeButton()}
   </div>
-  <p class="home-hello" id="home-hello">مرحبًا<span class="home-hello__name" id="home-name" hidden></span></p>
-</header>`;
+</header>
+<button class="home-search" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث عن رواية">
+  ${ICONS.search}
+  <span class="home-search__txt">ابحث عن رواية...</span>
+</button>
+<div class="home-welcome">
+  <span class="home-avatar" id="home-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg></span>
+  <div class="home-hello" id="home-hello">
+    <span class="home-hello__txt" id="home-greet">مرحبًا بكم في فوكس نوفل</span>
+    <button class="home-hello__edit" type="button" id="home-name-edit" aria-label="اكتب اسمك أو غيّره">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m13.5 6.5 3 3"/></svg>
+    </button>
+  </div>
+  <form class="home-name-form" id="home-name-form" hidden>
+    <input class="home-name-input" id="home-name-input" type="text" maxlength="24" placeholder="اسمك" aria-label="اسمك" autocomplete="name" enterkeyhint="done">
+    <button class="home-name-save" type="submit">حفظ</button>
+  </form>
+</div>`;
 }
 
 function homeUpdateRow({ novel, chapter }) {
-  return `<li>
-    <a class="update-row" href="${chapter.href}">
-      <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
-      <span class="update-row__body">
-        <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
-        <span class="update-row__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
+  return `<li class="home-upd__item">
+    <a class="home-upd__row" href="${chapter.href}" aria-label="${esc(novel.title)} — ${esc(chapterLabelOf(chapter))}">
+      <span class="home-upd__cover">${coverMarkup({ novel, mini: true })}</span>
+      <span class="home-upd__body">
+        <span class="home-upd__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
+        <span class="home-upd__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
       </span>
+      <span class="home-upd__arrow" aria-hidden="true">${ICONS.caret}</span>
     </a>
   </li>`;
 }
@@ -825,7 +840,7 @@ export function homePage({ site, novels, stamp }) {
     if (seenNovels.has(row.novel.slug)) continue;
     seenNovels.add(row.novel.slug);
     latest.push(row);
-    if (latest.length >= 6) break;
+    if (latest.length >= 4) break;
   }
   const main = `${homeHead({ site })}
 <main class="wrap wrap--home">
@@ -833,7 +848,7 @@ export function homePage({ site, novels, stamp }) {
     <div class="home-block__head">
       <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
     </div>
-    <ul class="home-continue" id="home-continue"></ul>
+    <ul class="home-rail home-continue" id="home-continue"></ul>
   </section>
 
   <section class="home-block" aria-labelledby="home-updates">
@@ -842,7 +857,7 @@ export function homePage({ site, novels, stamp }) {
       <a class="home-block__more" href="/updates/">كل التحديثات</a>
     </div>
     ${latest.length
-      ? `<ol class="update-list update-list--home">${latest.map((row) => homeUpdateRow(row)).join('\n      ')}</ol>`
+      ? `<ul class="home-upd">${latest.map((row) => homeUpdateRow(row)).join('\n      ')}</ul>`
       : '<p class="home-empty">لسه مفيش تحديثات.</p>'}
   </section>
 
@@ -850,7 +865,7 @@ export function homePage({ site, novels, stamp }) {
     <div class="home-block__head">
       <h2 class="home-block__title" id="home-suggest-title">ممكن يعجبك</h2>
     </div>
-    <ul class="novel-grid novel-grid--home" id="home-suggest"></ul>
+    <ul class="home-rail home-suggest" id="home-suggest"></ul>
   </section>
 </main>
 ${bottomNav({ active: 'home' })}`;

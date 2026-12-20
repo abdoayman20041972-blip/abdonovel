@@ -64,3 +64,251 @@
   .home-head__end { justify-content: center; }
   .home-hello { text-align: center; }
 }
+
+/* ===== الرئيسية — التصميم المعتمد (20 ديسمبر 2026) ===== */
+.page-home .wrap--home { padding-inline: 14px; }
+.page-home .home-block { margin-top: 18px; }
+.page-home .home-block__head { margin-bottom: 8px; }
+
+/* الشريط العلوي: لوجو + الاسم يمين، وزر الوضع الليلي بس شمال */
+.page-home .home-head { align-items: center; padding: 10px 14px 6px; }
+.page-home .home-head__brand { gap: 8px; }
+.page-home .home-head__logo { width: 40px; height: 40px; }
+.page-home .home-head__name { font-size: 16px; font-weight: 500; }
+.page-home .home-head__end { gap: 0; }
+
+/* شريط البحث */
+.page-home .home-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  margin: 8px 0 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: start;
+}
+.page-home .home-search svg { width: 18px; height: 18px; flex: none; }
+.page-home .home-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* صف الترحيب */
+.page-home .home-welcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-inline: 14px;
+}
+.page-home .home-welcome .account { display: inline-flex; }
+.page-home .home-welcome .account__avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-ui); font-size: 16px; font-weight: 600;
+  text-decoration: none;
+}
+.page-home .home-avatar {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--paper-2); border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--font-ui); font-size: 16px; font-weight: 700;
+  text-transform: uppercase;
+}
+.page-home .home-avatar svg { color: var(--ink-3); }
+.page-home .home-hello {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+}
+.page-home .home-hello__txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-home .home-hello__edit {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+  padding: 0;
+  border: 0; border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.page-home .home-hello__edit:hover { background: var(--paper-2); color: var(--ink); }
+.page-home .home-name-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.page-home .home-name-form[hidden] { display: none; }
+.page-home .home-name-input {
+  flex: 1; min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.page-home .home-name-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.page-home .home-name-save {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border: 0; border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.page-home .home-hello__name { color: var(--accent); }
+.page-home .home-hello__name {
+  display: inline-block;
+  max-width: 60vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* صفوف أفقية (كمّل قراءتك / ممكن يعجبك) */
+.page-home .home-rail {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.page-home .home-rail::-webkit-scrollbar { display: none; }
+.page-home .home-rail__item { flex: none; scroll-snap-align: start; }
+
+/* بطاقة «كمّل قراءتك» */
+.page-home .home-continue__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 236px;
+  padding: 10px;
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+.page-home .home-continue__cover {
+  flex: none;
+  width: 44px; height: 62px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.page-home .home-continue__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page-home .home-continue__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.page-home .home-continue__title {
+  font-family: var(--font-ui); font-size: 14px; font-weight: 500; line-height: 1.35;
+  white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.page-home .home-continue__chapter { font-size: 12px; color: var(--accent); }
+.page-home .home-continue__play {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+/* آخر التحديثات: حاوية واحدة بفواصل */
+.page-home .home-upd {
+  margin: 0; padding: 0; list-style: none;
+  border: 0.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.page-home .home-upd__item + .home-upd__item .home-upd__row { border-top: 0.5px solid var(--line); }
+.page-home .home-upd__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.page-home .home-upd__cover { flex: none; width: 40px; height: 56px; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
+.page-home .home-upd__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page-home .home-upd__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.page-home .home-upd__novel,
+.page-home .home-upd__chapter {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.page-home .home-upd__novel { font-size: 12px; color: var(--ink-3); }
+.page-home .home-upd__chapter { font-size: 14px; font-weight: 500; color: var(--ink); }
+.page-home .home-upd__arrow { flex: none; color: var(--ink-3); opacity: 0.7; display: inline-flex; }
+.page-home .home-upd__arrow svg { width: 16px; height: 16px; }
+
+/* ممكن يعجبك */
+.page-home .home-suggest__item { width: 108px; }
+.page-home .home-suggest__link { display: block; color: inherit; text-decoration: none; }
+.page-home .home-suggest__cover {
+  display: block; width: 108px; height: 150px; border-radius: 10px; overflow: hidden; background: var(--paper-2);
+}
+.page-home .home-suggest__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page-home .home-suggest__title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  white-space: normal; overflow-wrap: anywhere;
+  margin-top: 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 500; line-height: 1.35;
+}
+.page-home .home-suggest__meta { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .home-rail { scroll-behavior: auto; }
+}
+
+/* الشبكة بتاعة الصفحة: عمود واحد مايتوسّعش مع محتوى الصفوف الأفقية،
+   وصفوف من فوق بدل ما تتمدد على طول الشاشة (كان بيسيب فراغ كبير) */
+.page-home .wrap--home { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.page-home .home-rail { min-width: 0; }
+
+/* على الشاشات الكبيرة: الترويسة والبحث والترحيب بنفس عرض عمود المحتوى بالظبط
+   (كانوا مفرودين على عرض الشاشة كلها والمحتوى متوسّط، فكان الترحيب لازق في أقصى اليمين) */
+@media (min-width: 900px) {
+  .page-home .home-head,
+  .page-home .home-search,
+  .page-home .home-welcome { max-width: 580px; margin-inline: auto; }
+  .page-home .home-search { width: 100%; box-sizing: border-box; }
+}
+
+/* سهم صف التحديث في RTL يشاور شمال (زي «‹») مش لتحت */
+.page-home .home-upd__arrow svg { transform: rotate(90deg); }
