@@ -1202,3 +1202,13 @@
 | إله الكوارث | god of disasters | تسمية دو قه لقانون الكوارث. | 381 |
 | «عبور الوادي» · «عالمي وقوانيني» · «محاكاة الحياة» · «عبور خط الحياة والموت» | Crossing the Canyon · My World, My Rules · The Sims · Crossing the Line of Life and Death | ألعاب ينشرها دو قه. | 378 |
 | دو قه مستقيم جدًّا | Du Ge is very upright | عنوان 382. | 382 |
+
+| ريغ · لاثر · أوري | Reg · Lather · Orey | سجناء يخرجهم دو قه معه. | 384-387 |
+| الشيخ غاو | Old Gao | شيخ مجهول يكسر ختم الأرواح القتالية. | 385-387 |
+| جون | John | حارس سجن. | 386 |
+| الأرواح القتالية المصنفة بالنجوم | star-rated martial soul | تصنيف من نجمة إلى تسع. | 386 |
+| النمر الأسود · العملاق الحجري · الفهد الصاعق · الملاك ذو الأجنحة الأربعة | Black Tiger · Stone Giant · Lightning Leopard · Four-Winged Angel | أرواح لين وريغ وأوري ولاثر. | 386 |
+| الملاك ذو الاثني عشر جناحًا · التنين المقدس ذو اللهب الأزرق · رسول إله الحرب لوديك | Twelve-Winged Angel · Blue Flame Holy Dragon · God of War Apostle Ludek | أعلى الأرواح المعروفة (عشر نجوم). | 387 |
+| الذئب البري | Prairie Wolf | روح والد هولي. | 387 |
+| بول | Paul | شخصية حقل المحاكاة الثالث؛ شكل إله البحر في روح دو قه. | 387 |
+| نور الأخلاق · الروح القتالية لدو قه · روحي القتالية هي أنا في الحقيقة | Light of Morality · Du Ge's martial soul · My martial soul is actually myself | عناوين 385-387. | 385-387 |
