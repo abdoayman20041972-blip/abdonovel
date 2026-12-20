@@ -1083,3 +1083,13 @@
 | وانغ تشونغ من طائفة النجوم السبعة | Wang Chong of the Seven Stars Sect | فائز الساحة السابقة. | 337 |
 | فوضى لم يسبق لها مثيل | Unprecedented chaos | عنوان 337. | 337 |
 | ثقافة الذئب · نظام ميزات عسكرية من ست عشرة درجة | wolf culture · sixteen-level military merit system | أدوات دو قه لتحفيز الجنود. | 337 |
+| الضجة داخل المسرحية وخارجها | The sensation inside and outside the play | عنوان 338. | 338 |
+| باي قاو · ما جونغ · صحيفة لين يانغ اليومية | Pai Gow · Mahjong · Linyang Daily | أدوات ترفيه وإعلام لصنع التيارات. | 338 |
+| علم الأبراج · الأبراج · أثر بارنوم | astrology · zodiac signs · Barnum effect | تيار شعبي جماهيري. | 338 |
+| تساو لين في تراجع عطارد | Cao Lin in Mercury retrograde | عنوان 339. | 339 |
+| خبير كبير في تقنية الماء | Grandmaster of Water Technique | عنوان 340. | 340 |
+| لمسة المنافذ السبعة | seven-orifice touch | تهديد دو قه برفع تساو لين عاريًا أمام جيشه. | 341 |
+| أن تعيش، أو تموت في العار | To live, or die in shame | عنوان 341. | 341 |
+| إقناع الشيطان بالاستسلام | Devil's persuasion to surrender | عنوان 342. | 342 |
+| النائب نيو | Deputy General Niu | نائب تساو لين. | 342 |
+| النصر في نهر يانغ | Victory at Yang River | هتاف ما بعد الاستسلام. | 342 |
