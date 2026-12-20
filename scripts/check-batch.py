@@ -52,6 +52,56 @@ def source_blocks(n, src_dir, exclusions=None):
         blocks = blocks[:len(blocks) - drop]
     return blocks
 
+SPEECH = re.compile(
+    r"\b(said|asked|replied|answered|added|muttered|explained|greeted|called|shouted|roared|"
+    r"yelled|whispered|cried|sighed|laughed|chuckled|snorted|hissed|barked|murmured|exclaimed|"
+    r"continued|went on)\s*,?\s*$", re.I)
+
+def is_dialogue(block):
+    """True when a source block's double quotes carry speech rather than a name or title."""
+    if block.lstrip().startswith('"'):
+        return True
+    for m in re.finditer(r'"([^"]*)"', block):
+        before = block[max(0, m.start() - 30):m.start()].rstrip()
+        if before.endswith(':') or SPEECH.search(before):
+            return True
+    return False
+
+def source_body_blocks(n, src_dir, exclusions=None):
+    """Source blocks numbered like the translation body paragraphs (header line excluded)."""
+    blocks = source_blocks(n, src_dir, exclusions)
+    if blocks is None:
+        return None
+    return [b for b in blocks if not re.match(r"^Chapter\s+\d+", b)]
+
+def check_non_dialogue(n, src_dir, exclusions):
+    """Every block declared as a name/title quote must really be one, checked paragraph by paragraph."""
+    entry = (exclusions or {}).get(str(n), {})
+    declared = entry.get("blocks")
+    nq = int(entry.get("non_dialogue_quotes", 0) or 0)
+    if not declared and not nq:
+        return []
+    problems = []
+    if not declared:
+        problems.append(f"non_dialogue_quotes={nq} without a blocks list")
+        return problems
+    if len(declared) != nq:
+        problems.append(f"non_dialogue_quotes={nq} but {len(declared)} blocks listed")
+    body = source_body_blocks(n, src_dir, exclusions)
+    if body is None:
+        problems.append("non_dialogue_quotes declared but no source file to verify against")
+        return problems
+    for idx in declared:
+        if not isinstance(idx, int) or idx < 1 or idx > len(body):
+            problems.append(f"declared block {idx} out of range (1..{len(body)})")
+            continue
+        block = body[idx - 1]
+        if '"' not in block:
+            problems.append(f"declared block {idx} has no quote in the source")
+        elif is_dialogue(block):
+            problems.append(f"declared block {idx} is speech, not a name/title: {block[:70]}")
+    return problems
+
 def source_quote_paragraphs(n, src_dir, exclusions=None):
     blocks = source_blocks(n, src_dir, exclusions)
     if blocks is None:
@@ -95,6 +145,7 @@ def main():
         else:
             if src_dq > 0 and dq_paras < src_dq - 2:
                 problems.append(f"dialogue quotes: {dq_paras} paragraphs vs source {src_dq}")
+        problems.extend(check_non_dialogue(n, src_dir, exclusions))
         for bad_term, good in BANNED.items():
             hits = [i for i, p in enumerate(paras) if bad_term in p]
             if hits:
