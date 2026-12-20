@@ -15,7 +15,6 @@ const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
 const NAV_DEADLINE_MS = 800;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
-  '/assets/css/style.css',
   '/assets/css/base.css',
   '/assets/css/components.css',
   '/assets/css/shell.css',

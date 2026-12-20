@@ -562,7 +562,7 @@ async function completeFlow(env, { claims = {}, next = '/', tamper } = {}) {
   const env = makeEnv({ PUBLIC_READING: 'off' });
   const page = await call(env, '/novel/x/');
   check('PUBLIC_READING=off: الزائر بيتحوّل للدخول', page.status === 302 && page.headers.get('location').startsWith('/login?next='), page.headers.get('location'));
-  const assets = await call(env, '/assets/css/style.css');
+  const assets = await call(env, '/assets/css/base.css');
   check('PUBLIC_READING=off: الستايل برضه ورا القفل', assets.status === 302, assets.status);
 }
 
