@@ -11,6 +11,8 @@ Fails (exit 1) when a chapter breaks a hard rule:
      - otherwise a ratio heuristic is used: a chapter with >= 20 paragraphs
        and 0 double quotes is rejected
   3. approved terminology: banned variants are rejected
+  4. ellipsis must be the single character «…» (U+2026), never three ASCII dots
+     (from 563; a paragraph that is nothing but dots is a scene break and is exempt)
 """
 import json, os, re, sys
 
@@ -143,6 +145,11 @@ def main():
         latin = [i for i, p in enumerate(paras) if re.search(r"[A-Za-z\u0400-\u04FF\u0370-\u03FF\u0590-\u05FF]", p)]
         if latin:
             problems.append(f"Latin/Cyrillic/Greek letters in paragraphs {latin[:5]}")
+        dots_only = re.compile(r"^[.\u2026]+$")
+        ascii_ell = [i for i, p in enumerate(paras) if "..." in p and not dots_only.match(p.strip())]
+        if ascii_ell:
+            problems.append(f"ASCII ellipsis ... in paragraphs {ascii_ell[:5]} (use \u00ab\u2026\u00bb U+2026)")
+        scene_breaks = [i for i, p in enumerate(paras) if dots_only.match(p.strip())]
         dq = sum(p.count('"') for p in paras)
         dq_paras = sum(1 for p in paras if '"' in p)
         src_dq = source_quote_paragraphs(n, src_dir, exclusions)
@@ -159,6 +166,9 @@ def main():
             if src_dq > 0 and dq_paras < src_dq - 2:
                 problems.append(f"dialogue quotes: {dq_paras} paragraphs vs source {src_dq}")
         problems.extend(check_non_dialogue(n, src_dir, exclusions))
+        short_company = [i for i, p in enumerate(paras) if re.search(r"(?<!شركة )الترفيه الكوني(?!ة)", p)]
+        if short_company:
+            problems.append(f"short company form «الترفيه الكوني» in {len(short_company)} paragraphs (use «شركة الترفيه الكونية»)")
         for bad_term, good in BANNED.items():
             hits = [i for i, p in enumerate(paras) if bad_term in p]
             if hits:
@@ -167,7 +177,8 @@ def main():
             bad = True
             print(f"FAIL {n}: " + " | ".join(problems))
         else:
-            print(f"ok   {n}: {len(paras)} paragraphs, {dq_paras} quoted paragraphs")
+            note = f", scene-break dot lines {scene_breaks}" if scene_breaks else ""
+            print(f"ok   {n}: {len(paras)} paragraphs, {dq_paras} quoted paragraphs{note}")
     print("RESULT:", "REJECTED" if bad else "PASS")
     sys.exit(1 if bad else 0)
 

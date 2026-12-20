@@ -1562,3 +1562,13 @@
 | شد الحبل | Tug of War | مهارة نينغ شيان بينغ الثانية. | 561 |
 | باي دا · مملكة تشينغ تشيو | Bai Da · Kingdom of Qingqiu | ثعلبة السماء ذات الأذيال التسعة وأمتها. | 562 |
 | الموافقة على مضض | Reluctantly Agree | مهارة فنغ شوان. | 562 |
+| يه وان · فو تشياو | Ye Wan · Fu Qiao | محاربان من نجوم غريبة في تشينغ تشيو وسوميرو. | 563 |
+| القابلية للإقناع · جمع الآراء · النق · تشويش الذهن | persuadable · gathering opinions · nagging · mental disturbance | كلمات ومهارات المحاربين الجدد. | 563 |
+| القداسة بالقانون · القداسة بالفضل · القداسة بالقوة | sainthood through law · through merit · through strength | طرق القداسة الثلاث. | 563 |
+| لو يوشيان · وانغ وي تشون · تشي وي | Lou Yuxian · Wang Weichun · Qi Wei | ثلاثة محاربين جدد في القارة الشرقية. | 564 |
+| ملك الدب الأسود · ملك الذئب الأبيض | Black Bear King · White Wolf King | من ملوك الشياطين السبعة. | 564 |
+| عشيرة شوان يوان | Xuanyuan clan | اسم دو قه إمبراطورًا للبشر. | 565 |
+| زونغ بين · منغ داو نيان · هوو شو | Zong Bin · Meng Daonian · Huo Shu | آلهة الين التي أُمرت بالدعاية. | 565 |
+| الطموح البطولي | Heroic Ambition | مهارة يان تسي آن. | 566 |
+| هود · قسم التخطيط · قسم الشبكة · بذرة الروح | Hod · Planning Department · Network Department · soul seed | قيادات الشركة ومطمع الجمهور. | 566 |
+| قارة لينغ فنغ الغربية · الإمبراطور تاي تشينغ · الإمبراطور تسي وي | Western Ling Feng Continent · Taiqing Emperor · Ziwei Emperor | القارة الغربية وإمبراطوراها. | 567 |
