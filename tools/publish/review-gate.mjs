@@ -120,9 +120,14 @@ function loadLog(slug) {
       const bullet = /^\s*-\s*\*\*([^*]*)\*\*(.*)$/.exec(line);
       if (!bullet || !/الفصل|الفصول/.test(bullet[1])) continue;
       const rest = bullet[2];
-      for (const n of numbersIn(rest)) nums.add(n);
-      // قايمة أرقام خالص (بعد العنوان الغامق): كل رقم 1..600 بيتحسب
-      for (const m of rest.matchAll(/(?<![\d:])(\d{1,3})(?![\d:])/g)) {
+      // القايمة لازم تكون أرقام وفواصل بس. أي نثر («375 موضع في 370 فقرة داخل 115 فصل»)
+      // كان بيتقرا أرقام فصول، فالبوابة كانت بتقبل فصول مالهاش مدخل خالص.
+      if (!/^[\s\d·،,\-–—]+$/.test(rest)) continue;
+      for (const m of rest.matchAll(/(\d{1,3})\s*[-–—]\s*(\d{1,3})/g)) {
+        const a = Number(m[1]); const b = Number(m[2]);
+        if (a > 0 && b >= a && b - a < 1000) for (let n = a; n <= b; n++) nums.add(n);
+      }
+      for (const m of rest.matchAll(/(?<![\d])(\d{1,3})(?![\d])/g)) {
         const n = Number(m[1]);
         if (n >= 1 && n <= 600) nums.add(n);
       }
