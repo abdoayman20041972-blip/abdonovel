@@ -115,6 +115,15 @@ try {
   add('صفر لاتيني جديد', false, String(error.stdout || error.stderr || '').slice(0, 300));
 }
 
+// 11) بوابة المراجعة المستقلة — قاعدة _playbook.md:34: مفيش نشر من غير مراجعة مستقلة.
+// أي فصل هيتنشر أو اتعدّل ومالوش مدخل في review-log.md بتاع روايته بتاريخ أحدث من تعديله = فشل.
+try {
+  const out = sh('node', ['tools/publish/review-gate.mjs']);
+  add('مراجعة مستقلة', true, out.trim().split('\n')[0]);
+} catch (error) {
+  add('مراجعة مستقلة', false, String(error.stdout || error.stderr || '').trim().split('\n').slice(0, 6).join(' · ').slice(0, 300));
+}
+
 // 6) بصمة dist: لازم تكون الكوميت الحالي أو اللي قبله.
 // التأخر كوميت واحد طبيعي: البناء بيحط بصمة HEAD وقت البناء، والـcommit بعديه هو اللي
 // بيحفظ الـdist. النشر بيبني من جديد على HEAD، فاللي على اللايف بياخد الكوميت الصح.
