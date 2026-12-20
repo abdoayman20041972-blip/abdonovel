@@ -1544,3 +1544,11 @@
 | يان تسي آن · تشو ران | Yan Zian · Zhuoran | محارب نجوم غريبة وعالم من تشو. | 551 |
 | غسق الآلهة · دورة المحن | Twilight of the Gods · cycle of tribulation | سر القديسين. | 552 |
 | جو رونغ · تشي سونغ تسي · يينغ لونغ · فنغ هو · كونغ شنغ | Zhu Rong · Chi Songzi · Ying Long · Feng Hou · Kong Sheng | وزراء إمبراطورَي البشر. | 552 |
+| قائمة العشرة الأوائل | Top Ten List | تصنيف نهاية الشهر. | 553 |
+| نينغ شيان بينغ · فنغ شوان | Ning Xianping · Feng Xuan | «السحب» و«الإحجام». | 553 |
+| الإمبراطور الشرقي دونغ هوا | Eastern Emperor Donghua | خالد ذهبي أعظم، حامي طريق دو قه. | 553 |
+| لعبة الموارد · روس · قاو تشياو | Resource Game · Ross · Gao Qiao | لعبة الشركة ورؤساؤها. | 554 |
+| نظام إقصاء المركز الأخير | Last-rank elimination | إقصاء المركز الأخير كل ثلاثين يومًا. | 554 |
+| الاتحاد بالطاو · قرص الخلق اليشمي · نصف قديس | Merging with the Dao · Creation Jade Disc · Semi-Saint | هوية دو قه المختلقة. | 556 |
+| السحب · اسحب من الشرق واجذب من الغرب · الإحجام · الدالو | Pull · East Pull West Tug · Reluctance · Da Luo | كلمات ومهارات ومرتبة. | 557 |
+| تشانغ نينغ | Changning | جاسوس العالم السفلي. | 557 |
