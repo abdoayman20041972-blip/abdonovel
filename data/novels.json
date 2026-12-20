@@ -10797,6 +10797,36 @@
           "title": "سأخبرك ما معنى المكسب للجميع",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-327.json"
+        },
+        {
+          "number": 328,
+          "title": "إعلان قائمة العشرة الأوائل",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-328.json"
+        },
+        {
+          "number": 329,
+          "title": "جبهة دو قه الدعائية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-329.json"
+        },
+        {
+          "number": 330,
+          "title": "أزمة دو قه",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-330.json"
+        },
+        {
+          "number": 331,
+          "title": "كشف دو قه نفسه",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-331.json"
+        },
+        {
+          "number": 332,
+          "title": "كشف النفس تيار أيضًا",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-332.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
