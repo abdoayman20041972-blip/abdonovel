@@ -403,7 +403,7 @@ function resumeCard({ scope }) {
     <span class="resume__value" id="resume-value"></span>
   </div>
   <div class="resume__bar" aria-hidden="true"><span id="resume-bar"></span></div>
-  <a class="btn btn--primary btn--sm" id="resume-link" href="#">أكمل</a>
+  <a class="btn btn--primary btn--sm" id="resume-link" href="#">كمّل</a>
 </section>`;
 }
 
@@ -669,7 +669,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="hero__cta">
         ${first ? `<a class="btn btn--primary" id="start-read" href="${first.href}">ابدأ القراءة</a>` : ''}
-        <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>أكمل</a>
+        <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>كمّل</a>
         <button class="btn btn--share" type="button" data-share aria-label="مشاركة الرواية">${ICONS.share}<span data-share-label>مشاركة</span></button>
         ${favoriteButton({ novel })}
       </div>

@@ -99,8 +99,8 @@ export function readingMinutes(words) {
 // عدد الكلمات: تحت 10 آلاف بنعرض الرقم الحقيقي، وفوق كده بنقرّب بالألف
 export function wordCount(count) {
   const n = Number(count) || 0;
-  if (n < 10000) return `${n} كلمة`;
-  return `${Math.round(n / 1000)} ألف كلمة`;
+  if (n < 10000) return `${numComma(n)} كلمة`;
+  return `${numComma(Math.round(n / 1000))} ألف كلمة`;
 }
 
 export function chapterLabel(number) {
@@ -138,7 +138,10 @@ export function chapterCount(count) {
   if (count === 1) return 'فصل واحد';
   if (count === 2) return 'فصلين';
   if (count <= 10) return `${count} فصول`;
-  return `${count} فصل`;
+  // 11–99 بتنصب («23 فصلًا»)، وأي رقم آخره 0 أو أكبر من 100 بيرجع لـ«فصل»
+  const rest = count % 100;
+  const form = rest >= 11 && rest <= 99 ? 'فصلًا' : 'فصل';
+  return `${numComma(count)} ${form}`;
 }
 
 // تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط.
