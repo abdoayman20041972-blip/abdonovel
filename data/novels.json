@@ -19371,6 +19371,36 @@
           "title": "اتحاد كوكب الإمبراطور",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-602.json"
+        },
+        {
+          "number": 603,
+          "title": "إعلان الاتحاد",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-603.json"
+        },
+        {
+          "number": 604,
+          "title": "بذرة البشرية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-604.json"
+        },
+        {
+          "number": 605,
+          "title": "حكاية كاسكا",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-605.json"
+        },
+        {
+          "number": 606,
+          "title": "مبارزة كاسكا",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-606.json"
+        },
+        {
+          "number": 607,
+          "title": "خطة الطعم",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-607.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
