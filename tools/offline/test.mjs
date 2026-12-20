@@ -36,7 +36,7 @@ function fakeIdb(downloads) {
   const keys = () => Object.keys(downloads);
   const db = {
     objectStoreNames: { contains: (name) => name === 'chapters' || name === 'meta' },
-    transaction(name) {
+    transaction(_name) {
       const store = {
         get(key) {
           const req = {};
