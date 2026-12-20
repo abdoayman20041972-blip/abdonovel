@@ -1,5 +1,6 @@
 /* صفحة المفضلة: أدوات + شارات + تقدّم + شريط التراجع */
-.fav-tools { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
+/* الترتيب فوق أول كارت من اليمين (RTL) */
+.fav-tools { display: flex; justify-content: flex-start; margin-bottom: 0.6rem; }
 .page-favorites .novel-card .novel-card__title {
   min-height: calc(2 * 1.4em);
   display: -webkit-box;
@@ -82,4 +83,26 @@
   inset-inline-end: 0.45rem;
   pointer-events: none;
   color: var(--ink-3);
+}
+
+/* زر الترتيب: مربع صغير بأيقونة ترتيب بدل المستطيل الكبير */
+.page-favorites .fav-tools .uiselect__btn {
+  width: 40px; height: 40px; padding: 0; gap: 0;
+  justify-content: center; border-radius: 10px;
+}
+.page-favorites .fav-tools .uiselect__label,
+.page-favorites .fav-tools .uiselect__caret { display: none; }
+.page-favorites .fav-tools .uiselect__btn::before {
+  content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 20V6M8 6 5 9M8 6l3 3'/%3E%3Cpath d='M16 4v14M16 18l-3-3M16 18l3-3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 20V6M8 6 5 9M8 6l3 3'/%3E%3Cpath d='M16 4v14M16 18l-3-3M16 18l3-3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* الغلاف وخلاص: مفيش أي إطار أو خلفية حوالين الكارت */
+.page-favorites .novel-card,
+.page-favorites .novel-card__cover {
+  background: none; border: 0; box-shadow: none; padding: 0;
+}
+.page-favorites .novel-card__cover img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border: 0; box-shadow: none;
 }

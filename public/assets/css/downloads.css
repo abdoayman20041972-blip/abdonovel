@@ -3,7 +3,7 @@
 
 
 /* صفحة التنزيلات: كل رواية فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس */
-.dlpage { display: grid; gap: 1rem; padding-bottom: 2.4rem; }
+.dlpage { display: grid; gap: 1rem; padding-bottom: 0.4rem; }
 .dlpage .page-head { margin-bottom: 0.4rem; }
 .dlpage:empty { display: none; }
 
@@ -33,6 +33,7 @@
 .dlgroup__new { margin-inline-start: auto; }
 
 /* ===== بطاقات صفحة التنزيلات (تصميم 20 ديسمبر) ===== */
+.dlcard:last-child { margin-bottom: 0; }
 .dlcard {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -111,11 +112,20 @@
 .dlbtn svg { flex: none; width: 16px; height: 16px; }
 .dlbtn__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dlbtn--primary {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--accent);
+  background: color-mix(in srgb, #2f7d4f 12%, transparent);
+  border-color: color-mix(in srgb, #2f7d4f 38%, transparent);
+  color: #2f7d4f;
 }
-.dlbtn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+[data-theme="dark"] .dlbtn--primary {
+  background: color-mix(in srgb, #86cf9f 14%, transparent);
+  border-color: color-mix(in srgb, #86cf9f 42%, transparent);
+  color: #86cf9f;
+}
+.dlbtn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--accent-warm) 45%, transparent);
+  color: var(--accent-warm);
+}
 .dlbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dlbtn[disabled] { opacity: 0.72; cursor: default; }
 .dlbtn.is-ok { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -124,3 +134,9 @@
 @keyframes dlspin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .dlbtn.is-busy svg { animation: none; } }
 .page-downloads .page-head h1 { font-size: 20px; font-weight: 500; margin: 0 0 10px; }
+
+/* على الديسكتوب الكارت على قد محتواه بالظبط، مش عريض على الفاضي */
+@media (min-width: 900px) {
+  .dlcard { width: fit-content; min-width: 360px; max-width: 100%; margin-inline: auto; }
+  .dlcard__body { max-width: 280px; }
+}
