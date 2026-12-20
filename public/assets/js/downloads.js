@@ -200,10 +200,7 @@
     var metaEl = root.querySelector('[data-dl-meta]');
     var bar = root.querySelector('[data-dl-bar]');
     var fill = root.querySelector('[data-dl-fill]');
-    var quotaEl = root.querySelector('[data-dl-quota]');
     var staleEl = root.querySelector('[data-dl-stale]');
-    var customInput = root.querySelector('[data-dl-custom]');
-    var countWrap = root.querySelector('#dl-count-chips');
     var fromInput = root.querySelector('[data-dl-from]');
     var toInput = root.querySelector('[data-dl-to]');
     var updateBtn = root.querySelector('[data-dl-update]');
@@ -216,7 +213,6 @@
     var armedTimer = 0;
     var haveSet = {};
     var staleNums = [];
-    var _countMode = 'all';
 
     // عدد الفصول المنزّلة كان بيظهر بعد قراءة IndexedDB، فالسطر كان فاضي لحظة الدخول.
     // آخر نص معروف بيتخزن ويتحط قبل القراءة، وبعدها بيتحدّث بالرقم الحقيقي.
@@ -247,14 +243,6 @@
     function realOf(shown) {
       return Object.prototype.hasOwnProperty.call(pairs, shown) ? pairs[shown] : shown;
     }
-    function _shownOf(real) {
-      var keys = Object.keys(pairs);
-      for (var i = 0; i < keys.length; i++) {
-        if (pairs[keys[i]] === real) return Number(keys[i]);
-      }
-      return real;
-    }
-
     function allNums() {
       var keys = Object.keys(pairs).map(Number);
       if (keys.length) return keys.sort(function (a, b) { return a - b; });
@@ -479,28 +467,6 @@
       });
     }
 
-    if (countWrap) {
-      countWrap.addEventListener('click', function (event) {
-        var button = event.target.closest('button[data-dl-count]');
-        if (!button) return;
-        _countMode = button.getAttribute('data-dl-count');
-        if (customInput) customInput.value = '';
-        countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other === button));
-        });
-        refresh();
-      });
-    }
-
-    if (customInput) {
-      customInput.addEventListener('input', function () {
-        countWrap.querySelectorAll('button[data-dl-count]').forEach(function (other) {
-          other.setAttribute('aria-pressed', 'false');
-        });
-        refresh();
-      });
-    }
-
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
         if (!armed) {
@@ -527,13 +493,6 @@
           setMeta('المسح فشل. جرّب تاني.');
         });
       });
-    }
-
-    if (quotaEl && navigator.storage && navigator.storage.estimate) {
-      navigator.storage.estimate().then(function (est) {
-        if (!est || !est.quota) return;
-        quotaEl.textContent = fmtSize(Math.max(0, est.quota - (est.usage || 0)));
-      }).catch(function () { /* مش مشكلة */ });
     }
 
     refresh();
