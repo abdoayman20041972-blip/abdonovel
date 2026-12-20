@@ -36,10 +36,6 @@ export function isolateBrackets(text) {
   return bracketPass(esc(text), false);
 }
 
-export function isolateBidi(text) {
-  return signPass(esc(text));
-}
-
 // سطر لوحة الحالة: تهريب مرة واحدة، وبعدها العزلين على نفس النص المهرَّب.
 // (قبل كده كان كل واحد بيهرّب لوحده فالوسم كان بيطلع للقارئ كنص: &lt;bdi dir="ltr"&gt;)
 export function renderInline(text) {
@@ -51,13 +47,6 @@ export function formatDate(iso) {
   const [year, month, day] = String(iso).split('-').map(Number);
   if (!year || !month || !day) return '';
   return `${day} ${MONTHS[month - 1]} ${year}`;
-}
-
-// «15 ديسمبر» — من غير السنة، للقوايم اللي جنبها تاريخ واضح
-export function monthDay(iso) {
-  const [, month, day] = String(iso).split('-').map(Number);
-  if (!month || !day) return '';
-  return `${day} ${MONTHS[month - 1]}`;
 }
 
 // فرق الأيام بين تاريخين مكتوبين YYYY-MM-DD
@@ -123,14 +112,6 @@ export function chapterLabelOf(chapter) {
 
 export function chapterTitle(chapter) {
   return chapter.title ? String(chapter.title).trim() : chapterLabelOf(chapter);
-}
-
-// «رواية واحدة» / «روايتين» / «3 روايات»
-export function novelCount(count) {
-  if (count === 1) return 'رواية واحدة';
-  if (count === 2) return 'روايتين';
-  if (count <= 10) return `${count} روايات`;
-  return `${count} رواية`;
 }
 
 // «فصل واحد» / «فصلين» / «3 فصول»
