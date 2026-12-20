@@ -21,6 +21,9 @@
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
     if (url.pathname.indexOf('/assets/') === 0) return;
+    // مسارات بتعمل فعل جانبي بمجرد GET: /logout بيمسح الكوكي والكاش، و/auth بيكتب
+    // كوكي OAuth، و/admin و/api مش صفحات. prefetch عليها بيشغّلها من غير ضغطة.
+    if (url.pathname === '/logout' || /^\/(auth|admin|api)(\/|$)/.test(url.pathname)) return;
     if (done[url.href]) return;
     done[url.href] = 1;
     var link = document.createElement('link');
