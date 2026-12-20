@@ -106,3 +106,9 @@
   display: block; width: 100%; height: 100%; object-fit: cover;
   border: 0; box-shadow: none;
 }
+
+/* الـwrapper بتاع الترتيب (.sort) مالوش حدود ولا خلفية — مربع واحد بس: الزرار نفسه */
+.page-favorites .fav-tools .sort {
+  border: 0; background: none; box-shadow: none; padding: 0;
+  border-radius: 0; min-height: 0;
+}
