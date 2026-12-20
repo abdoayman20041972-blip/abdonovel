@@ -1172,3 +1172,21 @@
 | مهارة الاختبار | test skill | مهارة هوانغ ليانغ التي تعيد المشهد كبروفة. | 371 |
 | هوانغ ليانغ · جينغ شنغ · الأخت مي · شياو فنغ · فنغ تشي · لو العجوز · تشاو لينغ · وو منغ | Huang Liang · Jing Sheng · Sister Mei · Xiaofeng · Feng Chi · Old Lu · Zhao Ling · Wu Meng | أسماء فريق وي جيو تشو. | 370-372 |
 | الريح تطرح قبعة القش فيُحبس السمان | The wind blows the straw hat, and the quail is pinned down | عنوان 372؛ مثل عن حظ يأتي بالمصادفة. | 372 |
+
+| كوكب زي ين | Ziyin Planet | كوكب هوانغ ليانغ. | 373 |
+| منغ تشو · سو تشونغ ده | Meng Chu · Su Zhongde | داخلان جديدان للعشرة الأوائل ثم خرجا. | 373-374 |
+| فنغ تشونغ · نجم الطبيب السماوي | Feng Zhong · Heavenly Doctor Star | محارب من تشي يوان، كلمته «الإنقاذ»؛ لقبه في نظام النجوم. | 373 |
+| «قلب رحيم ويد ماهرة» | Benevolent Heart and Skill | مهارة فنغ تشونغ الثانية. | 373 |
+| قبائل الغرب | Western Tribes | قبيلة نائية في هذا العالم. | 373 |
+| قوة الإيمان | Power of Faith | المهارة الثانية لكلمة «الاتجاه». | 374 |
+| يونياو خالد السيف · قديس سيف تشينغ لان · نطاق السيف | Yunyao Sword Immortal · Qinglan Sword Saint · Sword Domain | ألقاب ومصطلحات سيف. | 374 |
+| غوان تشيونغ · فاي جو · ما شي تشون | Guan Qiong · Fei Zhu · Ma Shichun | أعداء من العشرة الأوائل. | 374 |
+| «التقليد» · «لا يُفرَّق عن الأصل» | Imitation · Indistinguishable from the Real | كلمة فاي جو ومهارته. | 374 |
+| «مظلة الشعب» | Umbrella of the People | عنصر ما شي تشون المشتق. | 374 |
+| وانغ سان · «البؤس» · «من أشد بؤسًا مني» | Wang San · Miserable · Who's More Miserable Than Me | محارب من تشي يوان وكلمته ومهارته. | 374 |
+| فنغ جيو · شيوي شنغ · «الدونية» · «التخلي عن النفس» · نجم النفاية الأرضي | Feng Jiu · Xu Sheng · Inferiority · Self-Abandonment · Earth Waste Star | محاربان من تشي يوان. | 374 |
+| كوكب بروكسيما · نجم تيان يان | Proxima Star · Tianyan Star | كواكب وأسماء نجوم. | 374 |
+| «اقتدِ بالقائد» | Follow the Leader | مهارة دو قه الأولى من «الولاء». | 376 |
+| طفل القدر | Child of Destiny | وصف دو قه لنفسه، وتبنّاه مجلس تشي يوان. | 376-377 |
+| مكتب الأبحاث · إدارة الدعاية | Research Office · Propaganda Department | مؤسسات على كوكب تشي يوان. | 377 |
+| مقارنة الناس ببعضهم تقتل | Comparing people leads to death | عنوان 377؛ مثل صيني. | 377 |
