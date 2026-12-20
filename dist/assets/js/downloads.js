@@ -563,6 +563,14 @@
     return map;
   }
 
+  // عدّ عربي سليم: 1 «فصل واحد» · 2 «فصلان» · 3-10 «فصول» · 11+ «فصلًا»
+  function countText(n) {
+    if (n === 1) return 'فصل واحد منزّل';
+    if (n === 2) return 'فصلان منزّلان';
+    if (n <= 10) return n + ' فصول منزّلة';
+    return n + ' فصلًا منزّلًا';
+  }
+
   function chapterLabel(row) {
     return row.label || ('الفصل ' + row.num);
   }
@@ -580,7 +588,8 @@
     listAll().then(function (rows) {
       // مفيش أي تنزيل: سطر واحد يوضّح الحالة بدل صفحة بيضا
       if (!rows.length) {
-        host.innerHTML = '<p class="empty__title" style="padding:2rem 0">لسه مفيش فصول منزّلة على الجهاز.</p>';
+        host.innerHTML = '<div class="empty"><p class="empty__title">لسه مفيش فصول منزّلة على الجهاز.</p>'
+          + '<p class="dlpage__note">نزّل رواية من صفحتها عشان تقراها من غير إنترنت.</p></div>';
         return;
       }
       var groups = {};
@@ -606,7 +615,8 @@
           + '<div class="dlgroup__head">'
           + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
           + '<span class="dlgroup__title">' + escText(name) + '</span>'
-          + '<span class="dlgroup__count">' + chapters.length + '</span>'
+          + '<span class="dlgroup__count">' + countText(chapters.length) + '</span>'
+          + '<span class="dl-offline-badge">متاح دون إنترنت</span>'
           + '</div>'
           + (chapters.length
             ? '<ol class="chapter-list">' + chapters.map(function (row) {
@@ -627,15 +637,20 @@
         var meta = index[group.slug] || {};
         var title = meta.t || group.novel || group.slug;
         var cover = meta.v ? String(meta.v).replace('/covers/', '/covers/thumbs/') : '';
+        var have = group.rows.map(function (row) { return row.num; });
+        var maxHave = Math.max.apply(null, have);
         return '<section class="dlgroup">'
           + '<a class="dlgroup__head" href="/downloads/?novel=' + encodeURIComponent(group.slug) + '">'
           + '<span class="dlgroup__cover">' + (cover ? '<img src="' + escText(cover) + '" alt="" decoding="async">' : '') + '</span>'
           + '<span class="dlgroup__title">' + escText(title) + '</span>'
-          + '<span class="dlgroup__count">' + group.rows.length + '</span>'
-          + '</a></section>';
+          + '<span class="dlgroup__count">' + countText(group.rows.length) + '</span>'
+          + '<span class="dl-offline-badge">متاح دون إنترنت</span>'
+          + '</a>'
+          + '<div class="dlgroup__foot"><button class="btn btn--ghost btn--sm dlgroup__new" type="button" data-dl-new="' + escText(group.slug) + '" data-dl-max="' + maxHave + '">تنزيل الجديد</button></div>'
+          + '</section>';
       }).join('');
     }).catch(function () {
-      host.innerHTML = '<p class="empty__title" style="padding:2rem 0">مش قادرين نقرا التنزيلات على المتصفح ده.</p>';
+      host.innerHTML = '<div class="empty"><p class="empty__title">مش قادرين نقرا التنزيلات على المتصفح ده.</p></div>';
     });
   }
 
@@ -652,6 +667,40 @@
     stub.setAttribute('data-total', String(rows.length));
     initBlock(stub);
   }
+
+  // «تنزيل الجديد»: بنقرا أرقام فصول الرواية من صفحة فهرسها (طلب واحد عند الضغط بس)
+  function downloadNew(slug, maxHave, button) {
+    var old = button.textContent;
+    button.disabled = true;
+    button.textContent = 'بنجيب القايمة…';
+    fetch('/novel/' + encodeURIComponent(slug) + '/chapters/', { credentials: 'same-origin' })
+      .then(function (res) { return res.ok ? res.text() : Promise.reject(new Error('http')); })
+      .then(function (html) {
+        var nums = [];
+        var re = /\/novel\/[a-z0-9-]+\/(\d+)\/"/g;
+        var m;
+        while ((m = re.exec(html))) {
+          var n = parseInt(m[1], 10);
+          if (!isNaN(n) && n > maxHave) nums.push(n);
+        }
+        nums = nums.filter(function (n, i) { return nums.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+        if (!nums.length) { button.textContent = 'مفيش جديد'; window.setTimeout(function () { button.textContent = old; button.disabled = false; }, 1800); return; }
+        button.textContent = 'بننزّل ' + nums.length + '…';
+        return download(slug, nums).promise.then(function (state) {
+          button.textContent = 'نزّل ' + state.done + ' فصل';
+          return renderPage();
+        });
+      })
+      .catch(function () { button.textContent = 'فشل — جرّب تاني'; })
+      .then(function () { button.disabled = false; });
+  }
+
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-dl-new]') : null;
+    if (!btn) return;
+    event.preventDefault();
+    downloadNew(btn.getAttribute('data-dl-new'), parseInt(btn.getAttribute('data-dl-max'), 10) || 0, btn);
+  });
 
   function init() {
     var blocks = document.querySelectorAll('[data-dl-block]');
@@ -675,4 +724,104 @@
       });
     }
   };
+})();
+
+/* تحديث نسخة الفصل المنزّل في الخلفية.
+   الصفحة بتتعرض من الكاش فورًا، والفetch بيحصل بعد التحميل، والسجل بيتحدّث بس
+   لو نص الفصل اتغيّر فعلًا — عشان تصحيحات اللايف توصل للفصول المنزّلة من غير
+   ما نمسح أي تنزيل، ومن غير داتا زيادة على اتصال محدود. فصل واحد في المرة. */
+(function () {
+  var body = document.body;
+  if (!window.indexedDB || !body || !body.classList.contains('page-reader')) return;
+  var slug = body.getAttribute('data-slug');
+  var num = parseInt(body.getAttribute('data-chapter'), 10);
+  if (!slug || !num) return;
+  var conn = navigator.connection || {};
+  if (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') return;
+  if (navigator.onLine === false) return;
+
+  var key = slug + '#' + num;
+
+  function proseOf(html) {
+    var m = /<article class="prose"[^>]*>([\s\S]*?)<\/article>/.exec(html || '');
+    var raw = m ? m[1] : (html || '');
+    return raw.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function openDb() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open('abdonovel-dl', 1);
+      req.onupgradeneeded = function () {
+        try {
+          var db = req.result;
+          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+        } catch (e) {}
+      };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error('blocked')); };
+      req.onsuccess = function () { resolve(req.result); };
+    });
+  }
+
+  function getRecord(db) {
+    return new Promise(function (resolve) {
+      var out = null;
+      try {
+        var tx = db.transaction(['chapters', 'meta'], 'readonly');
+        var one = tx.objectStore('chapters').get(key);
+        one.onsuccess = function () { out = one.result || null; };
+        tx.oncomplete = function () { resolve(out); };
+        tx.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function putRecord(db, html) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(['chapters', 'meta'], 'readwrite');
+        var now = Date.now();
+        var commit = body.getAttribute('data-commit') || '';
+        var fetchedCommit = (/data-commit="([^"]*)"/.exec(html) || [])[1] || commit;
+        tx.objectStore('chapters').put({ key: key, slug: slug, num: num, html: html, ts: now });
+        var metaGet = tx.objectStore('meta').get(key);
+        metaGet.onsuccess = function () {
+          var prev = metaGet.result || {};
+          tx.objectStore('meta').put({
+            key: key, slug: slug, num: num, bytes: html.length, stamp: fetchedCommit, ts: now,
+            label: prev.label || body.getAttribute('data-label') || '',
+            novel: prev.novel || body.getAttribute('data-novel') || ''
+          });
+        };
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+        tx.onabort = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  function run() {
+    var db = null;
+    openDb().then(function (opened) {
+      db = opened;
+      return getRecord(db);
+    }).then(function (record) {
+      if (!record || !record.html) return;
+      var before = proseOf(record.html);
+      return fetch(location.pathname, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (res) { return res && res.ok ? res.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          var after = proseOf(html);
+          if (!after || after === before) return;
+          return putRecord(db, html);
+        });
+    }).catch(function () { /* فشل التحديث: الكاش القديم بيفضل شغال */ })
+      .then(function () { try { if (db) db.close(); } catch (e) {} });
+  }
+
+  if (document.readyState === 'complete') setTimeout(run, 1200);
+  else window.addEventListener('load', function () { setTimeout(run, 1200); });
 })();

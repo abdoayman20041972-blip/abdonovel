@@ -16,7 +16,7 @@
 | Formless Sword | السيف بلا شكل | 776 مقابل 0 | اتعمل |
 | Ghost Path Method | أسلوب درب الأشباح | 19 مقابل 5 | |
 | Great Mountain Splitting Emperor Technique | فن الإمبراطور شاق الجبل | 102 مقابل 0 | اتعمل |
-| Great Net Immortal | خالد الشبكة العظمى | 114 مقابل 0 | اتعمل |
+| Great Net Immortal | خالد الشبكة العظيم | 198 موضعًا | اتعمل |
 | Heaven-Treading Desert | صحراء خطو السماء | 29 مقابل 0 | اتعمل |
 | Heavenly Venerable | الموقر السماوي | 1234 مقابل 0 | اتعمل |
 | Integrated Dao Domain | نطاق الداو المندمج | 47 مقابل 0 | اتعمل |

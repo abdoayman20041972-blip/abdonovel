@@ -1,0 +1,52 @@
+/* تنبيه: قاعدة body.page-updates مع page-reader/page-404 موجودة في base.css لأنها بتخدم أكتر من صفحة (شوف docs/css-ownership.md). */
+/* updates.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+
+
+/* 11) المكتبة — قايمة الروايات وكارت الرواية */
+.library-head {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: clamp(0.5rem, 2vw, 1.25rem) 1.6rem;
+}
+.library-head h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.2; }
+.day { margin-bottom: 1.1rem; }
+.upd-modes { margin-top: 0.4rem; }
+.day .update-row__chapter {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.day .update-row { border-color: color-mix(in srgb, var(--line) 60%, transparent); box-shadow: none; }
+.update-row.is-read .update-row__novel,
+.update-row.is-read .update-row__chapter { color: var(--ink-3); }
+.upd-fav { margin-inline-start: 0.35rem; color: var(--accent); font-size: 0.9rem; line-height: 1; }
+.novel-head__name { font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700; }
+.day__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.day__head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.update-row__time {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+/* ملاحظة آخر صفحة التحديثات (آخر 300 تحديث) */
+.updates__more {
+  margin: 1.6rem auto 2.2rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.updates__more a { color: var(--accent); }

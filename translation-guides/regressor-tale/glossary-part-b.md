@@ -232,7 +232,7 @@
 | Thunder Bird Golden Shaking Sect | طائفة الطائر الذهبي المرتجف البرقي | |
 | Golden Shaking Bird | الطائر الذهبي المرتجف | |
 | Immortal Talent (仙才) | الموهبة الخالدية (仙才) | |
-| Great Net Immortal | خالد الشبكة العظمى | زي «خالد إلهي من الشبكة العظمى» في الجزء ب. |
+| Great Net Immortal | خالد الشبكة العظيم | الصيغة المعتمدة في FINAL-TABLE وforbidden-forms. |
 | Great Immortal (大仙) | خالد عظيم (大仙) | |
 | Non-Toppling / Non-Standing (不顚/不立) | عدم السقوط / عدم القيام (不顚/不立) | «العالم الثالث من عدم السقوط»، «العالم الثاني من عدم القيام». |
 | Three Realms of Non-Toppling / Non-Standing | العوالم الثلاثة من عدم السقوط / عدم القيام | تسمية هام راك لـThree Heavens Beyond the Path وThree Flowers Wuji. |

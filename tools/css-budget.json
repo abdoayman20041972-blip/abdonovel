@@ -1,0 +1,26 @@
+{
+  "_note": "السقف الحالي. اترفع مرة واحدة بقرار المالك (20 ديسمبر): قواعد 2670←2760، بايتات 369938←390000. أي زيادة تانية بتفشل — حدّثها بـnode tools/css-budget.mjs --update بعد تنظيف فقط.",
+  "limits": {
+    "bytes": 390000,
+    "rules": 2760,
+    "duplicate_selectors": 1015,
+    "important": 79,
+    "media_queries": 114,
+    "files": 14
+  },
+  "load_order": [
+    "base",
+    "components",
+    "shell",
+    "library",
+    "home",
+    "novel",
+    "chapters",
+    "reader",
+    "updates",
+    "settings",
+    "favorites",
+    "downloads",
+    "404"
+  ]
+}

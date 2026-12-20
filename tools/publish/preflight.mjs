@@ -83,6 +83,38 @@ if (built) {
   add('جرد العلامات', failed.length === 0, failed.length ? failed.map(([n, v, m]) => `${n}: ${v}/${m}`).join(' · ') : `${signals.length} علامة`);
 }
 
+// 6) صحة syntax الـservice worker — ملف مكسور = مفيش SW = مفيش أوفلاين
+try {
+  sh('node', ['--check', 'dist/sw.js']);
+  add('syntax الـservice worker', true, 'sw.js سليم');
+} catch (error) {
+  add('syntax الـservice worker', false, String(error.stdout || error.stderr || '').slice(0, 200));
+}
+
+// 6) تناقض القاموس: صيغة معتمدة وممنوعة في نفس الوقت = مسحة آلية هتقلب النص
+try {
+  const out = sh('python3', ['tools/publish/check-dictionary-conflicts.py']);
+  add('تناقض القاموس', true, out.trim().split('\n').filter(Boolean).pop());
+} catch (error) {
+  add('تناقض القاموس', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
+// 6) سلامة CSS: أقواس متوازنة + بلوكات الثيمات مش جوه @media
+try {
+  const out = sh('node', ['tools/publish/css-sanity.mjs']);
+  add('سلامة CSS', true, out.trim().split('\n').pop());
+} catch (error) {
+  add('سلامة CSS', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
+// 6) الحروف اللاتينية في المتن — أي حرف لاتيني جديد في الفصول يفشل
+try {
+  const out = sh('node', ['tools/publish/latin-check.mjs']);
+  add('صفر لاتيني جديد', true, out.trim().split('\n').pop());
+} catch (error) {
+  add('صفر لاتيني جديد', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
 // 6) بصمة dist: لازم تكون الكوميت الحالي أو اللي قبله.
 // التأخر كوميت واحد طبيعي: البناء بيحط بصمة HEAD وقت البناء، والـcommit بعديه هو اللي
 // بيحفظ الـdist. النشر بيبني من جديد على HEAD، فاللي على اللايف بياخد الكوميت الصح.

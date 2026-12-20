@@ -1,7 +1,8 @@
 // قوالب HTML: كل الصفحات بتتكتب من هنا. أي نص في الواجهة بيتكتب في الملف ده.
 // المسارات كلها من جذر الموقع (بتبدأ بـ /) عشان الصفحات على أعماق مختلفة.
 
-import { esc, formatDate, dayLabel, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, isolateBrackets, renderInline } from './format.mjs';
+import { esc, formatDate, dayLabel, relativeDay, chapterLabelOf, chapterDisplay, chapterTitle, chapterCount, wordCount, numComma, isolateBrackets, renderInline, smartQuotes, makeQuoteState } from './format.mjs';
+import { cssFilesFor } from './css-files.mjs';
 
 // لوحة حالة جوه الفصل: بلوك واحد بسطور مضغوطة، كل سطر span مش فقرة.
 function statusPanel(lines) {
@@ -34,7 +35,7 @@ const ICONS = {
   comment: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a7.4 7.4 0 0 1-10.9 6.6L4 19.6l1.4-4.5A7.4 7.4 0 1 1 20 11.6Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
   home: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>',
-  updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 9v9l3-2.2"/></svg>',
+  updates: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.1 1.9"/></svg>',
   caret: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   bookmark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
   bookmarkFill: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>',
@@ -56,6 +57,7 @@ function searchIndex(novels) {
     g: (novel.tags || []).join(' '),
     c: novel.chapters.length,
     u: novel.updated || '',
+    s: novel.status || '',
     k: novel.coverTheme ? `cover--${novel.coverTheme}` : '',
     v: novel.cover || '',
   }));
@@ -100,12 +102,6 @@ function searchOverlay(siteName) {
 
 // بصمة الكوميت اللي اتبنى منها الموقع، بتتحط في كل صفحة كـdata-commit.
 // build.mjs بيظبطها مرة واحدة قبل البناء؛ لو اتبنت نسخة من غير git بتفضل فاضية والسمة مش بتظهر.
-// الـCSS اللازم لأول شاشة، بيتحسب في البناء ويتحط inline في الـhead
-const CRITICAL_PAGES = new Set(['/', '/downloads/', '/favorites/', '/updates/']);
-let CRITICAL_CSS = '';
-export function setCriticalCss(value) {
-  CRITICAL_CSS = String(value || '');
-}
 
 let BUILD_COMMIT = '';
 export function setBuildCommit(value) {
@@ -113,6 +109,10 @@ export function setBuildCommit(value) {
 }
 
 function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], stamp, novels = [], siteName = '', url = '', image = '', imageW = 1200, imageH = 630, ogType = 'website' }) {
+  // كل صفحة لازم يبقى ليها صورة مشاركة: الافتراضية لو الصفحة ملهاش غلاف
+  const ogImage = image || '/assets/og/default.png';
+  // اسم الموقع في المشاركة ثابت وبمسافة عادية (شعار الواجهة فيه فاصل خفي)
+  const ogSiteName = 'Fox Novel';
   return `<!doctype html>
 <html lang="ar-EG" dir="rtl">
 <head>
@@ -124,16 +124,16 @@ function shell({ title, description, bodyClass, bodyAttrs, main, scripts = [], s
 <meta name="description" content="${esc(description)}">
 ${url ? `<link rel="canonical" href="${SITE_ORIGIN}${url}">` : ''}
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(siteName)}">
+<meta property="og:site_name" content="${esc(ogSiteName)}">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 ${url ? `<meta property="og:url" content="${SITE_ORIGIN}${url}">` : ''}
-${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
+${ogImage ? `<meta property="og:image" content="${SITE_ORIGIN}${ogImage}">
 <meta property="og:image:width" content="${imageW}">
 <meta property="og:image:height" content="${imageH}">
-<meta property="og:image:alt" content="${esc(siteName)}">` : ''}
-<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+<meta property="og:image:alt" content="${esc(ogSiteName)}">` : ''}
+<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
 <meta name="theme-color" content="#f7f1e6">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -143,23 +143,7 @@ ${image ? `<meta property="og:image" content="${SITE_ORIGIN}${image}">
 <meta name="application-name" content="FoxNovel">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FoxNovel">
-<style>
-/* critical: ترويسة وتَسجيل الدخول من أول لحظة قبل تحميل style.css (منع FOUC) */
-.site-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding-inline:max(12px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
-.site-head .account,.site-head .account *{flex:0 0 auto;min-width:max-content;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;writing-mode:horizontal-tb}
-.site-head .account,.site-head .account__link{display:inline-flex;align-items:center;gap:4px}
-.site-head .brand__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site-head .brand__logo-link,.site-head .head-menu,.site-head .theme-toggle,.site-head .site-head__end{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
-.rhead{display:block}
-.rhead__brand{display:inline-flex;flex-direction:column;align-items:center}
-.rhead__theme,.rhead__menubtn{display:inline-flex;align-items:center;justify-content:center}
-${CRITICAL_PAGES.has(url) ? CRITICAL_CSS : ''}
-</style>
-${CRITICAL_PAGES.has(url)
-  ? `<link rel="preload" as="style" href="/assets/css/style.css?v=${stamp}">
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>`
-  : `<link rel="stylesheet" href="/assets/css/style.css?v=${stamp}">`}
-<noscript><link rel="stylesheet" href="/assets/css/style.css?v=${stamp}"></noscript>
+${cssFilesFor(bodyClass).map((f) => `<link rel="stylesheet" href="/assets/css/${f}.css?v=${stamp}">`).join('\n')}
 <link rel="preload" href="/assets/fonts/naskh-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/theme-init.js?v=${stamp}"></script>
 </head>
@@ -295,6 +279,8 @@ function coverMarkup({ novel, thumb = false, card = false, mini = false, eager =
 // النبذة فيها فواصل سطور ورسايل نظام بين أقواس مربعة (زي [خطأ!]) —
 // بتتقري زي ما هي في الرواية: فقرة فقرة، ورسايل النظام بشكل مختلف.
 const SYS_LINE = /^\s*(\[[^\]]*\]\s*)+$/;
+// أسطر المنظور: قوس واحد فيه «منظور …» وبس
+const POV_LINE = /^\s*\[منظور[^\]]*\]\s*$/;
 
 function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
   const blocks = String(text || '')
@@ -311,9 +297,12 @@ function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
         html: lines.map((line) => `<li>${esc(line.replace(/^\s*>\s?/, ''))}</li>`).join(''),
       };
     }
-    const isSys = lines.every((line) => SYS_LINE.test(line));
+    // سطر منظور ([منظور فلان]) مش رسالة نظام: بياخد كلاس خاص بيه عشان يبان أهدى
+    const isPov = lines.every((line) => POV_LINE.test(line));
+    const isSys = !isPov && lines.every((line) => SYS_LINE.test(line));
     const body = lines.map((line) => esc(line)).join('<br>');
-    return { isSys, isList: false, html: `<p class="${isSys ? 'prose__sys' : 'prose__text'}">${body}</p>` };
+    const cls = isPov ? 'prose__pov' : (isSys ? 'prose__sys' : 'prose__text');
+    return { isSys, isList: false, html: `<p class="${cls}">${body}</p>` };
   });
 
   // رسايل النظام في أول النبذة بتتطوى في بلوك واحد
@@ -388,7 +377,9 @@ function statusBadge(status, { dir = false } = {}) {
 // الرقم بيتحدّث مع كل فحص دوري للمصدر (sourceChapters في data/novels.json).
 function translatedCounter(novel) {
   if (!novel.sourceChapters) return '';
-  return `المترجم: ${novel.chapters.length} من ${novel.sourceChapters}`;
+  const _n = novel.chapters.length;
+  const _src = Math.max(novel.sourceChapters || 0, _n);
+  return `المترجم: ${_n} من ${_src}`;
 }
 
 function novelCard({ novel, eager = false }) {
@@ -397,7 +388,8 @@ function novelCard({ novel, eager = false }) {
   const countUnit = countText;
   const meta = [`<span dir="auto">${esc(countUnit)}</span>`];
   if (novel.status) meta.push(statusBadge(novel.status));
-  const tags = (novel.tags || []).join(' ');
+  // الفاصل «|» مش مسافة: فيه وسوم من كلمتين (نهاية العالم / خارق للطبيعة) وكانت بتتقسم غلط
+  const tags = (novel.tags || []).join('|');
   return `<li class="novel-grid__item" data-tags="${esc(tags)}" data-status="${esc(novel.status || '')}" data-updated="${esc(novel.updated || '')}" data-chapters="${novel.chapters.length}" data-title="${esc(novel.title)}">
       <a class="novel-card" href="${novel.href}">
         <span class="novel-card__cover">${coverMarkup({ novel, card: true, eager })}</span>
@@ -415,7 +407,7 @@ function resumeCard({ scope }) {
     <span class="resume__value" id="resume-value"></span>
   </div>
   <div class="resume__bar" aria-hidden="true"><span id="resume-bar"></span></div>
-  <a class="btn btn--primary btn--sm" id="resume-link" href="#">أكمل</a>
+  <a class="btn btn--primary btn--sm" id="resume-link" href="#">كمّل</a>
 </section>`;
 }
 
@@ -480,7 +472,7 @@ function metaLine({ novel, withCount = true, withCounter = true }) {
   const counter = withCounter ? translatedCounter(novel) : '';
   if (counter) spans.push(`<span dir="auto">${esc(counter)}</span>`);
   if (novel.status) spans.push(statusBadge(novel.status, { dir: true }));
-  return `<p class="meta">${spans.join('<span class="meta__dot" aria-hidden="true">·</span>')}</p>`;
+  return `<p class="meta">${spans.join('')}</p>`;
 }
 
 // فلاتر الأنواع: بتتبني من تاجات الروايات نفسها، فمفيش قايمة يدوية بتقدم
@@ -526,8 +518,8 @@ function statusControl() {
       <h2 class="genres__title">الحالة</h2>
       <div class="chip-row" id="status-filters" role="group" aria-label="فلترة بالحالة">
         <button class="chip" type="button" data-status="" aria-pressed="true">الكل</button>
-        <button class="chip" type="button" data-status="مكتمل" aria-pressed="false">مكتمل</button>
-        <button class="chip" type="button" data-status="مستمر" aria-pressed="false">مستمر</button>
+        <button class="chip" type="button" data-status="مكتملة" aria-pressed="false">مكتملة</button>
+        <button class="chip" type="button" data-status="مستمرة" aria-pressed="false">مستمرة</button>
       </div>
     </div>`;
 }
@@ -596,18 +588,20 @@ export function updatesPage({ site, novels, today, stamp }) {
     else groups.push({ date: row.date, rows: [row] });
   }
 
-  const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
-    <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
-    <ol class="update-list">
-      ${group.rows.map(({ novel, chapter }) => `<li>
-        <a class="update-row" href="${chapter.href}">
+  const rowMarkup = ({ novel, chapter, date }) => `<li>
+        <a class="update-row" href="${chapter.href}" data-novel="${esc(novel.slug)}" data-num="${esc(String(chapter.number))}" data-date="${esc(date)}">
           <span class="update-row__cover">${coverMarkup({ novel, mini: true })}</span>
           <span class="update-row__body">
             <span class="update-row__novel" title="${esc(novel.title)}">${esc(novel.title)}</span>
             <span class="update-row__chapter">${esc(chapterLabelOf(chapter))}: ${esc(chapterTitle(chapter))}</span>
+            <span class="update-row__time">${esc(relativeDay(date, today))}</span>
           </span>
         </a>
-      </li>`).join('\n      ')}
+      </li>`;
+  const body = groups.map((group) => `<section class="day" aria-labelledby="day-${esc(group.date)}">
+    <h2 class="day__head" id="day-${esc(group.date)}" data-day="${esc(group.date)}">${esc(dayLabel(group.date, today))}</h2>
+    <ol class="update-list">
+      ${group.rows.map((row) => rowMarkup(row)).join('\n      ')}
     </ol>
   </section>`).join('\n  ');
 
@@ -619,6 +613,10 @@ export function updatesPage({ site, novels, today, stamp }) {
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
+    <div class="chip-row upd-modes" role="group" aria-label="طريقة العرض">
+      <button class="chip" type="button" data-upd-mode="day" aria-pressed="true">مفصّل</button>
+      <button class="chip" type="button" data-upd-mode="novel" aria-pressed="false">مجمّع</button>
+    </div>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
   ${more}
@@ -660,7 +658,7 @@ export function novelPage({ site, novels, novel, stamp }) {
   const more = novel.chapters.length > shown.length;
 
   const main = `<header class="site-head site-head--novel">
-  <a class="back-link" href="/">${ICONS.prev}<span>كل الروايات</span></a>
+  <a class="back-link" href="/" data-back>${ICONS.prev}<span>كل الروايات</span></a>
   <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
 </header>
 <main class="wrap">
@@ -670,18 +668,18 @@ export function novelPage({ site, novels, novel, stamp }) {
     <div class="hero__body">
       <h1 class="hero__title${novel.title.length > 20 ? ' hero__title--long' : ''}">${esc(novel.title)}</h1>
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
-      ${novel.author ? `<p class="hero__author">${esc(novel.author)}</p>` : ''}
+      ${novel.author ? `<p class="hero__author">الكاتب: <bdi>${esc(novel.author)}</bdi></p>` : ''}
+      ${metaLine({ novel, withCount: true, withCounter: false })}
+      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="hero__cta">
         ${first ? `<a class="btn btn--primary" id="start-read" href="${first.href}">ابدأ القراءة</a>` : ''}
-        <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>أكمل</a>
+        <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>كمّل</a>
         <button class="btn btn--share" type="button" data-share aria-label="مشاركة الرواية">${ICONS.share}<span data-share-label>مشاركة</span></button>
         ${favoriteButton({ novel })}
       </div>
       <div class="hero__lede">${proseMarkup(novel.description, { sysbox: false })}</div>
       ${novel.source ? `<p class="hero__source">${esc(novel.source.note)} · <a href="${esc(novel.source.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(novel.source.label)}</a></p>` : ''}
       ${translatedCounter(novel) ? `<p class="hero__source hero__translated" dir="auto">${esc(translatedCounter(novel))}</p>` : ''}
-      ${metaLine({ novel, withCount: false, withCounter: false })}
-      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
     </div>
   </section>
 
@@ -742,7 +740,8 @@ export function settingsPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>حسابي</h1>
   </header>
-  <p class="set__account"><span class="set__lab">حساب المالك</span><span class="set__val" id="set-email" dir="ltr">…</span></p>
+  <p class="set__account"><span class="set__val" id="set-email" dir="ltr">…</span></p>
+  <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
   <section class="set">
     <h2>اسم المستخدم</h2>
     <div class="set__namerow">
@@ -751,10 +750,16 @@ export function settingsPage({ site, novels, stamp }) {
     </div>
     <p class="set__note" id="set-name-note" hidden>اتحفظ — نفس الاسم هيظهر في القايمة والتعليقات.</p>
   </section>
+
   <section class="set">
-    <h2>إعدادات الموقع</h2>
-    <a class="set__link" id="set-admin" href="/admin/" hidden>إعدادات الأدمن (لوحة الإشراف)</a>
-    <p class="set__note">إعدادات القراءة (حجم الخط، الخلفية، لون الأزرار) جوه وضع القراءة من فهرس الفصول.</p>
+    <h2>نسخة احتياطية</h2>
+    <div class="set__namerow">
+      <button class="btn btn--primary btn--sm" type="button" id="set-export">صدّر نسخة</button>
+      <label class="btn btn--sm" for="set-import">استورد نسخة</label>
+      <input id="set-import" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="set__note set__note--tiny">التنزيلات مش بتتصدّر</p>
+    <p class="set__note" id="set-backup-note" hidden></p>
   </section>
   <a class="set__out" href="/logout">تسجيل الخروج</a>
   <div class="set__back">
@@ -782,9 +787,10 @@ function homeHead({ site }) {
   </a>
   <div class="home-head__end">
     <span class="account" id="account" hidden></span>
+    <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
     ${themeButton()}
   </div>
-  <p class="home-hello" id="home-hello">مرحبا<span class="home-hello__name" id="home-name" hidden></span></p>
+  <p class="home-hello" id="home-hello">مرحبًا<span class="home-hello__name" id="home-name" hidden></span></p>
 </header>`;
 }
 
@@ -801,9 +807,24 @@ function homeUpdateRow({ novel, chapter }) {
 }
 
 export function homePage({ site, novels, stamp }) {
-  const latest = latestChapters(novels).slice(0, 4);
+  // صف واحد لكل رواية (أحدث فصل بس) — عشان رواية واحدة متزحمش القايمة كلها
+  const seenNovels = new Set();
+  const latest = [];
+  for (const row of latestChapters(novels)) {
+    if (seenNovels.has(row.novel.slug)) continue;
+    seenNovels.add(row.novel.slug);
+    latest.push(row);
+    if (latest.length >= 6) break;
+  }
   const main = `${homeHead({ site })}
 <main class="wrap wrap--home">
+  <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
+    <div class="home-block__head">
+      <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
+    </div>
+    <ul class="home-continue" id="home-continue"></ul>
+  </section>
+
   <section class="home-block" aria-labelledby="home-updates">
     <div class="home-block__head">
       <h2 class="home-block__title" id="home-updates">آخر التحديثات</h2>
@@ -812,13 +833,6 @@ export function homePage({ site, novels, stamp }) {
     ${latest.length
       ? `<ol class="update-list update-list--home">${latest.map((row) => homeUpdateRow(row)).join('\n      ')}</ol>`
       : '<p class="home-empty">لسه مفيش تحديثات.</p>'}
-  </section>
-
-  <section class="home-block" id="home-continue-block" hidden aria-labelledby="home-continue-title">
-    <div class="home-block__head">
-      <h2 class="home-block__title" id="home-continue-title">كمّل قراءتك</h2>
-    </div>
-    <ul class="home-continue" id="home-continue"></ul>
   </section>
 
   <section class="home-block" aria-labelledby="home-suggest-title">
@@ -845,7 +859,18 @@ export function favoritesPage({ site, novels, stamp }) {
   <header class="page-head">
     <h1>المفضلة</h1>
   </header>
+  <div class="filter-group fav-tools">
+    <label class="sort">
+      <select class="sort__select" id="fav-sort" aria-label="ترتيب المفضلة">
+        <option value="added">ترتيب الإضافة</option>
+        <option value="updated">آخر تحديث</option>
+        <option value="progress">الأقرب للانتهاء</option>
+      </select>
+      ${ICONS.caret}
+    </label>
+  </div>
   <ul class="novel-grid" id="fav-list"></ul>
+  <div class="empty" id="fav-empty" hidden><p class="empty__title">لسه مفيش روايات في المفضلة.</p></div>
 </main>
 ${bottomNav({ active: 'favorites' })}`;
 
@@ -862,7 +887,9 @@ ${bottomNav({ active: 'favorites' })}`;
 export function downloadsPage({ site, novels, stamp }) {
   const main = `${siteHead({ site, active: 'downloads' })}
 <main class="wrap wrap--narrow">
-  <h1 class="pvis">التنزيلات</h1>
+  <header class="page-head">
+    <h1>التنزيلات</h1>
+  </header>
   <p class="dlpage__note" id="dlpage-note" hidden></p>
   <div class="dlpage" id="dlpage"></div>
 </main>
@@ -890,7 +917,7 @@ export function chaptersPage({ site, novels, novel, stamp }) {
   <div class="chapter-tools">
     <form class="chapter-jump" data-chapter-jump data-base="${novel.href}" data-min="${minNumber}" data-max="${maxNumber}" novalidate>
       <label class="chapter-jump__label" for="jump-input">انتقال إلى فصل</label>
-      <input class="chapter-jump__input" id="jump-input" type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="${minNumber}" max="${maxNumber}" placeholder="رقم الفصل">
+      <input class="chapter-jump__input" id="jump-input" type="text" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" placeholder="رقم الفصل">
       <button class="btn btn--ghost btn--sm" type="submit">اذهب</button>
     </form>
     ${sortButton()}
@@ -1095,7 +1122,7 @@ function chapterSheet({ novel, chapter }) {
     <div class="sheet__tools">
       <form class="sheet__jump" id="sheet-jump-form" novalidate>
         <label for="sheet-jump">انتقال إلى فصل</label>
-        <input type="number" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" min="1" max="${novel.chapters.length}" id="sheet-jump" placeholder="رقم الفصل">
+        <input type="text" inputmode="numeric" enterkeyhint="go" pattern="[0-9]*" autocomplete="off" id="sheet-jump" placeholder="رقم الفصل">
         <button class="sheet__go" type="submit">اذهب</button>
       </form>
     </div>
@@ -1177,8 +1204,8 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
     <div class="rhead__theme">${themeButton()}</div>
   </div>
   <a class="rhead__novel" href="${novel.href}" title="${esc(novel.title)}">${esc(novel.title)}</a>
-  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}‏</span>${esc(chapter.title)}` : esc(label)}</h1>
-  <p class="rhead__meta">${chapter.words} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
+  <h1 class="rhead__title">${chapter.title ? `<span class="rhead__label">${esc(headLabel)}</span> ${esc(chapter.title)}` : esc(label)}</h1>
+  <p class="rhead__meta">${numComma(chapter.words)} كلمة<span class="rhead__pct" id="pill-pct" dir="ltr">0%</span></p>
   <div class="rhead__nav">
     ${navBtn(next, 'next')}
     <button class="rhead__btn rhead__btn--all" type="button" data-sheet-open aria-controls="sheet" aria-expanded="false">كل الفصول</button>
@@ -1189,11 +1216,13 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
 <main class="reader-main">
   <button class="to-top" type="button" id="to-top" aria-label="للأعلى" hidden>${ICONS.next.replace('m15 6-6 6 6 6','m18 15-6-6-6 6')}</button>
   <article class="prose" id="prose" data-align="start">
-    ${chapter.paragraphs.map((item) => {
+    ${(() => { const qs = makeQuoteState(); return chapter.paragraphs.map((item) => {
       if (item.break) return '<div class="scene-break" aria-hidden="true"></div>';
       if (item.panel) return statusPanel(item.panel);
-      return `<p>${isolateBrackets(item.text)}</p>`;
-    }).join('\n    ')}
+      // سطر المنظور ([منظور فلان]): كلاس خاص عشان يبان أهدى من نص الفصل
+      const pov = /^\s*\[منظور[^\]]*\]\s*$/.test(item.text || '');
+      return `<p${pov ? ' class="prose__pov"' : ''}>${isolateBrackets(smartQuotes(item.text, qs))}</p>`;
+    }).join('\n    '); })()}
   </article>
   <nav class="rhead__nav rhead__nav--bottom" aria-label="تنقل بين الفصول">
     ${navBtn(next, 'next')}

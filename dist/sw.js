@@ -15,7 +15,19 @@ const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
 const NAV_DEADLINE_MS = 800;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
-  '/assets/css/style.css',
+  '/assets/css/base.css',
+  '/assets/css/components.css',
+  '/assets/css/shell.css',
+  '/assets/css/home.css',
+  '/assets/css/library.css',
+  '/assets/css/novel.css',
+  '/assets/css/chapters.css',
+  '/assets/css/reader.css',
+  '/assets/css/updates.css',
+  '/assets/css/settings.css',
+  '/assets/css/favorites.css',
+  '/assets/css/downloads.css',
+  '/assets/css/404.css',
   '/assets/js/site.js',
   '/assets/js/no-menu.js',
   '/assets/js/downloads.js',
@@ -179,7 +191,7 @@ function htmlPage(title, inner) {
     + '<meta name="robots" content="noindex, nofollow">'
     + '<meta name="theme-color" content="#f7f1e6">'
     + '<title>' + esc(title) + '</title>'
-    + '<link rel="stylesheet" href="/assets/css/style.css">'
+    + '<link rel="stylesheet" href="/assets/css/base.css">' + '<link rel="stylesheet" href="/assets/css/components.css">' + '<link rel="stylesheet" href="/assets/css/shell.css">'
     + '</head><body class="page-offline">'
     + '<header class="site-head"><a class="brand" href="/"><span class="brand__name">FoxNovel</span></a></header>'
     + '<main class="wrap wrap--narrow">' + inner + '</main>'
@@ -426,16 +438,30 @@ self.addEventListener('fetch', function (event) {
   // من الشبكة. من غير كده الـignoreSearch كان بيرجّع نسخة قديمة للأبد حتى بعد النشر.
   event.respondWith((async function () {
     const versioned = url.searchParams.has('v');
-    const cached = await caches.match(req, { ignoreSearch: !versioned });
+    let cached = await caches.match(req, { ignoreSearch: !versioned });
     if (cached) return cached;
+    // طلب بـ?v=<بصمة نشر>: لو مش موجود بالرابط الكامل، نرضى بأي نسخة مخزّنة من نفس
+    // المسار. من غير السطر ده، صفحة اتخزّنت ببصمة قديمة (أو فصل منزّل) بتطلب ملفات
+    // ?v=قديم مش في الكاش، فبترجع 504 أوفلاين والصفحة بتطلع من غير تنسيق وأزرار مكسورة.
+    if (versioned) {
+      cached = await caches.match(req, { ignoreSearch: true });
+      if (cached) return cached;
+    }
     try {
       const res = await fetch(req);
       if (res && res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0
         || url.pathname === '/manifest.webmanifest' || url.pathname === '/offline.html')) {
-        try { const c = await caches.open(SHELL); await c.put(req, res.clone()); } catch (e) {}
+        try {
+          const c = await caches.open(SHELL);
+          await c.put(req, res.clone());
+          // نسخة إضافية بالمسار من غير ?v عشان أي بصمة نشر جاية تلاقي الملف
+          if (versioned) await c.put(abs(url.pathname), res.clone());
+        } catch (e) {}
       }
       return res;
     } catch (e) {
+      const any = await caches.match(req, { ignoreSearch: true });
+      if (any) return any;
       return new Response('', { status: 504, statusText: 'Offline' });
     }
   })());

@@ -1,0 +1,316 @@
+/* base.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+/* ============================================================
+   FoxNov — ستايل الموقع
+   1) الخطوط   2) الألوان   3) الأساس   4) عناصر مشتركة
+   5) الهيدر والفوتر   6) الرئيسية   7) قايمة الفصول
+   8) صفحة القارئ   9) لوحة الإعدادات   10) الموبايل
+   11) المكتبة (قايمة الروايات)
+   ============================================================ */
+
+/* 1) الخطوط — مستضافة مع الموقع، مفيش طلب لأي سيرفر تاني */
+@font-face {
+  font-family: "Naskh";
+  src: url("../fonts/naskh-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Naskh";
+  src: url("../fonts/naskh-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("../fonts/kufi-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("../fonts/kufi-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* علامات الترقيم اللي مش موجودة في خطوط نوتو العربية (شرطة — ونقط … وفاصلة ·) */
+@font-face {
+  font-family: "Naskh";
+  src: url("../fonts/punct.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("../fonts/punct.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+00B7, U+00AB, U+00BB, U+2014, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "Brand";
+  src: url("../fonts/latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+/* 2) الألوان */
+:root {
+  color-scheme: light;
+  --paper: #f7f1e6;
+  --paper-2: #f1e9db;
+  --surface: #fffdf8;
+  --ink: #221e19;
+  --ink-2: #5d5446;
+  --ink-3: #645b4d;
+  --line: #e3d8c5;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #f4e7da;
+  /* برتقالي هادي لشارات «جديد» والنقاط الصغيرة — مش لون الموقع الأساسي */
+  --accent-warm: #c06a29;
+  --status-complete: #b3261e;
+  --status-ongoing: #1a5fb4;
+  --shadow-sm: 0 1px 2px rgba(34, 30, 25, 0.05);
+  --shadow-md: 0 2px 4px rgba(34, 30, 25, 0.05), 0 18px 40px -28px rgba(34, 30, 25, 0.5);
+
+  --font-body: "Naskh", "Noto Naskh Arabic", "Times New Roman", serif;
+  --font-ui: "Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+
+  --tap: 48px;
+  --bar-h: 58px;
+  --gutter: 20px;
+  --reading-size: 20px;
+  --reading-lh: 1.95;
+  --reading-width: 38rem;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #131110;
+  --paper-2: #1b1714;
+  --surface: #1d1916;
+  --ink: #e9e1d3;
+  --ink-2: #b3a794;
+  --ink-3: #9a9080;
+  --line: #302923;
+  --accent: #d69a70;
+  --accent-2: #e2ac86;
+  --accent-wash: #2a211b;
+  --accent-warm: #e0a267;
+  --status-complete: #ff8a7a;
+  --status-ongoing: #8ab4ff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #131110;
+    --paper-2: #1b1714;
+    --surface: #1d1916;
+    --ink: #e9e1d3;
+    --ink-2: #b3a794;
+    --ink-3: #9a9080;
+    --line: #302923;
+    --accent: #d69a70;
+    --accent-2: #e2ac86;
+    --accent-wash: #2a211b;
+    --status-complete: #ff8a7a;
+    --status-ongoing: #8ab4ff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 24px 50px -30px #000;
+  }}button, input, select, textarea, a{ font: inherit; }*, *::before, *::after{ box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+/* مفيش scroll-behavior: smooth عام: كان بيخلّي كل قفزة/رجوع للمكان تتحرك بحركة
+   انزلاقية على الموبايل، وده اللي كان بيتحس كاهتزاز مع التنقّل. الحركة الفورية أنضف. */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}h1, h2, h3{
+  font-family: var(--font-ui);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+svg { display: block; }
+
+/* الدورة 3: عرض الهيدر بيتبع عرض عمود المحتوى — عشان حافة الهيدر تتحاذى مع حافة الشبكة على الديسكتوب،
+   ويفضل 640 على القارئ والتحديثات وصفحة 404 (اللي محتواها ضيق). */
+:root { --head-max: 640px; }
+@media (min-width: 1024px) { :root { --head-max: 940px; }}
+@media (min-width: 1280px) { :root { --head-max: 1140px; }}body.page-reader, body.page-updates, body.page-404{ --head-max: 640px; }
+:root[data-theme="dark"] .btn--primary { color: #1a1210; }
+:root[data-theme="dark"] .theme-toggle__moon { display: none; }
+:root[data-theme="dark"] .theme-toggle__sun { display: block; }
+
+body > main { flex: 1 0 auto; }
+body.panel-open { overflow: hidden; overscroll-behavior: none; }
+/* اللوحة مفتوحة: حاجز ثابت فوق الفصل يمنع أي لمس أو تمرير وراها */
+body.panel-open::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgba(0, 0, 0, .38);
+  touch-action: none;
+  overscroll-behavior: none;
+}
+@media (max-width: 719px) {
+  body.panel-open { overflow: hidden; }}
+:root[data-theme="dark"] .chips button[aria-pressed="true"] { color: #1a1210; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(bottom-nav), ::view-transition-old(bottom-nav), ::view-transition-new(bottom-nav) { animation: none; }
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #1a1210; }
+body.search-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sheet-in {
+    from { transform: translateY(16px); opacity: 0.6; }
+    to { transform: none; opacity: 1; }
+  }}
+body.sheet-open { overflow: hidden; }
+
+/* 17) وضع السيبيا: ورقي دافي للقراءة الطويلة */
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --paper: #f2e6cd;
+  --paper-2: #eadcbe;
+  --surface: #fbf3e2;
+  --ink: #33281d;
+  --ink-2: #5a4a38;
+  --ink-3: #63543f;
+  --line: #ddcbaa;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #eedcbe;
+  --shadow-sm: 0 1px 2px rgba(51, 40, 29, 0.07);
+  --shadow-md: 0 2px 4px rgba(51, 40, 29, 0.07), 0 18px 40px -28px rgba(51, 40, 29, 0.45);
+}
+
+/* 18) الموبايل: تنقّل سفلي ومساحات */
+@media (max-width: 719px) {
+  body:not(.page-reader) { padding-bottom: calc(58px + max(env(safe-area-inset-bottom), 10px)); }}
+
+/* ============================================================
+   12) أوضاع القراءة الأربعة (أبيض / خشبي / دافئ / داكن)
+   الخشبي هو الافتراضي (نفس ألوان الموقع)، والداكن بيغيّر color-scheme.
+   ============================================================ */
+:root[data-theme="white"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-2: #f4f3f1;
+  --surface: #ffffff;
+  --ink: #171614;
+  --ink-2: #4e4a44;
+  --ink-3: #6a655d;
+  --line: #e4e1db;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #f6ece5;
+  --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.06);
+  --shadow-md: 0 2px 4px rgba(23, 22, 20, 0.06), 0 18px 40px -28px rgba(23, 22, 20, 0.45);
+}
+:root[data-theme="warm"] {
+  color-scheme: light;
+  --paper: #f6e7c8;
+  --paper-2: #efdab2;
+  --surface: #fdf4e1;
+  --ink: #2a2118;
+  --ink-2: #5f5140;
+  --ink-3: #6d5f4c;
+  --line: #e0caa2;
+  --accent: #8d4b2c;
+  --accent-2: #a8623c;
+  --accent-wash: #f2dfbe;
+  --shadow-sm: 0 1px 2px rgba(42, 33, 24, 0.07);
+  --shadow-md: 0 2px 4px rgba(42, 33, 24, 0.07), 0 18px 40px -28px rgba(42, 33, 24, 0.5);
+}
+body.resume-pill-open .reader-main { padding-bottom: 84px; }
+/* لون الأزرار في الغامق بيتفتّح تلقائيًا لحد تباين مقروء */
+:root { --reader-accent: var(--reader-accent-raw, var(--accent)); }
+/* أي قفزة برمجية (زي الرجوع لمكان الوقوف) بتسيب مساحة الشريط */
+html {
+  -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; }
+/* زر ↑ بيتشال طول ما البانر ظاهر — نفس الوظيفة */
+body.resume-pill-open .to-top { display: none; }:root{
+  --track-empty: #ddd5c8;
+}html, body{ overflow-x: hidden; }
+
+/* مسافة تحت الصفحة عشان الشريط السفلي الثابت ما يغطّيش آخر سطر */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }}
+
+/* لون الأزرار المختار = --accent على مستوى الموقع كله، والافتراضي أزرق.
+   نفس خصوصية بلوكات الثيمات (:root[data-theme]) عشان يغلبها — الكود ده آخر الملف. */
+:root { --accent-choice: #1f5fd0; }:root, :root[data-theme]{
+  --accent: var(--accent-choice);
+  --accent-2: var(--accent-choice);
+  --accent-wash: color-mix(in srgb, var(--accent-choice) 14%, var(--paper));
+}
+:root[data-theme="dark"] {
+  --accent: color-mix(in srgb, var(--accent-choice) 62%, #ffffff);
+  --accent-2: var(--accent);
+  --accent-wash: color-mix(in srgb, var(--accent-choice) 22%, var(--paper));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent: color-mix(in srgb, var(--accent-choice) 62%, #ffffff);
+    --accent-2: var(--accent);
+    --accent-wash: color-mix(in srgb, var(--accent-choice) 22%, var(--paper));
+  }}
+/* فوق الشريط السفلي لما يكون موجود */
+body:has(.bottom-nav) .sw-update { bottom: calc(1rem + env(safe-area-inset-bottom) + 4.6rem); }
+
+
+/* التطبيق المثبّت (standalone): قفل السحب-للتحديث على html بس.
+   قفل تحديد/نسخ النص مبقى CSS خالص (كان بيكسر السكرول في WebView) — بقى JS في صفحة القارئ */
+@media (display-mode: standalone) {
+  html { overscroll-behavior-y: contain; }}
+
+/* ===== تنقّل بين الصفحات: انتقال قصير بدل الفراغ الأبيض =====
+   View Transitions بين المستندات (كروم 126+). المتصفحات اللي مش بتدعمها
+   بتعمل التنقل العادي زي ما هو، والروابط نفسها مابتتغيرش. */
+@view-transition { navigation: auto; }::view-transition-old(root), ::view-transition-new(root){
+  animation-duration: 110ms;
+  animation-timing-function: ease-out;
+}
+

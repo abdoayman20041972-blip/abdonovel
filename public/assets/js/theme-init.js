@@ -14,14 +14,3 @@
     document.documentElement.dataset.theme = 'wood';
   }
 })();
-
-// الـCSS الكامل بيتحمّل بعد أول رسم: الترويسة/الشريط/الأغلفة شكلها جاهز من الـinline،
-// والباقي بيوصل على طول. لو الجافاسكريبت مقفول، الـ<noscript> بيحمّله عادي.
-(function () {
-  var preload = document.querySelector('link[rel="preload"][as="style"]');
-  if (!preload || !preload.href) return;
-  var link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = preload.href;
-  document.head.appendChild(link);
-})();

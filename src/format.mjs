@@ -76,6 +76,16 @@ export function dayLabel(iso, todayIso) {
   return formatDate(iso);
 }
 
+// وقت نسبي مختصر للتحديثات: اليوم/أمس/منذ N أيام
+export function relativeDay(iso, todayIso) {
+  const gap = dayGap(todayIso, iso);
+  if (gap === null) return formatDate(iso);
+  if (gap === 0) return 'اليوم';
+  if (gap === 1) return 'أمس';
+  if (gap < 7) return `منذ ${gap} أيام`;
+  return formatDate(iso);
+}
+
 export function countWords(text) {
   const trimmed = String(text || '').trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;
@@ -89,8 +99,8 @@ export function readingMinutes(words) {
 // عدد الكلمات: تحت 10 آلاف بنعرض الرقم الحقيقي، وفوق كده بنقرّب بالألف
 export function wordCount(count) {
   const n = Number(count) || 0;
-  if (n < 10000) return `${n} كلمة`;
-  return `${Math.round(n / 1000)} ألف كلمة`;
+  if (n < 10000) return `${numComma(n)} كلمة`;
+  return `${numComma(Math.round(n / 1000))} ألف كلمة`;
 }
 
 export function chapterLabel(number) {
@@ -128,5 +138,35 @@ export function chapterCount(count) {
   if (count === 1) return 'فصل واحد';
   if (count === 2) return 'فصلين';
   if (count <= 10) return `${count} فصول`;
-  return `${count} فصل`;
+  // 11–99 بتنصب («23 فصلًا»)، وأي رقم آخره 0 أو أكبر من 100 بيرجع لـ«فصل»
+  const rest = count % 100;
+  const form = rest >= 11 && rest <= 99 ? 'فصلًا' : 'فصل';
+  return `${numComma(count)} ${form}`;
+}
+
+// تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط.
+// الحالة (فتح/قفل) بتستمر عبر فقرات الفصل، لأن الحوار بيمتد على أكتر من فقرة.
+// أي " ملزوقة بحرف لاتيني أو = أو / بتتساب زي ما هي (كود أو اسم إنجليزي).
+const LAT = /[A-Za-z0-9_=/<>]/;
+export function makeQuoteState() { return { open: true }; }
+export function smartQuotes(text, state) {
+  const st = state || makeQuoteState();
+  let out = '';
+  const src = String(text);
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch !== '"') { out += ch; continue; }
+    const prev = src[i - 1] || '';
+    const next = src[i + 1] || '';
+    if (LAT.test(prev) || LAT.test(next)) { out += ch; continue; }
+    out += st.open ? '\u00ab' : '\u00bb';
+    st.open = !st.open;
+  }
+  return out;
+}
+
+// فاصلة آلاف للأرقام المعروضة («1,078» مش «1078»)
+export function numComma(count) {
+  const n = Number(count) || 0;
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }

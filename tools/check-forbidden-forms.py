@@ -1,4 +1,4 @@
-import re, json, os, sys
+import re, json, os, sys, subprocess, tempfile, tarfile, io
 G='translation-guides/regressor-tale'
 def parse_md(path):
     lines=open(path,encoding='utf-8').read().splitlines()
@@ -40,19 +40,46 @@ for p,s,l in forms:
     seen.add(p); uniq.append((p,s,l))
 print('forbidden forms parsed:',len(uniq))
 D='data/novels/regressor-tale'
+# الأساس للمقارنة: نفس مجلد الفصول من آخر كوميت (HEAD) — مش مجلد مؤقت من جلسة قديمة.
+# بنستخرجه مرة واحدة بـgit archive بدل git show لكل ملف (ده كان بياخد دقايق).
+_BASE=None
+def baseline_dir():
+    global _BASE
+    if _BASE: return _BASE
+    d=tempfile.mkdtemp(prefix='ffbase-')
+    out=subprocess.check_output(['git','archive','HEAD',D])
+    with tarfile.open(fileobj=io.BytesIO(out)) as t:
+        t.extractall(d)
+    _BASE=d
+    return d
 main_txt=[]; batch_txt=[]
 for f in sorted(os.listdir(D)):
     if not f.endswith('.json'): continue
     a=json.load(open(f'{D}/{f}',encoding='utf-8'))
     batch_txt.append('\n'.join(x if isinstance(x,str) else '' for x in a.get('paragraphs',[])))
-    b=json.load(open(f'/tmp/mn4/{D}/{f}',encoding='utf-8'))
+    b=json.load(open(os.path.join(baseline_dir(), D, f),encoding='utf-8'))
     main_txt.append('\n'.join(x if isinstance(x,str) else '' for x in b.get('paragraphs',[])))
 M='\n'.join(main_txt); B='\n'.join(batch_txt)
 print('main chars',len(M),'batch chars',len(B))
+# حدود كلمة عربية: حروف فقط — U+060C (،) وU+061B وU+061F وU+066A-066D علامات ترقيم
+# ولازم تبقى خارج الكلاس، وإلا أي كلمة وراها فاصلة بتفشل في اختبار الحدود.
+AR=r'\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF'
+def _rx(p):
+    body=re.escape(p)
+    pre=r'(?<!['+AR+r'])'
+    if not p.startswith('ال'): body=r'(?:[وفبلك]?(?:ال)?)?'+body
+    return re.compile(pre+body+r'(?!['+AR+r'])')
+# فلترة سريعة بعدّ نصي (C-speed) الأول، وبعدين تحقق الحدود بتعبير عربي للصيغ اللي زادت بس.
+# التعبير الواحد الكبير لكل الصيغ كان بيفشل في الحد الزمني (800 صيغة على 10 ميجا نص).
 rows=[]
 for p,s,l in uniq:
-    cm=M.count(p); cb=B.count(p)
-    if cb>cm: rows.append((cb-cm,cm,cb,p,s,l))
+    cb=B.count(p)
+    if cb==0: continue
+    cm=M.count(p)
+    if cb<=cm: continue
+    r=_rx(p)
+    cm2=len(r.findall(M)); cb2=len(r.findall(B))
+    if cb2>cm2: rows.append((cb2-cm2,cm2,cb2,p,s,l))
 rows.sort(reverse=True)
 print('forms that INCREASED in batch:',len(rows))
 for d,cm,cb,p,s,l in rows[:40]:

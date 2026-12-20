@@ -260,11 +260,11 @@
     function apply() {
       var shown = 0;
       items.forEach(function (item) {
-        var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+        var tags = (item.getAttribute('data-tags') || '').split('|');
         var okTag = !state.tag || tags.indexOf(state.tag) >= 0;
         var itemStatus = item.getAttribute('data-status') || '';
         var okStatus = !state.status
-          || (state.status === 'مكتمل' ? /مكتمل|منته/.test(itemStatus) : /مستمر/.test(itemStatus));
+          || (state.status === 'مكتملة' ? /مكتمل|منته/.test(itemStatus) : /مستمر/.test(itemStatus));
         var visible = okTag && okStatus;
         item.hidden = !visible;
         if (visible) shown += 1;
@@ -508,6 +508,12 @@
     paint();
     if (document.body.classList.contains('page-favorites')) render();
 
+    // إزالة من المفضلة: بنأجّل طلب الحذف ونعرض «تراجع»
+    if (!on && document.body.classList.contains('page-favorites')) {
+      scheduleUndo(slug, before);
+      return;
+    }
+
     if (!signedIn) return;
 
     // السيرفر هو الأصل: لو الطلب فشل بنرجّع الحالة اللي كانت.
@@ -527,6 +533,49 @@
     });
   }, true);
 
+  // تراجع: بنأجّل الحذف الفعلي 5 ثواني؛ لو اتراجع بنرجّع القايمة ومفيش طلب بيتنفّذ
+  var pending = null;
+  function toastNode() {
+    var el = document.getElementById('fav-toast');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'fav-toast';
+    el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+    return el;
+  }
+  function scheduleUndo(slug, before) {
+    if (pending) { window.clearTimeout(pending.timer); commitPending(); }
+    var el = toastNode();
+    el.textContent = 'اتشالت من المفضلة — ';
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.className = 'toast__undo';
+    undo.textContent = 'تراجع';
+    el.appendChild(undo);
+    el.classList.add('is-on');
+    var item = { slug: slug, before: before };
+    item.timer = window.setTimeout(function () { el.classList.remove('is-on'); commitPending(); }, 5000);
+    undo.addEventListener('click', function () {
+      window.clearTimeout(item.timer);
+      write(item.before);
+      paint();
+      render();
+      el.classList.remove('is-on');
+      pending = null;
+    });
+    pending = item;
+  }
+  function commitPending() {
+    var item = pending;
+    pending = null;
+    if (!item || !signedIn) return;
+    api('POST', '/api/favorites', { slug: item.slug, on: false }).then(function (data) {
+      if (data && data.ok && data.slugs) { write(data.slugs); paint(); render(); }
+    }).catch(function () { write(item.before); paint(); render(); });
+  }
+
   function index() {
     var node = document.getElementById('search-index');
     if (!node) return [];
@@ -543,14 +592,30 @@
     });
   }
 
+  // تقدّم القراءة محفوظ في localStorage (نفس المفتاح اللي القارئ بيكتبه)
+  function progressMap() {
+    try { return JSON.parse(localStorage.getItem('foxnov.progress') || '{}') || {}; } catch (error) { return {}; }
+  }
+
   function card(row) {
     var slug = slugOf(row.h);
     var cover = thumb(row.v);
+    var prog = progressMap()[slug] || {};
+    var lastNum = parseInt(String(prog.chapter || '').replace(/\D+/g, ''), 10);
+    var isNew = Boolean(prog.updated && row.u && String(row.u) > String(prog.updated).slice(0, 10));
+    var status = String(row.s || '');
+    var extra = '';
+    if (status) extra += `<span class="fav-badge">${esc(status)}</span>`;
+    if (isNew) extra += '<span class="fav-badge fav-badge--new">فيه جديد</span>';
+    var progressLine = lastNum
+      ? `<span class="fav-progress">وصلت للفصل ${lastNum}${Number(row.c) ? ` من ${Number(row.c)}` : ''}</span>`
+      : '';
     return `<li class="novel-grid__item">
       <a class="novel-card" href="${esc(row.h)}">
         <span class="novel-card__cover">${cover ? `<img class="fav-cover" src="${esc(cover)}" alt="" loading="lazy">` : ''}</span>
         <span class="novel-card__title" title="${esc(row.t)}">${esc(row.t)}</span>
-        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span></span>
+        <span class="novel-card__meta"><span>${Number(row.c) || 0} فصل</span>${extra}</span>
+        ${progressLine}
       </a>
       <button class="fav-btn is-on" type="button" data-fav="${esc(slug)}" aria-pressed="true" aria-label="شيل من المفضلة">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>
@@ -564,7 +629,19 @@
     if (!grid) return;
     var list = read();
     var rows = index().filter(function (row) { return list.indexOf(slugOf(row.h)) >= 0; });
-    rows.sort(function (a, b) { return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h)); });
+    var mode = (document.getElementById('fav-sort') || {}).value || 'added';
+    var prog = progressMap();
+    rows.sort(function (a, b) {
+      if (mode === 'updated') return String(b.u || '').localeCompare(String(a.u || ''));
+      if (mode === 'progress') {
+        var pa = parseInt(String((prog[slugOf(a.h)] || {}).chapter || '').replace(/\D+/g, ''), 10) || 0;
+        var pb = parseInt(String((prog[slugOf(b.h)] || {}).chapter || '').replace(/\D+/g, ''), 10) || 0;
+        var ra = Number(a.c) ? pa / Number(a.c) : 0;
+        var rb = Number(b.c) ? pb / Number(b.c) : 0;
+        return rb - ra;
+      }
+      return list.indexOf(slugOf(a.h)) - list.indexOf(slugOf(b.h));
+    });
     grid.innerHTML = rows.map(card).join('');
     var empty = document.getElementById('fav-empty');
     if (empty) empty.hidden = rows.length > 0;
@@ -603,5 +680,111 @@
   });
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+})();
+
+/* صفحة التحديثات: عرض مفصّل/مجمّع + تمييز المقروء + شارة المفضلة */
+(function () {
+  if (!document.body.classList.contains('page-updates')) return;
+  var MODE_KEY = 'abdonovel.updates-mode';
+  var FAV_KEY = 'abdonovel.fav';
+  var PROGRESS_KEY = 'foxnov.progress';
+  var allRows = [].slice.call(document.querySelectorAll('.update-row'));
+  if (!allRows.length) return;
+  var main = document.querySelector('main');
+  var more = document.querySelector('.updates__more');
+  var live = document.createElement('div');
+  live.id = 'upd-live';
+  main.insertBefore(live, more);
+
+  function readJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || '') || fallback; } catch (error) { return fallback; }
+  }
+
+  function section(title, items) {
+    var el = document.createElement('section');
+    el.className = 'day';
+    var head = document.createElement('h2');
+    head.className = 'day__head';
+    head.textContent = title;
+    el.appendChild(head);
+    var ol = document.createElement('ol');
+    ol.className = 'update-list';
+    items.forEach(function (row) { ol.appendChild(row.closest('li')); });
+    el.appendChild(ol);
+    return el;
+  }
+
+  function applyMode(mode) {
+    var labels = {};
+    var heads = document.querySelectorAll('[data-day]');
+    for (var h = 0; h < heads.length; h += 1) labels[heads[h].getAttribute('data-day')] = heads[h].textContent;
+    var old = document.querySelectorAll('main > section.day');
+    for (var i = 0; i < old.length; i += 1) old[i].parentNode.removeChild(old[i]);
+    live.innerHTML = '';
+    var key = mode === 'novel' ? 'data-novel' : 'data-date';
+    var groups = {};
+    var order = [];
+    allRows.forEach(function (row) {
+      var k = row.getAttribute(key) || '';
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(row);
+    });
+    order.forEach(function (k) {
+      var items = groups[k];
+      var title = mode === 'novel'
+        ? (items[0].querySelector('.update-row__novel') || {}).textContent || k
+        : (labels[k] || k);
+      live.appendChild(section(title, items));
+    });
+    var buttons = document.querySelectorAll('[data-upd-mode]');
+    for (var j = 0; j < buttons.length; j += 1) {
+      buttons[j].setAttribute('aria-pressed', buttons[j].getAttribute('data-upd-mode') === mode ? 'true' : 'false');
+    }
+  }
+
+  function decorate() {
+    var favs = readJSON(FAV_KEY, []);
+    var progress = readJSON(PROGRESS_KEY, {});
+    allRows.forEach(function (row) {
+      var slug = row.getAttribute('data-novel');
+      var num = parseInt(row.getAttribute('data-num'), 10);
+      var last = progress[slug] ? parseInt(String(progress[slug].chapter || '').replace(/\D+/g, ''), 10) : NaN;
+      if (!isNaN(last) && !isNaN(num) && num <= last) row.classList.add('is-read');
+      var novelEl = row.querySelector('.update-row__novel');
+      if (novelEl && favs.indexOf(slug) >= 0 && !novelEl.querySelector('.upd-fav')) {
+        var star = document.createElement('span');
+        star.className = 'upd-fav';
+        star.setAttribute('aria-label', 'في المفضلة');
+        star.textContent = '★';
+        novelEl.appendChild(star);
+      }
+    });
+  }
+
+  var mode = localStorage.getItem(MODE_KEY) === 'novel' ? 'novel' : 'day';
+  applyMode(mode);
+  decorate();
+
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-upd-mode]') : null;
+    if (!btn) return;
+    event.preventDefault();
+    var next = btn.getAttribute('data-upd-mode');
+    try { localStorage.setItem(MODE_KEY, next); } catch (error) { /* مقفول */ }
+    applyMode(next);
+  });
+})();
+
+/* زر الرجوع في صفحة الرواية: يرجّع للخلف لو الدخول كان من جوّه الموقع، وإلا href="/" هو اللي بيشتغل */
+(function () {
+  var link = document.querySelector('[data-back]');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var ref = document.referrer || '';
+    if (!ref || ref.indexOf(location.origin) !== 0) return;
+    event.preventDefault();
+    window.history.back();
   });
 })();

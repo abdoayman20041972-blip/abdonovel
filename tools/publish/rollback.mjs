@@ -22,7 +22,7 @@ const SIGNALS = [
   // بصمة الكوميت مش شرط للرجوع: النسخ القديمة (قبل 16 ديسمبر) مفيهاش السمة دي.
   ['بصمة الكوميت', (d) => /data-commit="/.test(fs.readFileSync(path.join(d, 'index.html'), 'utf8')) ? 1 : 0, 0],
   ['أغلفة AVIF', (d) => fs.readdirSync(path.join(d, 'covers', 'thumbs')).filter((f) => f.endsWith('.avif')).length, 12],
-  ['الهيدر مش لازق', (d) => /\.rhead \{[^}]*position: static/.test(fs.readFileSync(path.join(d, 'assets', 'css', 'style.css'), 'utf8')) ? 1 : 0, 1],
+  ['الهيدر مش لازق', (d) => /\.rhead \{[^}]*position: static/.test(fs.readFileSync(path.join(d, 'assets', 'css', 'reader.css'), 'utf8')) ? 1 : 0, 1],
 ];
 
 function argOf(name, fallback) {

@@ -459,7 +459,7 @@ function loginCss(kufi, latin, _logo) {
 @font-face{font-family:"Kufi";src:url(${kufi}) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Brand";src:url(${latin}) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E}
 :root{color-scheme:light;--paper:#f7f1e6;--surface:#fffdf8;--ink:#221e19;--ink-2:#5d5446;--ink-3:#8b8171;--line:#e3d8c5;--accent:#1f5fd0;--accent-ink:#fff;--danger:#a3361f;--danger-wash:#f7e4de}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#131110;--surface:#1d1916;--ink:#e9e1d3;--ink-2:#b3a794;--ink-3:#8a8071;--line:#302923;--accent:#8ab4ff;--accent-ink:#1a1210;--danger:#f0a08a;--danger-wash:#2b1a15;--input:#241f1b}}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#131110;--surface:#1d1916;--ink:#e9e1d3;--ink-2:#b3a794;--ink-3:#8a8071;--line:#302923;--accent:#749ce2;--accent-ink:#1a1210;--danger:#f0a08a;--danger-wash:#2b1a15;--input:#241f1b}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:var(--paper);color:var(--ink);font-family:"Kufi",system-ui,sans-serif;line-height:1.7}
 .card{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.4rem;box-shadow:0 2px 4px rgba(0,0,0,.04),0 24px 48px -32px rgba(0,0,0,.45)}
@@ -512,7 +512,7 @@ async function loginPage(env, { error = '', next = '/', status = 200, retryAfter
 </head>
 <body>
 <main class="card">
-  <img class="hero-logo" src="${logo}" alt="" width="96" height="96">
+  ${logo ? `<img class="hero-logo" src="${logo}" alt="" width="96" height="96">` : ''}
   <a class="brand" href="/login"><span class="brand__name">FoxNovel</span></a>
   <h1>تسجيل دخول</h1>
   ${error ? `<p class="error" role="alert">${error}</p>` : ''}
@@ -960,7 +960,7 @@ function privacyPage() {
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>سياسة الخصوصية — FoxNovel</title>
-<link rel="stylesheet" href="/assets/css/style.css">
+__CSS_LINKS_ALL__
 </head>
 <body class="page-privacy">
 <main class="wrap privacy">
@@ -1042,7 +1042,7 @@ function adminPage(user, active = 'comments') {
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>الإشراف — FoxNovel</title>
-<link rel="stylesheet" href="/assets/css/style.css">
+__CSS_LINKS_ALL__
 </head>
 <body class="page-admin">
 <main class="wrap admin">

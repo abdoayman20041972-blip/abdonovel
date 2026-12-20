@@ -1,0 +1,33 @@
+/* تنبيه: قاعدة .page-downloads .chapter-list موجودة في components.css لأن .chapter-list مكوّن مشترك (شوف docs/css-ownership.md). */
+/* downloads.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+
+
+/* صفحة التنزيلات: كل رواية فيها فصول منزّلة، وتحت كل واحدة الفصول المنزّلة بس */
+.dlpage { display: grid; gap: 1rem; padding-bottom: 2.4rem; }
+.dlpage .page-head { margin-bottom: 0.4rem; }
+.dlpage:empty { display: none; }
+
+/* ملاحظة التخزين في صفحة التنزيلات */
+.dlpage__note { margin: 0 0 0.8rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-3); }
+.dlpage__note[hidden] { display: none; }
+
+/* صفوف التنزيلات: فواصل رفيعة بدل فراغ كبير، وشارة «متاح دون إنترنت» */
+.dlgroup { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.dlgroup .chapter-list { margin: 0; padding: 0; }
+.dlgroup .chapter-row { border-radius: 0; border-top: 1px solid var(--line); }
+.dlgroup .chapter-row:first-child { border-top: 0; }
+.dlgroup__count { font-size: 0.78rem; color: var(--ink-3); }
+.dl-offline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.dlgroup__foot { display: flex; justify-content: flex-end; padding: 0.45rem 0.8rem; border-top: 1px solid var(--line); }
+.dlgroup__new { margin-inline-start: auto; }

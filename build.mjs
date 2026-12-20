@@ -55,6 +55,9 @@ async function loadChapters(entry) {
     const words = texts.reduce((sum, text) => sum + countWords(text), 0);
     chapters.push({
       number,
+      // تاريخ الفصل لازم يتحفظ: صفحة التحديثات بتجمّع بيه. من غيره كل فصول الرواية
+      // بتاخد تاريخ آخر تحديث للرواية، فرواية واحدة بتزحم الصفحة كلها.
+      date: chapter.date || ref.date || '',
       title: chapter.title || ref.title || '',
       paragraphs: items,
       words,
@@ -144,6 +147,8 @@ async function computeStamp() {
   }
   // القوالب جزء من البصمة: أي تعديل HTML لازم يغيّرها عشان الـSW ما يقدّمش نسخة قديمة
   hash.update(await fs.readFile(path.join(root, 'src', 'templates.mjs')));
+  // خريطة الصفحة→ملفات الستايل بتحكم الروابط نفسها، فتغيّرها لازم يغيّر البصمة
+  hash.update(await fs.readFile(path.join(root, 'src', 'css-files.mjs')));
   return hash.digest('hex').slice(0, 8);
 }
 
@@ -225,6 +230,24 @@ async function main() {
   await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(dist, { recursive: true });
   await fs.cp(publicDir, dist, { recursive: true });
+  // روابط الستايل المشتركة في الملفات اللي برّه القوالب (sw/offline/worker) — من مصدر واحد
+  {
+    const { cssFilesFor } = await import('./src/css-files.mjs');
+    const shellLinkList = cssFilesFor('page-privacy').map((f) => `<link rel="stylesheet" href="/assets/css/${f}.css">`);
+    const shellLinks = shellLinkList.join('\n');
+    // في sw.js الـplaceholder جوه نص JS بين علامتي تنصيص: أي سطر جديد بيكسر الملف
+    // والـservice worker مابيسجّلش خالص (حصل مع تقسيم الـCSS). فبنكتبه سلسلة JS صحيحة.
+    const shellLinksJs = shellLinkList.map((link) => `'${link}'`).join(' + ');
+    for (const name of ['sw.js', 'offline.html', '_worker.js']) {
+      const target = path.join(dist, name);
+      if (!existsSync(target)) continue;
+      const text = await fs.readFile(target, 'utf8');
+      if (!text.includes('__CSS_LINKS_ALL__')) continue;
+      // في sw.js الـplaceholder جوه نص JS بين علامتي تنصيص — بنستبدل العلامتين معاه
+      const token = name === 'sw.js' ? "'__CSS_LINKS_ALL__'" : '__CSS_LINKS_ALL__';
+      await fs.writeFile(target, text.split(token).join(name === 'sw.js' ? shellLinksJs : shellLinks), 'utf8');
+    }
+  }
   // لوحة متابعة الروايات: الملفات بتتحرر في docs/ وبتتنشر تحت /docs/
   const docsDir = path.join(root, 'docs');
   if (existsSync(docsDir)) await fs.cp(docsDir, path.join(dist, 'docs'), { recursive: true });
