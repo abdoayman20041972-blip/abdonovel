@@ -1007,16 +1007,41 @@ const ADMIN_TABS = [
   { key: 'comments', label: 'التعليقات', live: true },
   { key: 'novels', label: 'الروايات', live: false },
   { key: 'chapters', label: 'الفصول', live: false },
-  { key: 'reading', label: 'القراءة', live: false },
-  { key: 'users', label: 'المستخدمين', live: false },
+  { key: 'reading', label: 'القراءة', live: true },
+  { key: 'users', label: 'المستخدمين', live: true },
   { key: 'settings', label: 'إعدادات الموقع', live: false },
-  { key: 'stats', label: 'الإحصائيات', live: false },
+  { key: 'stats', label: 'الإحصائيات', live: true },
 ];
 
 function adminPage(user, active = 'comments') {
   const current = ADMIN_TABS.some((tab) => tab.key === active) ? active : 'comments';
   const tabs = ADMIN_TABS.map((tab) => `<a class="admin__tab${tab.key === current ? ' is-on' : ''}${tab.live ? '' : ' is-soon'}"
     href="/admin/${tab.key === 'comments' ? '' : tab.key + '/'}"${tab.key === current ? ' aria-current="page"' : ''}>${tab.label}${tab.live ? '' : '<span class="admin__soon">قريب</span>'}</a>`).join('\n    ');
+
+  const usersPanel = `<section class="admin__panel" data-panel="users">
+    <div class="admin__toolbar">
+      <input type="search" id="users-q" class="admin__search" placeholder="بحث" aria-label="بحث في المستخدمين">
+      <span class="admin__count" id="users-count"></span>
+    </div>
+    <p class="admin__state" id="users-state" role="status">بيحمّل…</p>
+    <div class="admin__empty" id="users-empty" hidden></div>
+    <ul class="admin__list" id="users-list"></ul>
+  </section>`;
+
+  const readingPanel = `<section class="admin__panel" data-panel="reading">
+    <p class="admin__state" id="reading-state" role="status">بيحمّل…</p>
+    <div class="admin__empty" id="reading-empty" hidden></div>
+    <div class="admin__grid" id="reading-totals"></div>
+    <h2 class="admin__subhead">آخر النشاط</h2>
+    <ul class="admin__list" id="reading-list"></ul>
+    <h2 class="admin__subhead">بالرواية</h2>
+    <ul class="admin__list" id="reading-novels"></ul>
+  </section>`;
+
+  const statsPanel = `<section class="admin__panel" data-panel="stats">
+    <p class="admin__state" id="stats-state" role="status">بيحمّل…</p>
+    <div class="admin__grid" id="stats-grid"></div>
+  </section>`;
 
   const body = current === 'comments'
     ? `<section class="admin__panel" data-panel="comments">
@@ -1033,7 +1058,13 @@ function adminPage(user, active = 'comments') {
     <div class="admin__empty" id="admin-empty" hidden></div>
     <ul class="admin__list" id="admin-list"></ul>
   </section>`
-    : `<section class="admin__panel"><div class="admin__empty">قيد البناء</div></section>`;
+    : current === 'users'
+      ? usersPanel
+      : current === 'reading'
+        ? readingPanel
+        : current === 'stats'
+          ? statsPanel
+          : `<section class="admin__panel"><div class="admin__empty">قيد البناء</div></section>`;
 
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
@@ -1057,6 +1088,9 @@ __CSS_LINKS_ALL__
   ${body}
 </main>
 ${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' : ''}
+${current === 'users' ? '<script src="/assets/js/admin-users.js" defer></script>' : ''}
+${current === 'reading' ? '<script src="/assets/js/admin-reading.js" defer></script>' : ''}
+${current === 'stats' ? '<script src="/assets/js/admin-stats.js" defer></script>' : ''}
 </body>
 </html>`;
   return new Response(html, {
@@ -1067,6 +1101,93 @@ ${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' :
       'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
     }),
   });
+}
+
+/* ---------- شاشات اللوحة (قراءة من D1) ---------- */
+
+function likePattern(value) {
+  const text = String(value || '').trim().slice(0, 60);
+  if (!text) return '';
+  return '%' + text.replace(/[\\%_]/g, (ch) => '\\' + ch) + '%';
+}
+
+async function adminUsers(env, url) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  const q = likePattern(url.searchParams.get('q'));
+  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100);
+  const offset = Math.max(Number(url.searchParams.get('offset')) || 0, 0);
+  try {
+    const totals = await env.DB.prepare(
+      "SELECT COUNT(*) AS total, SUM(CASE WHEN role = 'admin' THEN 1 ELSE 0 END) AS admins FROM users",
+    ).first();
+    const where = q ? "WHERE email LIKE ?1 ESCAPE '\\' OR name LIKE ?1 ESCAPE '\\'" : '';
+    const statement = env.DB.prepare(
+      `SELECT id, email, name, role, created_at, last_login_at FROM users ${where}
+        ORDER BY COALESCE(last_login_at, created_at) DESC, id DESC LIMIT ${limit} OFFSET ${offset}`,
+    );
+    const rows = q ? await statement.bind(q).all() : await statement.all();
+    return jsonOut(200, {
+      ok: true,
+      users: rows.results || [],
+      total: Number((totals && totals.total) || 0),
+      admins: Number((totals && totals.admins) || 0),
+      limit,
+      offset,
+    });
+  } catch (error) {
+    return jsonOut(500, { ok: false, message: 'مش قادرين نجيب المستخدمين.' });
+  }
+}
+
+async function adminReading(env) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  try {
+    const totals = await env.DB.prepare(
+      'SELECT COUNT(*) AS rows_count, COUNT(DISTINCT user_id) AS readers, MAX(updated_at) AS last_at FROM reading_positions',
+    ).first();
+    const recent = await env.DB.prepare(
+      'SELECT user_id, novel_slug, chapter_slug, percent, updated_at FROM reading_positions ORDER BY updated_at DESC LIMIT 40',
+    ).all();
+    const byNovel = await env.DB.prepare(
+      'SELECT novel_slug, COUNT(*) AS readers, MAX(updated_at) AS last_at FROM reading_positions GROUP BY novel_slug ORDER BY readers DESC, last_at DESC LIMIT 12',
+    ).all();
+    return jsonOut(200, {
+      ok: true,
+      totals: {
+        rows: Number((totals && totals.rows_count) || 0),
+        readers: Number((totals && totals.readers) || 0),
+        last_at: (totals && totals.last_at) || '',
+      },
+      recent: recent.results || [],
+      novels: byNovel.results || [],
+    });
+  } catch (error) {
+    return jsonOut(500, { ok: false, message: 'مش قادرين نجيب بيانات القراءة.' });
+  }
+}
+
+async function adminStats(env) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const row = await env.DB.prepare(
+      `SELECT
+         (SELECT COUNT(*) FROM users) AS users,
+         (SELECT COUNT(*) FROM users WHERE role = 'admin') AS admins,
+         (SELECT COUNT(*) FROM users WHERE created_at >= ?1) AS new_users_24h,
+         (SELECT COUNT(*) FROM comments) AS comments,
+         (SELECT COUNT(*) FROM comments WHERE status = 'published') AS published,
+         (SELECT COUNT(*) FROM comments WHERE status = 'hidden') AS hidden,
+         (SELECT COUNT(*) FROM comments WHERE status = 'published' AND reports > 0) AS reported,
+         (SELECT COUNT(*) FROM comments WHERE created_at >= ?1) AS comments_24h,
+         (SELECT COUNT(*) FROM favorites) AS favorites,
+         (SELECT COUNT(*) FROM reading_positions) AS reading_rows,
+         (SELECT COUNT(DISTINCT user_id) FROM reading_positions) AS readers`,
+    ).bind(since).first();
+    return jsonOut(200, { ok: true, stats: row || {} });
+  } catch (error) {
+    return jsonOut(500, { ok: false, message: 'مش قادرين نجيب الإحصائيات.' });
+  }
 }
 
 /* ---------- المسار الرئيسي ---------- */
@@ -1227,6 +1348,10 @@ export default {
       if (request.method !== 'GET' && !isSameOriginWrite(request, url)) {
         return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
       }
+      // شاشات اللوحة اللي بتقرا من D1 مباشرة (قراءة بس)
+      if (path === '/api/admin/users' && request.method === 'GET') return await adminUsers(env, url);
+      if (path === '/api/admin/reading' && request.method === 'GET') return await adminReading(env);
+      if (path === '/api/admin/stats' && request.method === 'GET') return await adminStats(env);
       return await proxyComments(request, env, user);
     }
 

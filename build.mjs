@@ -356,6 +356,15 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
     }
   }
   await fs.writeFile(path.join(dist, 'offline-manifest.json'), JSON.stringify({ stamp, pages: offlinePages, assets: offlineAssets }, null, 1), 'utf8');
+  // أعداد المحتوى للوحة الأدمن (شاشة الإحصائيات): أرقام عامة، مفيش أي بيانات مستخدمين
+  {
+    const chapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
+    await fs.writeFile(
+      path.join(dist, 'assets', 'admin-content.json'),
+      JSON.stringify({ novels: novels.length, chapters, stamp }, null, 1),
+      'utf8',
+    );
+  }
   console.log(`  offline-manifest.json ${offlinePages.length} صفحة، ${offlineAssets.length} غلاف`);
 
   // بصمة CSP للستايل الـinline: المتصفح بيمنع أي <style> جوه الصفحة إلا لو الـhash
