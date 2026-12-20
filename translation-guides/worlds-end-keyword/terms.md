@@ -1500,3 +1500,14 @@
 | سيف العون السماوي · سيوف حماية الجبل | Heavenly Assistant Sword · Mountain Guardian Swords | كنوز المعلم السماوي. | 531 |
 | فن الفوضى اللامتناهي | Primordial Infinity Technique | منهج المعلم السماوي في الطابق الثالث. | 532 |
 | الجد الطاوي | Dao Ancestor | لقب كبار الزارعين في العالم السفلي. أول ظهور 524، ويُثبَّت لكل الفصول التالية. | 524 |
+| تشي جين شو · جو جين بينغ · جاو جين لو | Chi Jinshou · Zhou Jinping · Zhao Jinlu | رؤساء قمم تيان لان والشمس والصنوبر السماويتين. | 533–535 |
+| شو ون آن | Xu Wen'an | الاسم الكامل للمعلم شو. | 533 |
+| روح الماء الفطرية | Innate Water Spirit | ما ظنه الشيخ داو مينغ حقيقة دو قه. | 533 |
+| رنين الطاو | Dao resonance | أساس تقنيات المعلمين السماويين؛ يعيده دو قه بدمج التقنيات الخمس. | 534 |
+| حبة تثبيت · حبة تثبيت القلب · حبة العودة إلى الأصل | Stabilizing / Heart Stabilizing / Returning to Origin Pill | حبوب الشيخ داو مينغ. | 534 |
+| التدمير المتواصل | Relentless Destruction | مهارة بث الفتنة عند دو قه. | 534 |
+| تشكيل إخفاء السماء · تشكيل حماية الجبل · قاعة المعلم السماوي | Concealing Heaven Array · Mountain Protection Array · Tianshi Hall | دفاعات جبل التنين والنمر وقاعة الرؤساء. | 535 |
+| الجد | Ancestor | لقب دو قه في جبل التنين والنمر. | 537 |
+| يان تشينغ شيان · غوان جيو نان · فنغ جيو تشانغ | Yan Qingxian · Guan Jiunan · Feng Jiuzhang | أقدم زارع في الجبل وتلميذان. | 537 |
+| القارة الإلهية الشرقية · مملكة تشو · فانتشنغ · لينتشنغ | Eastern Divine Continent · Kingdom Chu · Fancheng · Lincheng | جغرافيا العالم الأوسع. | 537 |
+| القديس الأصلي · الخالد الذهبي الأعظم · إمبراطور الشياطين | Primordial Saint · Great Golden Immortal · Demon Emperor | مراتب عليا وكيان كبير. | 536 |
