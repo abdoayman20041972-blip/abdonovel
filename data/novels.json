@@ -19647,6 +19647,12 @@
           "title": "طُعم الدم",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-648.json"
+        },
+        {
+          "number": 649,
+          "title": "الغزو",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-649.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",
