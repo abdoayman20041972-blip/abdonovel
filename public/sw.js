@@ -439,16 +439,30 @@ self.addEventListener('fetch', function (event) {
   // من الشبكة. من غير كده الـignoreSearch كان بيرجّع نسخة قديمة للأبد حتى بعد النشر.
   event.respondWith((async function () {
     const versioned = url.searchParams.has('v');
-    const cached = await caches.match(req, { ignoreSearch: !versioned });
+    let cached = await caches.match(req, { ignoreSearch: !versioned });
     if (cached) return cached;
+    // طلب بـ?v=<بصمة نشر>: لو مش موجود بالرابط الكامل، نرضى بأي نسخة مخزّنة من نفس
+    // المسار. من غير السطر ده، صفحة اتخزّنت ببصمة قديمة (أو فصل منزّل) بتطلب ملفات
+    // ?v=قديم مش في الكاش، فبترجع 504 أوفلاين والصفحة بتطلع من غير تنسيق وأزرار مكسورة.
+    if (versioned) {
+      cached = await caches.match(req, { ignoreSearch: true });
+      if (cached) return cached;
+    }
     try {
       const res = await fetch(req);
       if (res && res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0
         || url.pathname === '/manifest.webmanifest' || url.pathname === '/offline.html')) {
-        try { const c = await caches.open(SHELL); await c.put(req, res.clone()); } catch (e) {}
+        try {
+          const c = await caches.open(SHELL);
+          await c.put(req, res.clone());
+          // نسخة إضافية بالمسار من غير ?v عشان أي بصمة نشر جاية تلاقي الملف
+          if (versioned) await c.put(abs(url.pathname), res.clone());
+        } catch (e) {}
       }
       return res;
     } catch (e) {
+      const any = await caches.match(req, { ignoreSearch: true });
+      if (any) return any;
       return new Response('', { status: 504, statusText: 'Offline' });
     }
   })());
