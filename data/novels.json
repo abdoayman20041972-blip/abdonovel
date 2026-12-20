@@ -19311,6 +19311,36 @@
           "title": "نزول الملكة الأم",
           "date": "2026-12-20",
           "file": "worlds-end-keyword/ch-592.json"
+        },
+        {
+          "number": 593,
+          "title": "ثلاثة آلاف قديس",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-593.json"
+        },
+        {
+          "number": 594,
+          "title": "نهاية ساحة المعركة",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-594.json"
+        },
+        {
+          "number": 595,
+          "title": "سماء تشي يوان تتغير",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-595.json"
+        },
+        {
+          "number": 596,
+          "title": "حرية وفوضى",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-596.json"
+        },
+        {
+          "number": 597,
+          "title": "مقاتل الحرية",
+          "date": "2026-12-20",
+          "file": "worlds-end-keyword/ch-597.json"
         }
       ],
       "cover": "/covers/worlds-end-keyword.jpg",

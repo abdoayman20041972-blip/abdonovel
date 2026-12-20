@@ -1614,3 +1614,14 @@
 | هان شينغ فا · يه وان · فو تشياو · تشي وي · يان زيان · نيه غو شينغ · تشه شو تشون | Han Xingfa · Ye Wan · Fu Qiao · Qi Wei · Yan Zian · Nie Guoxing · Che Shouchun | قادة فيالق البشر ومحاربون بكلمات. | 588 |
 | قارة زن الجنوبية · قارة لينغ فنغ الغربية · قارة الشرق الإلهية · القارة الشمالية المقدسة | Southern Zen · Western Ling Feng · Eastern Divine · Northern Sacred | قارات الجنس البشري الأربع. | 588 |
 | تثبيت الآلهة · الطفل الأصلي | Investiture of the Gods · Elemental Infant | مرجع أسطوري ومرتبة زراعة دنيا. | 588 |
+| سيف الخشب الأخضر · عروق حظ البشر الخمسة | Green Wood Sword · five dragon veins of human fortune | سيف الإمبراطور السماوي، وسيف إمبراطور البشر. | 593 |
+| باي لونغ · باي تشينغ · هوا قو يون | Bai Long · Bai Qing · Hua Guyun | موظف الشركة، وجسد استولى عليه دو قه، وبطل تشي يوان السابق. | 594 |
+| نان يو لونغ · هو يو · يين إر فاي | Nan Youlong · Hu Yu · Yin Erfei | رئيس قاعدة تشي يوان ومحاربون عائدون. | 595 |
+| كنيسة الطاو الأعظم · رسل الإله | Church of Heavenly Dao · Messengers of God | ما أسسه دو قه في تشي يوان. | 596 |
+| الحرية · الفوضى | Freedom · Chaos | كلمتا دو قه في ساحة الكون المتعدد. | 596 |
+| كو نان · كوكب الإمبراطور · الإمبراطورية المتألقة | Kou Nan · Emperor Star · Brilliant Empire | جسد دو قه الجديد وكوكبه ودولته. | 596 |
+| جامعة تشينغ تنغ للدفاع الوطني · مدينة باوهينيا · مدينة سانشي | Qing Teng National Defense University · Bauhinia City · Sanxi City | جامعة كو نان ومدينتان. | 597 |
+| المتحولون · الهندسة الوراثية | mutants · genetic engineering | بشر بقدرات خارقة، وتخصص كو نان. | 597 |
+| غوردون · جيمس · إدوارد · تانغ ون غونغ | Gordon · James · Edward · Tang Wengong | متحولو المستوى إس الأربعة. | 597 |
+| تحالف الأفراد ذوي القدرات · جمعية تعاون المتحولين | Superpowered Individual Alliance · Mutant Mutual Aid Association | تنظيم إدوارد، وجمعية جيمس. | 597 |
+| كلو بريف | Klo Brave | جنرال الحرس الوطني الثالث. | 597 |
