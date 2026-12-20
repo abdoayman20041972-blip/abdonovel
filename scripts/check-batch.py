@@ -21,7 +21,14 @@ BANNED = {
     "ساحة المحاكاة": "حقل المحاكاة",
 }
 
-def source_quote_paragraphs(n, src_dir):
+EXCL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source-exclusions.json")
+
+def load_exclusions():
+    if not os.path.exists(EXCL_PATH):
+        return {}
+    return json.load(open(EXCL_PATH))
+
+def source_blocks(n, src_dir, exclusions=None):
     path = os.path.join(src_dir, f"src-{n}.json")
     if not os.path.exists(path):
         return None
@@ -37,7 +44,18 @@ def source_quote_paragraphs(n, src_dir):
             cur.append(line)
     if cur:
         blocks.append(" ".join(cur))
-    blocks = [b for b in blocks if not b.startswith("World’s End:") and "Novel Phoenix" not in b]
+    blocks = [b for b in blocks if not b.startswith("World\u2019s End:") and "Novel Phoenix" not in b]
+    drop = 0
+    if exclusions and str(n) in exclusions:
+        drop = int(exclusions[str(n)].get("drop_tail_blocks", 0))
+    if drop:
+        blocks = blocks[:len(blocks) - drop]
+    return blocks
+
+def source_quote_paragraphs(n, src_dir, exclusions=None):
+    blocks = source_blocks(n, src_dir, exclusions)
+    if blocks is None:
+        return None
     return sum(1 for b in blocks if '"' in b)
 
 def main():
@@ -47,6 +65,7 @@ def main():
     for i, a in enumerate(sys.argv):
         if a == "--src-dir":
             src_dir = sys.argv[i + 1]
+    exclusions = load_exclusions()
     bad = False
     for n in range(start, end + 1):
         path = f"data/novels/worlds-end-keyword/ch-{n}.json"
@@ -59,7 +78,10 @@ def main():
             problems.append(f"Latin letters in paragraphs {latin[:5]}")
         dq = sum(p.count('"') for p in paras)
         dq_paras = sum(1 for p in paras if '"' in p)
-        src_dq = source_quote_paragraphs(n, src_dir)
+        src_dq = source_quote_paragraphs(n, src_dir, exclusions)
+        src_blocks = source_blocks(n, src_dir, exclusions)
+        if src_blocks is not None and not (len(src_blocks) <= len(paras) <= len(src_blocks) + 1):
+            problems.append(f"paragraph count: {len(paras)} vs source {len(src_blocks)} (allowed +1 for title)")
         if src_dq is None:
             # no source available: a real chapter of this novel is dialogue-heavy
             if dq_paras < max(2, len(paras) // 3):
