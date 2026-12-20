@@ -651,7 +651,9 @@
 [data-theme="dark"] .brand__name {
   background-image: linear-gradient(90deg, #ffab5e 0%, #ffc08a 38%, #8fb0ee 68%, #7aa2f0 100%);
 }
-@media (max-width: 420px) {
-  .site-head .brand__logo { width: 62px; height: 62px; }
-  .site-head .brand__name { font-size: 1.6rem; }
+@media (max-width: 480px) {
+  /* على الموبايل الأيقونات التانية بتاكل مساحة: الشعار والاسم بيكبروا برضه
+     بس بمقدار يخلي «Fox Novel» يظهر كامل من غير قص */
+  .site-head .brand__logo { width: 58px; height: 58px; }
+  .site-head .brand__name { font-size: 1.35rem; }
 }
