@@ -24,10 +24,7 @@
   var pillPct = document.getElementById('pill-pct');
   var panelPct = document.getElementById('panel-pct');
   var panelProgress = document.getElementById('panel-progress');
-  var sizeDots = document.getElementById('size-dots');
-  var autoNext = document.getElementById('auto-next');
   var picoComments = document.getElementById('pico-comments');
-  var ppreview = document.getElementById('ppreview');
   var toTop = document.getElementById('to-top');
   var autoTimer = null;
   var panel = document.getElementById('panel');
@@ -39,8 +36,6 @@
   var lhOut = document.getElementById('lh-out');
   var gapInput = document.getElementById('gap');
   var gapOut = document.getElementById('gap-out');
-  var indentInput = document.getElementById('indent');
-  var indentOut = document.getElementById('indent-out');
   var brightInput = document.getElementById('bright');
   var speedInput = document.getElementById('scroll-speed');
   var brightOut = document.getElementById('bright-out');
@@ -55,7 +50,6 @@
   var sheetClose = document.getElementById('sheet-close');
   var sheetList = document.getElementById('sheet-list');
   var picoChapters = document.getElementById('pico-chapters');
-  var picoDark = document.getElementById('pico-dark');
 
   var chapter = Number(body.dataset.chapter || 0);
   var slug = body.dataset.slug || '';
@@ -125,7 +119,6 @@
     root.style.setProperty('--reading-col', next.width === 'narrow' ? '32rem' : (next.width === 'wide' ? '46rem' : 'var(--reading-width)'));
     prose.dataset.font = next.font;
     prose.dataset.align = next.align;
-    if (ppreview) ppreview.dataset.font = next.font;
 
     if (sizeInput) sizeInput.value = String(next.size);
     if (sizeOut) sizeOut.textContent = String(next.size);
@@ -133,11 +126,9 @@
     if (lhOut) lhOut.textContent = Number(next.lh).toFixed(2);
     if (gapInput) gapInput.value = String(next.gap);
     if (gapOut) gapOut.textContent = Number(next.gap).toFixed(1);
-    if (indentInput) indentInput.value = String(next.indent);
-    if (indentOut) indentOut.textContent = Number(next.indent).toFixed(1);
     if (brightInput) brightInput.value = String(next.bright);
     if (brightOut) brightOut.textContent = String(next.bright);
-    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(indentInput); paintFill(brightInput); paintFill(speedInput);
+    paintFill(sizeInput); paintFill(lhInput); paintFill(gapInput); paintFill(brightInput); paintFill(speedInput);
 
     pressOnly('width-chips', 'data-width', next.width);
     pressOnly('pad-chips', 'data-pad', next.pad || 'normal');
@@ -147,12 +138,9 @@
     // تغيير «نسبة/رقم الفصل» كان مابيبانش غير بعد التمرير — بنعيد القياس فورًا
     if (typeof measure === 'function') measure();
     pressOnly('auto-chips', 'data-auto', next.auto);
-    pressOnly('size-dots', 'data-size', String(next.size));
-    if (autoNext) autoNext.setAttribute('aria-pressed', String(next.auto === 'next'));
     pressOnly('btn-chips', 'data-btn', next.btn);
     pressOnly('text-chips', 'data-text', next.text);
     pressOnly('theme-chips', 'data-theme', root.dataset.themeChoice || currentTheme());
-    if (picoDark) picoDark.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
 
   function pressOnly(containerId, attribute, value) {
@@ -188,7 +176,6 @@
 
   bindRange(sizeInput, 'size', function (value) { return Math.min(30, Math.max(14, Math.round(value))); });
   bindRange(gapInput, 'gap', function (value) { return Math.round(value * 10) / 10; });
-  bindRange(indentInput, 'indent', function (value) { return Math.round(value * 10) / 10; });
   bindRange(brightInput, 'bright', function (value) { return Math.min(100, Math.max(55, Math.round(value))); });
   bindRange(lhInput, 'lh', function (value) { return Math.round(value * 100) / 100; });
 
@@ -199,22 +186,6 @@
       var button = event.target.closest('button[' + attribute + ']');
       if (!button) return;
       update({ [key]: button.getAttribute(attribute) });
-    });
-  }
-
-  // مقاسات الخط المرقّمة: الضغطة بتحدّث نفس الـinput المخفي عشان كل الحسابات تفضل في مكان واحد
-  if (sizeDots) {
-    sizeDots.addEventListener('click', function (event) {
-      var dot = event.target.closest('[data-size]');
-      if (!dot) return;
-      sizeInput.value = dot.getAttribute('data-size');
-      sizeInput.dispatchEvent(new Event('input'));
-    });
-  }
-
-  if (autoNext) {
-    autoNext.addEventListener('click', function () {
-      update({ auto: settings.auto === 'next' ? 'off' : 'next' });
     });
   }
 
@@ -301,7 +272,6 @@
     try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* التخزين مقفول */ }
     if (!fromAccount && window.FoxPrefs) window.FoxPrefs.save({ theme: theme });
     pressOnly('theme-chips', 'data-theme', theme);
-    if (picoDark) picoDark.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
     // لون النص بيعتمد على الوضع، فبنعيد التطبيق لو كان «النظام» واتغيّر
     if (theme === 'system') applySettings(settings);
   }
@@ -351,14 +321,6 @@
       if (patch.theme) setTheme(patch.theme, true);
     });
     window.FoxPrefs.pull();
-  }
-
-  if (picoDark) {
-    picoDark.addEventListener('click', function () {
-      var theme = currentTheme();
-      setTheme(theme === 'dark' ? (settings.lastLight || 'wood') : 'dark');
-      if (theme !== 'dark') settings = Object.assign({}, settings, { lastLight: theme });
-    });
   }
 
   var sizeUp = document.getElementById('size-up');
