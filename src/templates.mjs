@@ -348,16 +348,6 @@ function proseMarkup(text, { collapse = false, sysbox = true } = {}) {
   return `${head}\n        <div class="prose__more" hidden>${rest}</div>\n        <button class="prose__toggle" type="button" data-more aria-expanded="false">المزيد</button>`;
 }
 
-// على الكارت: سطرين بس، ومن غير رسايل النظام اللي في أول النبذة
-function _cardExcerpt(novel) {
-  return String(novel.excerpt || '')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line && !SYS_LINE.test(line))
-    .join(' ')
-    .trim();
-}
-
 // زر الحفظ في المفضلة — بيشتغل محليًا على الجهاز (localStorage)، مفيش حسابات
 function favoriteButton({ novel }) {
   return `<button class="fav-btn" type="button" data-fav="${esc(novel.slug)}" aria-pressed="false" aria-label="حفظ «${esc(novel.title)}» في المفضلة" title="حفظ في المفضلة">${ICONS.bookmark}<span class="fav-btn__text">حفظ</span></button>`;
@@ -384,9 +374,7 @@ function translatedCounter(novel) {
 
 function novelCard({ novel, eager = false }) {
   // العدّاد جزء من معلومة عدد الفصول نفسها (وحدة واحدة) مش سطر مستقل
-  const countText = chapterCount(novel.chapters.length);
-  const countUnit = countText;
-  const meta = [`<span dir="auto">${esc(countUnit)}</span>`];
+  const meta = [`<span dir="auto">${esc(chapterCount(novel.chapters.length))}</span>`];
   if (novel.status) meta.push(statusBadge(novel.status));
   // الفاصل «|» مش مسافة: فيه وسوم من كلمتين (نهاية العالم / خارق للطبيعة) وكانت بتتقسم غلط
   const tags = (novel.tags || []).join('|');
@@ -497,20 +485,6 @@ function tagFilters(novels) {
       ${tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('\n      ')}
     </div>
   </div>`;
-}
-
-function _sortControl() {
-  return `<div class="filter-group">
-      <h2 class="genres__title">الترتيب</h2>
-      <label class="sort">
-        <select class="sort__select" id="sort" aria-label="ترتيب الروايات">
-          <option value="updated">آخر تحديث</option>
-          <option value="new">جديد</option>
-          <option value="popular">شائع</option>
-        </select>
-        ${ICONS.caret}
-      </label>
-    </div>`;
 }
 
 function statusControl() {
