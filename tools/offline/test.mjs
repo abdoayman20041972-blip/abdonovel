@@ -31,7 +31,43 @@ class FakeCache {
   async delete(req) { return this.map.delete(typeof req === 'string' ? req : req.url); }
 }
 
-function makeEnv({ online = true, fetchImpl } = {}) {
+// ستّاب IndexedDB بسيط: الفصول المنزّلة بس ({ '<slug>#<رقم>': '<html>' })
+function fakeIdb(downloads) {
+  const keys = () => Object.keys(downloads);
+  const db = {
+    objectStoreNames: { contains: (name) => name === 'chapters' || name === 'meta' },
+    transaction(name) {
+      const store = {
+        get(key) {
+          const req = {};
+          setTimeout(() => {
+            req.result = downloads[key] ? { key, html: downloads[key] } : undefined;
+            if (req.onsuccess) req.onsuccess();
+          }, 0);
+          return req;
+        },
+        getAll() {
+          const req = {};
+          setTimeout(() => {
+            req.result = keys().map((key) => ({ key, slug: key.split('#')[0], num: Number(key.split('#')[1]) }));
+            if (req.onsuccess) req.onsuccess();
+          }, 0);
+          return req;
+        },
+      };
+      return { objectStore: () => store };
+    },
+  };
+  return {
+    open() {
+      const req = {};
+      setTimeout(() => { req.result = db; if (req.onsuccess) req.onsuccess(); }, 0);
+      return req;
+    },
+  };
+}
+
+function makeEnv({ online = true, fetchImpl, downloads = null } = {}) {
   const stores = new Map();
   const listeners = {};
   const calls = [];
@@ -54,7 +90,7 @@ function makeEnv({ online = true, fetchImpl } = {}) {
   };
   const sandbox = {
     self, caches: cachesApi, fetch: fetchStub, Response, Request, Headers, URL,
-    setTimeout, clearTimeout, console, indexedDB: undefined,
+    setTimeout, clearTimeout, console, indexedDB: downloads ? fakeIdb(downloads) : undefined,
   };
   vm.runInNewContext(source, sandbox, { filename: 'sw.js' });
   return { listeners, stores, calls, cachesApi, setOnline(v) { self.navigator.onLine = v; } };
@@ -201,6 +237,69 @@ test('التفعيل بينضّف كاش النسخ القديمة وبيسيب 
   const keys = await env.cachesApi.keys();
   assert.ok(keys.includes(SHELL_CACHE), 'كاش النسخة الحالية فضل');
   assert.ok(!keys.some((k) => k.includes('oldver')), 'كاش النسخة القديمة اتمسح');
+});
+
+test('شبكة معلّقة + فصل منزّل: بيرجع الفصل من IndexedDB من غير ما يستنى الشبكة', async () => {
+  const env = makeEnv({ fetchImpl: () => new Promise(() => {}), downloads: { 'x#7': '<html>stored chapter</html>' } });
+  const started = Date.now();
+  const { response } = await fireNavigate(env, '/novel/x/7/');
+  const elapsed = Date.now() - started;
+  assert.equal(await response.text(), '<html>stored chapter</html>');
+  assert.ok(elapsed < 1600, 'المدة ' + elapsed + ' مللي لازم تكون أقل من 1600');
+});
+
+test('شبكة معلّقة بدون أي نسخة محلية: صفحة أوفلاين بسقف، مش تعليق', async () => {
+  const env = makeEnv({ fetchImpl: () => new Promise(() => {}) });
+  const started = Date.now();
+  const { response } = await fireNavigate(env, '/settings/');
+  const elapsed = Date.now() - started;
+  const html = await response.text();
+  assert.ok(elapsed < 4200, 'المدة ' + elapsed + ' مللي لازم تكون أقل من 4200');
+  assert.ok(html.includes('مفيش إنترنت'), 'رسالة واضحة');
+});
+
+test('أوفلاين: صفحة الإعدادات ليها بديل واضح مش تعليق', async () => {
+  const env = makeEnv({ online: false });
+  const { response } = await fireNavigate(env, '/settings/');
+  const html = await response.text();
+  assert.ok(html.includes('مفيش إنترنت') && html.includes('/downloads/'), 'بديل واضح');
+  assert.equal(env.calls.length, 0, 'مفيش طلب شبكة أوفلاين');
+});
+
+test('بعد فشل الشبكة: التنقّل الجاي بسقف أقصر بكتير', async () => {
+  let mode = 'fail';
+  const env = makeEnv({ fetchImpl: () => (mode === 'fail' ? Promise.reject(new Error('down')) : new Promise(() => {})) });
+  const cache = await env.cachesApi.open(PAGES_CACHE);
+  await cache.put(ORIGIN + '/', htmlResponse('<html>home</html>'));
+  await fireNavigate(env, '/');
+  mode = 'hang';
+  const started = Date.now();
+  await fireNavigate(env, '/');
+  assert.ok(Date.now() - started < 600, 'المدة ' + (Date.now() - started) + ' مللي');
+});
+
+test('طلب no-store مابيتخدمش من كاش الصفحات (تصحيح الفصل المنزّل)', async () => {
+  const env = makeEnv({ fetchImpl: () => Promise.resolve(htmlResponse('<html>fresh</html>')) });
+  const cache = await env.cachesApi.open(PAGES_CACHE);
+  await cache.put(ORIGIN + '/novel/x/7/', htmlResponse('<html>old</html>'));
+  const event = { request: { url: ORIGIN + '/novel/x/7/', method: 'GET', mode: 'cors', cache: 'no-store' }, respondWith(p) { this.p = p; } };
+  for (const fn of env.listeners.fetch || []) fn(event);
+  const res = await event.p;
+  assert.equal(await res.text(), '<html>fresh</html>');
+});
+
+test('التفعيل بيمسح أجيال الكاش القديمة اللي بنفس CACHE_VERSION', async () => {
+  const env = makeEnv({});
+  await env.cachesApi.open('shell-' + CACHE_VERSION + '-oldstamp');
+  await env.cachesApi.open('pages-' + CACHE_VERSION + '-oldstamp');
+  await env.cachesApi.open(SHELL_CACHE);
+  const event = { _waits: [] };
+  event.waitUntil = (p) => event._waits.push(p);
+  for (const fn of env.listeners.activate || []) fn(event);
+  await Promise.all(event._waits);
+  const keys = await env.cachesApi.keys();
+  assert.ok(keys.includes(SHELL_CACHE), 'كاش الجيل الحالي فضل');
+  assert.ok(!keys.some((k) => k.includes('oldstamp')), 'جيل قديم بنفس النسخة اتمسح');
 });
 
 let failed = 0;

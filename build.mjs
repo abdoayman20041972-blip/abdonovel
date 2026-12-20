@@ -318,7 +318,9 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
   // مانيفست الأوفلاين: الصفحات العامة اللي الـservice worker بيحضّرها وقت التثبيت
   // عشان التنقّل (المكتبة/التحديثات/الرواية/قايمة الفصول) يشتغل من غير نت من أول مرة.
   // مفيش فصول هنا (بتتحمّل بالتنزيل) ومفيش أي مسار /api.
-  const offlinePages = ['/', '/home/', '/updates/', '/favorites/', '/downloads/'];
+  // /settings/ كمان: التاب والزرار في الهيدر بيوصلوا لها، وكانت بتعلّق أوفلاين
+  // لأنها مش في المانيفست ومش متخزّنة. صفحتها ثابتة (الإيميل بيتحط بالجافاسكريبت).
+  const offlinePages = ['/', '/home/', '/updates/', '/favorites/', '/downloads/', '/settings/'];
   const offlineAssets = [];
   for (const novel of novels) {
     offlinePages.push(novel.href, novel.chaptersHref);

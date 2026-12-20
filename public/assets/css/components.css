@@ -1083,7 +1083,7 @@
 .dl__chips {
   display: flex;
   gap: 4px; order: 2; }
-.dl__custom { order: 3; }.pfoot .btn, .panel .btn--primary{ background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }.btn, .novel-card, .novel-card__title, .chapter-list a{
+.dl__custom { order: 3; }.pfoot .btn, .panel .btn--primary{ background: var(--p-accent); border-color: var(--p-accent); color: #14120f; }.btn, .novel-card, .novel-card__title, .chapter-list a, img, .cover, .site-head img{
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 

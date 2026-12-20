@@ -2,17 +2,27 @@
    النسخة بتتغيّر مع كل نشر من الـstamp اللي بيتبعت في ?v= عند التسجيل،
    فأي نشر جديد بيمسح كاش قديم وبيجيب الملفات الجديدة.
 
-   قاعدة التنقّل: الشبكة الأول (network-first). مفيش أي نسخة مخزّنة تتعرض قبل
-   الشبكة، عشان النشر الجديد يوصل من أول تحميل مش بعد اتنين. الكاش بديل بس
-   لما الشبكة تفشل، أو تسكت أكتر من السقف الزمني، أو الجهاز أوفلاين. */
+   قاعدة التنقّل: الشبكة الأول (network-first) بس بسقف زمني صارم.
+   المهم: مفيش أي مسار في الملف ده بيستنى الشبكة من غير سقف. الطلب اللي
+   بيبدأ في السباق بيكمّل في الخلفية (waitUntil) — بس الصفحة نفسها بترد
+   من المحلي فورًا بعد السقف. ده اللي بيمنع «الشاشة البيضا» على شبكة
+   بتقبل الاتصال ومش بترد (واي فاي متوصل ومفيش نت). */
 const VERSION = (new URL(self.location.href).searchParams.get('v') || '1').replace(/[^A-Za-z0-9._-]/g, '');
 // بصمة إصدار الكاش: أي تغيير هنا بيمسح كاش كل الأجهزة القديمة في activate
-const CACHE_VERSION = 'n2-network-first';
+const CACHE_VERSION = 'n3-bounded-nav';
 const SHELL = 'shell-' + CACHE_VERSION + '-' + VERSION;
 const PAGES = 'pages-' + CACHE_VERSION + '-' + VERSION;
-// صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن كبديل أوفلاين بس
+// صفحات HTML مش بتتحضّر مسبقًا: بتتجاب من الشبكة الأول وبتتخزّن بديل أوفلاين بس
 const NO_PRECACHE = ['/updates/', '/downloads/', '/favorites/'];
-const NAV_DEADLINE_MS = 800;
+// السقف اللي بنستنى فيه الشبكة قبل ما نرد من المحلي. أقل من كده = صفحات
+// محسوسة كأنها فورية، وأكبر من كده = الشبكة تلحق ترد في الحالة العادية.
+const NAV_DEADLINE_MS = 500;
+// السقف التاني لما مفيش أي نسخة محلية: بنستنى نفس الطلب اللي بدأ، مش طلب جديد.
+const NAV_LATE_MS = 1800;
+// بعد فشل أو سكوت الشبكة: بنقصّ سقف الانتظار للتنقّلات الجاية، فالتطبيق
+// بيفضل فوري بدل ما يدفع نفس التمن في كل صفحة. أي نجاح بيرجّع السقف الطبيعي.
+const NET_BACKOFF_MS = 20000;
+const NET_BACKOFF_DEADLINE_MS = 150;
 const MANIFEST_URL = '/offline-manifest.json';
 const SHELL_URLS = [
   '/assets/css/base.css',
@@ -29,15 +39,25 @@ const SHELL_URLS = [
   '/assets/css/downloads.css',
   '/assets/css/404.css',
   '/assets/js/site.js',
+  '/assets/js/sw-reg.js',
   '/assets/js/no-menu.js',
+  '/assets/js/nav.js',
+  '/assets/js/drawer.js',
+  '/assets/js/account.js',
+  '/assets/js/prefs.js',
+  '/assets/js/home.js',
+  '/assets/js/settings.js',
   '/assets/js/downloads.js',
   '/assets/js/reader.js',
   '/assets/js/highlight-core.js',
   '/assets/js/comments.js',
   '/assets/js/theme-init.js',
   '/assets/fonts/naskh-regular.woff2',
+  '/assets/fonts/naskh-bold.woff2',
   '/assets/fonts/kufi-regular.woff2',
+  '/assets/fonts/kufi-bold.woff2',
   '/assets/fonts/punct.woff2',
+  '/assets/favicon.svg',
   '/assets/icons/icon-192.png',
   '/manifest.webmanifest',
   '/offline.html',
@@ -48,13 +68,20 @@ const SHELL_URLS = [
 // بتفضل نسخة يوم التثبيت لحد ما المستخدم يفتحها بنفسه — و/updates/ بتتغير كل شوية.
 const REVALIDATE_PAGES = ['/', '/home/', '/favorites/', '/downloads/', '/updates/'];
 
-// صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول) — مفيش أي رد API ولا صفحة حساب
+// آخر وقت عرفنا فيه إن الشبكة مابتوصّلش (فشل أو سكوت). بيقلّل السقف مؤقتًا.
+let networkDownUntil = 0;
+function netDown() { return Date.now() < networkDownUntil; }
+function netFailed() { networkDownUntil = Date.now() + NET_BACKOFF_MS; }
+function netHealthy() { networkDownUntil = 0; }
+function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+function deadline(ms, value) { return sleep(ms).then(function () { return value; }); }
+
+// صفحات عامة آمنة بس (مكتبة/تحديثات/رواية/فصول/إعدادات) — مفيش أي رد API ولا صفحة حساب خاصة
 function safePage(pathname) {
   const path = String(pathname || '');
   if (!path.startsWith('/')) return false;
   if (path === '/login' || path.startsWith('/login?')) return false;
   if (path.startsWith('/admin') || path.startsWith('/api/') || path.startsWith('/auth/')) return false;
-  if (path.startsWith('/settings')) return false;
   return true;
 }
 
@@ -127,8 +154,14 @@ async function revalidatePrecached() {
 self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     try {
+      // بنسيب جيل الكاش الحالي بس. كل جيل تاني (حتى اللي بنفس CACHE_VERSION
+      // وبصمة نشر قديمة) بيتمسح — من غير كده الكاشات القديمة بتتراكم وتاكل
+      // من مساحة الجهاز، والتنزيلات ممكن تتشال معاها لما الـquota يخلص.
+      const keep = [SHELL, PAGES];
       const keys = await caches.keys();
-      await Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_VERSION) === -1; }).map(function (k) { return caches.delete(k); }));
+      await Promise.all(keys
+        .filter(function (key) { return keep.indexOf(key) === -1; })
+        .map(function (key) { return caches.delete(key); }));
     } catch (e) {}
     try { await self.clients.claim(); } catch (e) {}
     // بعد التفعيل: حدّث نسخ التابات المخزّنة في الخلفية (مش شرط يفتحها المستخدم)
@@ -136,46 +169,57 @@ self.addEventListener('activate', function (event) {
   })());
 });
 
+/* ---------- IndexedDB: الفصول المنزّلة ---------- */
+
+// اتصال واحد مفتوح للـSW كله. كل فصل بيتفتح بيفتح الاتصال من جديد كان
+// بيضيف تأخير محسوس على جهاز بطيء.
+let dbPromise = null;
+function openDownloadDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise(function (resolve, reject) {
+    let req;
+    try { req = indexedDB.open('abdonovel-dl', 1); } catch (e) { reject(e); return; }
+    req.onupgradeneeded = function () {
+      try {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+      } catch (e) {}
+    };
+    req.onerror = function () { reject(req.error || new Error('idb')); };
+    req.onblocked = function () { reject(new Error('blocked')); };
+    req.onsuccess = function () { resolve(req.result); };
+  });
+  dbPromise.catch(function () { dbPromise = null; });
+  return dbPromise;
+}
+
 // أقرب فصل منزّل للرواية دي: بيستخدمه صفحة «مفيش نت» عشان يودّي المستخدم لفصل بيقراه فعلًا
 function nearestStoredChapter(slug, num) {
-  return new Promise(function (resolve) {
-    let settled = false;
-    function done(value) { if (!settled) { settled = true; resolve(value); } }
-    try {
-      const req = indexedDB.open('abdonovel-dl', 1);
-      req.onupgradeneeded = function () {
-        try {
-          const db = req.result;
-          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
-          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
-        } catch (e) {}
-      };
-      req.onerror = function () { done(null); };
-      req.onblocked = function () { done(null); };
-      req.onsuccess = function () {
-        const db = req.result;
-        try {
-          if (!db.objectStoreNames.contains('meta')) { db.close(); done(null); return; }
-          const tx = db.transaction('meta', 'readonly');
-          const all = tx.objectStore('meta').getAll();
-          all.onsuccess = function () {
-            const rows = (all.result || []).filter(function (row) { return row && row.slug === slug; })
-              .map(function (row) { return row.num; })
-              .sort(function (a, b) { return a - b; });
-            try { db.close(); } catch (e) {}
-            let before = null;
-            let after = null;
-            rows.forEach(function (value) {
-              if (value < num && (before === null || value > before)) before = value;
-              if (value > num && (after === null || value < after)) after = value;
-            });
-            done({ total: rows.length, before: before, after: after });
-          };
-          all.onerror = function () { try { db.close(); } catch (e) {} done(null); };
-        } catch (e) { done(null); }
-      };
-    } catch (e) { done(null); }
-  });
+  return openDownloadDb().then(function (db) {
+    return new Promise(function (resolve) {
+      let settled = false;
+      function done(value) { if (!settled) { settled = true; resolve(value); } }
+      try {
+        if (!db.objectStoreNames.contains('meta')) { done(null); return; }
+        const tx = db.transaction('meta', 'readonly');
+        const all = tx.objectStore('meta').getAll();
+        all.onsuccess = function () {
+          const rows = (all.result || []).filter(function (row) { return row && row.slug === slug; })
+            .map(function (row) { return row.num; })
+            .sort(function (a, b) { return a - b; });
+          let before = null;
+          let after = null;
+          rows.forEach(function (value) {
+            if (value < num && (before === null || value > before)) before = value;
+            if (value > num && (after === null || value < after)) after = value;
+          });
+          done({ total: rows.length, before: before, after: after });
+        };
+        all.onerror = function () { done(null); };
+      } catch (e) { done(null); }
+    });
+  }).catch(function () { return null; });
 }
 
 function esc(value) {
@@ -269,40 +313,26 @@ function chapterKeyFromPath(pathname) {
 function storedChapter(pathname) {
   const key = chapterKeyFromPath(pathname);
   if (!key) return Promise.resolve(null);
-  return new Promise(function (resolve) {
-    let settled = false;
-    function done(value) { if (!settled) { settled = true; resolve(value); } }
-    try {
-      const req = indexedDB.open('abdonovel-dl', 1);
-      req.onupgradeneeded = function () {
-        try {
-          const db = req.result;
-          if (!db.objectStoreNames.contains('chapters')) db.createObjectStore('chapters', { keyPath: 'key' });
-          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
-        } catch (e) {}
-      };
-      req.onerror = function () { done(null); };
-      req.onblocked = function () { done(null); };
-      req.onsuccess = function () {
-        const db = req.result;
-        try {
-          if (!db.objectStoreNames.contains('chapters')) { db.close(); done(null); return; }
-          const tx = db.transaction('chapters', 'readonly');
-          const get = tx.objectStore('chapters').get(key);
-          get.onsuccess = function () {
-            const record = get.result;
-            try { db.close(); } catch (e) {}
-            if (!record || !record.html) { done(null); return; }
-            done(new Response(record.html, {
-              status: 200,
-              headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Abdonovel-Offline': '1' }
-            }));
-          };
-          get.onerror = function () { try { db.close(); } catch (e) {} done(null); };
-        } catch (e) { done(null); }
-      };
-    } catch (e) { done(null); }
-  });
+  return openDownloadDb().then(function (db) {
+    return new Promise(function (resolve) {
+      let settled = false;
+      function done(value) { if (!settled) { settled = true; resolve(value); } }
+      try {
+        if (!db.objectStoreNames.contains('chapters')) { done(null); return; }
+        const tx = db.transaction('chapters', 'readonly');
+        const get = tx.objectStore('chapters').get(key);
+        get.onsuccess = function () {
+          const record = get.result;
+          if (!record || !record.html) { done(null); return; }
+          done(new Response(record.html, {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Abdonovel-Offline': '1' }
+          }));
+        };
+        get.onerror = function () { done(null); };
+      } catch (e) { done(null); }
+    });
+  }).catch(function () { return null; });
 }
 
 async function matchCachedPage(request) {
@@ -341,13 +371,89 @@ function storeNav(request, response) {
   return putPage(request.url || request, response);
 }
 
+// الطلب اللي بدأ في السباق بيكمّل في الخلفية: لو وصل، بيتخزّن للفتحة الجاية
+// والشبكة بتترجّع «شغالة» تاني. الصفحة الحالية مش بتستناه.
+function refreshLater(event, pending, request) {
+  try {
+    event.waitUntil((async function () {
+      const late = await Promise.race([pending, deadline(NAV_LATE_MS, null)]);
+      if (!late || !late.res) return;
+      const res = late.res;
+      if (!res.ok || res.redirected || res.type === 'opaqueredirect') return;
+      netHealthy();
+      await storeNav(request, res);
+    })().catch(function () {}));
+  } catch (e) { /* مفيش waitUntil: مش مشكلة */ }
+}
+
+async function handleNavigation(event, request, url) {
+  const hardOffline = !!(self.navigator && self.navigator.onLine === false);
+  const chapterKey = chapterKeyFromPath(url.pathname);
+  // المصادر المحلية بتبدأ في التوازي: كاش الصفحات + الفصل المنزّل
+  const cachedP = matchCachedPage(request);
+  const storedP = chapterKey ? storedChapter(url.pathname) : Promise.resolve(null);
+
+  // أوفلاين معروف: مفيش أي طلب شبكة خالص
+  if (hardOffline) {
+    const stored = await storedP;
+    if (stored) return stored;
+    const cached = await cachedP;
+    if (cached) return cached;
+    return offlinePageFor(url.pathname);
+  }
+
+  // سقف أقصر لما نعرف إن الشبكة كانت ساقطة — عشان التطبيق ما يدفعش التمن في كل صفحة
+  const budget = netDown() ? NET_BACKOFF_DEADLINE_MS : NAV_DEADLINE_MS;
+  const pending = fetch(request).then(function (res) { return { res: res }; }, function () { return { failed: true }; });
+  const first = await Promise.race([pending, deadline(budget, { timeout: true })]);
+
+  if (first && first.res) {
+    const res = first.res;
+    if (res.type === 'opaqueredirect' || res.redirected) {
+      const followed = await followRedirect(request);
+      if (followed) {
+        if (!followed.login && followed.response.ok && !followed.response.redirected) await storeNav(request, followed.response);
+        return followed.response;
+      }
+      return res;
+    }
+    if (res.ok) await storeNav(request, res);
+    netHealthy();
+    return res;
+  }
+
+  if (first && (first.failed || first.timeout)) netFailed();
+
+  // مفيش شبكة (فشل/سكوت): المحلي فورًا، والشبكة تكمّل في الخلفية
+  const stored = await storedP;
+  if (stored) { refreshLater(event, pending, request); return stored; }
+  const cached = await cachedP;
+  if (cached) { refreshLater(event, pending, request); return cached; }
+
+  // مفيش أي نسخة محلية: نستنى نفس الطلب اللي بدأ (مش طلب جديد) بسقف إضافي
+  if (first && first.timeout) {
+    const late = await Promise.race([pending, deadline(NAV_LATE_MS, null)]);
+    if (late && late.res) {
+      const res = late.res;
+      if (res.ok && !res.redirected) await storeNav(request, res);
+      netHealthy();
+      return res;
+    }
+  }
+
+  // مسار فصل: صفحة الفصل نفسها برسالة واضحة (مش صفحة الخطأ العامة)
+  if (chapterKey) return await offlinePageFor(url.pathname);
+  const fallback = await caches.match(abs('/offline.html'), { ignoreSearch: true });
+  if (fallback) return fallback;
+  return await offlinePageFor(url.pathname);
+}
+
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.pathname === '/login') return;
   // الخروج: امسح الكاش كله قبل ما الطلب يكمّل. الصفحات المخزّنة محتوى الموقع المحمي،
   // ومش معقول تفضل تتقرا من غير نت بعد ما المستخدم خرج (أو انتهت جلسته).
   if (url.pathname === '/logout') {
@@ -363,73 +469,23 @@ self.addEventListener('fetch', function (event) {
   // التعليقات وإعدادات الحساب وموضع القراءة: شبكة على طول — مفيش أي تخزين لطلبات /api
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  // التنقّل: الشبكة الأول. الكاش بديل بس (فشل/سكوت الشبكة/أوفلاين)
-  if (req.mode === 'navigate') {
+  // صفحة الدخول: مابنخزّنهاش، بس التنقّل ليها برضه بسقف — عشان ما تعلّقش على شبكة ميتة
+  if (url.pathname === '/login' && req.mode === 'navigate') {
     event.respondWith((async function () {
-      // أوفلاين معروف: مفيش داعي نستنى الشبكة أصلًا
-      if (self.navigator && self.navigator.onLine === false) {
-        const offlineCached = await matchCachedPage(req);
-        if (offlineCached) return offlineCached;
-        const offlineStored = await storedChapter(url.pathname);
-        if (offlineStored) return offlineStored;
-        return await offlinePageFor(url.pathname);
-      }
-
-      let network;
-      try {
-        network = await Promise.race([
-          fetch(req).then(function (res) { return { res: res }; }),
-          new Promise(function (resolve) { setTimeout(function () { resolve({ timeout: true }); }, NAV_DEADLINE_MS); }),
-        ]);
-      } catch (error) {
-        network = { failed: true };
-      }
-
-      if (network && network.res) {
-        const res = network.res;
-        if (res.type === 'opaqueredirect' || res.redirected) {
-          const followed = await followRedirect(req);
-          if (followed) {
-            if (!followed.login && followed.response.ok && !followed.response.redirected) await storeNav(req, followed.response);
-            return followed.response;
-          }
-          return res;
-        }
-        if (res.ok) await storeNav(req, res);
-        return res;
-      }
-
-      // الشبكة سكتت: نعرض المخزّن (لو موجود) ونكمّل التحديث في الخلفية
-      const cached = await matchCachedPage(req);
-      if (cached) {
-        if (network && network.timeout) {
-          event.waitUntil((async function () {
-            try {
-              const res = await fetch(req);
-              if (res && res.ok && !res.redirected) await storeNav(req, res);
-            } catch (e) {}
-          })());
-        }
-        return cached;
-      }
-
-      // مفيش نسخة مخزّنة: نستنى الشبكة (البطء مش سبب كفاية لصفحة «مفيش إنترنت»)
-      if (network && network.timeout) {
-        try {
-          const res = await fetch(req);
-          if (res && res.ok && !res.redirected) await storeNav(req, res);
-          return res;
-        } catch (e) {}
-      }
-
-      const stored = await storedChapter(url.pathname);
-      if (stored) return stored;
-      // مسار فصل: صفحة الفصل نفسها برسالة واضحة (مش صفحة الخطأ العامة)
-      if (chapterKeyFromPath(url.pathname)) return await offlinePageFor(url.pathname);
-      const fallback = await caches.match(abs('/offline.html'), { ignoreSearch: true });
-      if (fallback) return fallback;
-      return await offlinePageFor(url.pathname);
+      const pending = fetch(req).then(function (res) { return { res: res }; }, function () { return { failed: true }; });
+      const first = await Promise.race([pending, deadline(NAV_DEADLINE_MS, { timeout: true })]);
+      if (first && first.res) return first.res;
+      return htmlPage('مفيش إنترنت — FoxNovel',
+        '<header class="page-head"><h1>مفيش إنترنت دلوقتي</h1>'
+        + '<p class="page-note">تسجيل الدخول محتاج اتصال. جرّب تاني لما النت يرجع.</p></header>'
+        + '<div class="actions">' + actionButton('/', 'الرجوع للموقع', true) + '</div>');
     })());
+    return;
+  }
+  if (url.pathname === '/login') return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(handleNavigation(event, req, url));
     return;
   }
 
@@ -437,19 +493,31 @@ self.addEventListener('fetch', function (event) {
   // بالرابط كامل — عشان نشر جديد برقم بصمة جديد يبقى طلب جديد وياخد الملف الجديد
   // من الشبكة. من غير كده الـignoreSearch كان بيرجّع نسخة قديمة للأبد حتى بعد النشر.
   event.respondWith((async function () {
+    // طلب بيقول صريح «مش عايز كاش» (زي مقارنة نسخة الفصل المنزّل بالجديد):
+    // لازم يروح للشبكة، مش يتقاله نسخة الكاش. من غير السطر ده الفصل المنزّل
+    // كان بيتقارن بنسخة الكاش نفسها، فالتصحيحات عمرها ما بتوصل.
+    const wantsFresh = req.cache === 'no-store' || req.cache === 'reload';
     const versioned = url.searchParams.has('v');
-    let cached = await caches.match(req, { ignoreSearch: !versioned });
-    if (cached) return cached;
-    // طلب بـ?v=<بصمة نشر>: لو مش موجود بالرابط الكامل، نرضى بأي نسخة مخزّنة من نفس
-    // المسار. من غير السطر ده، صفحة اتخزّنت ببصمة قديمة (أو فصل منزّل) بتطلب ملفات
-    // ?v=قديم مش في الكاش، فبترجع 504 أوفلاين والصفحة بتطلع من غير تنسيق وأزرار مكسورة.
-    if (versioned) {
-      cached = await caches.match(req, { ignoreSearch: true });
+    if (!wantsFresh) {
+      let cached = await caches.match(req, { ignoreSearch: !versioned });
       if (cached) return cached;
+      // طلب بـ?v=<بصمة نشر>: لو مش موجود بالرابط الكامل، نرضى بأي نسخة مخزّنة من نفس
+      // المسار. من غير السطر ده، صفحة اتخزّنت ببصمة قديمة (أو فصل منزّل) بتطلب ملفات
+      // ?v=قديم مش في الكاش، فبترجع 504 أوفلاين والصفحة بتطلع من غير تنسيق وأزرار مكسورة.
+      if (versioned) {
+        cached = await caches.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+      }
     }
     try {
-      const res = await fetch(req);
-      if (res && res.ok && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0
+      // سقف على أي ملف مش مخزّن: ملف واحد معلّق مايقدرش يعلّق الصفحة كلها
+      const res = await Promise.race([fetch(req), deadline(6000, null)]);
+      if (!res) {
+        const late = await caches.match(req, { ignoreSearch: true });
+        if (late) return late;
+        return new Response('', { status: 504, statusText: 'Offline' });
+      }
+      if (res.ok && !wantsFresh && (url.pathname.indexOf('/assets/') === 0 || url.pathname.indexOf('/covers/') === 0
         || url.pathname === '/manifest.webmanifest' || url.pathname === '/offline.html')) {
         try {
           const c = await caches.open(SHELL);
