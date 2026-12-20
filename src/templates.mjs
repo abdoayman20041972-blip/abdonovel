@@ -77,7 +77,7 @@ function searchOverlay(siteName) {
     <span class="drawer__username" data-drawer-name>…</span>
   </div>
   <nav class="drawer__nav" aria-label="أقسام الموقع">
-    <a class="drawer__link" href="/">${ICONS.home}<span>الروايات</span></a>
+    <a class="drawer__link" href="/novels/">${ICONS.home}<span>الروايات</span></a>
     <a class="drawer__link" href="/downloads/">${ICONS.download}<span>التنزيلات</span></a>
     <a class="drawer__link" href="/favorites/">${ICONS.bookmark}<span>المفضلة</span></a>
     <a class="drawer__link" href="/updates/">${ICONS.updates}<span>التحديثات</span></a>
@@ -177,8 +177,8 @@ function siteHead({ site, active: _active, burger: _burger = false, headSearch: 
   // التلات خطوط (الدراور) + أيقونة البحث على جنب، واللوجو والوردمارك في نص الهيدر بالظبط
   return `<header class="site-head">
   <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
-  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
-  <a class="brand__name-link" href="/"><span class="brand__name">Fox${WM_SEP}Novel</span></a>
+  <a class="brand__logo-link" href="/novels/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+  <a class="brand__name-link" href="/novels/"><span class="brand__name">Fox${WM_SEP}Novel</span></a>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
     ${themeButton()}
@@ -196,7 +196,7 @@ function bottomNav({ active }) {
   };
   // خمس تابات: الرئيسية في النص بالظبط، والروايات بأيقونة كتاب
   return `<nav class="bottom-nav" aria-label="تنقل سريع">
-  ${item('/', 'الروايات', ICONS.book, 'library')}
+  ${item('/novels/', 'الروايات', ICONS.book, 'library')}
   ${item('/downloads/', 'التنزيلات', ICONS.download, 'downloads')}
   ${item('/home/', 'الرئيسية', ICONS.home, 'home')}
   ${item('/favorites/', 'المفضلة', ICONS.bookmark, 'favorites')}
@@ -492,11 +492,28 @@ function tagFilters(novels) {
   }
   return `<div class="genres">
     <h2 class="genres__title">الأنواع</h2>
-    <div class="chip-row" id="tag-filters" role="group" aria-label="فلترة بالنوع">
-      <button class="chip" type="button" data-tag="" aria-pressed="true">الكل</button>
-      ${tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`).join('\n      ')}
+    <div class="genres__rows" id="tag-filters" role="group" aria-label="فلترة بالنوع">
+      ${chunkChips([`<button class="chip" type="button" data-tag="" aria-pressed="true">الكل</button>`,
+        ...tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`)])
+        .map((line) => `<div class="chip-row chip-row--line">${line.join('')}</div>`).join('\n      ')}
     </div>
   </div>`;
+}
+
+// تقسيم شرائح الأنواع على سطور كاملة: أول سطر 4، وبعدها 3 في السطر،
+// وآخر سطر ماينفعش يبقى شريحة واحدة (بتتدمج مع اللي قبلها)
+function chunkChips(chips) {
+  const rest = chips.slice();
+  const lines = [rest.splice(0, 4)];
+  while (rest.length) {
+    const take = rest.length === 4 ? 4 : 3;
+    lines.push(rest.splice(0, take));
+  }
+  if (lines.length > 1 && lines[lines.length - 1].length === 1) {
+    const last = lines.pop();
+    lines[lines.length - 1].push(...last);
+  }
+  return lines;
 }
 
 function _sortControl() {
@@ -553,7 +570,7 @@ ${bottomNav({ active: 'library' })}`;
     title: `${site} · ${tagline}`,
     description: `${site}: ${tagline}.`,
     bodyClass: 'page-library', main, scripts: ['site.js'], stamp, novels,
-    siteName: site, url: '/', image: '/assets/og/default.png',
+    siteName: site, url: '/novels/', image: '/assets/og/default.png',
   });
 }
 
@@ -567,8 +584,9 @@ function latestChapters(novels) {
   }
   rows.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-    if (a.novel.slug !== b.novel.slug) return a.novel.slug < b.novel.slug ? -1 : 1;
-    return b.chapter.number - a.chapter.number;
+    // نفس اليوم: الأحدث نشرًا (رقم الفصل الأعلى) الأول، مش ترتيب أبجدي ثابت للروايات
+    if (a.chapter.number !== b.chapter.number) return b.chapter.number - a.chapter.number;
+    return a.novel.slug < b.novel.slug ? -1 : 1;
   });
   return rows;
 }
@@ -591,7 +609,6 @@ export function updatesPage({ site, novels, today, stamp }) {
     rows.push(row);
     if (rows.length >= UPDATES_LIMIT) break;
   }
-  const hidden = all.length - rows.length;
   const groups = [];
   for (const row of rows) {
     const last = groups[groups.length - 1];
@@ -616,18 +633,12 @@ export function updatesPage({ site, novels, today, stamp }) {
     </ol>
   </section>`).join('\n  ');
 
-  const more = hidden > 0
-    ? `<p class="updates__more">بنعرض آخر ${UPDATES_LIMIT} تحديث. كل فصول أي رواية موجودة في صفحتها من <a href="/">المكتبة</a>.</p>`
-    : '';
+  const more = '';
 
   const main = `${siteHead({ site, active: 'updates' })}
 <main class="wrap wrap--updates">
   <section class="library-head">
     <h1>آخر التحديثات</h1>
-    <div class="chip-row upd-modes" role="group" aria-label="طريقة العرض">
-      <button class="chip" type="button" data-upd-mode="day" aria-pressed="true">مفصّل</button>
-      <button class="chip" type="button" data-upd-mode="novel" aria-pressed="false">مجمّع</button>
-    </div>
   </section>
   ${rows.length ? body : '<div class="empty"><p>لسه مفيش فصول نزلت.</p></div>'}
   ${more}
@@ -669,8 +680,8 @@ export function novelPage({ site, novels, novel, stamp }) {
   const more = novel.chapters.length > shown.length;
 
   const main = `<header class="site-head site-head--novel">
-  <a class="back-link" href="/" data-back>${ICONS.prev}<span>كل الروايات</span></a>
-  <a class="brand__logo-link" href="/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+  <a class="back-link" href="/novels/" data-back>${ICONS.prev}<span>كل الروايات</span></a>
+  <a class="brand__logo-link" href="/novels/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
 </header>
 <main class="wrap">
 
@@ -681,7 +692,7 @@ export function novelPage({ site, novels, novel, stamp }) {
       ${novel.originalTitle ? `<p class="hero__original" lang="en" dir="ltr">${esc(novel.originalTitle)}</p>` : ''}
       ${novel.author ? `<p class="hero__author">الكاتب: <bdi>${esc(novel.author)}</bdi></p>` : ''}
       ${metaLine({ novel, withCount: true, withCounter: false })}
-      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
+      ${(novel.tags || []).length ? `<p class="hero__tags">${novel.tags.map((tag) => `<a class="hero__tag" href="/novels/?tag=${encodeURIComponent(tag)}">${esc(tag)}</a>`).join('')}</p>` : ''}
       <div class="hero__cta">
         ${first ? `<a class="btn btn--primary" id="start-read" href="${first.href}">ابدأ القراءة</a>` : ''}
         <a class="btn btn--primary btn--block" id="resume-cta" href="#" hidden>كمّل</a>
@@ -725,7 +736,7 @@ export function notFoundPage({ site, novels = [], stamp }) {
     <h1>الصفحة دي مش موجودة</h1>
   </header>
   <div class="actions">
-    <a class="btn btn--primary" href="/">كل الروايات</a>
+    <a class="btn btn--primary" href="/novels/">كل الروايات</a>
   </div>
 </main>
 ${bottomNav({ active: '' })}`;
@@ -774,7 +785,7 @@ export function settingsPage({ site, novels, stamp }) {
   </section>
   <a class="set__out" href="/logout">تسجيل الخروج</a>
   <div class="set__back">
-    <a class="btn btn--primary" href="/">رجوع للموقع</a>
+    <a class="btn btn--primary" href="/novels/">رجوع للموقع</a>
   </div>
 </main>
 ${bottomNav({ active: '' })}`;
@@ -792,7 +803,7 @@ ${bottomNav({ active: '' })}`;
 // ترويسة مختلفة عن باقي الصفحات: لوجو + اسم + وضع ليلي، وتحتها الترحيب بالاسم
 function homeHead({ site }) {
   return `<header class="home-head">
-  <a class="home-head__brand" href="/" aria-label="${esc(site)}">
+  <a class="home-head__brand" href="/novels/" aria-label="${esc(site)}">
     <img class="home-head__logo" src="/assets/favicon.svg" alt="" width="40" height="40" decoding="async">
     <span class="home-head__name">Fox${WM_SEP}Novel</span>
   </a>
@@ -1033,7 +1044,7 @@ function readerPanel({ novel, chapter, label }) {
   <!-- نفس قاعدة شريط القارئ: التالي على اليمين بسهم يمين، والسابق على الشمال بسهم شمال -->
   <div class="panel__icons" role="group" aria-label="تنقل سريع">
     ${iconBtn(chapter.next, 'next')}
-    <a class="picon" href="/" aria-label="الرئيسية">${ICONS.home}</a>
+    <a class="picon" href="/home/" aria-label="الرئيسية">${ICONS.home}</a>
     <button class="picon" type="button" id="pico-chapters" aria-label="فهرس الفصول" aria-controls="sheet" aria-expanded="false">${ICONS.list}</button>
     <button class="picon" type="button" id="pico-comments" aria-label="التعليقات">${ICONS.comment}</button>
     ${iconBtn(chapter.prev, 'prev')}
@@ -1222,7 +1233,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   // (الشريط في مسار الصفحة — ظاهر في أول الفصل وبيختفي بالسكرول، مفيش sticky)
   const readerHead = `<header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
-    <a class="rhead__brand" href="/">
+    <a class="rhead__brand" href="/novels/">
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
       <span class="rhead__brandname">Fox${WM_SEP}Novel</span>
     </a>
@@ -1277,4 +1288,23 @@ ${readerPanel({ novel, chapter: { ...chapter, prev, next }, label })}`;
     novels,
     siteName: site, url: chapter.href, image: novel.cover || '', imageW: 1024, imageH: 1536, ogType: 'article',
   });
+}
+
+// الجذر / بقى يودّي على الرئيسية — تحويل فوري + رابط احتياطي لو الجافاسكربت متعطّل
+export function rootRedirectPage({ stamp }) {
+  return `<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<title>FoxNovel</title>
+<link rel="canonical" href="/home/">
+<meta http-equiv="refresh" content="0; url=/home/">
+<script>location.replace('/home/');</script>
+</head>
+<body>
+<p><a href="/home/">الرئيسية</a> · <a href="/novels/">كل الروايات</a></p>
+</body>
+</html>`;
 }

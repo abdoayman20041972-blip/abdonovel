@@ -66,7 +66,7 @@ const SHELL_URLS = [
 // التابات اللي بتتحدّث في الخلفية بعد التفعيل. تثبيتها نفسها بتحصل من
 // offline-manifest.json (بيضم الخمسة)، بس من غير التحديث ده الصفحة المخزّنة
 // بتفضل نسخة يوم التثبيت لحد ما المستخدم يفتحها بنفسه — و/updates/ بتتغير كل شوية.
-const REVALIDATE_PAGES = ['/', '/home/', '/favorites/', '/downloads/', '/updates/'];
+const REVALIDATE_PAGES = ['/novels/', '/home/', '/favorites/', '/downloads/', '/updates/'];
 
 // آخر وقت عرفنا فيه إن الشبكة مابتوصّلش (فشل أو سكوت). بيقلّل السقف مؤقتًا.
 let networkDownUntil = 0;
@@ -265,7 +265,7 @@ function genericOfflinePage() {
     '<header class="page-head"><h1>مفيش إنترنت دلوقتي</h1>'
     + '<p class="page-note">الصفحة دي مش متخزّنة على جهازك. الفصول اللي نزّلتها بتفتح من غير نت، والمكتبة والروايات بتفتح من النسخة المحفوظة.</p></header>'
     + '<div class="actions">'
-    + actionButton('/', 'المكتبة', true)
+    + actionButton('/novels/', 'المكتبة', true)
     + actionButton('/downloads/', 'التنزيلات')
     + actionButton('/favorites/', 'المفضلة')
     + '</div>');

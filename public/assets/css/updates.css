@@ -10,6 +10,7 @@
 }
 .library-head h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.2; }
 .day { margin-bottom: 1.1rem; }
+.day:last-of-type { margin-bottom: 0; }
 .upd-modes { margin-top: 0.4rem; }
 .day .update-row__chapter {
   display: -webkit-box;

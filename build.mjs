@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { countWords, readingMinutes, esc } from './src/format.mjs';
-import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, homePage, setBuildCommit, SITE_ORIGIN } from './src/templates.mjs';
+import { libraryPage, updatesPage, novelPage, chaptersPage, readerPage, notFoundPage, favoritesPage, downloadsPage, settingsPage, homePage, setBuildCommit, SITE_ORIGIN, rootRedirectPage} from './src/templates.mjs';
 
 // لقطة حالة الشجرة **قبل** أي كتابة: البناء نفسه بيكتب ملفات مولّدة، فلو قرينا
 // `git status` بعد الكتابة هنحسب شغل البناء على إنه تعديل من المستخدم — ده اللي كان
@@ -270,7 +270,9 @@ async function main() {
   const written = [];
   const today = new Date().toISOString().slice(0, 10);
 
-  written.push(await writePage('index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
+  // المكتبة انتقلت لـ/novels/ — الجذر بقى يودّي على الرئيسية (طلب عبده 20 ديسمبر)
+  written.push(await writePage('novels/index.html', libraryPage({ ...model, stamp }), [], allowedUrls));
+  written.push(await writePage('index.html', rootRedirectPage({ stamp })));
   written.push(await writePage('updates/index.html', updatesPage({ ...model, today, stamp }), [], allowedUrls));
   written.push(await writePage('home/index.html', homePage({ ...model, today, stamp })));
   written.push(await writePage('favorites/index.html', favoritesPage({ ...model, stamp })));

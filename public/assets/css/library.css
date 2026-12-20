@@ -154,4 +154,32 @@
   flex-wrap: wrap;
   gap: 0.45rem;
   overflow: visible;
-}.genres .chip, #status-filters .chip{ flex: 0 0 auto; }
+}.genres .chip, #status-filters .chip{
+  justify-content: center;
+  text-align: center;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+  min-height: 36px;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.25;
+}
+/* كل سطر مجموعة شرائح لوحده: بيتملي بالكامل — صفر فراغ في آخر السطر */
+.genres__rows { display: grid; gap: 6px; padding: 0; margin: 0; }
+.genres__rows .chip-row--line {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+#status-filters { display: flex; gap: 6px; justify-content: flex-start; }
+/* ديسكتوب: الشرائح ترجع لحجمها الطبيعي وسطر واحد طبيعي */
+@media (min-width: 900px) {
+  .genres__rows { display: flex; flex-wrap: wrap; gap: 6px; }
+  .genres__rows .chip-row--line { display: contents; }
+  .genres .chip, #status-filters .chip { flex: 0 0 auto; }
+}
