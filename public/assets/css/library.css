@@ -148,11 +148,10 @@
 .toolbar__row {
   align-items: center; display: grid; gap: 0.6rem; }.genres .chip-row{
   scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: 2px;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0.45rem;
-  overflow-x: auto;
+  overflow: visible;
 }.genres .chip, #status-filters .chip{ flex: 0 0 auto; }
