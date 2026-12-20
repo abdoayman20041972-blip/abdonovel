@@ -1,1 +1,45 @@
-/* favorites.css — مقسّم من style.css (9242c1b7). نقل حرفي. */
+/* صفحة المفضلة: أدوات + شارات + شريط التراجع */
+.fav-tools { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
+.fav-progress { display: block; font-size: 0.72rem; color: var(--ink-3); margin-top: 0.1rem; }
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.mini-badge--new { background: var(--accent-wash); color: var(--accent); }
+.page-favorites .toast {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+.page-favorites .toast.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.page-favorites .toast__undo {
+  border: 0;
+  background: none;
+  color: var(--accent-2);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
