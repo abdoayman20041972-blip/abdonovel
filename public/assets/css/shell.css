@@ -20,9 +20,9 @@
 /* الدورة 2: على الديسكتوب الكبير الحاوية بقت أوسع، عشان شبكة الأغلفة ما تبقاش صغيرة وسط فراغ.
    القارئ (wrap--narrow) وصفحة التحديثات (wrap--updates) مش بيتأثروا. */
 @media (min-width: 1024px) {
-  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 940px; }}
+  .wrap:not(.wrap--narrow):not(.wrap--updates):not(.wrap--home) { max-width: 940px; }}
 @media (min-width: 1280px) {
-  .wrap:not(.wrap--narrow):not(.wrap--updates) { max-width: 1140px; }}
+  .wrap:not(.wrap--narrow):not(.wrap--updates):not(.wrap--home) { max-width: 1140px; }}
 
 .theme-toggle__sun { display: none; }
 

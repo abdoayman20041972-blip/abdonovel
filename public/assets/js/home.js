@@ -27,7 +27,8 @@
       var name = firstName(data && data.name);
       var el = document.getElementById('home-name');
       if (!name || !el) return;
-      el.textContent = ' ' + name;
+      // اسم لاتيني ملزوق في تحية عربية بيبان غلط: «مرحبًا بك» بدل «مرحبًا Abdo»
+      el.textContent = /^[A-Za-z]/.test(name) ? ' بك' : ' ' + name;
       el.hidden = false;
     })
     .catch(function () { /* أوفلاين: الترحيب من غير اسم */ });

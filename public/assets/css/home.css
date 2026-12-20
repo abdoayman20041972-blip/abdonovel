@@ -57,3 +57,10 @@
 
 /* ≤380: حشوة أضيق وفراغ أقل عشان الهيدر يفضل سطر واحد على 320 */
 @media (max-width:380px){.home-head{padding-inline:10px}.home-head__end{gap:4px}}
+
+/* ≥720: الرئيسية عمود واحد بعرض الفون، والترويسة متوسّطة — نفس تصميم 390 بالظبط */
+@media (min-width:720px){
+  .home-head { grid-template-columns: auto auto; justify-content: center; column-gap: 1.1rem; align-items: center; padding-inline: 0; }
+  .home-head__end { justify-content: center; }
+  .home-hello { text-align: center; }
+}
