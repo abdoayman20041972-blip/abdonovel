@@ -6,9 +6,15 @@
    الحماية على **المحتوى المنشور**، مش على النمو: تعديل فصل محمي أو حذفه = فشل،
    لكن **إضافة فصل جديد** في النطاق المحمي مسموحة (مفيش محتوى منشور بيتغيّر).
 
-   التعديل بيعدّي في حالتين بس: استبدال صيغة مصطلح معتمدة (TERM_SUBS)،
+   التعديل بيعدّي في تلات حالات: استبدال صيغة مصطلح معتمدة (TERM_SUBS)،
    أو **تصحيح من مراجعة موثّقة** — مدخل في review-log.md لنفس الفصل بتاريخ النهاردة
-   + كوميت بيسمّي المراجعة. الحذف ممنوع في كل الحالات.
+   + كوميت بيسمّي المراجعة، أو **تعديل `publishedAt` بس** في مدخل الفصل جوه novels.json.
+
+   استثناء `publishedAt`: ده بيانات فهرس (ترتيب ظهور الفصل في /updates/)، مش محتوى منشور.
+   الفصول اللي اتضافت بـ publishedAt=0 كانت بتقع آخر القائمة وتغيب عن /updates/،
+   وإصلاحها لازم يمس مدخلات فصول محمية كمان. أي مفتاح تاني في المدخل بيتغيّر = فشل زي الأول.
+
+   الحذف ممنوع في كل الحالات.
 
    الاستخدام: node tools/publish/protected-chapters.mjs --ref <الفرع-أو-الكوميت> [--slug <slug>] [--max 302]
    كود خروج 1 = فيه فصل محمي اتغيّر أو اتشال من غير مبرر (الإضافة مش مخالفة).
@@ -115,6 +121,7 @@ function commitNamesReview(path) {
 }
 
 const failures = [];
+const publishedAtOnly = [];
 for (const [slug, map] of protectedInRef) {
   for (const [num, path] of [...map].sort((a, b) => a[0] - b[0])) {
     let baseBlob = '';
@@ -148,7 +155,7 @@ for (const [slug, map] of protectedInRef) {
   }
 }
 
-// novels.json: مدخلات الفصول المحمية لازم تفضل زي main
+// novels.json: مدخلات الفصول المحمية لازم تفضل زي main (ما عدا publishedAt)
 try {
   const a = JSON.parse(git(['show', `${base}:data/novels.json`]));
   const b = JSON.parse(git(['show', `${ref}:data/novels.json`]));
@@ -160,7 +167,15 @@ try {
     for (const c of protA) {
       const d = mapB.get(c.number);
       if (!d) { failures.push(`${na.slug} · novels.json: الفصل ${c.number} اتحذف`); continue; }
-      if (JSON.stringify(c) !== JSON.stringify(d)) failures.push(`${na.slug} · novels.json: مدخل الفصل ${c.number} اتغيّر`);
+      if (JSON.stringify(c) === JSON.stringify(d)) continue;
+      // استثناء publishedAt: بيانات فهرس مش محتوى — باقي المدخل لازم يطابق بالحرف
+      const { publishedAt: _a, ...restA } = c;
+      const { publishedAt: _b, ...restB } = d;
+      if (JSON.stringify(restA) === JSON.stringify(restB)) {
+        publishedAtOnly.push(`${na.slug} · ${c.number}`);
+        continue;
+      }
+      failures.push(`${na.slug} · novels.json: مدخل الفصل ${c.number} اتغيّر`);
     }
   }
 } catch (error) {
@@ -170,6 +185,7 @@ try {
 const total = [...protectedInRef.values()].reduce((s, m) => s + m.size, 0);
 if (added.length) console.log(`ℹ إضافة جديدة: ${added.length} فصل محمي جديد (مسموح — الحماية على المحتوى المنشور مش على النمو)`);
 if (reviewed.length) console.log(`ℹ تصحيح من مراجعة موثّقة: ${reviewed.length} فصل محمي (مدخل في review-log بتاريخ النهاردة + الكوميت بيسمّي المراجعة) — ${reviewed.join(' · ')}`);
+if (publishedAtOnly.length) console.log(`ℹ publishedAt بس: ${publishedAtOnly.length} مدخل فصل محمي اتغيّر فيه تاريخ النشر (مسموح — بيانات فهرس مش محتوى) — ${publishedAtOnly.join(' · ')}`);
 if (termOnly.length) console.log(`ℹ استثناء مصطلحات: ${termOnly.length} فصل محمي — تغيير صيغة مصطلح معتمدة بس (${termOnly.join(' · ')})`);
 if (failures.length) {
   console.log(`✗ ${failures.length} مشكلة في الفصول المحمية (≤${max}) — المقارنة مع ${base} من ${ref}:`);
