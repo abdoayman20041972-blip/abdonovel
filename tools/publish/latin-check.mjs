@@ -5,6 +5,10 @@
 // الأساس محفوظ في tools/publish/latin-baseline.json — الموجود قبل البوابة مسجّل،
 // وأي زيادة على العدد المسجّل أو ملف جديد فيه لاتيني بيفشل.
 // إعادة التسجيل بعد تصحيح مقصود: node tools/publish/latin-check.mjs --write
+//
+// استثناء معتمد (21 ديسمبر): **حروف الرتب** — الرتب في الروايات دي لاتينية أصلًا
+// (زي «رتبة SSS» في عنوان الرواية نفسها). الاستثناء محصور في: حرف واحد كبير من
+// S A B C D E F، ممكن معاه رقم واحد (D2)، وكلمة SSS. أي لاتيني تاني لسه يفشل.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +27,11 @@ export function scan() {
       let data;
       try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { continue; }
       const body = (data.paragraphs || []).filter((p) => typeof p === 'string').join('\n');
-      const hits = body.match(/[A-Za-z]/g);
+      // شيل حروف الرتب بس قبل العدّ (S · A · B · C · D · E · F · D2 · SSS)
+      const cleaned = body
+        .replace(/SSS/g, ' ')
+        .replace(/(?<![A-Za-z])[SABCDEF][0-9]?(?![A-Za-z])/g, ' ');
+      const hits = cleaned.match(/[A-Za-z]/g);
       if (hits) out[file] = hits.length;
     }
   }
