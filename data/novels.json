@@ -24591,6 +24591,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-520.json",
           "publishedAt": 1797859815
+        },
+        {
+          "number": 546,
+          "title": "فارسة الملكة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-546.json",
+          "publishedAt": 1797859875
+        },
+        {
+          "number": 547,
+          "title": "رتبة الخرافة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-547.json",
+          "publishedAt": 1797859935
+        },
+        {
+          "number": 548,
+          "title": "الميراث",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-548.json",
+          "publishedAt": 1797859995
+        },
+        {
+          "number": 549,
+          "title": "لقاء",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-549.json",
+          "publishedAt": 1797860055
+        },
+        {
+          "number": 550,
+          "title": "إطلاق النار على القدم",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-550.json",
+          "publishedAt": 1797860115
         }
       ],
       "tags": [
