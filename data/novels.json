@@ -24556,6 +24556,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-515.json",
           "publishedAt": 1797859515
+        },
+        {
+          "number": 516,
+          "title": "نتائج القتال والتعزيزات",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-516.json",
+          "publishedAt": 1797859575
+        },
+        {
+          "number": 517,
+          "title": "المفتاح",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-517.json",
+          "publishedAt": 1797859635
+        },
+        {
+          "number": 518,
+          "title": "اختراق",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-518.json",
+          "publishedAt": 1797859695
+        },
+        {
+          "number": 519,
+          "title": "استئناف المعركة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-519.json",
+          "publishedAt": 1797859755
+        },
+        {
+          "number": 520,
+          "title": "بداية الفجر",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-520.json",
+          "publishedAt": 1797859815
         }
       ],
       "tags": [
