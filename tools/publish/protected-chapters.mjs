@@ -3,8 +3,11 @@
    المقارنة **بالرقم المستخرج من اسم الملف**، مش بـglob — الـglob `ch-0* ch-1* ch-2*`
    بيسيب ch-300 وch-301 وch-302 بره الفحص.
 
+   الحماية على **المحتوى المنشور**، مش على النمو: تعديل فصل محمي أو حذفه = فشل،
+   لكن **إضافة فصل جديد** في النطاق المحمي مسموحة (مفيش محتوى منشور بيتغيّر).
+
    الاستخدام: node tools/publish/protected-chapters.mjs --ref <الفرع-أو-الكوميت> [--slug <slug>] [--max 302]
-   كود خروج 1 = فيه فصل محمي اتغيّر أو اتشال أو اتضاف.
+   كود خروج 1 = فيه فصل محمي اتغيّر أو اتشال (الإضافة مش مخالفة).
 */
 import { execFileSync } from 'node:child_process';
 
@@ -49,13 +52,15 @@ const TERM_SUBS = [
   ['يقوى سريعًا', 'يصبح أقوى سريعًا'],
 ];
 const termOnly = [];
+const added = [];
 
 const failures = [];
 for (const [slug, map] of protectedInRef) {
   for (const [num, path] of [...map].sort((a, b) => a[0] - b[0])) {
     let baseBlob = '';
     try { baseBlob = git(['rev-parse', `${base}:${path}`]).trim(); } catch (e) { baseBlob = ''; }
-    if (!baseBlob) { failures.push(`${slug} · الفصل ${num} — مش موجود على main`); continue; }
+    // فصل جديد في النطاق المحمي: مفيش محتوى منشور بيتغيّر، فالإضافة مسموحة.
+    if (!baseBlob) { added.push(`${slug} · الفصل ${num}`); continue; }
     const refBlob = git(['rev-parse', `${ref}:${path}`]).trim();
     if (refBlob !== baseBlob) {
       // استثناء واحد بس (قرار عبده 21 ديسمبر): استبدال صيغة مصطلح معتمدة.
@@ -101,6 +106,7 @@ try {
 }
 
 const total = [...protectedInRef.values()].reduce((s, m) => s + m.size, 0);
+if (added.length) console.log(`ℹ إضافة جديدة: ${added.length} فصل محمي جديد (مسموح — الحماية على المحتوى المنشور مش على النمو)`);
 if (termOnly.length) console.log(`ℹ استثناء مصطلحات: ${termOnly.length} فصل محمي — تغيير صيغة مصطلح معتمدة بس (${termOnly.join(' · ')})`);
 if (failures.length) {
   console.log(`✗ ${failures.length} مشكلة في الفصول المحمية (≤${max}) — المقارنة مع ${base} من ${ref}:`);
