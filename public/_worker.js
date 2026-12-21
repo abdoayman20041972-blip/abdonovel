@@ -1006,7 +1006,7 @@ __CSS_LINKS_ALL__
 const ADMIN_TABS = [
   { key: 'comments', label: 'التعليقات', live: true },
   { key: 'novels', label: 'الروايات', live: true },
-  { key: 'chapters', label: 'الفصول', live: false },
+  { key: 'chapters', label: 'الفصول', live: true },
   { key: 'reading', label: 'القراءة', live: true },
   { key: 'users', label: 'المستخدمين', live: true },
   { key: 'settings', label: 'إعدادات الموقع', live: true },
@@ -1036,6 +1036,34 @@ function adminPage(user, active = 'comments') {
     <ul class="admin__list" id="reading-list"></ul>
     <h2 class="admin__subhead">بالرواية</h2>
     <ul class="admin__list" id="reading-novels"></ul>
+  </section>`;
+
+  const chaptersPanel = `<section class="admin__panel" data-panel="chapters">
+    <div class="admin__toolbar">
+      <select class="admin__input" id="ch-novel" aria-label="الرواية"></select>
+      <span class="admin__count" id="ch-count"></span>
+      <button class="admin__btn" type="button" id="ch-new">فصل جديد</button>
+    </div>
+    <p class="admin__state" id="ch-state" role="status">بيحمّل…</p>
+    <div class="admin__empty" id="ch-empty" hidden></div>
+    <ul class="admin__list" id="ch-list"></ul>
+    <form class="admin__form" id="ch-form" hidden>
+      <div class="admin__row admin__row--fields">
+        <label class="admin__field"><span>رقم الفصل</span>
+          <input class="admin__input" type="number" id="ch-num" min="0" inputmode="numeric"></label>
+        <label class="admin__field"><span>العنوان</span>
+          <input class="admin__input" type="text" id="ch-title" maxlength="200"></label>
+      </div>
+      <label class="admin__field"><span>النص</span>
+        <textarea class="admin__input admin__input--area" id="ch-body" rows="12"></textarea></label>
+      <div class="admin__actions">
+        <button class="admin__btn" type="button" id="ch-preview">معاينة</button>
+        <button class="admin__btn admin__btn--primary" type="submit" id="ch-save">حفظ</button>
+        <button class="admin__btn admin__btn--danger" type="button" id="ch-hide">شيل من الفهرس</button>
+        <button class="admin__btn" type="button" id="ch-cancel">إلغاء</button>
+      </div>
+      <div class="admin__preview" id="ch-preview-box" hidden></div>
+    </form>
   </section>`;
 
   const novelsPanel = `<section class="admin__panel" data-panel="novels">
@@ -1099,6 +1127,8 @@ function adminPage(user, active = 'comments') {
     <div class="admin__empty" id="admin-empty" hidden></div>
     <ul class="admin__list" id="admin-list"></ul>
   </section>`
+    : current === 'chapters'
+      ? chaptersPanel
     : current === 'novels'
       ? novelsPanel
     : current === 'users'
@@ -1135,6 +1165,7 @@ __CSS_LINKS_ALL__
 ${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' : ''}
 ${current === 'users' ? '<script src="/assets/js/admin-users.js" defer></script>' : ''}
 ${current === 'novels' ? '<script src="/assets/js/admin-novels.js" defer></script>' : ''}
+${current === 'chapters' ? '<script src="/assets/js/admin-chapters.js" defer></script>' : ''}
 ${current === 'reading' ? '<script src="/assets/js/admin-reading.js" defer></script>' : ''}
 ${current === 'stats' ? '<script src="/assets/js/admin-stats.js" defer></script>' : ''}
 ${current === 'settings' ? '<script src="/assets/js/admin-settings.js" defer></script>' : ''}
@@ -1531,6 +1562,159 @@ async function saveNovelEdit(request, env) {
   });
 }
 
+/* ---------- الفصول: قراءة وتعديل على فرع admin/edits ---------- */
+
+const CHAPTER_PROTECTED_MAX = 302;
+
+async function ghReadBranch(env) {
+  const repo = ghRepo(env);
+  const edit = await ghJson(env, `/repos/${repo}/git/ref/heads/${EDIT_BRANCH}`);
+  return edit.ok ? EDIT_BRANCH : String(env.GITHUB_BRANCH || 'main');
+}
+
+async function ghGetFile(env, path, branch) {
+  const repo = ghRepo(env);
+  const res = await ghJson(env, `/repos/${repo}/contents/${path}?ref=${branch}`);
+  if (!res.ok || !res.data || !res.data.content) return null;
+  try {
+    return { json: JSON.parse(b64decode(res.data.content)), sha: res.data.sha };
+  } catch (error) {
+    return null;
+  }
+}
+
+async function ghPutFile(env, path, data, message, sha, branch) {
+  const repo = ghRepo(env);
+  const body = { message, content: b64encode(JSON.stringify(data, null, 1)), branch };
+  if (sha) body.sha = sha;
+  return ghJson(env, `/repos/${repo}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
+}
+
+async function adminChapterList(env, url) {
+  const slug = String(url.searchParams.get('slug') || '').trim();
+  if (!/^[a-z0-9-]{2,60}$/.test(slug)) return jsonOut(400, { ok: false, message: 'الرواية مش معروفة.' });
+  const branch = await ghReadBranch(env);
+  const data = await ghGetFile(env, NOVELS_PATH, branch);
+  if (!data || !data.json) return jsonOut(502, { ok: false, message: 'مش قادرين نقرا بيانات الروايات.' });
+  const novel = (data.json.novels || []).find((entry) => entry.slug === slug);
+  if (!novel) return jsonOut(404, { ok: false, message: 'الرواية مش موجودة.' });
+  const chapters = (novel.chapters || []).map((chapter) => ({
+    number: chapter.number,
+    title: chapter.title || '',
+    date: chapter.date || '',
+    file: chapter.file || '',
+    protected: Number(chapter.number) <= CHAPTER_PROTECTED_MAX,
+  }));
+  return jsonOut(200, {
+    ok: true,
+    slug,
+    title: novel.title || '',
+    branch,
+    writable: Boolean(env.GITHUB_TOKEN),
+    protectedMax: CHAPTER_PROTECTED_MAX,
+    chapters,
+  });
+}
+
+async function adminChapterRead(env, url) {
+  const slug = String(url.searchParams.get('slug') || '').trim();
+  const num = Number(url.searchParams.get('num'));
+  if (!/^[a-z0-9-]{2,60}$/.test(slug) || !Number.isInteger(num) || num < 0) {
+    return jsonOut(400, { ok: false, message: 'الفصل مش معروف.' });
+  }
+  const branch = await ghReadBranch(env);
+  const path = `data/novels/${slug}/ch-${num}.json`;
+  const file = await ghGetFile(env, path, branch);
+  if (!file) return jsonOut(404, { ok: false, message: 'ملف الفصل مش موجود.' });
+  return jsonOut(200, {
+    ok: true,
+    branch,
+    writable: Boolean(env.GITHUB_TOKEN),
+    protected: num <= CHAPTER_PROTECTED_MAX,
+    chapter: {
+      number: file.json.number || num,
+      title: file.json.title || '',
+      paragraphs: Array.isArray(file.json.paragraphs) ? file.json.paragraphs : [],
+    },
+  });
+}
+
+async function adminChapterSave(request, env) {
+  if (!env.GITHUB_TOKEN) {
+    return jsonOut(503, { ok: false, message: 'الكتابة متوقفة: السر مش مسجل', writable: false });
+  }
+  const body = await readJsonBody(request, 200000);
+  if (body.error) return jsonOut(400, { ok: false, message: 'الطلب مش مفهوم.' });
+  const input = body.data || {};
+  const action = String(input.action || '');
+  const slug = String(input.slug || '').trim();
+  const num = Number(input.num);
+  if (!/^[a-z0-9-]{2,60}$/.test(slug) || !Number.isInteger(num) || num < 0) {
+    return jsonOut(400, { ok: false, message: 'الفصل مش معروف.' });
+  }
+  const confirmed = input.confirm === true;
+  if (num <= CHAPTER_PROTECTED_MAX && !confirmed) {
+    return jsonOut(409, {
+      ok: false,
+      needsConfirm: true,
+      message: 'الفصل ' + num + ' محمي (≤ ' + CHAPTER_PROTECTED_MAX + '). لازم تأكيد صريح.',
+    });
+  }
+  if (!(await ensureEditBranch(env))) return jsonOut(502, { ok: false, message: 'مش قادرين نفتح فرع التعديلات.' });
+
+  const branch = EDIT_BRANCH;
+  const chapterPath = `data/novels/${slug}/ch-${num}.json`;
+
+  if (action === 'save') {
+    const title = String(input.title || '').trim().slice(0, 200);
+    const paragraphs = Array.isArray(input.paragraphs) ? input.paragraphs.map((p) => String(p)) : [];
+    if (!title) return jsonOut(400, { ok: false, message: 'العنوان مطلوب.' });
+    if (!paragraphs.length) return jsonOut(400, { ok: false, message: 'النص فاضي.' });
+    const current = await ghGetFile(env, chapterPath, branch);
+    const next = Object.assign({}, current ? current.json : { number: num }, { number: num, title, paragraphs });
+    const saved = await ghPutFile(env, chapterPath, next, 'لوحة الأدمن: تعديل الفصل ' + num, current ? current.sha : '', branch);
+    if (!saved.ok) return jsonOut(502, { ok: false, message: 'GitHub رفض الحفظ — جرّب تاني.' });
+    return jsonOut(200, { ok: true, branch, message: 'الفصل اتحفظ على فرع التعديلات ومستني البوابات.' });
+  }
+
+  if (action === 'hide') {
+    const data = await ghGetFile(env, NOVELS_PATH, branch);
+    if (!data || !data.json) return jsonOut(502, { ok: false, message: 'مش قادرين نقرا بيانات الروايات.' });
+    const novel = (data.json.novels || []).find((entry) => entry.slug === slug);
+    if (!novel) return jsonOut(404, { ok: false, message: 'الرواية مش موجودة.' });
+    const before = (novel.chapters || []).length;
+    novel.chapters = (novel.chapters || []).filter((chapter) => Number(chapter.number) !== num);
+    if (novel.chapters.length === before) return jsonOut(404, { ok: false, message: 'الفصل مش في الفهرس.' });
+    const saved = await ghPutFile(env, NOVELS_PATH, data.json, 'لوحة الأدمن: شيل الفصل ' + num + ' من الفهرس (الملف باقي)', data.sha, branch);
+    if (!saved.ok) return jsonOut(502, { ok: false, message: 'GitHub رفض الحفظ — جرّب تاني.' });
+    return jsonOut(200, { ok: true, branch, message: 'اتشال من الفهرس — الملف لسه في الريبو.' });
+  }
+
+  if (action === 'add') {
+    const title = String(input.title || '').trim().slice(0, 200);
+    const paragraphs = Array.isArray(input.paragraphs) ? input.paragraphs.map((p) => String(p)) : [];
+    if (!title) return jsonOut(400, { ok: false, message: 'العنوان مطلوب.' });
+    if (!paragraphs.length) return jsonOut(400, { ok: false, message: 'النص فاضي.' });
+    const existing = await ghGetFile(env, chapterPath, branch);
+    if (existing) return jsonOut(409, { ok: false, message: 'فصل بالرقم ده موجود بالفعل.' });
+    const created = await ghPutFile(env, chapterPath, { number: num, title, paragraphs }, 'لوحة الأدمن: إضافة الفصل ' + num, '', branch);
+    if (!created.ok) return jsonOut(502, { ok: false, message: 'GitHub رفض إضافة الملف — جرّب تاني.' });
+    const data = await ghGetFile(env, NOVELS_PATH, branch);
+    if (!data || !data.json) return jsonOut(502, { ok: false, message: 'الملف اتضاف بس الفهرس مش مقروء — راجع الفرع.' });
+    const novel = (data.json.novels || []).find((entry) => entry.slug === slug);
+    if (!novel) return jsonOut(404, { ok: false, message: 'الرواية مش موجودة.' });
+    const today = new Date().toISOString().slice(0, 10);
+    novel.chapters = (novel.chapters || []).concat([{ number: num, title, date: today, file: `${slug}/ch-${num}.json` }]);
+    novel.chapters.sort((a, b) => Number(a.number) - Number(b.number));
+    novel.updated = today;
+    const saved = await ghPutFile(env, NOVELS_PATH, data.json, 'لوحة الأدمن: إضافة الفصل ' + num + ' للفهرس', data.sha, branch);
+    if (!saved.ok) return jsonOut(502, { ok: false, message: 'الملف اتضاف والفهرس فشل — راجع الفرع.' });
+    return jsonOut(200, { ok: true, branch, message: 'الفصل اتضاف على فرع التعديلات ومستني البوابات.' });
+  }
+
+  return jsonOut(400, { ok: false, message: 'إجراء غير معروف.' });
+}
+
 /* ---------- المسار الرئيسي ---------- */
 
 export default {
@@ -1690,6 +1874,11 @@ export default {
         return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
       }
       // شاشات اللوحة اللي بتقرا من D1 مباشرة (قراءة بس)
+      if (path === '/api/admin/chapters' && request.method === 'GET') {
+        return url.searchParams.get('slug') ? await adminChapterList(env, url) : await adminNovelsState(env);
+      }
+      if (path === '/api/admin/chapter' && request.method === 'GET') return await adminChapterRead(env, url);
+      if (path === '/api/admin/chapters' && request.method === 'POST') return await adminChapterSave(request, env);
       if (path === '/api/admin/novels' && request.method === 'GET') return await adminNovelsState(env);
       if (path === '/api/admin/novels' && request.method === 'POST') return await saveNovelEdit(request, env);
       if (path === '/api/admin/settings' && request.method === 'GET') return await adminSettings(env);
