@@ -23450,6 +23450,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-360.json",
           "publishedAt": 1797850215
+        },
+        {
+          "number": 361,
+          "title": "تقرير قتالي من بعيد (الجزء الثالث)",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-361.json",
+          "publishedAt": 1797850275
+        },
+        {
+          "number": 362,
+          "title": "مباراة شطرنج",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-362.json",
+          "publishedAt": 1797850335
+        },
+        {
+          "number": 363,
+          "title": "سيّافو العناصر",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-363.json",
+          "publishedAt": 1797850395
+        },
+        {
+          "number": 364,
+          "title": "سحوبات عشوائية",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-364.json",
+          "publishedAt": 1797850455
+        },
+        {
+          "number": 365,
+          "title": "عاصمة الفوضى",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-365.json",
+          "publishedAt": 1797850515
         }
       ],
       "tags": [
