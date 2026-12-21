@@ -1255,10 +1255,10 @@ function siteSettingsJson(values) {
 
 async function readSiteSettings(env) {
   if (!env.DB) return siteSettingsJson(SITE_SETTING_DEFAULTS);
-  const cache = caches.default;
+  const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
   const key = new Request(SITE_CONFIG_CACHE_URL);
   try {
-    const hit = await cache.match(key);
+    const hit = cache ? await cache.match(key) : null;
     if (hit) return siteSettingsJson(await hit.json());
   } catch (error) {
     /* الكاش مش متاح — بنقرا من D1 على طول */
@@ -1276,7 +1276,7 @@ async function readSiteSettings(env) {
   }
   const settings = siteSettingsJson(values);
   try {
-    await cache.put(
+    if (cache) await cache.put(
       key,
       new Response(JSON.stringify(settings), {
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'max-age=60' },
@@ -1290,7 +1290,9 @@ async function readSiteSettings(env) {
 
 async function purgeSiteSettingsCache() {
   try {
-    await caches.default.delete(new Request(SITE_CONFIG_CACHE_URL));
+    if (typeof caches !== 'undefined' && caches.default) {
+      await caches.default.delete(new Request(SITE_CONFIG_CACHE_URL));
+    }
   } catch (error) {
     /* مفيش كاش */
   }
