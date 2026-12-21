@@ -24591,6 +24591,34 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-520.json",
           "publishedAt": 1797859815
+        },
+        {
+          "number": 521,
+          "title": "عالم جبل الثلج العظيم السحري",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-521.json",
+          "publishedAt": 1797859875
+        },
+        {
+          "number": 522,
+          "title": "النبوءة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-522.json",
+          "publishedAt": 1797859935
+        },
+        {
+          "number": 524,
+          "title": "تمرّد البرج السماوي",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-524.json",
+          "publishedAt": 1797859995
+        },
+        {
+          "number": 525,
+          "title": "محتالان",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-525.json",
+          "publishedAt": 1797860055
         }
       ],
       "tags": [
