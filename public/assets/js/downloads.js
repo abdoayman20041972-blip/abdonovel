@@ -12,6 +12,15 @@
 
   var dbPromise = null;
 
+  // حد التنزيلات من إعدادات الموقع (0 = مفيش حد)
+  var siteLimit = 0;
+  fetch('/api/site-config', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (data) {
+      if (data && data.ok && data.settings) siteLimit = parseInt(data.settings.download_limit, 10) || 0;
+    })
+    .catch(function () { /* السيرفر مش متاح */ });
+
   function openDb() {
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve, reject) {
@@ -388,6 +397,19 @@
 
     function run(nums) {
       if (!nums.length) return;
+      if (!siteLimit) { startJob(nums); return; }
+      listAll().then(function (rows) {
+        var have = (rows || []).length;
+        var fresh = nums.filter(function (num) { return !haveSet[num]; }).length;
+        if (have + fresh > siteLimit) {
+          setMeta('حد التنزيلات ' + siteLimit + ' فصل — امسح فصول الأول.');
+          return;
+        }
+        startJob(nums);
+      }).catch(function () { startJob(nums); });
+    }
+
+    function startJob(nums) {
       if (startBtn) startBtn.disabled = true;
       paintAll();
       if (bar) bar.hidden = false;

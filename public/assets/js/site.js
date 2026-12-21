@@ -788,3 +788,69 @@
     window.history.back();
   });
 })();
+
+/* إعدادات الموقع وقت التشغيل: اسم الموقع · الإعلان العلوي · تعطيل التعليقات */
+(function () {
+  'use strict';
+
+  var CACHE_KEY = 'abdonovel.siteConfig';
+  var CACHE_MS = 60 * 1000;
+
+  function apply(config) {
+    if (!config) return;
+    window.__siteConfig = config;
+
+    var name = String(config.site_name || '').trim();
+    if (name) {
+      var brand = document.querySelector('.brand__name');
+      if (brand && brand.textContent.trim() !== name) brand.textContent = name;
+      var named = document.querySelectorAll('[data-site-name]');
+      for (var i = 0; i < named.length; i += 1) named[i].textContent = name;
+    }
+
+    var announcement = String(config.announcement || '').trim();
+    if (announcement && document.body && !document.querySelector('.announce')) {
+      var bar = document.createElement('div');
+      bar.className = 'announce';
+      bar.setAttribute('role', 'status');
+      bar.textContent = announcement;
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    if (config.comments_enabled === '0') {
+      var blocks = document.querySelectorAll('[data-comments]');
+      for (var j = 0; j < blocks.length; j += 1) blocks[j].hidden = true;
+      var jump = document.getElementById('pico-comments');
+      if (jump) jump.hidden = true;
+    }
+  }
+
+  function cached() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || Date.now() - parsed.at > CACHE_MS) return null;
+      return parsed.value;
+    } catch (error) { return null; }
+  }
+
+  function store(config) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), value: config })); } catch (error) { /* مقفول */ }
+  }
+
+  var ready = cached();
+  if (ready) {
+    apply(ready);
+    return;
+  }
+
+  fetch('/api/site-config', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (data) {
+      if (!data || !data.ok || !data.settings) return;
+      store(data.settings);
+      apply(data.settings);
+    })
+    .catch(function () { /* السيرفر مش متاح — الصفحة بتكمل عادي */ });
+})();

@@ -1009,7 +1009,7 @@ const ADMIN_TABS = [
   { key: 'chapters', label: 'الفصول', live: false },
   { key: 'reading', label: 'القراءة', live: true },
   { key: 'users', label: 'المستخدمين', live: true },
-  { key: 'settings', label: 'إعدادات الموقع', live: false },
+  { key: 'settings', label: 'إعدادات الموقع', live: true },
   { key: 'stats', label: 'الإحصائيات', live: true },
 ];
 
@@ -1038,6 +1038,25 @@ function adminPage(user, active = 'comments') {
     <ul class="admin__list" id="reading-novels"></ul>
   </section>`;
 
+  const settingsPanel = `<section class="admin__panel" data-panel="settings">
+    <form class="admin__form" id="settings-form" autocomplete="off">
+      <label class="admin__field"><span>اسم الموقع</span>
+        <input class="admin__input" type="text" id="set-site-name" maxlength="40" dir="ltr"></label>
+      <label class="admin__field"><span>إعلان علوي</span>
+        <input class="admin__input" type="text" id="set-announcement" maxlength="200"></label>
+      <label class="admin__field"><span>حد التنزيلات</span>
+        <input class="admin__input" type="number" id="set-download-limit" min="0" max="100000" inputmode="numeric"></label>
+      <div class="admin__switches">
+        <label class="admin__switch"><input type="checkbox" id="set-comments"><span>التعليقات</span></label>
+        <label class="admin__switch"><input type="checkbox" id="set-maintenance"><span>وضع الصيانة</span></label>
+      </div>
+      <div class="admin__actions">
+        <button class="admin__btn admin__btn--primary" type="submit" id="settings-save">حفظ</button>
+      </div>
+      <p class="admin__state" id="settings-state" role="status"></p>
+    </form>
+  </section>`;
+
   const statsPanel = `<section class="admin__panel" data-panel="stats">
     <p class="admin__state" id="stats-state" role="status">بيحمّل…</p>
     <div class="admin__grid" id="stats-grid"></div>
@@ -1064,7 +1083,9 @@ function adminPage(user, active = 'comments') {
         ? readingPanel
         : current === 'stats'
           ? statsPanel
-          : `<section class="admin__panel"><div class="admin__empty">قيد البناء</div></section>`;
+          : current === 'settings'
+            ? settingsPanel
+            : `<section class="admin__panel"><div class="admin__empty">قيد البناء</div></section>`;
 
   const html = `<!doctype html>
 <html lang="ar-EG" dir="rtl">
@@ -1091,6 +1112,7 @@ ${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' :
 ${current === 'users' ? '<script src="/assets/js/admin-users.js" defer></script>' : ''}
 ${current === 'reading' ? '<script src="/assets/js/admin-reading.js" defer></script>' : ''}
 ${current === 'stats' ? '<script src="/assets/js/admin-stats.js" defer></script>' : ''}
+${current === 'settings' ? '<script src="/assets/js/admin-settings.js" defer></script>' : ''}
 </body>
 </html>`;
   return new Response(html, {
@@ -1114,7 +1136,7 @@ function likePattern(value) {
 async function adminUsers(env, url) {
   if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
   const q = likePattern(url.searchParams.get('q'));
-  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 50, 1), 100);
+  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 25, 1), 100);
   const offset = Math.max(Number(url.searchParams.get('offset')) || 0, 0);
   try {
     const totals = await env.DB.prepare(
@@ -1139,14 +1161,16 @@ async function adminUsers(env, url) {
   }
 }
 
-async function adminReading(env) {
+async function adminReading(env, url) {
   if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 25, 1), 100);
+  const offset = Math.max(Number(url.searchParams.get('offset')) || 0, 0);
   try {
     const totals = await env.DB.prepare(
       'SELECT COUNT(*) AS rows_count, COUNT(DISTINCT user_id) AS readers, MAX(updated_at) AS last_at FROM reading_positions',
     ).first();
     const recent = await env.DB.prepare(
-      'SELECT user_id, novel_slug, chapter_slug, percent, updated_at FROM reading_positions ORDER BY updated_at DESC LIMIT 40',
+      `SELECT user_id, novel_slug, chapter_slug, percent, updated_at FROM reading_positions ORDER BY updated_at DESC LIMIT ${limit} OFFSET ${offset}`,
     ).all();
     const byNovel = await env.DB.prepare(
       'SELECT novel_slug, COUNT(*) AS readers, MAX(updated_at) AS last_at FROM reading_positions GROUP BY novel_slug ORDER BY readers DESC, last_at DESC LIMIT 12',
@@ -1160,6 +1184,9 @@ async function adminReading(env) {
       },
       recent: recent.results || [],
       novels: byNovel.results || [],
+      limit,
+      offset,
+      recent_total: Number((totals && totals.rows_count) || 0),
     });
   } catch (error) {
     return jsonOut(500, { ok: false, message: 'مش قادرين نجيب بيانات القراءة.' });
@@ -1188,6 +1215,164 @@ async function adminStats(env) {
   } catch (error) {
     return jsonOut(500, { ok: false, message: 'مش قادرين نجيب الإحصائيات.' });
   }
+}
+
+/* ---------- إعدادات الموقع (D1 + كاش ٦٠ ثانية) ---------- */
+
+const SITE_SETTING_DEFAULTS = {
+  site_name: 'Fox Novel',
+  announcement: '',
+  comments_enabled: '1',
+  download_limit: '',
+  maintenance: '0',
+};
+const SITE_CONFIG_CACHE_URL = 'https://abdonovel.internal/site-config';
+let settingsTableReady = false;
+
+async function ensureSettingsTable(env) {
+  if (!env.DB) return false;
+  if (settingsTableReady) return true;
+  try {
+    await env.DB.prepare(
+      'CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)',
+    ).run();
+    settingsTableReady = true;
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function siteSettingsJson(values) {
+  return {
+    site_name: String(values.site_name || '').trim() || SITE_SETTING_DEFAULTS.site_name,
+    announcement: String(values.announcement || ''),
+    comments_enabled: values.comments_enabled === '0' ? '0' : '1',
+    download_limit: String(values.download_limit || ''),
+    maintenance: values.maintenance === '1' ? '1' : '0',
+  };
+}
+
+async function readSiteSettings(env) {
+  if (!env.DB) return siteSettingsJson(SITE_SETTING_DEFAULTS);
+  const cache = caches.default;
+  const key = new Request(SITE_CONFIG_CACHE_URL);
+  try {
+    const hit = await cache.match(key);
+    if (hit) return siteSettingsJson(await hit.json());
+  } catch (error) {
+    /* الكاش مش متاح — بنقرا من D1 على طول */
+  }
+  const values = { ...SITE_SETTING_DEFAULTS };
+  if (await ensureSettingsTable(env)) {
+    try {
+      const rows = await env.DB.prepare('SELECT key, value FROM site_settings').all();
+      for (const row of rows.results || []) {
+        if (Object.prototype.hasOwnProperty.call(values, row.key)) values[row.key] = row.value;
+      }
+    } catch (error) {
+      /* قاعدة البيانات مش جاهزة — بنرجع الافتراضي */
+    }
+  }
+  const settings = siteSettingsJson(values);
+  try {
+    await cache.put(
+      key,
+      new Response(JSON.stringify(settings), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'max-age=60' },
+      }),
+    );
+  } catch (error) {
+    /* مفيش كاش — مش مشكلة */
+  }
+  return settings;
+}
+
+async function purgeSiteSettingsCache() {
+  try {
+    await caches.default.delete(new Request(SITE_CONFIG_CACHE_URL));
+  } catch (error) {
+    /* مفيش كاش */
+  }
+}
+
+function cleanSetting(key, raw) {
+  const value = String(raw === null || raw === undefined ? '' : raw);
+  if (key === 'site_name') return value.trim().slice(0, 40);
+  if (key === 'announcement') return value.trim().slice(0, 200);
+  if (key === 'comments_enabled' || key === 'maintenance') return value === '1' || value === '0' ? value : null;
+  if (key === 'download_limit') {
+    const text = value.trim();
+    if (!text) return '';
+    const number = Number(text);
+    if (!Number.isInteger(number) || number < 0 || number > 100000) return null;
+    return String(number);
+  }
+  return null;
+}
+
+async function adminSettings(env) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  const settings = await readSiteSettings(env);
+  return jsonOut(200, { ok: true, settings });
+}
+
+async function saveAdminSettings(request, env) {
+  if (!env.DB) return jsonOut(503, { ok: false, message: 'قاعدة البيانات مش متظبطة.' });
+  const body = await readJsonBody(request, 4096);
+  if (body.error) return jsonOut(400, { ok: false, message: 'الطلب مش مفهوم.' });
+  const input = body.data || {};
+  const clean = {};
+  for (const key of Object.keys(SITE_SETTING_DEFAULTS)) {
+    if (!Object.prototype.hasOwnProperty.call(input, key)) continue;
+    const value = cleanSetting(key, input[key]);
+    if (value === null) return jsonOut(400, { ok: false, message: 'قيمة غير مقبولة.' });
+    clean[key] = value;
+  }
+  if (!Object.keys(clean).length) return jsonOut(400, { ok: false, message: 'مفيش إعدادات في الطلب.' });
+  if (!(await ensureSettingsTable(env))) return jsonOut(503, { ok: false, message: 'مش قادرين نوصل للإعدادات.' });
+
+  const now = new Date().toISOString();
+  try {
+    for (const [key, value] of Object.entries(clean)) {
+      await env.DB.prepare(
+        `INSERT INTO site_settings (key, value, updated_at) VALUES (?1, ?2, ?3)
+         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+      ).bind(key, value, now).run();
+    }
+  } catch (error) {
+    return jsonOut(500, { ok: false, message: 'الحفظ فشل.' });
+  }
+  await purgeSiteSettingsCache();
+  const settings = await readSiteSettings(env);
+  return jsonOut(200, { ok: true, settings });
+}
+
+function maintenancePage() {
+  const html = `<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>صيانة — FoxNovel</title>
+__CSS_LINKS_ALL__
+</head>
+<body class="page-offline">
+<main class="wrap">
+  <h1>الموقع تحت الصيانة</h1>
+  <p class="admin__state">هنرجع قريب.</p>
+</main>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 503,
+    headers: withSecurity({
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'retry-after': '600',
+    }),
+  });
 }
 
 /* ---------- المسار الرئيسي ---------- */
@@ -1349,8 +1534,10 @@ export default {
         return jsonOut(403, { ok: false, message: 'الطلب ده مش جاي من صفحات الموقع.' });
       }
       // شاشات اللوحة اللي بتقرا من D1 مباشرة (قراءة بس)
+      if (path === '/api/admin/settings' && request.method === 'GET') return await adminSettings(env);
+      if (path === '/api/admin/settings' && request.method === 'POST') return await saveAdminSettings(request, env);
       if (path === '/api/admin/users' && request.method === 'GET') return await adminUsers(env, url);
-      if (path === '/api/admin/reading' && request.method === 'GET') return await adminReading(env);
+      if (path === '/api/admin/reading' && request.method === 'GET') return await adminReading(env, url);
       if (path === '/api/admin/stats' && request.method === 'GET') return await adminStats(env);
       return await proxyComments(request, env, user);
     }
@@ -1373,6 +1560,18 @@ export default {
         });
       }
       return adminPage(user, path.replace(/^\/admin\/?/, '').replace(/\/$/, '') || 'comments');
+    }
+
+    // إعدادات الموقع العامة — الصفحات بتقراها وقت التشغيل
+    if (path === '/api/site-config' && request.method === 'GET') {
+      return jsonOut(200, { ok: true, settings: await readSiteSettings(env) });
+    }
+
+    // وضع الصيانة: كل الصفحات بترجّع شاشة صيانة، والمسؤول بيدخل عادي.
+    // الملفات الثابتة (CSS/JS/الصور) مش بتتقفل عشان شاشة الصيانة نفسها تشتغل.
+    if (request.method === 'GET' && !isAdmin(user) && !/^\/(assets|covers)\//.test(path) && path !== '/sw.js' && path !== '/manifest.webmanifest') {
+      const siteSettings = await readSiteSettings(env);
+      if (siteSettings.maintenance === '1') return maintenancePage();
     }
 
     // القراءة مفتوحة للزوّار (PUBLIC_READING=off بيرجّع القفل القديم على كل حاجة).

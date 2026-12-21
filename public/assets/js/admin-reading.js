@@ -9,6 +9,10 @@
   var empty = document.getElementById('reading-empty');
   if (!list || !state) return;
 
+  var PAGE = 25;
+  var offset = 0;
+  var total = 0;
+
   function setState(text, isError) {
     state.textContent = text || '';
     state.classList.toggle('is-error', Boolean(isError));
@@ -67,10 +71,42 @@
     return li;
   }
 
+  function pager() {
+    var box = document.getElementById('reading-pager');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'admin__pager';
+      box.id = 'reading-pager';
+      list.parentNode.insertBefore(box, list.nextSibling);
+    }
+    box.textContent = '';
+    var pages = Math.max(1, Math.ceil(total / PAGE));
+    var page = Math.floor(offset / PAGE) + 1;
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'admin__btn';
+    prev.textContent = 'السابق';
+    prev.disabled = offset <= 0;
+    prev.addEventListener('click', function () { offset = Math.max(0, offset - PAGE); load(); });
+    var label = document.createElement('span');
+    label.className = 'admin__page-of';
+    label.textContent = 'صفحة ' + page + ' من ' + pages;
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'admin__btn';
+    next.textContent = 'التالي';
+    next.disabled = offset + PAGE >= total;
+    next.addEventListener('click', function () { offset += PAGE; load(); });
+    box.appendChild(prev);
+    box.appendChild(label);
+    box.appendChild(next);
+    box.hidden = total <= PAGE;
+  }
+
   function load() {
     setState('بيحمّل…');
     setEmpty('');
-    fetch('/api/admin/reading', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+    fetch('/api/admin/reading?limit=' + PAGE + '&offset=' + offset, { credentials: 'same-origin', headers: { accept: 'application/json' } })
       .then(function (response) { return response.json().catch(function () { return { ok: false }; }); })
       .then(function (data) {
         if (!data || !data.ok) {
@@ -86,7 +122,9 @@
           totals.appendChild(card(String(t.rows || 0), 'مواضع'));
         }
         var recent = data.recent || [];
+        total = Number(data.recent_total || recent.length);
         list.textContent = '';
+        pager();
         if (!recent.length) {
           setEmpty('مفيش قراءة متسجلة');
         } else {

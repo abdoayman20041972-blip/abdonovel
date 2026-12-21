@@ -10,6 +10,9 @@
   if (!list || !state) return;
 
   var timer = null;
+  var PAGE = 25;
+  var offset = 0;
+  var total = 0;
 
   function setState(text, isError) {
     state.textContent = text || '';
@@ -67,11 +70,44 @@
     return li;
   }
 
+  function pager() {
+    var box = document.getElementById('users-pager');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'admin__pager';
+      box.id = 'users-pager';
+      list.parentNode.insertBefore(box, list.nextSibling);
+    }
+    box.textContent = '';
+    var pages = Math.max(1, Math.ceil(total / PAGE));
+    var page = Math.floor(offset / PAGE) + 1;
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'admin__btn';
+    prev.textContent = 'السابق';
+    prev.disabled = offset <= 0;
+    prev.addEventListener('click', function () { offset = Math.max(0, offset - PAGE); load(); });
+    var label = document.createElement('span');
+    label.className = 'admin__page-of';
+    label.textContent = 'صفحة ' + page + ' من ' + pages;
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'admin__btn';
+    next.textContent = 'التالي';
+    next.disabled = offset + PAGE >= total;
+    next.addEventListener('click', function () { offset += PAGE; load(); });
+    box.appendChild(prev);
+    box.appendChild(label);
+    box.appendChild(next);
+    box.hidden = total <= PAGE;
+  }
+
   function load() {
     var query = search ? search.value.trim() : '';
     setState('بيحمّل…');
     setEmpty('');
-    fetch('/api/admin/users' + (query ? '?q=' + encodeURIComponent(query) : ''), {
+    var params = '?limit=' + PAGE + '&offset=' + offset + (query ? '&q=' + encodeURIComponent(query) : '');
+    fetch('/api/admin/users' + params, {
       credentials: 'same-origin',
       headers: { accept: 'application/json' },
     }).then(function (response) { return response.json().catch(function () { return { ok: false }; }); })
@@ -82,8 +118,10 @@
           return;
         }
         var users = data.users || [];
+        total = Number(data.total || 0);
         setState('');
-        if (count) count.textContent = users.length + ' من ' + data.total;
+        if (count) count.textContent = users.length + ' من ' + total;
+        pager();
         if (!users.length) {
           setEmpty(query ? 'مفيش نتايج مطابقة' : 'مفيش مستخدمين');
           return;
@@ -95,6 +133,7 @@
 
   if (search) {
     search.addEventListener('input', function () {
+      offset = 0;
       clearTimeout(timer);
       timer = setTimeout(load, 250);
     });
