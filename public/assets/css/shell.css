@@ -618,7 +618,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-fill-color: transparent; transform: scale(1.4); transform-origin: left top; }
+  -webkit-text-fill-color: transparent; transform: scale(1.4); transform-origin: left top; text-decoration: none; }
 
 /* الهيدر على الموبايل: اسم البراند يبان كامل من غير قطع (كان بيتقص عند 390px) */
 @media (max-width: 480px) {
