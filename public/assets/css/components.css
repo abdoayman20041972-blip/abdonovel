@@ -937,6 +937,14 @@
 .admin__home:hover { border-color: var(--accent); color: var(--accent); }
 .admin__home:active { transform: translateY(1px); }
 .admin__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.admin__theme { width: 44px; padding: 0; }
+.admin__theme .theme-toggle__sun { display: none; }
+:root[data-theme="dark"] .admin__theme .theme-toggle__moon { display: none; }
+:root[data-theme="dark"] .admin__theme .theme-toggle__sun { display: inline-flex; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .admin__theme .theme-toggle__moon { display: none; }
+  :root:not([data-theme]) .admin__theme .theme-toggle__sun { display: inline-flex; }
+}
 
 /* التبويبات — شكل واحد للرئيسية والفرعية */
 .admin__tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }

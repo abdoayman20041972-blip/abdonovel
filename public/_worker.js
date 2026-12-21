@@ -1003,6 +1003,11 @@ __CSS_LINKS_ALL__
 // صفحة خفيفة: الهيكل هنا، والبيانات والزرار في /assets/js/admin.js اللي بيكلّم /api/admin/*
 // (البروكسي بيمرّر الطلب لـWorker التعليقات بهوية المسؤول الموقّعة).
 
+const ICONS_ADMIN = {
+  moon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+};
+
 const ADMIN_TABS = [
   { key: 'comments', label: 'التعليقات', live: true },
   { key: 'novels', label: 'الروايات', live: true },
@@ -1149,19 +1154,25 @@ function adminPage(user, active = 'comments') {
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>الإشراف — FoxNovel</title>
+<script src="/assets/js/theme-init.js"></script>
 __CSS_LINKS_ALL__
 </head>
 <body class="page-admin">
 <main class="wrap admin">
   <header class="admin__head">
     <h1>لوحة الأدمن</h1>
-    <div class="admin__who">${user.name ? `<span>${user.name}</span>` : ''}<a class="admin__home" href="/">الموقع</a></div>
+    <div class="admin__who">${user.name ? `<span>${user.name}</span>` : ''}
+      <button class="admin__home admin__theme" type="button" data-admin-theme aria-pressed="false" aria-label="الوضع الليلي">
+        <span class="theme-toggle__moon">${ICONS_ADMIN.moon}</span><span class="theme-toggle__sun">${ICONS_ADMIN.sun}</span>
+      </button>
+      <a class="admin__home" href="/home/">الموقع</a></div>
   </header>
   <nav class="admin__tabs admin__tabs--main" aria-label="أقسام اللوحة">
     ${tabs}
   </nav>
   ${body}
 </main>
+<script src="/assets/js/admin-theme.js" defer></script>
 ${current === 'comments' ? '<script src="/assets/js/admin.js" defer></script>' : ''}
 ${current === 'users' ? '<script src="/assets/js/admin-users.js" defer></script>' : ''}
 ${current === 'novels' ? '<script src="/assets/js/admin-novels.js" defer></script>' : ''}
@@ -1746,7 +1757,8 @@ export default {
     }
 
     const url = new URL(request.url);
-    const path = url.pathname;
+    // سلاش في الآخر ما يفرقش: /login/ = /login (كانت بترجّع 404)
+    const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
 
     if (path === '/logout') {
       return new Response(null, {
@@ -1924,7 +1936,7 @@ export default {
         }
         return new Response(null, {
           status: 302,
-          headers: withSecurity({ Location: `/login?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),
+          headers: withSecurity({ Location: `/login/?next=${encodeURIComponent('/admin/')}`, 'cache-control': 'no-store' }),
         });
       }
       return adminPage(user, path.replace(/^\/admin\/?/, '').replace(/\/$/, '') || 'comments');

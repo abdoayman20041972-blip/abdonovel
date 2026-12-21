@@ -43,6 +43,24 @@
     }).then(function (response) { return response.json().catch(function () { return { ok: false }; }); });
   }
 
+  // الأوقات بتيجي ISO UTC من السيرفر وبتتعرض بتوقيت جهاز الزائر
+  var TIME_FMT = null;
+  try {
+    TIME_FMT = new Intl.DateTimeFormat('sv-SE', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false,
+    });
+  } catch (error) { TIME_FMT = null; }
+
+  function stamp(value) {
+    if (!value) return '';
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return '';
+    if (TIME_FMT) return TIME_FMT.format(date);
+    var pad = function (n) { return String(n).length < 2 ? '0' + n : String(n); };
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+
   function setEmpty(text) {
     if (!empty) return;
     empty.textContent = text || '';
@@ -93,7 +111,7 @@
 
     li.appendChild(meta([
       comment.status === 'hidden' ? 'مخفي' : 'ظاهر',
-      String(comment.created_at || '').slice(0, 16).replace('T', ' '),
+      stamp(comment.created_at),
       comment.user_id ? '#' + comment.user_id : '',
     ]));
 

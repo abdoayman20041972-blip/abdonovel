@@ -29,8 +29,22 @@
     return value ? '#' + value : '';
   }
 
-  function day(value) {
-    return String(value || '').slice(0, 16).replace('T', ' ');
+  // كل الأوقات بتيجي ISO UTC من السيرفر وبتتعرض بتوقيت جهاز الزائر
+  var TIME_FMT = null;
+  try {
+    TIME_FMT = new Intl.DateTimeFormat('sv-SE', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false,
+    });
+  } catch (error) { TIME_FMT = null; }
+
+  function stamp(value) {
+    if (!value) return '';
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return '';
+    if (TIME_FMT) return TIME_FMT.format(date);
+    var pad = function (n) { return String(n).length < 2 ? '0' + n : String(n); };
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
   }
 
   function card(value, label) {
@@ -115,7 +129,7 @@
         }
         setState('');
         var t = data.totals || {};
-        if (t.last_at) setState('آخر نشاط: ' + day(t.last_at));
+        if (t.last_at) setState('آخر نشاط: ' + stamp(t.last_at));
         if (totals) {
           totals.textContent = '';
           totals.appendChild(card(String(t.readers || 0), 'قراء'));
@@ -137,7 +151,7 @@
               ],
               [
                 { text: entry.percent === null || entry.percent === undefined ? '' : entry.percent + '%', className: 'admin__chip' },
-                { text: day(entry.updated_at) },
+                { text: stamp(entry.updated_at) },
               ],
             ));
           });
@@ -150,7 +164,7 @@
               [{ text: entry.novel_slug || '' }],
               [
                 { text: String(entry.readers || 0) + ' قراء', className: 'admin__chip' },
-                { text: day(entry.last_at) },
+                { text: stamp(entry.last_at) },
               ],
             ));
           });
