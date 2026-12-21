@@ -24,7 +24,8 @@
 }
 
 .page-status .st__sum li {
-  flex: 1 1 120px;
+  flex: 1 1 0;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -152,6 +153,11 @@
 .page-status .st__none { color: var(--ink-3); font-size: 13px; }
 
 /* الموبايل: كل صف كارت */
+/* على الموبايل: كارتين في السطر بعرض واحد بدل أربعة مضغوطين */
+@media (max-width: 560px) {
+  .page-status .st__sum li { flex: 1 1 calc(50% - 4px); }
+}
+
 @media (max-width: 820px) {
   .page-status .st__table,
   .page-status .st__table tbody,

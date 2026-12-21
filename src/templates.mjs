@@ -491,7 +491,10 @@ function tagFilters(novels) {
     tags.splice(anchorAt > -1 ? anchorAt + 1 : tags.length, 0, 'نظام');
   }
   return `<div class="genres">
-    <h2 class="genres__title">الأنواع</h2>
+    <div class="genres__head">
+      <h2 class="genres__title">الأنواع</h2>
+      <a class="lib-status__link" href="/status/">حالة الترجمات</a>
+    </div>
     <div class="genres__rows" id="tag-filters" role="group" aria-label="فلترة بالنوع">
       ${chunkChips([`<button class="chip" type="button" data-tag="" aria-pressed="true">الكل</button>`,
         ...tags.map((tag) => `<button class="chip" type="button" data-tag="${esc(tag)}" aria-pressed="false">${esc(tag)}</button>`)])
@@ -558,7 +561,6 @@ export function statusPage({ site, tagline, report, stamp }) {
       <td data-label="عند المصدر"><b>${fmt(n.source.count)}</b><span class="st__sub">${esc(n.source.note)}</span></td>
       <td data-label="المتبقي"><b>${n.remaining ? fmt(n.remaining) : '0'}</b></td>
       <td data-label="المراحل"><span class="st__stages">${esc(n.stages)}</span></td>
-      <td data-label="قرارات">${n.decisions.length ? n.decisions.map((d) => `<span class="st__dec">${esc(d)}</span>`).join('') : '<span class="st__none">مفيش</span>'}</td>
     </tr>`).join('\n    ');
   const main = `${siteHead({ site })}
 <main class="wrap">
@@ -572,7 +574,7 @@ export function statusPage({ site, tagline, report, stamp }) {
   </ul>
   <table class="st__table">
     <thead>
-      <tr><th scope="col">الرواية</th><th scope="col">المنشور</th><th scope="col">آخر فصل</th><th scope="col">عند المصدر</th><th scope="col">المتبقي</th><th scope="col">المراحل</th><th scope="col">قرارات</th></tr>
+      <tr><th scope="col">الرواية</th><th scope="col">المنشور</th><th scope="col">آخر فصل</th><th scope="col">عند المصدر</th><th scope="col">المتبقي</th><th scope="col">المراحل</th></tr>
     </thead>
     <tbody>
     ${rows}
@@ -598,8 +600,6 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   ${resumeCard({ scope: '' })}
-
-  <p class="lib-status"><a href="/status/">حالة الترجمات</a></p>
 
   ${novels.length ? `<div class="toolbar">
     ${tagFilters(novels)}

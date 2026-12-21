@@ -184,11 +184,16 @@
   .genres .chip, #status-filters .chip { flex: 0 0 auto; }
 }
 
-/* لينك حالة الترجمات فوق شبكة الروايات */
-.lib-status {
-  margin: 0 0 12px;
+/* لينك حالة الترجمات جنب عنوان «الأنواع» */
+.genres__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
 }
-.lib-status a {
+.genres__head .genres__title { margin: 0; }
+.lib-status__link {
   display: inline-block;
   padding: 6px 12px;
   border: 1px solid var(--line);
@@ -199,4 +204,4 @@
   font-size: 13px;
   text-decoration: none;
 }
-.lib-status a:hover { color: var(--accent); border-color: var(--accent); }
+.lib-status__link:hover { color: var(--accent); border-color: var(--accent); }
