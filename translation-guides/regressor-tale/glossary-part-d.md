@@ -153,7 +153,7 @@
 |---|---|---|
 | Immortal Beast Candle Shadow | الوحش الخالد ظل الشمعة | هيئة سيو أون-هيون الحقيقية. |
 | Glass Peacock | الطاووس الزجاجي | |
-| Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | صاحب [الترتيلة] في هيون ريول. |
+| Obsidian Devil Heavenly King | الملك السماوي الشيطان الأوبسيديان | صاحب [الترتيلة] في هيون ريول. |
 | Azure Tiger Saint | قديس النمر الأزرق | تشيونغ-مون سونوو. |
 | Azure Heaven Creation Sect | طائفة خلق السماء اللازوردية | |
 | Azure Cold Island | جزيرة البرد اللازوردية | |
@@ -214,7 +214,7 @@
 | Heavenly King (Seven Brilliances) | ملك السماء / ملوك الإشراق السبعة | رتبة المنهي المقابلة للموقر Heavenly Venerable. |
 | Golden Speed Heavenly King (金迅天王) | ملك السماء الذهبي السرعة | كيم يونغ-هون؛ تفسيره لقوته = السرعة. |
 | Agate Hatred Heavenly King | ملك السماء العقيق الكراهية | سيو أون-هيون مرشح له. |
-| Obsidian Devil Heavenly King | ملك السماء الشيطاني السبجّي | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
+| Obsidian Devil Heavenly King | الملك السماوي الشيطان الأوبسيديان | أوه هيي-سو في هذا الجيل؛ جيل هيون ريول سابقًا. |
 | Tridacna Vast Cold Heavenly King | الملك السماوي للبرد الشاسع تريداكنا | «البرد الشاسع» هي صيغة Vast Cold المعتمدة (قرار 17 ديسمبر). |
 | Lapis Lazuli Protecting Heavenly King | الملك السماوي الحامي اللازوردي | |
 | [Interpretation] | [التفسير] | سلطة ملوك الإشراق السبعة؛ نفس صيغة «تفسير» المستخدمة في 593–632. |
@@ -398,7 +398,7 @@
 | Baihui point | نقطة باي هوي | نقطة الاتصال في [ذلك الشيء]. |
 | Red Bead Extinguishing Heavenly King | ملك السماء اللؤلؤة الحمراء الإفنائي | جون ميونغ-هون. |
 | Silver Basket Heavenly King | ملك السماء الفضة السلة | أوه هيون-سيوك. |
-| Obsidian Devil Heavenly King (黑曜摩天王) | ملك السماء الشيطاني السبجّي (黑曜摩天王) | هونغ فان (洪範). |
+| Obsidian Devil Heavenly King (黑曜摩天王) | الملك السماوي الشيطان الأوبسيديان (黑曜摩天王) | هونغ فان (洪範). |
 | Heuk Sa (黑蛇) | هيوك سا (黑蛇) | الاسم الذي يعرف به سيو أون-هيون نفسه (المراقب). |
 | Black Snake Biting Its Tail | الثعبان الأسود العاض ذيله | شعار/هوية. |
 | Phenomena Extinguishing Mantra | ترتيلة إفناء الظواهر | معناها الحقيقي: فن يطبع «القلب أبدي» في قلوب كل الكائنات. |
