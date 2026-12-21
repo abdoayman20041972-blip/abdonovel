@@ -361,7 +361,19 @@ ${sitemapUrls.map((item) => `  <url><loc>${SITE_ORIGIN}${item.loc}</loc><lastmod
     const chapters = novels.reduce((sum, novel) => sum + novel.chapters.length, 0);
     await fs.writeFile(
       path.join(dist, 'assets', 'admin-content.json'),
-      JSON.stringify({ novels: novels.length, chapters, stamp }, null, 1),
+      JSON.stringify({
+        novels: novels.length,
+        chapters,
+        stamp,
+        list: novels.map((novel) => ({
+          slug: novel.slug,
+          title: novel.title,
+          status: novel.status || '',
+          chapters: novel.chapters.length,
+          updated: novel.updated || '',
+          synopsis: novel.synopsis || '',
+        })),
+      }, null, 1),
       'utf8',
     );
   }

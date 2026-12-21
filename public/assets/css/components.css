@@ -1060,6 +1060,8 @@
 }
 .admin__input:hover { border-color: var(--accent); }
 .admin__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.admin__input--area { padding: 0.6rem 0.9rem; line-height: 1.7; resize: vertical; min-height: 5.5rem; }
+select.admin__input { appearance: none; background-image: none; }
 .admin__switches { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
 .admin__switch { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-ui); font-size: 0.85rem; cursor: pointer; }
 .admin__switch input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); cursor: pointer; }
