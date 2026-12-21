@@ -23176,7 +23176,35 @@
           "title": "مخطّط سرّي",
           "date": "2026-12-21",
           "file": "crazy-lich/ch-326.json",
-          "publishedAt": 0
+          "publishedAt": 1797445773
+        },
+        {
+          "number": 327,
+          "title": "بذور",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-327.json",
+          "publishedAt": 1797445833
+        },
+        {
+          "number": 328,
+          "title": "إلهة الثروة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-328.json",
+          "publishedAt": 1797445893
+        },
+        {
+          "number": 329,
+          "title": "الأحياء والأموات",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-329.json",
+          "publishedAt": 1797445953
+        },
+        {
+          "number": 330,
+          "title": "جاسوس",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-330.json",
+          "publishedAt": 1797446013
         }
       ],
       "tags": [
