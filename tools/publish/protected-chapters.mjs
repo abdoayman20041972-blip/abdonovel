@@ -32,6 +32,22 @@ for (const f of files) {
   protectedInRef.get(m[1]).set(num, f);
 }
 
+// استبدالات مصطلحات معتمدة (قرار عبده 21 ديسمبر): صيغة مصطلح ← صيغة معتمدة.
+// ممنوع إضافة أي تعديل تاني هنا — الاستثناء للمصطلحات بس.
+const TERM_SUBS = [
+  ['الالفن الخالد', 'الفن الخالد'],
+  ['الكمال الأكبر', 'الكمال الأعظم'],
+  ['سلاسل السبج', 'سلاسل الأوبسيديان'],
+  ['الطاقة الأسترالية', 'طاقة الإستر'],
+  ['العروق الأسترالية', 'عروق الإستر'],
+  ['الأستراليتان', 'الإستريتان'],
+  ['الأسترالية', 'الإسترية'],
+  ['الأسترالي', 'الإستري'],
+  ['طاقة الأسترا', 'طاقة الإستر'],
+  ['أزيزت', 'أزّت'],
+];
+const termOnly = [];
+
 const failures = [];
 for (const [slug, map] of protectedInRef) {
   for (const [num, path] of [...map].sort((a, b) => a[0] - b[0])) {
@@ -39,7 +55,20 @@ for (const [slug, map] of protectedInRef) {
     try { baseBlob = git(['rev-parse', `${base}:${path}`]).trim(); } catch (e) { baseBlob = ''; }
     if (!baseBlob) { failures.push(`${slug} · الفصل ${num} — مش موجود على main`); continue; }
     const refBlob = git(['rev-parse', `${ref}:${path}`]).trim();
-    if (refBlob !== baseBlob) failures.push(`${slug} · الفصل ${num} — المحتوى مختلف عن main`);
+    if (refBlob !== baseBlob) {
+      // استثناء واحد بس (قرار عبده 21 ديسمبر): استبدال صيغة مصطلح معتمدة.
+      // المحتوى بيقارن بعد تطبيق الاستبدالات المعتمدة على نسخة main؛ أي فرق تاني = فشل.
+      let allowed = false;
+      try {
+        const a = git(['show', `${base}:${path}`]);
+        const b = git(['show', `${ref}:${path}`]);
+        let norm = a;
+        for (const [from, to] of TERM_SUBS) norm = norm.split(from).join(to);
+        allowed = norm === b;
+      } catch (e) { allowed = false; }
+      if (allowed) termOnly.push(`${slug} · الفصل ${num}`);
+      else failures.push(`${slug} · الفصل ${num} — المحتوى مختلف عن main`);
+    }
   }
   // فصول محمية على main ومش موجودة في الفرع = اتحذفت
   const baseFiles = git(['ls-tree', '-r', '--name-only', base, '--', `data/novels/${slug}`]).split('\n').filter(Boolean);
@@ -70,6 +99,7 @@ try {
 }
 
 const total = [...protectedInRef.values()].reduce((s, m) => s + m.size, 0);
+if (termOnly.length) console.log(`ℹ استثناء مصطلحات: ${termOnly.length} فصل محمي — تغيير صيغة مصطلح معتمدة بس (${termOnly.join(' · ')})`);
 if (failures.length) {
   console.log(`✗ ${failures.length} مشكلة في الفصول المحمية (≤${max}) — المقارنة مع ${base} من ${ref}:`);
   for (const f of failures.slice(0, 30)) console.log('   ' + f);
