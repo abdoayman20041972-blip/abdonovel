@@ -69,7 +69,7 @@ function searchOverlay(siteName) {
   const drawer = `<div class="drawer-backdrop" id="drawer-backdrop" data-drawer-close hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="قايمة الموقع" hidden>
   <div class="drawer__top">
-    <span class="drawer__brand"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">Fox${WM_SEP}Novel</span></span>
+    <a class="drawer__brand" href="/home/"><img class="drawer__mark" src="/assets/favicon.svg" alt="" width="30" height="30" decoding="async"><span class="drawer__name">Fox${WM_SEP}Novel</span></a>
     <button class="icon-btn drawer__close" type="button" data-drawer-close aria-label="إغلاق القائمة">${ICONS.close}</button>
   </div>
   <div class="drawer__user">
@@ -177,8 +177,8 @@ function siteHead({ site, active: _active, burger: _burger = false, headSearch: 
   // التلات خطوط (الدراور) + أيقونة البحث على جنب، واللوجو والوردمارك في نص الهيدر بالظبط
   return `<header class="site-head">
   <button class="head-menu" type="button" data-search-open aria-controls="search" aria-expanded="false" aria-label="بحث">${ICONS.search}</button>
-  <a class="brand__logo-link" href="/novels/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
-  <a class="brand__name-link" href="/novels/"><span class="brand__name">Fox${WM_SEP}Novel</span></a>
+  <a class="brand__logo-link" href="/home/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+  <a class="brand__name-link" href="/home/"><span class="brand__name">Fox${WM_SEP}Novel</span></a>
   <div class="site-head__end">
     <span class="account" id="account" hidden></span>
     ${themeButton()}
@@ -685,7 +685,7 @@ export function novelPage({ site, novels, novel, stamp }) {
 
   const main = `<header class="site-head site-head--novel">
   <a class="back-link" href="/novels/" data-back>${ICONS.prev}<span>كل الروايات</span></a>
-  <a class="brand__logo-link" href="/novels/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
+  <a class="brand__logo-link" href="/home/" aria-label="${esc(site)}"><img class="brand__logo" src="/assets/favicon.svg" alt="" width="64" height="64" decoding="async"></a>
 </header>
 <main class="wrap">
 
@@ -807,7 +807,7 @@ ${bottomNav({ active: '' })}`;
 // ترويسة مختلفة عن باقي الصفحات: لوجو + اسم + وضع ليلي، وتحتها الترحيب بالاسم
 function homeHead({ site }) {
   return `<header class="home-head">
-  <a class="home-head__brand" href="/novels/" aria-label="${esc(site)}">
+  <a class="home-head__brand" href="/home/" aria-label="${esc(site)}">
     <img class="home-head__logo" src="/assets/favicon.svg" alt="" width="40" height="40" decoding="async">
     <span class="home-head__name">Fox${WM_SEP}Novel</span>
   </a>
@@ -1236,7 +1236,7 @@ export function readerPage({ site, novels, novel, chapter, stamp }) {
   // (الشريط في مسار الصفحة — ظاهر في أول الفصل وبيختفي بالسكرول، مفيش sticky)
   const readerHead = `<header class="rhead" id="reader-bar">
   <div class="rhead__brandrow">
-    <a class="rhead__brand" href="/novels/">
+    <a class="rhead__brand" href="/home/">
       <img class="rhead__mark" src="/assets/favicon.svg" alt="" width="26" height="26" decoding="async">
       <span class="rhead__brandname">Fox${WM_SEP}Novel</span>
     </a>
