@@ -23730,6 +23730,76 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-400.json",
           "publishedAt": 1797852615
+        },
+        {
+          "number": 401,
+          "title": "تجارة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-401.json",
+          "publishedAt": 1797852675
+        },
+        {
+          "number": 402,
+          "title": "إتعاب الآخرين بشدّة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-402.json",
+          "publishedAt": 1797852735
+        },
+        {
+          "number": 403,
+          "title": "إله النمور",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-403.json",
+          "publishedAt": 1797852795
+        },
+        {
+          "number": 404,
+          "title": "الاستدعاء",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-404.json",
+          "publishedAt": 1797852855
+        },
+        {
+          "number": 405,
+          "title": "أوقات مضطربة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-405.json",
+          "publishedAt": 1797852915
+        },
+        {
+          "number": 406,
+          "title": "هدية من الماضي",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-406.json",
+          "publishedAt": 1797852975
+        },
+        {
+          "number": 407,
+          "title": "طقم العدّة الإلهية",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-407.json",
+          "publishedAt": 1797853035
+        },
+        {
+          "number": 408,
+          "title": "مدينة التنانين",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-408.json",
+          "publishedAt": 1797853095
+        },
+        {
+          "number": 409,
+          "title": "لكلٍّ مخطّطه",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-409.json",
+          "publishedAt": 1797853155
+        },
+        {
+          "number": 410,
+          "title": "تاريخ مدينة التنانين المجهول",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-410.json",
+          "publishedAt": 1797853215
         }
       ],
       "tags": [
