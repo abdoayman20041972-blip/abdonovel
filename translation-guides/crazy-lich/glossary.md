@@ -727,4 +727,31 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Council of Dark Night / Feyman / Gricasio | مجلس الليل الداكن / فيمان / غريكاسيو | — |
 | Queen of Banshees Harloys | ملكة البانشي هارلويس | — |
 | Seven Deadly Sins | الخطايا السبع المميتة | — |
+<<<<<<< ours
+>>>>>>> theirs
+=======
+
+## 43. مصطلحات وأسماء الفصل 68 (21 ديسمبر 2026)
+
+| English | العربية | ملاحظات |
+|---|---|---|
+| The Arbiter | الحكَم | عنوان الفصل؛ سلالة بين العدالة والفوضى. |
+| Arolaweiss | أرولاوايس | إله عنصر النار القديم. |
+| Marauder | الناهب | بصمة روح إليزا (عنوان الفصل 50). |
+| Soul Imprint | بصمة الروح | — |
+| Uncle Bones | العم بونز | لقب آدم في كلام آني. |
+| The Watcher | المراقب | بصمة روح آني (حماية ومراقبة). |
+| Demon Marquess | ماركيزة الشياطين | رتبة إليزا الجديدة. |
+| Demon Gate / Dimension Gate | بوابة الشياطين / بوابة الأبعاد | — |
+| Immemorial Dragon | تنّين عريق | — |
+| Dragon Form / Dragon Wings / Dragon Breath | شكل التنّين / أجنحة التنّين / نَفَس التنّين | مواهب عرق. |
+| Dragon Form Ritual | طقس شكل التنّين | — |
+| The Immortal One | الخالد | جسد مادي مصنوع. |
+| The Divine Child of the God of Law | الابن الإلهي لإله القانون | — |
+| God Descendant / Devil Descendant | من سلالة الآلهة / من سلالة الأبالسة | — |
+| War Angel Form / Sinful Devil God Form | شكل ملاك الحرب / شكل إله الأبالسة الخاطئ | — |
+| Order Knight / Chaos Witch King | فارس عدالة / ملك سحر الفوضى | وظائف الفئة المزدوجة. |
+| Ice Aeon / Summon Ice Lich | دهر الجليد / استدعاء ليتش الجليد | مهارات. |
+| Silver Pinnacle / Hold / Gold / Diamond Bloodline | قمّة فضية / مؤجّل / ذهبية / سلالة ألماسية | تقييمات المنظومة. |
+| Mary Sue | ماري سو | إشارة ساخرة. |
 >>>>>>> theirs
