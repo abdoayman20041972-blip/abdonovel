@@ -438,11 +438,6 @@ async function guardBody(res, getFallback) {
 }
 
 async function handleNavigation(event, request, url) {
-  // الجذر / بيحوّل لـ/home/ على الحافة، والتحويل ده جوه تنقّل الـSW كان بيرجّع ERR_FAILED.
-  // بنطلب /home/ على طول بدل ما نعدّي على التحويل.
-  if (url.pathname === '/') {
-    return fetch(new Request(new URL('/home/', url).toString(), request));
-  }
   const hardOffline = !!(self.navigator && self.navigator.onLine === false);
   const chapterKey = chapterKeyFromPath(url.pathname);
   // المصادر المحلية بتبدأ في التوازي: كاش الصفحات + الفصل المنزّل
