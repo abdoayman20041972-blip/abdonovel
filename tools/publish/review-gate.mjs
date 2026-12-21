@@ -9,8 +9,8 @@
 */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { parseReviewLog } from './review-log-parse.mjs';
 
-const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
 function arg(name, fallback) {
   const i = process.argv.indexOf('--' + name);
@@ -80,60 +80,7 @@ function loadLog(slug) {
   const path = `translation-guides/${slug}/review-log.md`;
   if (!existsSync(path)) { reviews.set(slug, null); return null; }
   const text = readFileSync(path, 'utf8');
-  const entries = [];
-  // السجل بيتكتب بصيغتين: الأرقام في العنوان (`## 363 — … (115 فصل)`)، أو في سطر
-  // غامق جوه القسم (`- **الفصول المحمية (41):** 80 · 81 · …`). الاتنين لازم يتقروا،
-  // وإلا مدخل موثّق ومعدود صح يفضل «مش مغطّي» والفصول تترفض.
-  const sections = [];
-  let cur = null;
-  for (const line of text.split('\n')) {
-    if (/^##\s/.test(line)) { cur = { heading: line, lines: [] }; sections.push(cur); }
-    else if (cur) cur.lines.push(line);
-  }
-  const MONTH = '(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)';
-  function numbersIn(body) {
-    const nums = new Set();
-    for (const m of body.matchAll(/(\d+)\s*[-–—]\s*(\d+)/g)) {
-      const a = Number(m[1]); const b = Number(m[2]);
-      if (a > 0 && b >= a && b - a < 1000) for (let n = a; n <= b; n++) nums.add(n);
-    }
-    for (const m of body.matchAll(/الفصل(?:ين)?\s+(\d+)/g)) nums.add(Number(m[1]));
-    for (const m of body.matchAll(/الفصول\s+(\d+)\b/g)) nums.add(Number(m[1]));
-    // أرقام مفصولة بنقطة وسطية أو فاصلة: «80 · 81 · 82» أو «80، 81»
-    if (/الفصل|الفصول/.test(body)) for (const m of body.matchAll(/(?<![\d:])(\d{1,3})(?=\s*[·،,])/g)) nums.add(Number(m[1]));
-    return nums;
-  }
-  for (const sec of sections) {
-    let dm = new RegExp('(\\d{1,2})\\s+' + MONTH + '\\s+(\\d{4})').exec(sec.heading);
-    if (!dm) {
-      // مدخل من غير تاريخ في العنوان: نشوف أول سطر جوه القسم
-      for (const line of sec.lines.slice(0, 3)) { dm = new RegExp('(\\d{1,2})\\s+' + MONTH + '\\s+(\\d{4})').exec(line); if (dm) break; }
-    }
-    // آخر حل: تاريخ آخر كوميت على السجل نفسه — مدخل مكتوب في السجل النهاردة وبيسمّي الفصول
-    // دليل كافٍ إنه مراجعة حالية، والقاعدة القديمة كانت بتسيب مدخل زي ده يترفض.
-    const date = dm
-      ? `${dm[3]}-${String(MONTHS.indexOf(dm[2]) + 1).padStart(2, '0')}-${dm[1].padStart(2, '0')}`
-      : (logDate || null);   // مدخل من غير تاريخ: تاريخ آخر كوميت على السجل (ISO جاهز)
-    const headingBody = dm ? sec.heading.replace(dm[0], ' ') : sec.heading;
-    const nums = numbersIn(headingBody);
-    for (const line of sec.lines) {
-      const bullet = /^\s*-\s*\*\*([^*]*)\*\*(.*)$/.exec(line);
-      if (!bullet || !/الفصل|الفصول/.test(bullet[1])) continue;
-      const rest = bullet[2];
-      // القايمة لازم تكون أرقام وفواصل بس. أي نثر («375 موضع في 370 فقرة داخل 115 فصل»)
-      // كان بيتقرا أرقام فصول، فالبوابة كانت بتقبل فصول مالهاش مدخل خالص.
-      if (!/^[\s\d·،,\-–—]+$/.test(rest)) continue;
-      for (const m of rest.matchAll(/(\d{1,3})\s*[-–—]\s*(\d{1,3})/g)) {
-        const a = Number(m[1]); const b = Number(m[2]);
-        if (a > 0 && b >= a && b - a < 1000) for (let n = a; n <= b; n++) nums.add(n);
-      }
-      for (const m of rest.matchAll(/(?<![\d])(\d{1,3})(?![\d])/g)) {
-        const n = Number(m[1]);
-        if (n >= 1 && n <= 600) nums.add(n);
-      }
-    }
-    for (const n of nums) entries.push({ num: n, date });
-  }
+  const entries = parseReviewLog(text, { logDate });
   reviews.set(slug, entries);
   return entries;
 }
