@@ -23870,6 +23870,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-420.json",
           "publishedAt": 1797853815
+        },
+        {
+          "number": 421,
+          "title": "ماء ساقط",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-421.json",
+          "publishedAt": 1797853875
+        },
+        {
+          "number": 422,
+          "title": "مفاوضات دولية",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-422.json",
+          "publishedAt": 1797853935
+        },
+        {
+          "number": 423,
+          "title": "الطبيعة الحقيقية للجليد",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-423.json",
+          "publishedAt": 1797853995
+        },
+        {
+          "number": 424,
+          "title": "الجنّيات",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-424.json",
+          "publishedAt": 1797854055
+        },
+        {
+          "number": 425,
+          "title": "قائمة التهديدات",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-425.json",
+          "publishedAt": 1797854115
         }
       ],
       "tags": [
