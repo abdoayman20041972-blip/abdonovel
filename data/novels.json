@@ -24451,6 +24451,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-500.json",
           "publishedAt": 1797858615
+        },
+        {
+          "number": 501,
+          "title": "إصلاح ديني",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-501.json",
+          "publishedAt": 1797858675
+        },
+        {
+          "number": 502,
+          "title": "الانفصال",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-502.json",
+          "publishedAt": 1797858735
+        },
+        {
+          "number": 503,
+          "title": "زلاجات طائرة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-503.json",
+          "publishedAt": 1797858795
+        },
+        {
+          "number": 504,
+          "title": "الروح الاصطناعية",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-504.json",
+          "publishedAt": 1797858855
+        },
+        {
+          "number": 505,
+          "title": "مكائد الجميع",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-505.json",
+          "publishedAt": 1797858915
         }
       ],
       "tags": [
