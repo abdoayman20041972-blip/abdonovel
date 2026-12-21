@@ -15,6 +15,8 @@
 
   // ===== الترحيب بالاسم: محفوظ محليًا (شغّال أوفلاين) + تعديل inline بقلم =====
   var NAME_KEY = 'fox.name';
+  // مصدر الاسم: 'account' = جاي من الحساب (بيتحدّث لو اتغيّر)، 'manual' = المستخدم كتبه بإيده
+  var NAME_SRC_KEY = 'fox.name.src';
   var greet = document.getElementById('home-greet');
   var avatar = document.getElementById('home-avatar');
   var helloBox = document.getElementById('home-hello');
@@ -31,10 +33,24 @@
     try { return String(localStorage.getItem(NAME_KEY) || '').trim(); } catch (error) { return ''; }
   }
 
-  function saveName(value) {
+  function readNameSrc() {
+    try { return String(localStorage.getItem(NAME_SRC_KEY) || ''); } catch (error) { return ''; }
+  }
+
+  // أول كلمة من الاسم — نفس القاعدة اللي كانت بتقصّ الاسم غلط، محتاجينها عشان نتعرف على القيم القديمة
+  function firstWord(value) {
+    return String(value || '').split(/[\s._-]+/)[0];
+  }
+
+  function saveName(value, src) {
     try {
-      if (value) localStorage.setItem(NAME_KEY, value);
-      else localStorage.removeItem(NAME_KEY);
+      if (value) {
+        localStorage.setItem(NAME_KEY, value);
+        localStorage.setItem(NAME_SRC_KEY, src === 'account' ? 'account' : 'manual');
+      } else {
+        localStorage.removeItem(NAME_KEY);
+        localStorage.removeItem(NAME_SRC_KEY);
+      }
     } catch (error) { /* التخزين مقفول: التحية بتتحدث في الصفحة بس */ }
   }
 
@@ -100,15 +116,20 @@
     nameInput.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') { event.preventDefault(); closeEditor(); if (editBtn) editBtn.focus(); }
     });
-    // أول زيارة مسجّل فيها دخول: نتبنّى اسم الحساب كاسم محلي (مرة واحدة، ومايمسحش اسم اختاره بنفسه)
-    if (!readName()) {
+    // مزامنة اسم الحساب: بناخد الاسم **كامل** (بحد ٢٤ حرف) مش أول كلمة بس.
+    // وبنصلّح كمان أي قيمة قديمة اتخزنت مقصوصة قبل كده («صاحب الموقع» كانت بتتحفظ «صاحب»)،
+    // بشرط إنها تكون أول كلمة من اسم الحساب فعلًا — عشان ما نمسحش اسم كتبه المستخدم بإيده.
+    if (readNameSrc() !== 'manual') {
       fetch('/api/me', { headers: { accept: 'application/json' }, credentials: 'same-origin' })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
-          var serverName = String((data && data.name) || '').trim();
+          var serverName = String((data && data.name) || '').trim().slice(0, 24);
           if (!serverName || serverName === 'مستخدم' || serverName === '؟') return;
-          if (readName()) return;
-          saveName(serverName.split(/[\s._-]+/)[0].slice(0, 24));
+          var local = readName();
+          if (local === serverName) return;
+          // قيمة قديمة من غير علامة مصدر: نصلّحها بس لو هي أول كلمة من اسم الحساب (بج القص القديم)
+          if (local && readNameSrc() !== 'account' && local !== firstWord(serverName)) return;
+          saveName(serverName, 'account');
           paintName();
         })
         .catch(function () { /* أوفلاين */ });
