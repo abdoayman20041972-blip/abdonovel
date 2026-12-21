@@ -23390,7 +23390,7 @@
         },
         {
           "number": 352,
-          "title": "إمبراطورا أموات",
+          "title": "إمبراطورا الأموات",
           "date": "2026-12-21",
           "file": "crazy-lich/ch-352.json",
           "publishedAt": 1797849735
@@ -23590,6 +23590,76 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-380.json",
           "publishedAt": 1797851415
+        },
+        {
+          "number": 381,
+          "title": "ميزة غير متوقّعة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-381.json",
+          "publishedAt": 1797851475
+        },
+        {
+          "number": 382,
+          "title": "أفعى سامّة في خزانة الكنوز",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-382.json",
+          "publishedAt": 1797851535
+        },
+        {
+          "number": 383,
+          "title": "الأسلوب خاطئ",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-383.json",
+          "publishedAt": 1797851595
+        },
+        {
+          "number": 384,
+          "title": "رماة البنادق السحرية (1)",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-384.json",
+          "publishedAt": 1797851655
+        },
+        {
+          "number": 385,
+          "title": "ثلاث رتب خرافة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-385.json",
+          "publishedAt": 1797851715
+        },
+        {
+          "number": 386,
+          "title": "كيف يجب أن يتصرّف زعيم لعبة فيديو",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-386.json",
+          "publishedAt": 1797851775
+        },
+        {
+          "number": 387,
+          "title": "إبادة تامة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-387.json",
+          "publishedAt": 1797851835
+        },
+        {
+          "number": 388,
+          "title": "ابتزاز",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-388.json",
+          "publishedAt": 1797851895
+        },
+        {
+          "number": 389,
+          "title": "الطائفة الجنوبية",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-389.json",
+          "publishedAt": 1797851955
+        },
+        {
+          "number": 390,
+          "title": "حاكم جديد ولقاء بالمصادفة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-390.json",
+          "publishedAt": 1797852015
         }
       ],
       "tags": [
