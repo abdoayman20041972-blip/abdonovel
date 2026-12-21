@@ -6,8 +6,12 @@
    الحماية على **المحتوى المنشور**، مش على النمو: تعديل فصل محمي أو حذفه = فشل،
    لكن **إضافة فصل جديد** في النطاق المحمي مسموحة (مفيش محتوى منشور بيتغيّر).
 
+   التعديل بيعدّي في حالتين بس: استبدال صيغة مصطلح معتمدة (TERM_SUBS)،
+   أو **تصحيح من مراجعة موثّقة** — مدخل في review-log.md لنفس الفصل بتاريخ النهاردة
+   + كوميت بيسمّي المراجعة. الحذف ممنوع في كل الحالات.
+
    الاستخدام: node tools/publish/protected-chapters.mjs --ref <الفرع-أو-الكوميت> [--slug <slug>] [--max 302]
-   كود خروج 1 = فيه فصل محمي اتغيّر أو اتشال (الإضافة مش مخالفة).
+   كود خروج 1 = فيه فصل محمي اتغيّر أو اتشال من غير مبرر (الإضافة مش مخالفة).
 */
 import { execFileSync } from 'node:child_process';
 
@@ -53,6 +57,62 @@ const TERM_SUBS = [
 ];
 const termOnly = [];
 const added = [];
+const reviewed = [];
+
+// تصحيح من مراجعة موثّقة (قرار صاحب الموقع 21 ديسمبر):
+// التعديل على فصل محمي يعدّي لو (١) في مدخل في review-log.md للفصل بتاريخ النهاردة،
+// و(٢) الكوميت اللي عدّل الفصل بيسمّي المراجعة. الحذف ممنوع دايمًا.
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function cairoToday() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(new Date());
+  const pick = (type) => Number(parts.find((p) => p.type === type).value);
+  return { day: pick('day'), month: pick('month'), year: pick('year') };
+}
+
+function reviewLogSections(slug) {
+  let text = '';
+  try { text = git(['show', `${ref}:translation-guides/${slug}/review-log.md`]); } catch (e) { return []; }
+  const sections = [];
+  let cur = null;
+  for (const line of text.split('\n')) {
+    if (/^##\s/.test(line)) { cur = { heading: line, body: [] }; sections.push(cur); }
+    else if (cur) cur.body.push(line);
+  }
+  return sections;
+}
+
+function sectionChapters(section) {
+  const text = section.heading + '\n' + section.body.join('\n');
+  const nums = new Set();
+  for (const m of text.matchAll(/(\d{1,4})\s*[-–—]\s*(\d{1,4})/g)) {
+    const from = Number(m[1]);
+    const to = Number(m[2]);
+    if (to >= from && to - from <= 400) for (let i = from; i <= to; i += 1) nums.add(i);
+  }
+  for (const m of text.matchAll(/الفصل(?:ين)?\s+(\d{1,4})/g)) nums.add(Number(m[1]));
+  for (const m of text.matchAll(/(?<![\d:])(\d{1,4})(?=\s*[·،,])/g)) nums.add(Number(m[1]));
+  return nums;
+}
+
+function hasTodayReview(slug, num) {
+  const today = cairoToday();
+  const monthName = AR_MONTHS[today.month - 1];
+  const stamp = new RegExp(`(^|[^\\d])${today.day}\\s+${monthName}\\s+${today.year}([^\\d]|$)`);
+  for (const section of reviewLogSections(slug)) {
+    const dateText = section.heading + '\n' + section.body.slice(0, 3).join('\n');
+    if (!stamp.test(dateText)) continue;
+    if (sectionChapters(section).has(num)) return true;
+  }
+  return false;
+}
+
+function commitNamesReview(path) {
+  let log = '';
+  try { log = git(['log', '--format=%s%n%b', `${base}..${ref}`, '--', path]); } catch (e) { return false; }
+  return /مراجع/.test(log);
+}
 
 const failures = [];
 for (const [slug, map] of protectedInRef) {
@@ -74,7 +134,9 @@ for (const [slug, map] of protectedInRef) {
         allowed = norm === b;
       } catch (e) { allowed = false; }
       if (allowed) termOnly.push(`${slug} · الفصل ${num}`);
-      else failures.push(`${slug} · الفصل ${num} — المحتوى مختلف عن main`);
+      else if (commitNamesReview(path) && hasTodayReview(slug, num)) {
+        reviewed.push(`${slug} · الفصل ${num}`);
+      } else failures.push(`${slug} · الفصل ${num} — المحتوى مختلف عن main`);
     }
   }
   // فصول محمية على main ومش موجودة في الفرع = اتحذفت
@@ -107,6 +169,7 @@ try {
 
 const total = [...protectedInRef.values()].reduce((s, m) => s + m.size, 0);
 if (added.length) console.log(`ℹ إضافة جديدة: ${added.length} فصل محمي جديد (مسموح — الحماية على المحتوى المنشور مش على النمو)`);
+if (reviewed.length) console.log(`ℹ تصحيح من مراجعة موثّقة: ${reviewed.length} فصل محمي (مدخل في review-log بتاريخ النهاردة + الكوميت بيسمّي المراجعة) — ${reviewed.join(' · ')}`);
 if (termOnly.length) console.log(`ℹ استثناء مصطلحات: ${termOnly.length} فصل محمي — تغيير صيغة مصطلح معتمدة بس (${termOnly.join(' · ')})`);
 if (failures.length) {
   console.log(`✗ ${failures.length} مشكلة في الفصول المحمية (≤${max}) — المقارنة مع ${base} من ${ref}:`);
