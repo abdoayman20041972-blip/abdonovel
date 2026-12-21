@@ -1,0 +1,202 @@
+/* حالة الروايات — صفحة تقرير الوقفة (data/status.json) */
+
+.page-status .st__title {
+  font-family: var(--font-ui);
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 18px 0 4px;
+}
+
+.page-status .st__meta {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.page-status .st__sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.page-status .st__sum li {
+  flex: 1 1 120px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.page-status .st__sum b {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.page-status .st__sum span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.page-status .st__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.page-status .st__table thead th {
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.page-status .st__table tbody th,
+.page-status .st__table tbody td {
+  text-align: right;
+  vertical-align: top;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.page-status .st__table tbody tr:last-child th,
+.page-status .st__table tbody tr:last-child td { border-bottom: 0; }
+
+.page-status .st__name {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.page-status .st__name:hover { color: var(--accent); }
+
+.page-status .st__state {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.page-status .st__state::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-inline-end: 5px;
+  vertical-align: 1px;
+  background: var(--status-ongoing);
+}
+
+.page-status .st__state--done::before { background: var(--status-complete); }
+
+.page-status .st__table b {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.page-status .st__sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.page-status .st__stages { font-size: 13px; color: var(--ink-2); }
+
+.page-status .st__dec {
+  display: block;
+  position: relative;
+  padding-inline-start: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+.page-status .st__dec::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.page-status .st__none { color: var(--ink-3); font-size: 13px; }
+
+/* الموبايل: كل صف كارت */
+@media (max-width: 820px) {
+  .page-status .st__table,
+  .page-status .st__table tbody,
+  .page-status .st__table tr,
+  .page-status .st__table th,
+  .page-status .st__table td { display: block; width: 100%; }
+
+  .page-status .st__table thead { display: none; }
+
+  .page-status .st__table {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .page-status .st__table tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    padding: 4px 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .page-status .st__table tbody th {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+
+  .page-status .st__table tbody td {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    border-bottom: 0;
+    padding: 6px 12px;
+  }
+
+  .page-status .st__table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 74px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .page-status .st__table tbody td > .st__sub { display: inline; }
+  .page-status .st__table tbody td[data-label="قرارات"] { flex-wrap: wrap; }
+  .page-status .st__table tbody td[data-label="قرارات"] .st__dec { flex: 1 1 100%; }
+}

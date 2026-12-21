@@ -540,6 +540,55 @@ function statusControl() {
     </div>`;
 }
 
+// صفحة حالة الروايات: تقرير وقفة يُبنى من data/status.json (مصدره الموقع الحي + صفحة المصدر)
+function fmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+export function statusPage({ site, tagline, report, stamp }) {
+  const list = report.novels || [];
+  const totalLive = list.reduce((sum, n) => sum + n.live.count, 0);
+  const totalSource = list.reduce((sum, n) => sum + n.source.count, 0);
+  const totalLeft = list.reduce((sum, n) => sum + n.remaining, 0);
+  const doneCount = list.filter((n) => n.remaining === 0).length;
+  const rows = list.map((n) => `<tr>
+      <th scope="row"><a class="st__name" href="/novel/${esc(n.slug)}/">${esc(n.title)}</a><span class="st__state st__state--${n.state === 'مكتملة' ? 'done' : 'live'}">${esc(n.state)}</span></th>
+      <td data-label="المنشور"><b>${fmt(n.live.count)}</b><span class="st__sub">${esc(n.live.ranges)}</span></td>
+      <td data-label="آخر فصل"><span>${esc(n.live.last)}</span><span class="st__sub">${esc(n.live.date)}</span></td>
+      <td data-label="عند المصدر"><b>${fmt(n.source.count)}</b><span class="st__sub">${esc(n.source.note)}</span></td>
+      <td data-label="المتبقي"><b>${n.remaining ? fmt(n.remaining) : '0'}</b></td>
+      <td data-label="المراحل"><span class="st__stages">${esc(n.stages)}</span></td>
+      <td data-label="قرارات">${n.decisions.length ? n.decisions.map((d) => `<span class="st__dec">${esc(d)}</span>`).join('') : '<span class="st__none">مفيش</span>'}</td>
+    </tr>`).join('\n    ');
+  const main = `${siteHead({ site })}
+<main class="wrap">
+  <h1 class="st__title">حالة الروايات</h1>
+  <p class="st__meta">فحص المصدر: ${esc(report.sourceCheckedLabel || '')}</p>
+  <ul class="st__sum">
+    <li><b>${fmt(totalLive)}</b><span>منشور</span></li>
+    <li><b>${fmt(totalSource)}</b><span>عند المصدر</span></li>
+    <li><b>${fmt(totalLeft)}</b><span>متبقي</span></li>
+    <li><b>${doneCount}</b><span>خلصت ترجمتها</span></li>
+  </ul>
+  <table class="st__table">
+    <thead>
+      <tr><th scope="col">الرواية</th><th scope="col">المنشور</th><th scope="col">آخر فصل</th><th scope="col">عند المصدر</th><th scope="col">المتبقي</th><th scope="col">المراحل</th><th scope="col">قرارات</th></tr>
+    </thead>
+    <tbody>
+    ${rows}
+    </tbody>
+  </table>
+</main>
+${bottomNav({ active: 'library' })}`;
+
+  return shell({
+    title: `${site} · حالة الروايات`,
+    description: `${site}: حالة ترجمة الروايات وآخر فصل منشور وآخر فصل عند المصدر.`,
+    bodyClass: 'page-status', main, scripts: [], stamp, novels: [],
+    siteName: site, url: '/status/', image: '/assets/og/default.png',
+  });
+}
+
 export function libraryPage({ site, tagline, novels, stamp }) {
   const list = novels.length
     ? `<ol class="novel-grid" id="novel-grid">
@@ -549,6 +598,8 @@ export function libraryPage({ site, tagline, novels, stamp }) {
   const main = `${siteHead({ site, active: 'library' })}
 <main class="wrap">
   ${resumeCard({ scope: '' })}
+
+  <p class="lib-status"><a href="/status/">حالة الترجمات</a></p>
 
   ${novels.length ? `<div class="toolbar">
     ${tagFilters(novels)}
