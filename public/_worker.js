@@ -645,7 +645,11 @@ async function currentUser(env, session) {
     uid: String(row.id),
     name: cleanName(row.name) || String(row.email || '').split('@')[0],
     email: String(row.email || ''),
-    role: isOwner || row.role === 'admin' ? 'admin' : 'reader',
+    // F-68: صاحب الموقع مش بياخد admin من الإيميل لوحده. الإيميل بيعمل حاجة واحدة:
+    // إنه يتحوّل على /admin-unlock بعد الدخول بجوجل. الـadmin بييجي من كلمة السر بس
+    // (جلسة PASSWORD_UID) أو من دور محفوظ في D1.
+    role: row.role === 'admin' ? 'admin' : 'reader',
+    isOwner,
   };
 }
 
