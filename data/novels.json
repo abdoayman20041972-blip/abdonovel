@@ -24521,6 +24521,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-510.json",
           "publishedAt": 1797859215
+        },
+        {
+          "number": 511,
+          "title": "قتال",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-511.json",
+          "publishedAt": 1797859275
+        },
+        {
+          "number": 512,
+          "title": "مدينة يونغيه",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-512.json",
+          "publishedAt": 1797859335
+        },
+        {
+          "number": 513,
+          "title": "مبارزة سحرة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-513.json",
+          "publishedAt": 1797859395
+        },
+        {
+          "number": 514,
+          "title": "مباراة شطرنج وتغيّر",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-514.json",
+          "publishedAt": 1797859455
+        },
+        {
+          "number": 515,
+          "title": "شجرة النور المقدّس",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-515.json",
+          "publishedAt": 1797859515
         }
       ],
       "tags": [
