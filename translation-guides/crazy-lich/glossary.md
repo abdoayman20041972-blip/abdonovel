@@ -693,4 +693,38 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Devil's Contract | عقد الأبالسة | — |
 | The Legend of Wumianzhe | أسطورة ووميانتشه | مسرحية منشورة في مدينة جبل الكبريت. |
 | Mother Goddess | الإلهة الأم | إلهة العدالة أستريا. |
+<<<<<<< ours
+>>>>>>> theirs
+=======
+
+## 42. مصطلحات وأسماء الفصل 67 (21 ديسمبر 2026)
+
+| English | العربية | ملاحظات |
+|---|---|---|
+| Fate System / Fate Points | منظومة القدر / نقاط قدر | تطوّر المنظومة بعد تنشيط الخط الرئيسي. |
+| Epic mission / Myth Storyline | مهمة ملحمية / خط قصة خرافي | — |
+| Fire Elemental God | إله عنصر النار | ختمه فُكّ. |
+| Beastman Sovereign | سيادة الوحوش | منصب شو نويا، ثم أنيا. |
+| Syfan Matriarch | بطريركة سيفان | فيكتوريا. |
+| Morsblight City | مدينة مورسبلايت | مدينة إلف الظلام. |
+| Minial / Anya | مينيال / أنيا | زعيم القنطور وابنة أخيه. |
+| Einz Mezus | آين ميزوس | الحمراء الصغيرة، إمبراطورة التنانين الجديدة. |
+| Kale Diya / Xueti / Kevin | كال ديا / شويتي / كيفن | ملوك القانون السماويون الأربعة. |
+| Four Heavenly Kings of Law | ملوك القانون السماويون الأربعة | — |
+| Halls 4, Court 1 | القاعات الأربع والمحكمة | تنظيم القانون. |
+| Internal Affairs Bureau | مكتب الشؤون الداخلية | — |
+| Origin of Codex | أصل المدوّنة | معدّة إلهية. |
+| Gavel (SemiGod) | مطرقة القاضي | معدّة نصف إلهية. |
+| Moon Knight Diana | فارسة القمر ديانا | — |
+| Eaglestorm | إيغلستورم | — |
+| Beifeng.Herault | بيفنغ هيرولت | «الرجل الذي أنشأ أعراقًا عدة بيد واحدة». |
+| Red Hunting Hounds | كلاب الصيد الحمراء | فصيل الأموات الأحياء. |
+| Ghoul King Decars / Spider Marquis Lionheart / Bone Dragon Queen Gria | ملك الغيلان ديكارس / ماركيز العناكب لايونهارت / ملكة تنانين العظام غريا | — |
+| Demonic Spatial Hellhound Bastian / Abomination Ah Dang | كلب الجحيم المكاني الشيطاني باستيان / المسخ آه دانغ | — |
+| Emperor Yongye | الإمبراطور يونغيه | — |
+| Xiluo Empire / Council Faction / Royal Faction | إمبراطورية شيلو / فصيل المجلس / الفصيل الملكي | — |
+| Dimension of Death | بُعد الموت | — |
+| Council of Dark Night / Feyman / Gricasio | مجلس الليل الداكن / فيمان / غريكاسيو | — |
+| Queen of Banshees Harloys | ملكة البانشي هارلويس | — |
+| Seven Deadly Sins | الخطايا السبع المميتة | — |
 >>>>>>> theirs
