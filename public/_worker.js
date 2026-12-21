@@ -1782,21 +1782,18 @@ export default {
         const next = safeNext(String(form.get('next') || '/'));
 
         const attemptKeyValue = await attemptKey(request, password);
-        const correct = timingSafeEqual(given, password);
-
-        // الحجب بيتطبق على المحاولات الغلط بس: صاحب الموقع بكلمة السر الصح بيدخل دايمًا،
-        // حتى لو حد تاني كان بيخمّن من نفس الشبكة أو من شبكات كتير (مفيش قفل على الحساب).
-        if (!correct) {
-          const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
-          if (blockedFor) {
-            return loginPage(env, {
-              error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
-              next,
-              status: 429,
-              retryAfter: blockedFor,
-            });
-          }
+        // الحجب قبل المقارنة: محاولة من شبكة محجوبة ما بتوصلش لكلمة السر خالص،
+        // وإلا التخمين بيكمل والحجب مجرد رسالة.
+        const blockedFor = loginBlocked(attemptKeyValue) || globalBlocked();
+        if (blockedFor) {
+          return loginPage(env, {
+            error: `محاولات دخول كتير من الشبكة دي. جرّب تاني بعد ${Math.ceil(blockedFor / 60)} دقيقة.`,
+            next,
+            status: 429,
+            retryAfter: blockedFor,
+          });
         }
+        const correct = timingSafeEqual(given, password);
 
         if (correct) {
           loginFails.delete(attemptKeyValue);
@@ -1840,13 +1837,24 @@ export default {
         }
         const given = String(form.get('password') || '');
         const wantNext = safeNext(String(form.get('next') || '/'));
+        // نفس حارس الدخول: الحجب قبل المقارنة، والمحاولات الغلط بتتحسب.
+        const unlockKey = await attemptKey(request, password);
+        const unlockBlocked = loginBlocked(unlockKey) || globalBlocked();
+        if (unlockBlocked) {
+          return adminUnlockPage(env, {
+            error: `محاولات كتير. جرّب تاني بعد ${Math.ceil(unlockBlocked / 60)} دقيقة.`,
+            next: wantNext,
+          });
+        }
         if (timingSafeEqual(given, password)) {
+          loginFails.delete(unlockKey);
           const adminSession = await sessionToken(PASSWORD_UID, password);
           return new Response(null, {
             status: 302,
             headers: withSecurity({ Location: wantNext, 'Set-Cookie': cookieHeader(adminSession.token, SESSION_SECONDS), 'cache-control': 'no-store' }),
           });
         }
+        noteLoginFail(unlockKey);
         return adminUnlockPage(env, { error: 'كلمة السر غلط. مش هتبقى أدمن.', next: wantNext });
       }
       return adminUnlockPage(env, { next });

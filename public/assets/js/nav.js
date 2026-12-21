@@ -125,6 +125,8 @@
       try { url = new URL(links[i].href, location.href); } catch (error) { continue; }
       if (url.origin !== location.origin) continue;
       if (url.pathname.indexOf('/assets/') === 0) continue;
+      // مسارات مش بتتبني قبل الأوان: الخروج والدخول والأدمن (prerender بيعمل طلب مسبق بالكوكي)
+      if (/^\/(logout|auth\b|auth\/|admin\b|admin\/)/.test(url.pathname)) continue;
       if (url.pathname === here) continue;
       if (seen[url.pathname]) continue;
       seen[url.pathname] = 1;
