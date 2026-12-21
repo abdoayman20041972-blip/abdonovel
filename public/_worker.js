@@ -1479,7 +1479,13 @@ function b64decode(value) {
 async function ensureEditBranch(env) {
   const repo = ghRepo(env);
   const existing = await ghJson(env, `/repos/${repo}/git/ref/heads/${EDIT_BRANCH}`);
-  if (existing.ok) return true;
+  if (existing.ok) {
+    // الفرع موجود: لازم يكون مبني على رأس main الحالي، وإلا تعديل جديد فوق شغل قديم
+    // هيرجّع محتوى قديم مع الدمج. «ahead» يعني main أصل للفرع، و«identical» يعني لسه فاضي.
+    const cmp = await ghJson(env, `/repos/${repo}/compare/${String(env.GITHUB_BRANCH || 'main')}...${EDIT_BRANCH}`);
+    if (!cmp.ok || !cmp.data) return false;
+    return cmp.data.status === 'ahead' || cmp.data.status === 'identical';
+  }
   if (existing.status !== 404) return false;
   const base = await ghJson(env, `/repos/${repo}/git/ref/heads/${String(env.GITHUB_BRANCH || 'main')}`);
   if (!base.ok || !base.data || !base.data.object) return false;
@@ -1528,7 +1534,13 @@ async function saveNovelEdit(request, env) {
   if (!Object.keys(patch).length) return jsonOut(400, { ok: false, message: 'مفيش تعديل في الطلب.' });
 
   const repo = ghRepo(env);
-  if (!(await ensureEditBranch(env))) return jsonOut(502, { ok: false, message: 'مش قادرين نفتح فرع التعديلات.' });
+  if (!(await ensureEditBranch(env))) {
+    return jsonOut(409, {
+      ok: false,
+      stale: true,
+      message: 'فيه تعديلات معلّقة على فرع التعديلات — لازم تتنشر الأول قبل أي تعديل جديد.',
+    });
+  }
 
   const current = await ghJson(env, `/repos/${repo}/contents/${NOVELS_PATH}?ref=${EDIT_BRANCH}`);
   if (!current.ok || !current.data || !current.data.content) {
@@ -1564,6 +1576,9 @@ async function saveNovelEdit(request, env) {
 
 /* ---------- الفصول: قراءة وتعديل على فرع admin/edits ---------- */
 
+// نفس سقف بوابة النشر بالحرف: tools/publish/protected-chapters.mjs — الفصل المحمي = رقمه ≤ --max (302).
+// البوابة بتقارن كل فصل ≤ 302 على الفرع بـ blob بتاعه على origin/main؛ فالمجموعة = كل فصل رقمه ≤ 302.
+// اللي بيطلع للشاشة هو protectedMax من الـAPI، مش رقم مكتوب في الجافاسكريبت.
 const CHAPTER_PROTECTED_MAX = 302;
 
 async function ghReadBranch(env) {
@@ -1660,7 +1675,13 @@ async function adminChapterSave(request, env) {
       message: 'الفصل ' + num + ' محمي (≤ ' + CHAPTER_PROTECTED_MAX + '). لازم تأكيد صريح.',
     });
   }
-  if (!(await ensureEditBranch(env))) return jsonOut(502, { ok: false, message: 'مش قادرين نفتح فرع التعديلات.' });
+  if (!(await ensureEditBranch(env))) {
+    return jsonOut(409, {
+      ok: false,
+      stale: true,
+      message: 'فيه تعديلات معلّقة على فرع التعديلات — لازم تتنشر الأول قبل أي تعديل جديد.',
+    });
+  }
 
   const branch = EDIT_BRANCH;
   const chapterPath = `data/novels/${slug}/ch-${num}.json`;
