@@ -24276,6 +24276,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-475.json",
           "publishedAt": 1797857115
+        },
+        {
+          "number": 476,
+          "title": "المعركة الأخيرة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-476.json",
+          "publishedAt": 1797857175
+        },
+        {
+          "number": 477,
+          "title": "خاتمة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-477.json",
+          "publishedAt": 1797857235
+        },
+        {
+          "number": 478,
+          "title": "أفكار المؤلّف",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-478.json",
+          "publishedAt": 1797857295
+        },
+        {
+          "number": 479,
+          "title": "بداية جديدة",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-479.json",
+          "publishedAt": 1797857355
+        },
+        {
+          "number": 480,
+          "title": "تغيّر",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-480.json",
+          "publishedAt": 1797857415
         }
       ],
       "tags": [
