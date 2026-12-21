@@ -23275,6 +23275,41 @@
           "date": "2026-12-21",
           "file": "crazy-lich/ch-340.json",
           "publishedAt": 1797849015
+        },
+        {
+          "number": 341,
+          "title": "الغريب",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-341.json",
+          "publishedAt": 1797849075
+        },
+        {
+          "number": 342,
+          "title": "اللقاء",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-342.json",
+          "publishedAt": 1797849135
+        },
+        {
+          "number": 343,
+          "title": "الاختيار",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-343.json",
+          "publishedAt": 1797849195
+        },
+        {
+          "number": 344,
+          "title": "صدام الجليد والثلج",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-344.json",
+          "publishedAt": 1797849255
+        },
+        {
+          "number": 345,
+          "title": "الفخ",
+          "date": "2026-12-21",
+          "file": "crazy-lich/ch-345.json",
+          "publishedAt": 1797849315
         }
       ],
       "tags": [
