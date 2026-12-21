@@ -884,4 +884,25 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | New Freedom Gentlemen Alliance / Absolute Gentlemen Alliance | تحالف السادة الأحرار الجديد / تحالف السادة المطلق | اسم الفرقة في النهاية. |
 | Wild Brothers Club | نادي الإخوة المتوحشين | اقتراح بيفنغ. |
 | Style 59 Business Smile | الابتسامة القياسية رقم 59 للأعمال | — |
+<<<<<<< ours
+>>>>>>> theirs
+=======
+
+## 50. مصطلحات وأسماء الفصل 75 (21 ديسمبر 2026)
+
+| English | العربية | ملاحظات |
+|---|---|---|
+| Laince Fort / Laince Stronghold | حصن لاينس / قلعة لاينس | أقرب مدينة لمخرج النفق. |
+| Kier Highlands | مرتفعات كير | — |
+| Ming United Kingdom | المملكة المتحدة مينغ | — |
+| Giant Tribe | قبيلة العمالقة | — |
+| Malevolent Gods | الآلهة الخبيثة | — |
+| phobia of vast open spaces | رهاب المساحات الشاسعة | إلف الظلام عند الخروج للسطح. |
+| Dracon | تنّيني | خلق مصطنع من تيامات وساحر أموات. |
+| Evil Dragon Goddess Tiamat | إلهة التنانين الشريرة تيامات | ذات الألوان السبعة. |
+| Color Dragons / Metal Dragons | التنانين الملوّنة / التنانين المعدنية | فوضى / عدالة. |
+| Detect Evil (1-circle Divine Art) | استشعار الشرّ (فنون إلهية من الدائرة الأولى) | — |
+| Beyana (Goddess of Wealth) | بِيانا (إلهة الثروة) | — |
+| Lightning Rod Number 3 | مانعة الصواعق رقم 3 | لقب رولاند لديانا. |
+| The Omniscient One | العارف بكل شيء | لقب هارلويس. |
 >>>>>>> theirs
