@@ -18,7 +18,7 @@
         "url": "https://novelphoenix.com/novel/the-martial-unity"
       },
       "status": "مستمرة",
-      "updated": "2026-12-19",
+      "updated": "2026-12-21",
       "chapters": [
         {
           "number": 4728,
@@ -222,6 +222,24 @@
           "date": "2026-12-20",
           "file": "martial-unity/ch-4792.json",
           "publishedAt": 1797774741
+        },
+        {
+          "number": 4793,
+          "title": "معركة تتوسع",
+          "date": "2026-12-21",
+          "file": "martial-unity/ch-4793.json"
+        },
+        {
+          "number": 4794,
+          "title": "استعارة قوة القرض",
+          "date": "2026-12-21",
+          "file": "martial-unity/ch-4794.json"
+        },
+        {
+          "number": 4795,
+          "title": "إلى هنا فقط",
+          "date": "2026-12-21",
+          "file": "martial-unity/ch-4795.json"
         }
       ],
       "synopsis": "باحث شغوف بالفنون القتالية والرياضات القتالية يجد نفسه يُبعث من جديد في عالم خيالي قائم على الفنون القتالية. وقد تحرّر من المرض الذي كان يشدّ جسده على الأرض، قرّر أن يكرّس جسده وقلبه وعقله وروحه ليصبح مقاتلًا. تابع روي في رحلته على طريقه القتالي وسط عالم من الخيال والمحن.",
@@ -232,7 +250,7 @@
         "مغامرة",
         "تناسخ"
       ],
-      "sourceChapters": 4792,
+      "sourceChapters": 4795,
       "chapters_count": 23
     },
     {

@@ -391,3 +391,21 @@
 | cyber-flush protocols | بروتوكولات التطهير السيبراني | |
 | zero-day exploits · buffer overflows · code injections · fork bombs · DDoS | استغلالات اليوم الصفري · طفح المخازن · حقن الشيفرة · قنابل التفرع · هجمات الحجب الموزع | ممنوع أي حروف لاتينية في المتن، فـ«DDoS» تتكتب «هجمات الحجب الموزع». |
 | polymorphic malware · AI poisoning · cryptolocking | برمجيات خبيثة متعددة الأشكال · تسميم الذكاء الاصطناعي · قفل التشفير | |
+
+## إضافات 4793-4795 (21 ديسمبر 2026)
+
+| الإنجليزي | العربي المعتمد | ليه |
+|---|---|---|
+| matrioshka brains | أدمغة ماتريوشكا | بنية حوسبة كوكبية. |
+| Dyson sphere | كرة دايسون | |
+| ISP | مزوّدو خدمة الإنترنت | |
+| Scorched Earth Strategy | استراتيجية الأرض المحروقة | |
+| Gigabrain | الدماغ العملاق | قدرة/خيار عند السايبرثيسيس. |
+| SOUL model | نموذج الروح | اللي بيحاكي طبائع روي. |
+| Echoes of Divine Revelation | أصداء الوحي الإلهي | تقنية عند روي. |
+| Runark | رونارك | ابن عرّاب روي. |
+| Ria Quarrier Silas Kandria | ريا كواريير سيلاس كاندريا | اسم ريا الكامل. |
+| Beyonder Sensorus-Nensus-Mensus | البيوندر سينسوروس-نينسوس-مينسوس | |
+| Stregsis VIII / Strensis III System / Planet Orolis | ستريغسيس الثامن / نظام ستريغسيس الثالث / كوكب أوروليس | |
+| manifold tree | الشجرة المتعددة | الشجرة الأكبر من الكوكب، نفس نوع «متعددة» الكوكب. |
+| meta-cyber behavioral analysis | التحليل السلوكي السيبراني الفائق | |
