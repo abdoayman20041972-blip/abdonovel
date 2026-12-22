@@ -588,3 +588,15 @@
 | Boss Monsters | وحوش الزعماء | |
 | Assassination Guild | نقابة الاغتيالات | |
 | Light Photons | فوتونات الضوء | وسيلة أشر لتغيير وجهه. |
+
+## إضافات 22 ديسمبر 2026 (فصول 1367-1370)
+- Future Self Roulette = روليت الذات المستقبلية · Future Self = الذات المستقبلية · Wheel = العجلة
+- Unique ability = قدرة فريدة · Unique Existence = كائن فريد · Entity = الكيان · Existence = الكائن
+- Yearbound = القدرة التي تتجدد سنوياً (اعتمدها عبدو 2026-12-22)
+- Major Life Rank Upgrade = ترقية رتبة رئيسية · Major Life Rank = رتبة رئيسية
+- Lady Luck = سيدة الحظ · Lady Fate = سيدة القدر · Fate = القدر (مذكر في رسائل النظام)
+- Star Energy = طاقة النجوم · Absolute Physique = بنية الجسد المطلقة
+- Accelerated Thought Process = عملية التفكير المتسارعة · Perfect Memory = الذاكرة الكاملة
+- parallel versions = نسخ موازية · True/Alternate Future Self = الذات المستقبلية الحقيقية/البديلة
+- Holder = الحامل · Zuri = زوري
+- مفرد كرات العشوائية = كرة العشوائية (توحيد 22 ديسمبر)
