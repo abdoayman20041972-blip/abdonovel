@@ -99,6 +99,14 @@ try {
   add('تناقض القاموس', false, String(error.stdout || error.stderr || '').slice(0, 300));
 }
 
+// 6ب) بوابة القواميس: ممنوعات ثابتة في glossary-rules.json تُفحص آلياً قبل النشر
+try {
+  const out = sh('node', ['tools/publish/glossary-gate.mjs']);
+  add('بوابة القواميس', true, out.trim().split('\n').filter(Boolean).pop());
+} catch (error) {
+  add('بوابة القواميس', false, String(error.stdout || error.stderr || '').slice(0, 300));
+}
+
 // 6) سلامة CSS: أقواس متوازنة + بلوكات الثيمات مش جوه @media
 try {
   const out = sh('node', ['tools/publish/css-sanity.mjs']);
