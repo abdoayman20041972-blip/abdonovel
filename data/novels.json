@@ -25970,6 +25970,706 @@
           "date": "2026-12-23",
           "file": "crazy-lich/ch-700.json",
           "publishedAt": 1798047720
+        },
+        {
+          "number": 701,
+          "title": "جرعات الكارثة المحطّمة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-701.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 702,
+          "title": "الإحياء",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-702.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 703,
+          "title": "أخيرًا تذكّرت الخط الرئيسي للقصة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-703.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 704,
+          "title": "الحكم الديني",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-704.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 705,
+          "title": "حفر حفرة عَرَضًا",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-705.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 706,
+          "title": "فتيات الفوضى",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-706.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 707,
+          "title": "المعلومات",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-707.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 708,
+          "title": "العقاب الإلهي",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-708.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 709,
+          "title": "زوجة الأخ",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-709.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 710,
+          "title": "تطور خفي",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-710.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 711,
+          "title": "السيف والشخصية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-711.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 712,
+          "title": "هدف كارفينز",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-712.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 713,
+          "title": "الاختيار",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-713.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 714,
+          "title": "الأوغرة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-714.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 715,
+          "title": "سان أنطونيو",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-715.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 716,
+          "title": "لقاء بالمصادفة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-716.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 717,
+          "title": "الحقيقة والشائعات",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-717.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 718,
+          "title": "هدية اللقاء",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-718.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 719,
+          "title": "الاقتراب من الحقيقة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-719.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 720,
+          "title": "حلم صادق",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-720.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 721,
+          "title": "الحقيقة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-721.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 722,
+          "title": "فتيات الفوضى",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-722.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 723,
+          "title": "مُلفَّق له",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-723.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 724,
+          "title": "فوضى سان أنطونيو",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-724.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 725,
+          "title": "مسافر وحيد",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-725.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 726,
+          "title": "سيف خطايا الخلق السبع",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-726.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 727,
+          "title": "روح مكتملة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-727.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 728,
+          "title": "موجة الصدمة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-728.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 729,
+          "title": "البحث عن الكنز",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-729.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 730,
+          "title": "خطوة الاختراق",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-730.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 731,
+          "title": "عاصفة الرياح",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-731.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 732,
+          "title": "تحالف مقدّر له أن ينكسر",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-732.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 733,
+          "title": "اتفاق ضمني",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-733.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 734,
+          "title": "الرحلة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-734.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 735,
+          "title": "آفو المزيّف",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-735.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 736,
+          "title": "التحدي",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-736.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 737,
+          "title": "هدف مشترك",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-737.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 738,
+          "title": "اختبار فاشل",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-738.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 739,
+          "title": "نقطة الضعف",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-739.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 740,
+          "title": "الزائر",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-740.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 741,
+          "title": "الأخوان",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-741.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 742,
+          "title": "العزم",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-742.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 743,
+          "title": "شغف غير متوقع",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-743.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 744,
+          "title": "هزيمة مريرة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-744.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 745,
+          "title": "المشاركة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-745.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 746,
+          "title": "نقطة التحول",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-746.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 747,
+          "title": "عودة إله الموت",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-747.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 748,
+          "title": "يقظة الجحيم",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-748.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 749,
+          "title": "المأدبة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-749.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 750,
+          "title": "جلالتك",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-750.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 751,
+          "title": "التيارات الخفية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-751.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 752,
+          "title": "الشخصية الرئيسية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-752.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 753,
+          "title": "العدو العام الأول",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-753.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 754,
+          "title": "التنافس",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-754.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 755,
+          "title": "الكمين الصامت",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-755.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 756,
+          "title": "سخرية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-756.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 757,
+          "title": "نصر",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-757.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 758,
+          "title": "حماية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-758.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 759,
+          "title": "طرف ثالث",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-759.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 760,
+          "title": "عدو جديد",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-760.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 761,
+          "title": "ضيف شرير",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-761.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 762,
+          "title": "مفاجأة غير متوقعة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-762.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 763,
+          "title": "التربص",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-763.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 764,
+          "title": "الاغتيال",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-764.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 765,
+          "title": "التغيير",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-765.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 766,
+          "title": "جبهتا قتال",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-766.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 767,
+          "title": "وقت فراغ",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-767.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 768,
+          "title": "غير متوقع",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-768.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 769,
+          "title": "حديقة الزهور",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-769.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 770,
+          "title": "المعلومات والمنزل",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-770.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 771,
+          "title": "جبهة التحالف",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-771.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 772,
+          "title": "جبهة التحالف وإعادة الإمداد",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-772.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 773,
+          "title": "تمهيد المعركة النهائية",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-773.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 774,
+          "title": "الاختلافات",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-774.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 775,
+          "title": "العزم",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-775.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 776,
+          "title": "المعركة الأخيرة (الجزء 1)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-776.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 777,
+          "title": "المعركة الأخيرة (الجزء 2)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-777.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 778,
+          "title": "المعركة الأخيرة (الجزء 3)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-778.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 779,
+          "title": "المعركة الأخيرة (الجزء 4)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-779.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 780,
+          "title": "المعركة الأخيرة (الجزء 5)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-780.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 781,
+          "title": "المعركة الأخيرة (الجزء 6)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-781.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 782,
+          "title": "المعركة الأخيرة (الجزء 7)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-782.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 783,
+          "title": "المعركة الأخيرة (الجزء 8)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-783.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 784,
+          "title": "المعركة الأخيرة (الجزء 9)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-784.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 785,
+          "title": "المعركة الأخيرة (الجزء 10)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-785.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 786,
+          "title": "المعركة الأخيرة (الجزء 11)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-786.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 787,
+          "title": "المعركة الأخيرة (الجزء 12)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-787.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 788,
+          "title": "المعركة الأخيرة (الجزء 13)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-788.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 789,
+          "title": "المعركة الأخيرة (الجزء 14)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-789.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 790,
+          "title": "المعركة الأخيرة (الجزء 15)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-790.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 791,
+          "title": "المعركة الأخيرة (الجزء 16)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-791.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 792,
+          "title": "المعركة الأخيرة (الجزء 17)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-792.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 793,
+          "title": "المعركة الأخيرة (الجزء 18)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-793.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 794,
+          "title": "المعركة الأخيرة (الجزء 19)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-794.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 795,
+          "title": "المعركة الأخيرة (الجزء 20)",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-795.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 796,
+          "title": "بعد المعركة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-796.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 797,
+          "title": "الحقيقة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-797.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 798,
+          "title": "التعزيزات",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-798.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 799,
+          "title": "شؤوني",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-799.json",
+          "publishedAt": 1798049310
+        },
+        {
+          "number": 800,
+          "title": "جزيرة منعزلة",
+          "date": "2026-12-23",
+          "file": "crazy-lich/ch-800.json",
+          "publishedAt": 1798049310
         }
       ],
       "tags": [
