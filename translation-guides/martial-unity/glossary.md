@@ -434,3 +434,11 @@
 - Apostles of BABEL = رسل بابل · Astralite armies = جيوش الأسترالايت
 - energified negatron matter = مادة النيغاترون المنشّطة بالطاقة · Empress Ru = الإمبراطورة رو
 - information dimension = بُعد المعلومات (الصيغة المستعملة في المنشور 4790، توحيد القاموس معلّق)
+
+## فحص منتصف ليل 2026-12-24 (4799–4801، مؤقت حتى حسم عبدو)
+- Shepherd = الراعي · Paths = المسارات · dessandrites = الديساندريتيون · aquadites = الأكواديتيون
+- Warring Hellion Clans of Giraftar = عشائر الهليون المحاربة في جيرافتار · Hellions = الهليون
+- Director of Intelligence = مدير الاستخبارات · Demon of Darkness = شيطان الظلام · Sage Sayfeel = الحكيم سايفيل
+- Gaian Alliance = تحالف غايا · Corolis = كوروليس · Tendril of Light = محلاق النور
+- dwarven stealth shuttles = مكوكات تخفٍّ قزمية · price of Administration = ثمن الإدارة · Glory of Gargantiankind = مجد جنس الغارغانتيين
+- مشكوك: «الراعي/المسارات» بلا سابقة منشورة؛ Chancellor لرو «المستشارة»؛ Secretary Claris «السكرتيرة كلاريس»؛ EsoQuest Solutions «حلول إيسوكويست»؛ His Excellency «فخامته».
