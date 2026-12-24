@@ -600,3 +600,10 @@
 - parallel versions = نسخ موازية · True/Alternate Future Self = الذات المستقبلية الحقيقية/البديلة
 - Holder = الحامل · Zuri = زوري
 - مفرد كرات العشوائية = كرة العشوائية (توحيد 22 ديسمبر)
+
+## إضافات 24 ديسمبر 2026 (فصول 1371-1373)
+- DarkWorld Flames = لهب العالم المظلم (قدرة فينش الجديدة)
+- Electromagnetism = الكهرومغناطيسية · Silver Metal = المعدن الفضي · Silver Metal Manipulation = التحكم في المعدن الفضي · Metal Manipulation = التحكم في المعدن (قدرتا ريان الجديدتان)
+- Bone Manipulation = التحكم في العظام · Emotion Perception = إدراك المشاعر
+- Good Luck ability = قدرة الحظ الجيد · Lior = ليور (داخل روح فينش)
+- pinpoint killing intent = نية قتل محددة الهدف بدقة
