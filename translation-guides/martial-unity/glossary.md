@@ -335,8 +335,7 @@
 | Fortrix 3.116 | فورتريكس 3.116 | اسم بيوندناوت. الأرقام غربية. |
 | Law of Infinite Beyondness | قانون البيوندية اللانهائية | مطابق لعنوان 4781. |
 | Circles of Infinity / Circle of Infinity | دوائر اللانهاية / دائرة اللانهاية | تقنية روي الهجومية. |
-| Primordial Instinct | الغريزة البدائية | **قرار عبدو 24 ديسمبر 2026:** جذر Primordial كله «بدائي/بدائية» لا «قديم/قديمة». «الغريزة القديمة» ممنوعة. |
-| primordial energy | الطاقة البدائية | نفس قرار الجذر؛ في 4785 «كرة الطاقة البدائية». «الطاقة القديمة» بمعنى primordial ممنوعة. |
+| Primordial Instinct | الغريزة القديمة | |
 | Armor of Flowing Wisdom | درع الحكمة المنسابة | |
 | God's Hammer | مطرقة الإله | |
 | neutronite | النيوترونيت | مادة النجوم النيوترونية. |
@@ -443,3 +442,11 @@
 - Gaian Alliance = تحالف غايا · Corolis = كوروليس · Tendril of Light = محلاق النور
 - dwarven stealth shuttles = مكوكات تخفٍّ قزمية · price of Administration = ثمن الإدارة · Glory of Gargantiankind = مجد جنس الغارغانتيين
 - مشكوك: «الراعي/المسارات» بلا سابقة منشورة؛ Chancellor لرو «المستشارة»؛ Secretary Claris «السكرتيرة كلاريس»؛ EsoQuest Solutions «حلول إيسوكويست»؛ His Excellency «فخامته».
+
+## فحص منتصف ليل 2026-12-25 (4802–4804، مؤقت حتى حسم عبدو)
+- Project Water = مشروع الماء · Martial drive = دافع قتالي · Sagittarius Star Strand = خيط نجوم الرامي
+- galactic core = قلب المجرة (المنطقة؛ «مركز المجرة» لنقطة الثقب الأسود) · worldships = سفن عوالم
+- energy signature = بصمة الطاقة · Spacefolder = طاوي الفضاء · Spaceverse = فيرس الفضاء
+- terraforming = تهيئة الكواكب للحياة · teleportation = الانتقال الآني (تثبيت سابقة منشورة، لا «الفوري»)
+- مشكوك يحتاج حسم عبدو: «قلب المجرة» مقابل النواة المجرية؛ «طاوي الفضاء/فيرس الفضاء»؛ «مشروع الماء» بلا سابقة.
+- تعارض قاموس قائم: Primordial Instinct مسجلة «الغريزة القديمة» بينما جذر Primordial صار «البدائي» بقرار عبدو 24 ديسمبر والمنشور «غريزته البدائية» — يحتاج توحيدًا أو استثناءً مسجلًا.
