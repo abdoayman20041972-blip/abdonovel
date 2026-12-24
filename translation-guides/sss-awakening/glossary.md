@@ -371,13 +371,13 @@
 - Mana Blade Storm Spell = تعويذة عاصفة شفرات المانا · Mana Patterns = أنماط المانا · mana blades = شفرات مانا
 - مشكوك: Fire Mana Armor Spell منشوراً «تعويذة درع مانا النار» والقاموس «درع مانا الناري» يحتاج توحيداً.
 
-## فحص منتصف ليل 2026-12-25 (454–457، مؤقت حتى حسم عبدو)
-- Homo Arcanus / Homo Grandis / Homo Vorax = هومو أركانوس / هومو غرانديس / هومو فوراكس (نقل صوتي عربي، لا سابقة منشورة؛ إبقاؤها لاتينية يحتاج قرار عبدو)
-- Kevin = كيفن · Interdimensional Pillar = العمود بين الأبعاد · Hidden Quest = مهمة خفية · teleportation hub = مركز انتقال
+## فحص منتصف ليل 2026-12-25 (454–457، حسمها عبدو 25 ديسمبر 2026)
+- Homo Arcanus / Homo Grandis / Homo Vorax = هومو أركانوس / هومو غرانديس / هومو فوراكس (نقل صوتي عربي بقرار عبدو)
+- Kevin = كيفن · Interdimensional Pillar = العمود البُعدي (قرار عبدو، لا «العمود بين الأبعاد»؛ يميَّز عن dimensional boundary = الحدّ البُعدي) · Hidden Quest = مهمة خفية · teleportation hub = مركز انتقال
 - Bronze Box = صندوق برونزي · Blessings/Curses = البركات/اللعنات · overpowered = مفرطة القوة
 - Carpe Diem Base = قاعدة كاربي دييم · San Francisco = سان فرانسيسكو · Energy Patterns = أنماط الطاقة
 - Fate Element = عنصر القدر · fate-type magic = سحر من نوع القدر · Divination = العرافة
 - Space Magic = سحر الفضاء · Petrification Magic = سحر التحجر · Krakens = الكراكنات
 - Kinetic Element = عنصر الحركة · kinetic energy = طاقة الحركة · Water Mana/Element/Magic = مانا الماء/عنصر الماء/سحر الماء
 - Affinity وAttunement موحّدتان على «التناغم مع» (المصدر يستعملهما بالتبادل) · split Energies = شقّ الطاقات
-- مشكوك: «العمود بين الأبعاد» بلا سابقة؛ توحيد Fire Mana Armor («درع مانا النار» منشورًا / «درع مانا الناري» قاموسًا) ما يزال معلّقًا.
+- مشكوك: توحيد Fire Mana Armor («درع مانا النار» منشورًا / «درع مانا الناري» قاموسًا) ما يزال معلّقًا.
