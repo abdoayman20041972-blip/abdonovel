@@ -354,9 +354,21 @@
      "source": "قرار عبدو 25 ديسمبر 2026"
     }
    ]
+  },
+  "cleaver-of-sin": {
+   "exceptions": [],
+   "forbidden": [
+    {
+     "approved": "التلاعب بالطاقة",
+     "context": "Energy Manipulation",
+     "form": "التحكم في الطاقة",
+     "since": "2026-12-25",
+     "source": "قرار عبدو 25 ديسمبر 2026"
+    }
+   ]
   }
  },
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "version": 3,
  "gateFixes": [
   {
