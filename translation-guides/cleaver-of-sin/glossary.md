@@ -607,3 +607,12 @@
 - Bone Manipulation = التحكم في العظام · Emotion Perception = إدراك المشاعر
 - Good Luck ability = قدرة الحظ الجيد · Lior = ليور (داخل روح فينش)
 - pinpoint killing intent = نية قتل محددة الهدف بدقة
+
+## إضافات 25 ديسمبر 2026 ظهراً (فصول 1374-1382، مؤقت حتى حسم عبدو)
+- Copy = قدرة النسخ · Energy Manipulation = التحكم في الطاقة (على نمط التحكم في العظام/المعدن الفضي؛ بديل «التلاعب بالطاقة» على نمط قدرات أخرى — يحتاج تثبيت عبدو) · Thermal Energy = الطاقة الحرارية
+- Thought Acceleration = تسريع التفكير · System Inventory = مخزون النظام · Affinities = الألفات
+- Blue = بلو · Acker Holloway = آكر هولوواي · Saitama Silverleaf = سايتاما سيلفرليف · عائلة سيلفرليف
+- Formless Techniques = التقنيات عديمة الشكل · تقنية قتالية/حركة عديمة الشكل · Song of Virelass = أغنية ڤيرلاس
+- Stanzas = مقاطع (البرق/الفضاء/النور/اللهب النجمي/الجاذبية) · Superhuman Physique = بنية الجسد الخارقة · Perfect Astra Energy Control = التحكم الكامل في طاقة الأسترا · afterimages = صور لاحقة
+- Virelass = ڤيرلاس (المنشور؛ تغييرها لڤيريلاس يحتاج حسم عبدو وتوحيد كل المواضع)
+- Heavenly Physique = بنية جسد سماوية · حجرة التدريب موحّدة (لا غرفة التدريب)

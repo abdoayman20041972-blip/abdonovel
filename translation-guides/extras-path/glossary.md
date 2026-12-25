@@ -284,3 +284,8 @@
 - Return Crystal = بلورة العودة · branch families = العائلات الفرعية · العائلة الرئيسية
 - hot dog = هوت دوغ / شطيرة هوت دوغ · practical examination = الامتحان العملي · semester exams = امتحانات الفصل · estate = ضيعة
 - مشكوك: عنوان 439 مؤنثاً لأريشا «اخرجي والمسِي العشب يا صاحبة السمو».
+
+## إضافات 25 ديسمبر 2026 ظهراً (441–443، مؤقت حتى حسم عبدو)
+- date (رومانسي) = موعد · dense = غافل · ice cream stall = كشك المثلجات · shopping street = شارع تسوق
+- magical trinkets = تحف سحرية صغيرة · miniature wind-up bird = طائر مصغر يُدار بمفتاح · golden flower earrings = أقراط زهور ذهبية
+- glacier-blue eyes = عينان زرقاوان كالجليد · playboy = زير النساء · smartphone = هاتف
