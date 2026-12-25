@@ -289,3 +289,7 @@
 - date (رومانسي) = موعد · dense = غافل · ice cream stall = كشك المثلجات · shopping street = شارع تسوق
 - magical trinkets = تحف سحرية صغيرة · miniature wind-up bird = طائر مصغر يُدار بمفتاح · golden flower earrings = أقراط زهور ذهبية
 - glacier-blue eyes = عينان زرقاوان كالجليد · playboy = زير النساء · smartphone = هاتف
+
+## إضافات 26 ديسمبر 2026 منتصف الليل (444–445، مؤقت حتى حسم عبدو)
+- double date = موعد غرامي مزدوج · The Silver Spoon = مطعم «الملعقة الفضية»
+- cafeteria = الكافتيريا · top-ranked student = الطالب الأعلى تصنيفًا
