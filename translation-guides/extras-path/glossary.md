@@ -293,3 +293,11 @@
 ## إضافات 26 ديسمبر 2026 منتصف الليل (444–445، مؤقت حتى حسم عبدو)
 - double date = موعد غرامي مزدوج · The Silver Spoon = مطعم «الملعقة الفضية»
 - cafeteria = الكافتيريا · top-ranked student = الطالب الأعلى تصنيفًا
+
+## إضافات 27 ديسمبر 2026 منتصف الليل (446–447، مؤقت حتى حسم عبدو)
+- Baeon = بايون · Rhaegar = ريغار (بديل: رايغار) · Aurex Prime = أوريكس برايم
+- Human Empire = إمبراطورية البشر (كما وردت في المصدر، مقابل Aurellian Empire = إمبراطورية أوريليان)
+- Nightfall family = عائلة نايتفول · Akari Narukami = أكاري ناروكامي · Damien Ashworth = داميان آشفورث
+- Lyria Sunweave = ليريا صنويف · Saintess = القديسة · Eastern Duchy = الدوقية الشرقية
+- the Hero (blessed by the Sun God) = «البطل» المبارك من إله الشمس · Monster Theory = نظرية الوحوش
+- Dwarven cities = مدن الأقزام · ex-fiancé = خطيبها السابق · Your Majesty / Your Imperial Majesty = جلالتك / جلالتك الإمبراطورية
