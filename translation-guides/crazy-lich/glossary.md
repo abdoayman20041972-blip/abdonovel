@@ -2117,3 +2117,229 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 - Town Security = حراسة البلدة؛ East Mist Communal Country = بلد شرق الضباب المشترك؛ Holy Church = الكنيسة المقدسة (بلا شدة بصيغة البوابة)؛ Great Judgement = الحكم الأعظم؛ Truth Overseer = مراقب الحقيقة؛ Truth Symposium = ندوة الحقيقة؛ Liu Huang Mountain City = مدينة جبل الكبريت؛ cannon fodder = لحم المدفع؛ Elemental Tide = المدّ العنصري؛ dungeon = دنجن؛ God Equipment = عتاد إلهي. كلها صيغ بوابة القواميس المعتمدة وتبقى للحسم النهائي في ملفات الاختيار.
 - Judgementor = قاضي/قضاة القانون؛ Law Incantationer = مرتّل القوانين؛ Oracle = رسول؛ Lower Realm = العالم الأدنى؛ tier = الطبقة/المستوى؛ God Equipment = معدّات إلهية؛ SemiGod Equipment = معدّات نصف إله؛ Banshee Queen = ملكة البانشي/النوّاحات؛ Silver Species = جنس فضي/نوع فضي؛ Archmage = كبير السحرة؛ job class = مهنة؛ Divine Obligation = الالتزام الإلهي؛ Plan W = الخطة و؛ Aso = أسو/آسو؛ Omar = عمر/أومار؛ Sleuweir = سليوير؛ Lionheart = قلب الأسد؛ Ainslo = أينسلو؛ Necromancy = سحر الأموات/استحضار الأموات؛ griffin = الغرفون/الغريفون؛ Antoin/Antuen = أنتوين؛ Fismer Caso = فيسمر كاسو.
 - أسماء وتقنيات وطوائف وأعراق وأشياء جديدة كثيرة منقولة صوتياً أو مترجمة اجتهاداً في هذا القوس (شخصيات ومدن وتقنيات وطوائف وأعراق وأشياء)؛ كلها مؤقتة وتدخل ملفات اختيار المراجعات الشاملة كل 100 فصل مع الاسم الإنجليزي وجملة سياق حقيقية ونص القاموس الحالي ضمن الاختيارات، ورابع «لا شيء مما سبق» يؤجلها لجولة أخرى.
+
+## القاموس الموحد المعتمد (قرارات عبدو 26 ديسمبر 2026 — أول 200 فصل)
+
+مصدره ملفات Drive في «مصطلحات/الليتش المجنون - موحد»: قرارات 1-100، قرارات 101-200، الاتساق 1-200. هذه الصيغ هي الحكم على مستوى الرواية كلها (841 فصلًا) وتتقدّم على أي صيغة مخالفة في الأقسام الأقدم أعلاه.
+
+
+### قرارات 1–100
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Supreme / High / Subordinate Court | المحكمة العظمى / العليا / الدنيا |
+| Transcender | العابر |
+| Prince of the Night | أمير الليل |
+| Master Engineer / Alchemist / Smither | المهندس / الخيميائي / الحداد البارع |
+| Law Incantationer | ساحر القانون |
+| Judgementor | المُحكّم |
+| Chief Justice / Supreme Judge | كبير القضاة |
+| Town Security | أمن المدينة |
+| Beastmen | أنصاف الوحوش (المفرد: نصف وحش) |
+| Tauren | التورين |
+| East / West Mist Communal Country | دولة شرق / غرب الضباب الجماعية |
+| Order / Chaos | النظام والفوضى |
+| Titans / Giants | التيتان / العمالقة |
+| High Elves | الإلف العليا |
+| 4 Halls 1 Court | القاعات الأربع والمحكمة الواحدة |
+| Normal → God tier | عادي، ممتاز، نخبوي، ملحمي، أسطوري، نصف إلهي، إلهي |
+| Safe Brand | ماركة «الأمان» |
+| Beastmaster / Beastman Sovereign | مروّض الوحوش / حاكم أنصاف الوحوش |
+| Wild Elf / Wild Elves | الإلف البري |
+| godfather / goddaughter | الأب الروحي / الابنة الروحية |
+| Dark Elves | إلف الظلام |
+| Seven Radiant Stones / Saint Stones | الأحجار المشعة السبعة / أحجار القديسة |
+| Iron Bloodline … Respected Legend | السلالة الحديدية، الجسد النحاسي، الكرامة الفضية، الإرادة الذهبية، الأسطورة المبجلة |
+| Incantation of Law: Silence | تعويذة القانون: الصمت |
+| Seven Trials of Eich | محن إيخ السبع |
+| Gold / Sulfur / Silver / Mercury (Race/Tribe) | عرق الذهب / الكبريت / الفضة / الزئبق |
+| trolls / ogre | الترول / الأوغر |
+| The Indefatigable One | الدؤوب |
+| Underground World / Underworld | العالم الجوفي / العالم السفلي |
+| Undying / Indestructible Phoenix | العنقاء الخالدة |
+| Forbidden Spell | التعويذة المحرمة |
+| Half-Demon | نصف شيطانة |
+| Demons / Devils | الشياطين / المردة |
+| mystical engineering | الهندسة الغامضة |
+| Lines of Rule | خطوط القواعد |
+| First / Ceremonial / Third Order | الفرقة الأولى / فرقة المراسم / الفرقة الثالثة |
+| Saint-rank / Myth-rank | قديس مبتدئ / متوسط / في القمة، ورتبة الخرافة |
+| Battle Monk / Sacred Pugilist | الراهب المقاتل / مقاتل القبضة المقدسة (مقاتلة لإليزا) |
+| Necromancy / Necromancer | استحضار الأموات / مستحضر الأموات |
+| Ki / internal energy | الكي / الطاقة الداخلية |
+| Council of Dark Night | مجلس الليل المظلم |
+| Big Boss Faction | فصيل بيج بوس |
+| Living Life Casually Faction | فصيل المسترخين |
+| Council Faction | فصيل المجلس |
+| Royalty Faction | الفصيل الملكي |
+| rocket car | العربة الصاروخية |
+| meat shield and tanker | درع لحم ومتلقية ضربات |
+| Queen of Banshees | ملكة البانشي |
+| King of Undying (Silver) | ملك اللاموت (فضي) |
+| Absolute Gentlemen Alliance | تحالف السادة المطلق |
+| Moon Savior | منقذ القمر (الطريق) / منقذة القمر (وصف ديانا) |
+| Elemental Tide | المد العنصري |
+| Chaos Witch King | ملك سحر الفوضى |
+| true God | إله حقيقي |
+| Rules of God / Laws of Human | قواعد الإله / قوانين البشر |
+| Aurora Knights | فرسان الشفق القطبي |
+| Seafolks / Fishmen / Mermen / Shrawns | أهل البحر / رجال السمك / رجال البحر / رجال الروبيان |
+| Great Sword Saint (Fayde) | قديس السيف العظيم فايد |
+| Nanxiang / South Ascension | نانشيانغ |
+| Dragon Queen / Empress Molly | إمبراطورة التنانين مولي |
+| The Infallible Diffindor | ديفيندور المعصوم |
+| Fayde / Defays / Ferdinand | فايد (وديفاي للاسم الثاني فقط) / الأب فرديناند |
+| System | النظام (ونظام القدر) |
+| avatar | تجسيد |
+
+### قرارات 101–200
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Pure Snow Lotus of the High Mountains | لوتس الثلج النقي في الجبال العالية |
+| King of Gentlemen | ملك السادة المنحرفين |
+| Magic Machinery Dragon | التنين الآلي السحري |
+| Shield / Gray Dwarves | أقزام الدرع / الأقزام الرماديون |
+| Magic Engineering (Study) | علم الهندسة السحرية / الهندسة السحرية |
+| Troll / Savage Bull Tonic | مقوي الترول / مقوي الثور الوحشي |
+| Avalanche Guardian / Swift Wind Knight | حارس الانهيار الجليدي / فارس الريح السريعة |
+| The Dark God's Breath of Death | نَفَس موت الإله المظلم |
+| Descent of the Hell's Black Core | هبوط نواة الجحيم السوداء |
+| Flying Dragon Cloud Exploring Hands | يدا التنين الطائر الباحثتان في السحاب |
+| Carlohin Menon | كارلوهين مينون |
+| Bastlar | باستلار |
+| Dragon Slayer (Spear) | قاتل التنانين / رمح قاتل التنانين |
+| Wood Elves | إلف الغابات |
+| Real World | العالم الحقيقي |
+| Savage Heavy Sword / Javelin | السيف الوحشي الثقيل / الرمح الوحشي المتفجر |
+| Erebella / Irene | إيريبيلا / إيرين |
+| Spirit / Will of Mist | روح الضباب / إرادة الضباب |
+| Jade Stab / Sting | طعنة اليشم |
+| Mage Knight(s) | الفارس السحري / الفرسان السحريون |
+| Five Fireball Divine Cult | طائفة كرات النار الخمس الإلهية |
+| Moment Glacier | السيف السري الجليدي: الجليد اللحظي |
+| Blade Storm (Polar) | عاصفة النصال (القطبية) |
+| Nightfall Blader / Blade | سياف الغسق / نصل الغسق |
+| Blood Mage Emperor | الإمبراطور ساحر الدم |
+| Shadower | مقاتل الظل |
+| Fioras / Fioros | فيوراس |
+| Sinful Devil God | إله المَرَدة الآثم |
+| Eternal Forest of Euphony | غابة التناغم الأبدي |
+| Divine Forbidden Spell: The Sinless City | تعويذة إلهية محرمة: المدينة بلا خطيئة |
+| Dullahans | الدوالهان |
+| Four Element Swordcaster(s) | سياف(و) العناصر الأربعة |
+| Elemental Sword Seals | أختام سيوف العناصر: ختم التنين الأزرق، ختم السلحفاة السوداء (التفاف أفعى الجليد)، ختم صقيع الموت، ختم الخمول |
+| Shawen Free States / Sharal Autonomous Region | دول شاوين الحرة / منطقة شارال ذاتية الحكم |
+| Temperance, Abstinence, Diligence, Humility | الاعتدال، العفة، الاجتهاد، التواضع |
+| Eron Bloodaxe / Blood Axe Tribe | إيرون بلودأكس / قبيلة الفأس الدموية |
+| Earth Elemental God Emordilorcan | إله عنصر الأرض إيمورديلوركان |
+| Demon / Inferno Marquess | ماركيزة الشياطين / ماركيزة الجحيم |
+| Hailatedum (Language) | هاليتدام / لغة هاليتدام |
+| Dragon Slave | مُستعبِد التنين |
+| Witch Doctor | الطبيب الساحر |
+| Earth Drifting Spell | تعويذة الانزلاق الأرضي (الانتقال الآني) |
+| Son of Elements / Lightning / Moon | ابن العناصر / البرق / القمر |
+| Meritorious Board وغيرها | لوحة الاستحقاق، لوحة إله الحرب، لوحة ترتيب نهاية العالم القصوى، لوحة الخطيئة |
+| Silver / Bronze / Blackmetal faction | الفصيل الفضي / البرونزي / فصيل المعدن الأسود |
+| fellow Elven Gods | آلهة من جنسهم / آلهة الإلف |
+| Moon Glaive Army | جيش نصل القمر |
+| Frigid Nightmare(s) | الكابوس القارس / الكوابيس القارسة |
+| Shuraba | شورابا، مع شرحها أول مرة |
+| Underworld Beastking | ملكة وحوش العالم السفلي |
+| gemini of misfortune / luck | توأم الشؤم / توأم الحظ |
+| adding oil tactics | تكتيك الإمداد المتدرج («إضافة الزيت») |
+| premier / innate magic, seal of will | السحر الأصلي، السحر الفطري، ختم الإرادة |
+| chuunibyou | تشونيبيو، مع شرحها أول مرة |
+| tipping point | نقطة الاشتعال |
+| purge | تطهير |
+| main / under / upper plane | البعد الرئيسي / الأدنى / الأعلى |
+| cambions | الكامبيونات |
+| Warlocks | الورلوك |
+| spectres | الأطياف |
+| Templar Cathedral | كاتدرائية فرسان الهيكل |
+| Grevor / Grover | غروفر |
+| Grey Sceptile Riders | راكبو السبتايل (الرماديون) |
+| Fismer / Fimor Caso | فيسمر كاسو |
+| Sleuweir | سليوير |
+| spectacular welfare plot | حبكة خدمة معجبين مذهلة |
+| Lantern / lamp of Life | فانوس الحياة |
+| Three Vulgar Swordsmen | السيافون المبتذلون الثلاثة: سياف تقطيع الزهور، سياف تقطيع الملابس |
+| androphobia | رهاب النساء |
+| East / New Mist Alliance | تحالف شرق الضباب / تحالف الضباب الجديد |
+| Holy Battle / Holy War | المعركة المقدسة / الحرب المقدسة |
+| Dendroid Warriors / God | المحاربون الشجريون / الإله الشجري |
+| Olivy | أوليف |
+| Blackwing / Winged / Wind Tribe | قبيلة الجناح الأسود / القبائل المجنحة / قبيلة الريح |
+| Silver Cross Division / squadron | فرقة الصليب الفضي |
+| Cindler / Schindler | نقابة تجار شيندلر / غرفة شيندلر التجارية |
+| Thunder / Lightning Roc Knights | فرسان رخ الرعد |
+| griffin | الغريفون |
+| Earth Elemental Dimensional Door | البوابة البعدية (لعنصر الأرض) |
+| Omar Mist | أومار ميست |
+| Tassel (Elf) Kingdom | مملكة تاسل / مملكة إلف تاسل |
+| Anslo Shusta Alderban | أنسلو شوستا ألدربان |
+| Grayblood elves | إلف الدم الرمادي |
+| succubi | الشيطانات المغويات |
+| Divine Country | المملكة الإلهية |
+| Low / Middle / High / Main Gods | الآلهة الدنيا / الوسطى / العليا / الرئيسية |
+| Divine Domain | المجال الإلهي |
+| Shadow | ظلّ |
+| Original Codex of Law | مدونة القانون الأصلية |
+| Rey-rey / Rol-rol | ريري / رولرول |
+| The Guiltless | الأبرياء |
+| Crimeless Capital / City | العاصمة / المدينة بلا جريمة |
+| Soul Rope | حبل الروح |
+| Divine Authority / right | السلطة الإلهية |
+| Original Sin Demon form | هيئة شيطان الخطيئة الأصلية |
+| Enjoys Being a Daddy / King of All Backup Boyfriends | المستمتع بكونه أبًا / ملك الأصدقاء الاحتياطيين جميعًا |
+| Council of Elders | مجلس الكبراء |
+| Timmy Lade | تيمي لايد |
+| Guardian of the Forest | حراس الغابة |
+| Queen of Storm(s) | ملكة العواصف |
+| Vermilion Bird / White Tiger Seal | ختم الطائر القرمزي / ختم النمر الأبيض |
+| Four Elven Aristocracies وطبقاتهم | الأرستقراطيات الإلفية الأربع / الإلف المتفوقون / المتوسطون / الأدنى / العامة |
+| Winter Veil Festival | مهرجان ستار الشتاء |
+| FFF Group | جماعة إف إف إف |
+| prime devil / devil mogul | المارد الأول / زعيم المَرَدة |
+| Life Creation, man-made souls, racial immortality | المحرمات الثلاثة العظمى: خلق الحياة، الأرواح المصنوعة، خلود العرق |
+| Behemoth / Ice / Bis | بهيموت / بهيموت الجليد / بهيموت بيس |
+| Bianluya Plains | سهول بيانلويا |
+
+### الاتساق 1–200
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Beifeng Herault | بيفنغ هيرو |
+| Shou.Nuya | شو نويا |
+| Bronze / Silver / Gold-rank | رتبة البرونز / رتبة الفضة / رتبة الذهب |
+| Gold-rank pinnacle | قمة الذهب |
+| Sulfur Mountain City | مدينة جبل الكبريت |
+| Griffons | الغريفون / الغريفونات |
+| Alliance Conference | مؤتمر التحالف |
+| Soul Lantern | فانوس الأرواح، والكامل: فانوس حرق الأرواح لكاكاجيل |
+| Undead | الأموات الأحياء |
+| Soul World | عالم الروح |
+| Underground Autarchs / Saint-rank | الحكّام المطلقون (بشدة على الكاف) / رتبة القديس (بلا شدة) |
+| Church of the God of Law / a true God | كنيسة إله القانون / كنيسة إله حقيقي |
+| Death Knights | فرسان الموت / فارس الموت |
+| Sidunwar's Ocean Bottle | قارورة محيط سيدونوار |
+| White Wolf Guards | حراس الذئب الأبيض |
+| Hemet | هيمت |
+| (Missilor) mithril alloy | ميثريل / سبيكة الميثريل |
+| Flame Sea Marchioness | ماركيزة بحر اللهب |
+| King of Winter Wolves | ملك ذئاب الشتاء |
+| Great Snow Mountain | جبل الثلج العظيم |
+| Kingdom of Shuya | مملكة شويا |
+| Suana Newleaf | سوانا نيوليف |
+| Amon Bloodaxe | آمون بلودأكس (الشخص) / قبيلة الفأس الدموية |
+| Ailee | آيلي |
+| Storm Druid(s) | درويد العاصفة |
+| Heavenly Pillar | العمود السماوي |
+| Country of Undead / of Death | بلد الأموات / بلد الموت |
+| True Sight | الرؤية الحقيقية |
+| Diffindor Life Medical School | مدرسة ديفيندور الطبية للحياة |
+| Olivia's Vibrating Egg | بيضة أوليفيا المهتزة |
+| Son / Children of Greed | ابن الطمع / أبناء الطمع |
+| التشكيل والرموز | المقدسة والقديس وسيد بلا شدة، ٪ للنسب، التنوين ًا |
+| Gods of Order | آلهة النظام |
+| Sword Ki / jianqi | طاقة السيف |
