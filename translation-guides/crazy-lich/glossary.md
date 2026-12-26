@@ -2132,7 +2132,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Prince of the Night | أمير الليل |
 | Master Engineer / Alchemist / Smither | المهندس / الخيميائي / الحداد البارع |
 | Law Incantationer | ساحر القانون |
-| Judgementor | المُحكّم |
+| Judgementor | القاضي المقاتل |
 | Chief Justice / Supreme Judge | كبير القضاة |
 | Town Security | أمن المدينة |
 | Beastmen | أنصاف الوحوش (المفرد: نصف وحش) |
