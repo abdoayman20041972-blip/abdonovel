@@ -144,26 +144,10 @@ export function chapterCount(count) {
   return `${numComma(count)} ${form}`;
 }
 
-// تحويل التنصيص الإنجليزي " إلى «» عربية — في الرسم فقط.
-// الحالة (فتح/قفل) بتستمر عبر فقرات الفصل، لأن الحوار بيمتد على أكتر من فقرة.
-// أي " ملزوقة بحرف لاتيني أو = أو / بتتساب زي ما هي (كود أو اسم إنجليزي).
-const LAT = /[A-Za-z0-9_=/<>]/;
-export function makeQuoteState() { return { open: true }; }
-export function smartQuotes(text, state) {
-  const st = state || makeQuoteState();
-  let out = '';
-  const src = String(text);
-  for (let i = 0; i < src.length; i++) {
-    const ch = src[i];
-    if (ch !== '"') { out += ch; continue; }
-    const prev = src[i - 1] || '';
-    const next = src[i + 1] || '';
-    if (LAT.test(prev) || LAT.test(next)) { out += ch; continue; }
-    out += st.open ? '\u00ab' : '\u00bb';
-    st.open = !st.open;
-  }
-  return out;
-}
+// علامات الحوار بتتعرض زي ما هي مخزّنة بالظبط: "" للمحادثات و[] للأفكار
+// الداخلية (قرار عبدو 25 ديسمبر 2026). مفيش أي تحويل وقت الرسم — كان فيه
+// smartQuotes بيبدّل " إلى «» في العرض، واتشال عشان اللي على الموقع يطابق
+// اللي في ملفات الفصول. «» اللي فاضلة في النص مصطلحات مقتبسة مقصودة.
 
 // فاصلة آلاف للأرقام المعروضة («1,078» مش «1078»)
 export function numComma(count) {
