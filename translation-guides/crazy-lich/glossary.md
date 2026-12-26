@@ -2135,7 +2135,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Judgementor | المُحكّم |
 | Chief Justice / Supreme Judge | كبير القضاة |
 | Town Security | أمن المدينة |
-| Beastmen | أنصاف الوحوش (المفرد: نصف وحش) |
+| Beastmen | الوحوش البشرية (المفرد: وحش بشري) |
 | Tauren | التورين |
 | East / West Mist Communal Country | دولة شرق / غرب الضباب الجماعية |
 | Order / Chaos | النظام والفوضى |
@@ -2144,7 +2144,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | 4 Halls 1 Court | القاعات الأربع والمحكمة الواحدة |
 | Normal → God tier | عادي، ممتاز، نخبوي، ملحمي، أسطوري، نصف إلهي، إلهي |
 | Safe Brand | ماركة «الأمان» |
-| Beastmaster / Beastman Sovereign | مروّض الوحوش / حاكم أنصاف الوحوش |
+| Beastmaster / Beastman Sovereign | مروّض الوحوش / حاكم الوحوش البشرية |
 | Wild Elf / Wild Elves | الإلف البري |
 | godfather / goddaughter | الأب الروحي / الابنة الروحية |
 | Dark Elves | إلف الظلام |
