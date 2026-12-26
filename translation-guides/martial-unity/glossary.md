@@ -449,3 +449,11 @@
 - energy signature = بصمة الطاقة · Spacefolder = طاوي الفضاء (قرار عبدو، لا «مطوي الفضاء») · Spaceverse = فيرس الفضاء (قرار عبدو)
 - terraforming = تهيئة الكواكب للحياة · teleportation = الانتقال الآني (تثبيت سابقة منشورة، لا «الفوري»)
 - Primordial Instinct = الغريزة البدائية موحدة بقرار عبدو 25 ديسمبر 2026؛ «الغريزة القديمة» ممنوعة لهذا المصطلح.
+
+## فحص منتصف ليل 2026-12-26 (4805–4807، مؤقت حتى حسم عبدو)
+- Cosmolite/Cosmolites = الكوسمولايت (متسامو الأسترالايت) · Astralite Empire = إمبراطورية الأسترالايت
+- the Matrix = المصفوفة · Space Sovereign = سيّد الفضاء · the Celestial = السماوية · the Geodesic = الجيوديسي
+- Terrabringers = حاملو الأرض · Cosmolite Hunter Squad = فرقة صيد الكوسمولايت
+- negatron condensate = مكثّف النيغاترون · fractal energy geometries = هندسات طاقية كسيرية
+- causal plane = المستوى السببي · higher-dimensional surveillance array = مصفوفة مراقبة فائقة الأبعاد
+- super star cluster = عنقود نجمي فائق · Goldilocks range = النطاق المعتدل (تثبيت سابقة)
