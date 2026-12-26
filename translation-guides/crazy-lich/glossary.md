@@ -708,7 +708,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Akenford / East Akenford | أكنفورد / شرق أكنفورد | مدينة وسرب حرس حدود باردي. |
 | Arloton Mountains / Penglin Alliance | جبال أرلوتون / تحالف بينغلين | |
 | Mother Earth Goddess | إلهة الأرض الأم | |
-| Eagle of Bejaso | صقر بيجاسو | لقب الجنرال غوردون. |
+| Eagle of Bejaso | نسر بيجاسو | لقب الجنرال غوردون (حسم عبدو 26 ديسمبر 2026: Eagle = نسر). |
 
 ## 42) مصطلحات 311–315 — 21 ديسمبر 2026
 
@@ -952,7 +952,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 
 | الإنجليزي | العربي المعتمد | ليه |
 |---|---|---|
-| Underground Dragon Queen | ملكة تنانين العالم السفلي | لقب الحمراء الصغيرة. |
+| Underworld Dragon Queen | ملكة تنانين العالم السفلي | لقب الحمراء الصغيرة (Underworld = العالم السفلي). |
 | Dragon World | عالم التنانين | أحد أكبر ثلاثة أماكن تجمّع التنانين. |
 | Truth Magic | سحر الحقيقة | أحد مجالات الحمراء الصغيرة. |
 | aerial knight | فارس جوي | غريفون أو بيغاسوس أو تنين. |
@@ -2415,7 +2415,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | People of the Mist | أهل الضباب |
 | Dracon hunter | صائد الدراكون |
 | Yin's Extreme—Ice Calamity | أقصى الين — كارثة الجليد |
-| Cold Flames of Despair | لهب اليأس البارد (تعارض مع لهيب في 301–400، لم يُحسم) |
+| Cold Flames of Despair | لهيب اليأس البارد | حسم عبدو 26 ديسمبر 2026. |
 | Master Monk | راهب معلم |
 | spell array | مصفوفة سحرية |
 | One Who Loathes the Gods | من يبغض الآلهة |
@@ -2596,10 +2596,10 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Three Heavy Doors | الأبواب الثقيلة الثلاثة |
 | windstorm archmage | كبير سحرة عواصف |
 | Bardi Empire | إمبراطورية باردي |
-| Eagle of Bejaso (General Gordon) | صقر بيجاسو (الجنرال غوردون) (غامض، لم يُطبق) |
+| Eagle of Bejaso (General Gordon) | نسر بيجاسو (الجنرال غوردون) | حسم عبدو: Eagle = نسر. |
 | Star Revelation | وحي النجوم |
 | Desecration Plane | بُعد التدنيس |
-| Eagle of Bejaso | نسر بيجاسو (غامض، لم يُطبق) |
+| Eagle of Bejaso | نسر بيجاسو |
 | Seven-Colored Tower | البرج السباعي الألوان |
 | Tower of Ten Thousand Spells | برج التعاويذ العشرة آلاف |
 | dracons | الدراكون |
@@ -2758,7 +2758,7 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Justice Points | نقاط العدالة |
 | Dilo District | حي ديلو |
 | Kasoen District | حي كاسوين |
-| Underworld Dragon Queen | ملكة تنانين العالم السفلي (غامض، لم يُطبق) |
+| Underworld Dragon Queen | ملكة تنانين العالم السفلي | Underworld لوحدها = العالم السفلي في القاموس الموحد. |
 | Big Dipper airships | سفن بنات نعش الجوية |
 | Griffin Knights | فرسان الغريفون |
 | Pegasus Knights | فرسان بيغاسوس |
