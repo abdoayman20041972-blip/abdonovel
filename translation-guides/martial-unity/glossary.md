@@ -457,3 +457,13 @@
 - negatron condensate = مكثّف النيغاترون · fractal energy geometries = هندسات طاقية كسيرية
 - causal plane = المستوى السببي · higher-dimensional surveillance array = مصفوفة مراقبة فائقة الأبعاد
 - super star cluster = عنقود نجمي فائق · Goldilocks range = النطاق المعتدل (تثبيت سابقة)
+
+## فحص مساء 2026-12-26 (4808–4810، مؤقت حتى حسم عبدو)
+- Earthfall = إيرثفول (نقل صوتي؛ بديل محتمل «سقوط الأرض») · S'llor Clan = عشيرة سِلّور · S'eprd Star System = منظومة سيبرد النجمية
+- F'taash = فِتاش · S'pportic Alliance = تحالف سبورتيك · Leader F'taash = القائد فِتاش
+- Sagittarius A* = الرامي أ* · Incarnation of Antithesis = تقنية «تجسيد النقيض»
+- Scriptures of Terra = «كتب الأرض» · Nest of Terra = «عش الأرض» (لا سابقة في القاموس)
+- Martial Master = سيّد قتالي (مقابل حكيم قتالي المعتمد لـMartial Sage) · Great Leaders of Giraftar = قادة جيرافتار العظام · Lord (4810) = أحد السادة
+- phenomenology = ظاهراتيتهم · space manipulation = التلاعب بالفضاء · masters of space (وصف عام) = سادة الفضاء (يختلف عن لقب سيّد الفضاء المؤقت)
+- seismic language = اللغة الزلزالية · stable wormhole gate = بوابة ثقب دودي مستقرة
+- مؤقتات 4805–4807 استُعملت باتساق ولم تُحسم بعد: الكوسمولايت، المصفوفة، السماوية، حاملو الأرض. وSpaceverse = فيرس الفضاء بقرار عبدو (لا مؤقت)، فكُتب «فيرس الفضاء الخاص بها» للسماوية.
