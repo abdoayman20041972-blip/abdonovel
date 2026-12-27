@@ -467,3 +467,10 @@
 - phenomenology = ظاهراتيتهم · space manipulation = التلاعب بالفضاء · masters of space (وصف عام) = سادة الفضاء (يختلف عن لقب سيّد الفضاء المؤقت)
 - seismic language = اللغة الزلزالية · stable wormhole gate = بوابة ثقب دودي مستقرة
 - مؤقتات 4805–4807 استُعملت باتساق ولم تُحسم بعد: الكوسمولايت، المصفوفة، السماوية، حاملو الأرض. وSpaceverse = فيرس الفضاء بقرار عبدو (لا مؤقت)، فكُتب «فيرس الفضاء الخاص بها» للسماوية.
+
+## فحص منتصف ليل 2026-12-28 (4811–4813، مؤقت حتى حسم عبدو)
+- Sagittarius-Omega = الرامي-أوميغا (اتساقًا مع الرامي أ*) · Seismos = سيسموس · Chief Seismos = الزعيم سيسموس · C'Moure Clan = عشيرة سيمور (بديل: سِّمور)
+- Achronians = الأكرونيون · Achronian Empire = الإمبراطورية الأكرونية · galactic powerhouses = القوى المجرية العظمى
+- Overlords (4812 عنوانًا) = الأسياد الساقطون (تمييزًا عن Lord = أحد السادة في 4810) · Hawking Radiation = إشعاع هوكينغ · Event Horizon = أفق الحدث
+- HUMINT / human intelligence / life intelligence = الاستخبارات البشرية / استخبارات الحياة · polities = كيانات سياسية · spar = نزال تدريبي · telemetry = القياس عن بعد
+- galactic center = مركز المجرة (نقطة الثقب، مقابل galactic core = قلب المجرة المعتمد للمنطقة) · Giraftar super star cluster = عنقود جيرافتار النجمي الفائق · Terrabringer مفردًا = حامل الأرض (والأنثى حاملة الأرض؛ الجمع حاملو الأرض مؤقت سابق)

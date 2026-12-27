@@ -385,3 +385,10 @@
 ## فحص منتصف ليل 2026-12-26 (458–459، مؤقت حتى حسم عبدو)
 - Homo Vitalis = هومو ڤيتاليس (على نمط هومو فوراكس) · Ava = آڤا (أخت أليكس الصغرى)
 - golden wisps of energy = خيوط طاقة ذهبية · cocoon = شرنقة
+
+## فحص منتصف ليل 2026-12-28 (460–464، مؤقت حتى حسم عبدو)
+- Eye of Revelation = عين الكشف · Talent Orb = كرة الموهبة · Talent Strengthening Orb = كرة تقوية الموهبة · Talent = موهبة · Runic Eyes = العيون الرونية
+- Spell Evolution Talent = موهبة تطور التعاويذ · Severance Slash Spell = تعويذة ضربة القطع · Stat Multiplier = مضاعف الإحصاءات · Strength/Agility = القوة/الرشاقة
+- Homo Sapiens = هومو سابينس (على نمط هومو فوراكس/هومو ڤيتاليس) · Flow = التدفق · Mana Arms Spell = تعويذة أذرع المانا · Class Advancement Quest = مهمة تقدم الفئة
+- Xithali / Xi Thali = زيتالي (المصدر يكتب الاسمين للشخص نفسه) · Integration = الدمج · Universe 112 = الكون 112
+- Platinum/Silver Reward Box = صندوق المكافأة البلاتيني/الفضي (البرونزي منشور «صندوق برونزي») · Street/Town Level Monsters = وحوش مستوى الشارع/البلدة · Inventory Slot = خانة مخزون · second body = الجسد الثاني

@@ -301,3 +301,7 @@
 - Lyria Sunweave = ليريا صنويف · Saintess = القديسة · Eastern Duchy = الدوقية الشرقية
 - the Hero (blessed by the Sun God) = «البطل» المبارك من إله الشمس · Monster Theory = نظرية الوحوش
 - Dwarven cities = مدن الأقزام · ex-fiancé = خطيبها السابق · Your Majesty / Your Imperial Majesty = جلالتك / جلالتك الإمبراطورية
+
+## إضافات 28 ديسمبر 2026 منتصف الليل (448، مؤقت حتى حسم عبدو)
+- stepfather = زوج أمي · Daddy = أبي · Ignorance is bliss = الجهل نعمة · Whistle~ = صفير~
+- dormitory = السكن · pink ribbon = الشريط الوردي · simple top = بلوزة بسيطة · full-sleeved shirt = قميص بأكمام كاملة · crystal-blue eyes = عينان زرقاوان كالكريستال
