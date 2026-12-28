@@ -3359,3 +3359,1309 @@ LitRPG/كوميديا سوداء بصوت راوٍ واحد: رولاند، لي
 | Pillar of Law | عمود القانون |
 | Spring of the Drowned Girl | نبع المرأة الغريقة |
 | undead surgery | جراحة الأموات |
+
+## القاموس الموحد المعتمد — قرارات 501–841 وملفات التحديث (28 ديسمبر 2026)
+مصدره Drive «مصطلحات/الليتش المجنون - موحد»: قرارات 501-600 و601-700 و701-800 و801-841 (معتمدة)، وملفات التحديث: مراجعة التقنيات والمنظمات والأسماء والأسلحة والعتاد وسيدة الإغراء وكاسولان وآلهة الطبيعة. ملفات التحديث تنسخ ما خالفها في القرارات. القواعد العامة: Undead = الموتى الأحياء، Codex = سِفْر، Overwatch = الحراسة العليا، Cyclops = العملاق الأعور، أسماء العائلات تُنقل صوتيًا.
+
+### 501–600
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Divine Law / the thirteen crimes | القانون الإلهي / الجرائم الثلاث عشرة |
+| domain lord | سيد الأراضي |
+| High Judge | القاضي الأعلى |
+| Lanty Village | قرية لانتي |
+| Law Incantations | تعاويذ القانون |
+| Law plague | طاعون القانون |
+| Miracle Hand Timlad | تيملاد اليد المعجزة |
+| Northlands trio of the Church of Law | ثلاثي أراضي الشمال من كنيسة القانون |
+| Swift Sword bandit gang | عصابة السيف السريع |
+| Darkness Council of the Xiluo Empire | مجلس الظلام في إمبراطورية شيلو |
+| Starwood City | مدينة خشب النجم |
+| aerial knight | فارس الجو |
+| flying skates | زلاجات طائرة |
+| Ironspitter Underpants / Pigeon #2 | سروال قاذف الحديد / الحمامة رقم 2 |
+| Thunderaxe Shield | درع الفأس الرعدية |
+| rebirth program | برنامج البعث |
+| scholars' generation / Haletdam scholars | جيل العلماء / علماء هاليتدام |
+| Sky Tower spirit / Seven-Star Scholar | روح البرج السماوي / العاِلم ذو النجوم السبعة |
+| soul seat of Z8 | مقعد روح «زد 8» |
+| Spiral Tower | البرج الحلزوني |
+| Z8 | «زد 8» |
+| "Earth Dog" Tom Shor | «الكلب الترابي» توم شور |
+| adamantine | الأدامانتين |
+| Blaiman | بلايمان |
+| Blood Witch | ساحرة الدم |
+| Hell's Seven Circles | دوائر الجحيم السبع |
+| Laiton language | لغة ليتون |
+| Cliff squadron | سرية الجرف |
+| Scholars' Generation Reconstruction Plan | خطة إعادة بناء جيل العلماء |
+| Blood Spear Countess Salima | الكونتيسة «الرمح الدموي» ساليما |
+| luck rating of E / Z | تصنيف الحظ «E» / «Z» |
+| abominations | الأرجاس |
+| Four Heavenly Knights / Four Heavenly Kings | الفرسان السماويون الأربعة / الملوك السماويون الأربعة |
+| Plague Knight / Death Knight / Famine Knight | فارس الطاعون / فارس الموت / فارس المجاعة |
+| Sandy, vice commander of the Cliff squadron | ساندي، نائب قائد سرية الجرف |
+| Dawn Generation | جيل الفجر |
+| Granddaddy Yongye | الجد يونغيه |
+| Orloss | أورلوس |
+| plains of Bardi | سهول باردي |
+| sword of judgement | سيف الحكم |
+| the leftovers | البقايا |
+| Astrya, Goddess of Order | أستريا، إلهة النظام |
+| Eternal Diffindor | ديفيندور الأبدي |
+| Four Pillar Gods | آلهة الأعمدة الأربعة |
+| God's Descent | نزول الإله |
+| Graveyard Demon | شيطان المقابر |
+| overlapping dimension | بعد متداخل |
+| Death to the Undead | الموت للموتى الأحياء |
+| Father of Iron | أبو الحديد |
+| Karo the Holy Knight | كارو الفارس المقدس |
+| Miracle Creator | صانع المعجزات |
+| Salima | ساليما |
+| South Star squadron | سرب النجم الجنوبي |
+| super tactical spell | تعويذة تكتيكية خارقة |
+| Yongye City | مدينة يونغيه |
+| Fate God Church | كنيسة إله القدر |
+| Lionheart | قلب الأسد |
+| Riddle Knights | فرسان الألغاز |
+| Saint Laivent Cathedral | كاتدرائية القديس لايفنت |
+| Tree of Life | شجرة الحياة |
+| bone giant | عملاق عظام |
+| dark fairies | الجنيات الظلامية |
+| soul shards | شظايا أرواح |
+| Turn Stone to Mud | تحويل الحجر إلى طين |
+| undead Gundam | غاندام الموتى الأحياء |
+| Winlair the dragon lich | فينلير ليتش التنين |
+| Banshee’s Curse of Despair | لعنة يأس البانشي |
+| Death Howl | عواء الموت |
+| Five Fingers of Death / Death Palm | أصابع الموت الخمسة / كف الموت |
+| Inferno Explosion | انفجار الجحيم |
+| Cleansing | التطهير |
+| Four Foundational Elemental Items of Hell | قطع الجحيم العنصرية الأساسية الأربع |
+| Light of Salvation / Hammer of Hope | نور الخلاص / مطرقة الأمل |
+| Messengers of Light | رسل النور |
+| Pillar of Holy Light of Salvation | عمود نور الخلاص المقدس |
+| plot armor | درع الحبكة |
+| Salvation of Holy Light incident | واقعة خلاص النور المقدس |
+| second-generation Tree of Life | شجرة الحياة من الجيل الثاني |
+| Seeds of Holy Light | بذور النور المقدس |
+| Seeds of Life | بذور الحياة |
+| Tree of Holy Light | شجرة النور المقدس |
+| Barton | بارتون |
+| Mist Kingdom | مملكة الضباب |
+| Winter Demon | شيطان الشتاء |
+| Memory Recovery spell | تعويذة استعادة الذاكرة |
+| Sky Tower | البرج السماوي |
+| Beifeng | بيفنغ |
+| Goddess of Misfortune | إلهة سوء الحظ |
+| Saint rank | رتبة القديس |
+| black jade gargoyle | غرغول اليشب الأسود |
+| Death Plane | بعد الموت |
+| Desecrating Beholder | العين الرائية المدنّسة |
+| divine mummy | مومياء إلهية |
+| Iron Bloodline / Copper Body / Silver Might / Gold Will | السلالة الحديدية / الجسد النحاسي / الكرامة الفضية / الإرادة الذهبية |
+| Legend Master / Mortal Saint / Undying Myth / Indestructible SemiGod | سيد الأسطورة / القديس الفاني / الخرافة الخالدة / نصف الإله المنيع |
+| Naxxramas | ناكسراماس |
+| True Saint / Almost Saint | قديس حقيقي / قديس تقريبًا |
+| Undead Lords | سادة الموتى الأحياء |
+| Undead Thanes | ثينات الموتى الأحياء |
+| Yongye’s Army | جيش يونغيه |
+| artificial human soul | روح بشرية اصطناعية |
+| Dawn Plan / Dawn Army | خطة الفجر / جيش الفجر |
+| eternal Ice Aeon | عصر الجليد الأبدي |
+| gravity magic / space magic | سحر الجاذبية / سحر الفضاء |
+| hallucinatory magic | سحر الهلوسة |
+| Lost Intersection | التقاطع الضائع |
+| mental magic | السحر الذهني |
+| spirit of the ruins | روح الأنقاض |
+| Yongye Calamity | كارثة يونغيه |
+| Conservation | الحفظ |
+| Creator Goddess Eich | إلهة الخلق إيخ |
+| Frostlight Tribe | قبيلة ضوء الصقيع |
+| Ghost White Dragon | التنين الأبيض الشبح |
+| Gold Elves | إلف الذهب |
+| Great Snow Mountain Magical Realm | عالم جبل الثلج العظيم السحري |
+| Ice Elemental Plane | بعد عنصر الجليد |
+| ice fairies | جنيات الجليد |
+| triple-layered forbidden spell | التعويذة المحرمة الثلاثية الطبقات |
+| Zero | زيرو |
+| guardian gargoyle | غرغول الحراسة |
+| Main God | الإله الرئيسي |
+| Black Tower | البرج الأسود |
+| Sabrina | سابرينا |
+| Salo’s Crystal | بلورة سالو |
+| heart control area | منطقة التحكم المركزية |
+| sword energy | طاقة السيف |
+| God of Four Seasons | إله الفصول الأربعة |
+| Return Faction | فصيل العودة |
+| treasure chest mimic | محاكي صندوق الكنز |
+| Eaglestorm | إيغلستورم |
+| Starwood Explosion | انفجار خشب النجم |
+| Truth (magazine) | مجلة «الحقيقة» |
+| Beifeng Cult | طائفة بيفنغ |
+| half-blood species | الأنواع الهجينة |
+| astral projection | الإسقاط النجمي |
+| divine tree battleship | سفينة الشجرة الإلهية الحربية |
+| Seven Virtues | الفضائل السبع |
+| yandere | يانديري |
+| Anti-holy Knight (Diyana) | الفارسة اللامقدسة (ديانا) |
+| Elemental Lord | سيد العناصر |
+| spiritual creature creation room | غرفة خلق المخلوقات الروحية |
+| spiritual image / spirit image | الصورة الروحية |
+| Sword Saint | قديس السيف |
+| Whirlwind of Swords | إعصار السيوف |
+| Red Lotus Sword Saint | قديس السيف «اللوتس الأحمر» |
+| Blood Butcher Girwell | جيرويل جزار الدم |
+| Soaring Sophe | سوفي المحلق |
+| Concept of Death | مفهوم الموت |
+| Dragon King Seir | ملك التنانين سير |
+| Heavenly Wise Ones | الحكماء السماويون |
+| Hell's Fountain of Grace | ينبوع النعمة الجحيمي |
+| S1 | إس 1 |
+| Sword Emperor Cindler | إمبراطور السيف شيندلر |
+| heroic spirits / descent | الأرواح البطولية / النزول |
+| "Mother" mega airship | المنطاد العملاق «الأم» |
+| Pure Holy Light faction | فصيل النور المقدس الخالص |
+| Salo's Crystal nuclear bomb | قنبلة بلورة سالو النووية |
+| Silver Dawn Squadron | سرب الفجر الفضي |
+| wood spirits | أرواح الخشب |
+| Amu Mountains | جبال آمو |
+| Cynthia | سينثيا |
+| Demon Baron | بارون الشياطين |
+| Demon Lord | سيد الشياطين |
+| Demon Main God | إله شيطاني رئيسي |
+| Eternal War | الحرب الأبدية |
+| inferno troops | جحافل الجحيم |
+| Blessed Spring of the Goddess of Beauty | نبع إلهة الجمال المبارك |
+| Burning Legion | جحافل اللهيب |
+| Burning Lord | سيد اللهيب |
+| Demon Earl | إيرل الشياطين |
+| Heaven's Mountain | جبل السماء |
+| Chaos Main Gods | آلهة الفوضى الرئيسيون |
+| Flame Sea dimension | بعد بحر اللهب |
+| magical pet contract | عقد الحيوان السحري |
+| Amelia Milan | أميليا ميلان |
+| Seven Deadly Sins | الخطايا السبع المميتة |
+| Assassin Demon | شياطين الاغتيال |
+| Berserker Demon | الشياطين الهائجون |
+| Sword Saint spirit images | الصور الروحية لقديسي السيف |
+| Tiny Demon | الشياطين الصغار |
+| God of Discipline | إله الانضباط |
+| Mage Country | بلاد السحرة |
+| Sisina's Flower of Blessing | زهرة بركة سيسينا |
+| Undead Calamity | كارثة الموتى الأحياء |
+| Divine Concept | المفهوم الإلهي |
+| Follower God | إله تابع |
+| God of Holy Light | إله النور المقدس |
+| Low God | إله أدنى |
+| Napus | نابوس |
+| gnome flying chair | كرسي الغنوم الطائر |
+| tsundere | تسونديري |
+| Abyss Knight | فارسة الهاوية |
+| Descendant of the Mist | سليل الضباب |
+| Guardian of Yongye | حامي يونغيه |
+| Howling Gale Castle | قلعة العاصفة العاوية |
+| Queen Knight | ملكة الفرسان |
+| SemiGod equipment | عتاد نصف إله |
+| Titan's Thunder Metal | معدن رعد التيتان |
+| Yongye's Authority | سلطة يونغيه |
+| Heart of the Phoenix | قلب العنقاء |
+| Myth-ranked weapon | سلاح من رتبة الخرافة |
+| Philosopher's Stone | حجر الفلاسفة |
+| Phoenix Fire | نار العنقاء |
+| Phoenix's Guidance | هداية العنقاء |
+| Spell Codex | سِفر التعاويذ |
+| Undying and Indestructible | خالد لا يفنى |
+| Copper Bloodline | السلالة النحاسية |
+| Double-Diamond Arbiter Bloodline | سلالة المحِّكم الماسية المزدوجة |
+| Dragonslayer (title) | قاتل التنانين |
+| Gold Bloodline | السلالة الذهبية |
+| Guardian Battle Hammer of Dawn Envoys | مطرقة الحرب: حارسة رسل الفجر |
+| Legend of Roland | أسطورة رولاند |
+| Phoenix Bloodline | سلالة العنقاء |
+| Divine Sins | الخطايا الإلهية |
+| Earth Elemental Plane | بعد عنصر الأرض |
+| Emordilorcan's children | أبناء إيمورديلوركان |
+| Heaven's Sanction | عقاب السماء |
+| Iron Queen | الملكة الحديدية |
+| Yuri Queen | ملكة اليوري |
+| Andro's Invisible Servants | خدم أندرو الخفيون |
+| Fool's Day | يوم الحمقى |
+| Mystic Blade | النصل الغامض |
+| Roland's Free Slave Labor | عبيد رولاند المجانيون |
+| Earl Misset | الإيرل ميسيت |
+| Earl Debalon | الإيرل ديبلون |
+| Muen | موين |
+| Sky Tree | شجرة السماء |
+| Lain Mountains | جبال لاين |
+| Monster Creator | صانع الوحوش |
+| Revived | العائدون إلى الحياة |
+| Chaos Evil God | إله شر فوضوي |
+| Gibser Islands | جزر جيبسر |
+| Snow and Frost Great Demons | شياطين الثلج والصقيع العظمى |
+| Ash Inferno | جحيم الرماد |
+| Dragontail Bar | حانة ذيل التنين |
+| Baen | باين |
+| Dark Swamp | المستنقع المظلم |
+| Dragonmeat Cuisine for all Common Dragon Species | «مطبخ لحم التنانين لكل أنواع التنانين الشائعة» |
+| Hakas | هاكاس |
+| Lizardmen’s King | ملك السحالي |
+| Ayer | آير |
+| Goddess of Order System | نظام إلهة النظام |
+| Mecha Controllers | متحكمو الميكا |
+| Spellswords | سيافو التعاويذ |
+| Spirit Swordsmen | سيافو الأرواح |
+| The Eldest One | الأقدم |
+| The Sleeping One | النائم |
+| demonization | الشيطنة |
+| raksha demons | شياطين الراكشا |
+| Snake God Voka | إله الثعابين فوكا |
+| Curse of Extreme Low Intelligence | لعنة الغباء المفرط |
+| dragonlizards | سحالي التنانين |
+| Onibaba | أونيبابا |
+| Onibaba Market | سوق أونيبابا |
+| soul coins | عملات الأرواح |
+| Black Seven | الأسود السابع |
+| Blackrock Tribe | قبيلة الصخر الأسود |
+| Bubbling Spring | الينبوع الفوار |
+| Emperor Inner Qi Manual | دليل «طاقة الإمبراطور الداخلية» |
+| Gender Change | تغيير الجنس |
+| Salanlahweisikakatonfolo dinlunkaben | سالانلاهفيسيكاكاتونفولودينلونكابين |
+| Twelve Meridians | المسارات الاثنا عشر |
+| Dragon Queen | ملكة التنانين |
+| voodoo magic | سحر الفودو |
+| Great Demon God Daar | إله الشياطين العظيم دار |
+| Soul World | عالم الروح |
+| Wild Cliffs | المنحدرات البرية |
+| Bloodspear lizardmen tribe | قبيلة الرمح الدموي من السحاليين |
+| dimensional teleportation | النقل البعدي |
+| Immemorial Red Dragon | التنين الأحمر السحيق |
+| half-undead | نصف ميت حي |
+| Holy Light | النور المقدس |
+| Holy Light Envoys | مبعوثو النور المقدس |
+| Infernos of Hell | نيران الجحيم |
+| Lord of Dawn | سيد الفجر |
+| Pillar God | إله العمود |
+| berserk muscle | العضلة المسعورة |
+| Fistanley | فيستانلي |
+| Saint-ranked Holy Knight | فارس مقدس من رتبة القديس |
+| Ten Thousand Buddhas Greeting the Emperor | تحية عشرة آلاف بوذا للإمبراطور |
+| War Angel form | هيئة ملاك الحرب |
+| Dark Soya Dwarves | أقزام الصويا الداكنة |
+| hick dragons | تنانين ريفية |
+| Morr | مور |
+| Alaiton | ألايتون |
+| Justice Knight | فارس العدالة |
+| feeders | المغذّون |
+| Midnight Dragon Slaughterer | «ذابح تنانين منتصف الليل» |
+| All-Knowing cat | القطة كلّية المعرفة |
+| dark dwarves | الأقزام المظلمون |
+| Eternal Crystal of Light | بلورة النور الأبدية |
+| God of Natural Light of Peace | إله نور الطبيعة والسلام |
+| lizardmen | السحاليون |
+| Lust Lotus | لوتس الشهوة |
+| Sun God Aloyo | إله الشمس ألويو |
+| Traitor's Heart | قلب الخائن |
+| Undying Flame | اللهب الخالد |
+| Undying Light | النور الخالد |
+| Blackrock dark dwarves | أقزام الصخر الأسود المظلمون |
+| Rulai Divine Palm | كف رولاي الإلهية |
+| Grayblade | النصل الرمادي |
+| heart bloodstone | حجر الدم القلبي |
+| inferno dogmen | رجال الكلاب الجحيميون |
+| mushroommen | رجال الفطر |
+| Constitution (stat) | البنية |
+| divine angel beast | الوحش الملاكي الإلهي |
+| Double Diamond Bloodline | سلالة الماسة المزدوجة |
+| Abyss Prince Karwenz | أمير الهاوية كارفينز |
+| Devil Lords | سادة المردة |
+| devils' Hell | جحيم المردة |
+| Kamiltias, Lord of Lies | كاميلتياس، سيد الأكاذيب |
+| Lasnina, Lord of Curses | لاسنينا، سيدة اللعنات |
+| Salor the Berserk Slaughterer | سالور الذابح الهائج |
+| Sarwenstan, Lord of Tyranny | ساروينستان، سيد الطغيان |
+| War Gods | آلهة الحرب |
+| Divine Envoy | مبعوث إلهي |
+| soul contracts | عقود الأرواح |
+| Cycle of Reincarnation | دورة التناسخ |
+| Estrada, Pillar God of Holy Light | إسترادا، إله عمود النور المقدس |
+| magic sword Sostya | السيف السحري سوستيا |
+| Order True God | إله حقيقي من آلهة النظام |
+| Snaketail Whip | سوط ذيل الأفعى |
+| Abyss of Evil | هاوية الشر |
+| sword fairy | جنية السيف |
+| SemiGod rank | رتبة نصف إله |
+| Haino Mountain | جبل هاينو |
+| Natural Totem God | إله طوطم الطبيعة |
+| snake demons | شياطين الأفاعي |
+| blood berserk dragon | تنين الدم الهائج |
+| eternity dragon | تنين الأبدية |
+| inferno dragon | تنين الجحيم |
+| rune dragon | تنين الرون |
+| demon vultures | نسور الشياطين |
+| Sunflower Manual | دليل عباد الشمس |
+| Ashen Furnace | الفرن الرمادي |
+| Black Pearl | اللؤلؤة السوداء |
+| Cassandra Carolyn | كاساندرا كارولين |
+| Endless Sea | البحر الذي لا نهاية له |
+| Hass Oasis | واحة هاس |
+| Ice Wall of Sighs | جدار الأنين الجليدي |
+| Jinta Desert | صحراء جينتا |
+| Roan Carolyn | روان كارولين |
+| tiefling | تيفلينغ |
+| Charnam | شارنام |
+| Demon God Sback | الإله الشيطاني سباك |
+| nine-circle spell | تعويذة الدائرة التاسعة |
+| Shaloyu | شالويو |
+| Ast, Lord of Arrogance | أست، سيد الغرور |
+| Lord of Jealousy | سيدة الحسد |
+| soulfire skull | جمجمة نار الروح |
+| Water Elemental Goddess | إلهة عنصر الماء |
+| dragonarmor | درع التنين |
+| Ein Mezus | إين ميزوس |
+| magic array | مصفوفة سحرية |
+| Belon's Catastrophe | كارثة بيلون |
+| dimensional anchoring spell | تعويذة مرساة الأبعاد |
+| energy-devouring red dragon | التنينة الحمراء الملتهمة للطاقة |
+| Lasnina's Cursed Gem | جوهرة لعنة لاسنينا |
+| Ashen Plains | سهول الرماد |
+| information brokers | وسطاء المعلومات |
+| Mechanical Planes | الأبعاد الميكانيكية |
+| Titans | التيتان |
+| Casio | كاسيو |
+| Red Vulture Aivla | النسر الأحمر أيفلا |
+| Shield Dwarf Goddess Mary | إلهة أقزام الدرع ماري |
+| War God Donatis | إله الحرب دوناتيس |
+| Didi | ديدي |
+| fairies' information network | شبكة معلومات الجنيات |
+| Holy Knights | الفرسان المقدسون |
+| Northlands | أراضي الشمال |
+| Goddess of Wealth | إلهة الثروة |
+| Wildsnow Forest Mountain | جبل غابة الثلج البرية |
+| Coldest Flames | اللهب الأبرد |
+| Concepts of Mass and Existence | مفهوما الكتلة والوجود |
+| gnome | غنوم |
+| Ardell Lake | بحيرة أرديل |
+| Elven King | ملك الإلف |
+| Holy Lake | البحيرة المقدسة |
+| Lanbing district | منطقة لانبينغ |
+| Mother Earth Goddess | إلهة الأرض الأم |
+| New Generation's Dictionary (San Antonio Official Edition) | «قاموس الجيل الجديد» (طبعة سان أنطونيو الرسمية) |
+| Passion Knights | الفرسان المتحمسون |
+| Soul Scent | أثر الروح |
+| soul-summoning spell | تعويذة استدعاء الأرواح |
+| Source of Elves | ينبوع الإلف |
+| Superior Elves | الإلف الأسمى |
+| Alswin Dimo | ألسوين ديمو |
+| Wenna | وينا |
+
+### 601–700
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Dawn (holy sword) | الفجر |
+| demonic ascendants | الصاعدون الشيطانيون |
+| inferno demonized centaur | القنطور المستشيطن الجحيمي |
+| Karolan's spear | رمح كارولان |
+| Dawn Envoy | رسول الفجر |
+| Dust Envoy | رسول الغبار |
+| child of the Wind Gull | ابن نورس الريح |
+| heroic spirit temple | معبد الأرواح البطولية |
+| Sabutuar district | منطقة سابوتوار |
+| Holy Light Bullets | رصاصات النور المقدس |
+| Bloody Arena | الحلبة الدموية |
+| dimensional storage | التخزين البعدي |
+| six-armed snake demon | شيطان أفعى ذو ست أذرع |
+| Moonwheel Capital | عاصمة عجلة القمر |
+| Wendair | وينداير |
+| Yurtla | يورتالا |
+| Beyana | بيانا |
+| Church of Wealth | كنيسة الثروة |
+| Kaso Family | عائلة كاسو |
+| West Puton Mountains | جبال بوتون الغربية |
+| Demon Duke | دوق الشياطين |
+| Soul Imprint: Devourer | بصمة روح الالتهام |
+| Concept of Creation | مفهوم الخلق |
+| energy-devouring red dragon job class | التنينة الحمراء الملتهمة للطاقة |
+| Great Saint | القديسة العظيمة |
+| Nature Faction | فصيل الطبيعة |
+| panthermen | بشر النمور |
+| phoenix heart | قلب العنقاء |
+| Titan's Heart | قلب التيتان |
+| Divine Sea Troops | قوات البحر الإلهية |
+| dove factions | فصائل الحمام |
+| Suolo Federation | اتحاد سوولو |
+| artificial skeletons | الهياكل العظمية الاصطناعية |
+| bone giants | عمالقة العظام |
+| Curse of Dulling | لعنة البلادة |
+| Law of Energy Conservation | قانون حفظ الطاقة |
+| mana battery | بطارية مانا |
+| mana burn spell | تعويذة حرق المانا |
+| mana pool | مخزون المانا |
+| Absolute Zero | الصفر المطلق |
+| corpse ghoul | الغول الجثثي |
+| Xian Tribe | قبيلة شيان |
+| Blood Fate Clock | ساعة قدر الدم |
+| Blood Spear | الرمح الدموي (رمح ديدينا) |
+| Crow's Eye | عين الغراب |
+| Didina the Fortunate | ديدينا المحظوظة |
+| Void Devourer | ملتهم الفراغ |
+| Didina the Bloodthirsty | ديدينا المتعطشة للدماء |
+| Divine Kingdom | المملكة الإلهية |
+| inferno giant | عملاق جحيم |
+| nightmare carriage | عربة الكابوس |
+| Aivla | أيفلا |
+| Eagle of Light | نسر النور |
+| Sexy Jutsu | تقنية الإغراء |
+| Silver Avengers | المنتقمون الفضيون |
+| Takoyaki Squad | فرقة التاكوياكي |
+| Squadron of Despair | سرب اليأس |
+| War Goddess Sonya | سونيا، إلهة الحرب |
+| Divine Sin Shadow | خطيئة الظل الإلهية |
+| path of Salvation | طريق الخلاص |
+| Catio | كاتيو |
+| Final Gold Crown | التاج الذهبي الأخير |
+| River of Fate | نهر القدر |
+| Royal Elves | الإلف الملكيون |
+| Tear of Avis | دمعة أفيس |
+| Will of the Elven Emperor | إرادة إمبراطور الإلف |
+| dimensional merchant | تاجر أبعاد |
+| demon wave | موجة الشياطين |
+| Orloss the Foolish King | أورلوس الملك الأحمق |
+| proper Elven Empire | إمبراطورية الإلف الشرعية |
+| Elder Tree Sleeper | نائم الشجرة العتيقة |
+| Finna Moonshadow | فينا مون شادو |
+| Silverspear Family | عائلة سيلفرسبير |
+| Abolar the Seventh | أبولار السابع |
+| fujoshi / furries | الفوجوشي / الفرويون |
+| Light of Sinzor | نور سينزور |
+| love dodecahedron | الاثنا عشري الحبي |
+| Wise Schemer | المخطط الحكيم |
+| Ain's Anchor | مرساة آين |
+| Dragonsteel Guardian | حارس فولاذ التنين |
+| Esar | إيسار |
+| meat shield | درع بشري |
+| moon spirits | أرواح القمر |
+| Silvermoon Rangers | رماة القمر الفضي |
+| Starfall Forest | غابة سقوط النجوم |
+| treant / war treant | الشجرة الحية / شجرة الحرب الحية |
+| Wall Who Blocks All Despair | الجدار الذي يحجب كل اليأس |
+| aura of Chaos | هالة الفوضى |
+| Eagle Eye / Farsight | عين النسر / الرؤية البعيدة |
+| Auland Empire | إمبراطورية أولاند |
+| branch family elves | إلف الأسرة الفرعية |
+| garbage teammate | زميل قمامة |
+| Sindair | سيندير |
+| Ardell Lake / Holy Lake | بحيرة أرديل / البحيرة المقدسة |
+| Cecily | سيسيلي |
+| Devil Lord | سيدة المردة |
+| nature divine beasts | وحوش الطبيعة الإلهية |
+| base stats | الخصائص الأساسية |
+| buff / debuff | تعزيز / إضعاف |
+| Curse of Aging | لعنة الشيخوخة |
+| Dawn Children | أطفال الفجر |
+| Dusk Fruits / Dawn Fruits | ثمار الغسق / ثمار الفجر |
+| Fountain of Youth / Elven Tears | ينبوع الشباب / دموع الإلف |
+| time bracelet | سوار وقت |
+| Danbor | دانبور |
+| death flag | راية موت |
+| eight-legged essay | مقالة الأجزاء الثمانية |
+| Fenkar V. Casola | فينكار ف. كاسولا |
+| Karxin | كاركسين |
+| Marst | مارست |
+| Northlands Elven Empire | إمبراطورية إلف أراضي الشمال |
+| Ostan Silverspear | أوستان سيلفرسبير |
+| Sartis | سارتيس |
+| Savor Silverspear | سافور سيلفرسبير |
+| Stere | ستير |
+| natural undead | الموتى الأحياء الطبيعيون |
+| Roland Blackhand | رولاند اليد السوداء |
+| Avalanche Squad / Silver Cross Knights | فرقة الانهيار / فرسان الصليب الفضي |
+| Borealis Squadron / North Star Squadron | سرب بورياليس / سرب النجم الشمالي |
+| Goblin Phoenix assault airship | منطاد عنقاء الغوبلن الهجومي |
+| Hurricane submarine | غواصة من طراز الإعصار |
+| mage tower | برج السحرة |
+| Vulture assault airship | منطاد النسر الهجومي |
+| Avi Fenso / Fenso Family | آفي فينسو / عائلة فينسو |
+| Helen Winston | هيلين وينستون |
+| Moonwheel Capital Elven Empire | إمبراطورية إلف عاصمة عجلة القمر |
+| Yuri Princess | أميرة اليوري |
+| Chaos Bloodline / Mist Family Bloodline | سلالة الفوضى / سلالة عائلة ميست |
+| chaos knight / black knight / demon warlock | فارس الفوضى / الفارس الأسود / ورلوك الشياطين |
+| Hundred Flowers Legend of the Yuri Princess | أسطورة المئة زهرة لأميرة اليوري |
+| power of belief | قوة الإيمان |
+| Goddess of Moonlight | إلهة ضوء القمر |
+| High God / Mid God / Low God | إله أعلى / إله متوسط / إله أدنى |
+| Starlight Meteors | شهب ضوء النجوم |
+| starnet | شبكة النجوم |
+| Great Demon Empire / Haletdam / Undead Tark Republic | إمبراطورية الشياطين العظمى / هاليتدام / جمهورية تارك للموتى الأحياء |
+| magical engineering / magic swordsman | الهندسة السحرية / سياف سحري |
+| Riot / Irelia | رايوت / إيريليا |
+| beastmen behemoth army | جيش بهيموت الوحوش البشرية |
+| silver elf knight squadron | سرب فرسان الإلف الفضيين |
+| AOE | هجوم واسع التأثير |
+| Dexterity / Strength / Constitution | الرشاقة / القوة / البنية |
+| God Envoy / upper planes | مبعوث الإله / الأبعاد العليا |
+| moonlight arrow / explosive arrow | سهم ضوء القمر / السهم المتفجر |
+| tank (role) | متلقّي الضربات (تانك) |
+| thunder defense magic formation | مصفوفة الدفاع السحري ضد الرعد |
+| divine power crystal | بلورة القوة الإلهية |
+| wyvern | وايفرن |
+| elemental fairy | جنيات عناصر |
+| Yongye City floating castle | قلعة مدينة يونغيه العائمة |
+| Elven Gods Faction | فصيل آلهة الإلف |
+| Guardian God of All Elves | الإله الحارس لكل الإلف |
+| Anslo the Schemer | أنسلو المخطط |
+| Beastmen Empire | إمبراطورية الوحوش البشرية |
+| dimensional portal | بوابة بعدية |
+| heroic spirits | الأرواح البطولية |
+| obsidian greatsword | السيف العظيم السبجي |
+| Cleaning Agent #2 | المنظِّف رقم 2 |
+| Gnome Phoenix | عنقاء الغنوم |
+| infinite mana core | نواة مانا لا نهائية |
+| personal Hell world | عالم الجحيم الشخصي |
+| Demon Lords | سادة الشياطين |
+| demon war slaves | عبيد حرب الشياطين |
+| Empress Afina the First | الإمبراطورة أفينا الأولى |
+| ice phoenix | عنقاء جليد |
+| Ice Elemental Lords | سادة عنصر الجليد |
+| Ice Life | حياة الجليد |
+| Light of Salvation | نور الخلاص |
+| anti-magic zone | منطقة مضادة للسحر |
+| chain lightning | برق متسلسل |
+| dual element phoenix heart | قلب عنقاء ثنائي العنصر |
+| God of Wisdom | إله الحكمة |
+| Silver Bloodline lich | ليتش سلالة فضية |
+| soulfires | نيران الأرواح |
+| Supreme Immemorial Demon Dragons | تنانين الشياطين السحيقة العظمى |
+| Astrya | أستريا |
+| Devil Lord Ilmisya | سيدة المردة إلميسيا |
+| Pillar of Order | عمود النظام |
+| Chaos Abyss Fortress Fenbert | حصن فينبرت في هاوية الفوضى |
+| Contract Hero system | نظام بطل العقد |
+| dark cultists | عبدة الظلام |
+| Holy Warriors | المحاربون المقدسون |
+| Magma Chamber district | منطقة حجرة الصهارة |
+| Order Main Gods | آلهة نظام رئيسية |
+| San Antonio | سان أنطونيو |
+| semi-permanent Chaos Abyss portal | بوابة هاوية فوضى شبه دائمة |
+| Grandmaster (Level 2) | المعلم الأكبر |
+| Mythic (Level 3) | الخرافي |
+| Star Levels | مستويات النجوم |
+| Supreme (Level 4) | الأعظم |
+| Borealis (airship) | بورياليس |
+| Diven Dukedom | دوقية ديفن |
+| Kerit Plains / Herit Mountains | سهول كيريت / جبال هيريت |
+| Mist Alliance / People of the Mist | تحالف الضباب / أهل الضباب |
+| Piranha Plants | نباتات البيرانا |
+| precognitor | مستبصر |
+| Iron Triangle / ironclad alliance | المثلث الحديدي / التحالف الحديدي |
+| Underground (faction) | العالم الجوفي |
+| Asolivis, the Undead Capital | أسوليفيس، عاصمة الموتى الأحياء |
+| Blood Tribe Undead Lord | سيد موتى أحياء من قبيلة الدم |
+| Nightrain Fortress | حصن المطر الليلي |
+| Shupnus, Deathmist Plane Undead Emperor | شوبنوس، إمبراطور الموتى الأحياء من بعد ضباب الموت |
+| six major Death Planes | أبعاد الموت الستة الرئيسية |
+| Tark Republic / Death Council | جمهورية تارك / مجلس الموت |
+| Murjin, great demon hero | مورجين، بطل الشياطين العظيم |
+| Pillar God of Holy Light | إله عمود النور المقدس |
+| Death Finger | إصبع الموت |
+| Chaos Slayer / Offer of Salvation | قاتل الفوضى / قربان الخلاص |
+| combat job classes | مهن القتال |
+| Divine Bringer of Rain | جالب المطر الإلهي |
+| Law sword | سيف القانون |
+| Northlands Frost sword / Calamity sword | سيف صقيع أراضي الشمال / سيف الكارثة |
+| Original Sin / Seven Original Sins sword | الخطيئة الأصلية / سيف الخطايا السبع الأصلية |
+| Time Hourglass | ساعة رملية للزمن |
+| Black Cat of Misfortune / Shadow of Misfortune | قطة سوء الحظ السوداء / ظل سوء الحظ |
+| Divine Sin | خطيئة إلهية |
+| Mizar / Alkaid (motherships) | ميزار / ألكايد |
+| Divine Concept of Contracts | المفهوم الإلهي للعقود |
+| Justice Knights / Judgementors / Church of Law | فرسان العدالة / القضاة المقاتلون / كنيسة القانون |
+| Archduke Klein | الأرشيدوق كلاين |
+| Feen Plains | سهول فين |
+| Feldis Kingdom | مملكة فيلديس |
+| King Vincent | الملك فينسنت |
+| Northlands Defense Line Construction Headquarters | مقر بناء خط دفاع أراضي الشمال |
+| Northlands Winter Food Storage Committee | لجنة تخزين غذاء الشتاء في أراضي الشمال |
+| Soen Dukedom | دوقية سوين |
+| Underhanded Alliance | تحالف الغدر |
+| dokodemo door | باب أي مكان |
+| universal goblins | الغوبلن الشاملون |
+| biological reproduction techniques | تقنيات التكاثر الحيوي |
+| genetic descendant | ذرية جينية |
+| legal loli | اللولي القانونية |
+| mecha | ميكا |
+| path of Chaos | طريق الفوضى |
+| Amelia, Goddess of the wood spirits | أميليا، إلهة أرواح الخشب |
+| Glina Caso | غلينا كاسو |
+| Northern Divine Battlefront Alliance | تحالف الجبهة الإلهية الشمالية |
+| Stanley Theocracy | ثيوقراطية ستانلي |
+| Divine Concepts | المفاهيم الإلهية |
+| Dwarven Gods | آلهة الأقزام |
+| Guardian of Life | حارس الحياة |
+| King of Treants | ملك الأشجار الحية |
+| Lord of Ancient Trees | سيد الأشجار العتيقة |
+| Nature God | إلهة الطبيعة |
+| adamantite puppet | دمية الأدامانتين |
+| aerial knights | فرسان الجو |
+| chief strategist | كبيرة مخططي تحالف الضباب |
+| Caso Dam | سد كاسو |
+| Demon Abyss of the Northlands | هاوية شياطين أراضي الشمال |
+| Lavin | لافين |
+| lower planes | الأبعاد السفلى |
+| Lugy Valley | وادي لوغي |
+| Milky Way Program | برنامج درب التبانة |
+| moon elves | إلف القمر |
+| Moonflower City | مدينة زهرة القمر |
+| Annihilator of Elves | مبيد الإلف |
+| banshee | البانشي |
+| Butcher of Elves | جزار الإلف |
+| councilors faction / judges faction | فصيل أعضاء المجلس / فصيل القضاة |
+| Krose | كروز |
+| Urashima Taro | أوراشيما تارو |
+| Blood Plane | بعد الدم |
+| Corpse Plane | بعد الجثث |
+| Darkness Plane | بعد الظلام |
+| Deathmist Plane | بعد ضباب الموت |
+| Lord of Withering | سيد الذبول |
+| Phil | فيل |
+| Sonuma | سونوما |
+| Undead General | جنرال الموتى الأحياء |
+| Crimeless City | المدينة بلا جريمة |
+| Levin the Desecrator | ليفين المدنس |
+| Ice Treader | عابر الجليد |
+| Magical bone creation | خلق العظام السحري |
+| The Witherer | المذبل |
+| Waterless Dust | غبار بلا ماء |
+| withering magic | سحر الذبول |
+| Halent Milan | هالنت ميلان |
+| Mother of Ten Thousand Species | أم عشرة آلاف نوع |
+| Antiholy Knights | الفرسان اللامقدسون |
+| Fire Elemental Lords | سادة عنصر النار |
+| Flame Sea Marchioness Elisa | ماركيزة بحر اللهب إليزا |
+| illusion face devils | مردة الوجه الوهمي |
+| Ironfeather Devil | مردة ريش الحديد |
+| monkey paw necklace | قلائد مخلب قرد |
+| Pillar of Ice | عمود الجليد |
+| Sosolian Devils | المردة السوسوليان |
+| Frog King / Hippo King | ملك الضفادع / ملك أفراس النهر |
+| General Leid | الجنرال ليد |
+| Masked Dragon Queen | ملكة التنانين المقنعة |
+| Senbonzakura | سينبونزاكورا |
+| Eagle Tribe | قبيلة النسر |
+| Halar Family | عائلة هالار |
+| half-beastmen | أنصاف الوحوش البشرية |
+| Kakagar Halar | كاكاغار هالار |
+| Sly Fox | الثعلب الماكر |
+| Contract Hero guild | نقابة أبطال العقود |
+| Fire Elemental Plane | بعد عنصر النار |
+| Roland Jinxer | رولاند جينكسر |
+| Casola Kingdom | مملكة كاسولان |
+| Earl Ben | الإيرل بين |
+| Prince Sedir | الأمير سيدير |
+| Wind Elemental God Camdian | إله عنصر الريح كامديان |
+| fire elemental soul cores | نوى أرواح عنصر النار |
+| soul vision | الرؤية الروحية |
+| anti-detection magic | سحر مضاد للكشف |
+| Concept of Revenge | مفهوم الانتقام |
+| dragonscale armor | درع حراشف التنين |
+| Jade Flame Sirar | سيرار «لهب اليشب» |
+| Jade Tooth | سن اليشب |
+| Rivendar Elf Kingdom | مملكة ريفندار الإلفية |
+| Akaba's Wings Venven | فينفين «أجنحة أكابا» |
+| blood moon of revenge | قمر الانتقام الدموي |
+| Dagger of Revenge: Death to Yongye | خنجر الانتقام: الموت ليونغيه |
+| Holy Light Divine Art | الفنون الإلهية للنور المقدس |
+| Iron Emperor Sarwin | ساروين «الإمبراطور الحديدي» |
+| Mortal Enemy of Yongye | العدو اللدود ليونغيه |
+| Elemental Clone | النسخة العنصرية |
+| Mana Illusion | وهم المانا |
+| Compound Effects of Water and Ice | التأثيرات المركبة للماء والجليد |
+| Elemental Suzerains | حكام العناصر |
+| Gold Elf Princess | أميرة إلف الذهب |
+| Temple of the All-knowing | معبد كلّية المعرفة |
+| Joey Stellan | جوي ستيلان |
+| Library of Secrets | مكتبة الأسرار |
+| Shining Windwheel | عجلة الريح المتألقة |
+| Storehouse of Soul Books | مخزن كتب الروح |
+| the All-knowing | كلّية المعرفة |
+| Wind Blood Needles | إبر دم الرياح |
+| armed snowmen of the Bearmen | رجال الثلج المسلحون لدى رجال الدببة |
+| icicle blast | انفجار الرمح الجليدي |
+| snow dancers | راقصات الثلج |
+| Coldest Ice armor | درع «الجليد الأبرد» |
+| Ice Armored Harvester | الحاصد المدرع بالجليد |
+| Words from Estrada | كلمات من إسترادا |
+| Deepcliff Demons | شياطين المنحدرات العميقة |
+| Divine Authority of the Sun God (ruby) | السلطة الإلهية لإله الشمس (الياقوتة) |
+| Magic Ritual Mirror of the Venerated | مرآة الطقوس السحرية للمبجل |
+| Cardinal Amuer | الكاردينال أموير |
+| Cardinal Feen | الكاردينال فين |
+| Cardinal Xisor | الكاردينال كسيسور |
+| elf seducer (title) | مغوي الإلف |
+| Judgement of the Ice River | حكم نهر الجليد |
+| Separation Blades | شفرات الفصل |
+| Fire Elemental Lord Lasdeer | سيد عنصر النار لاسدير |
+
+### 701–800
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Miracle Alchemist Olivia | الخيميائية المعجزة أوليفيا |
+| Spring of Drowned Man / Woman | نبع الرجل الغريق / نبع المرأة الغريقة |
+| Broken Potions of Calamity | جرعات الكارثة المحطمة |
+| adamantite | الأدامانتين |
+| Concepts of Cleansing and Restoring | مفهوما التطهير والاستعادة |
+| Divine Kingdom | المملكة الإلهية |
+| Level 4 SemiGod | نصف إله (المستوى 4) |
+| Sun God's Magic Mirror | مرآة إله الشمس السحرية |
+| blood golems | غولمات الدم |
+| Catio | كاتيو |
+| Chaos Main God | إله الفوضى الرئيسي |
+| Chimeras / Abominations | الكيميرات / الأرجاس |
+| hydralisks / carriers | الهيدراليسك / الحاملات |
+| Patricia | باتريشيا |
+| starnet | شبكة النجوم |
+| Bishop Habolo | الأسقف هابولو |
+| Cardinal Soento | الكاردينال سوينتو |
+| Contract Heroes system | نظام أبطال العقود |
+| Eagle of the Holy War | نسر الحرب المقدسة |
+| Golden Shame | العار الذهبي |
+| Iron Horse Dawn War Memorial Edition #59 | الحصان الحديدي: الإصدار التذكاري لحرب الفجر رقم 59 |
+| Justice Points | نقاط العدالة |
+| memory crystals | بلورات الذاكرة |
+| Estrada | إسترادا |
+| Pig's Tail Hotel, Room 302 | فندق ذيل الخنزير، الغرفة 302 |
+| pure Holy Light | النور المقدس الخالص |
+| Chaos Girls | فتيات الفوضى |
+| Donatis | دوناتيس |
+| Void Door / Void Wall | باب الفراغ / جدار الفراغ |
+| Will of the Chaos Abyss | إرادة هاوية الفوضى |
+| Abundant Valley | وادي الوفرة |
+| dark cultists | عبدة الظلام |
+| face-changing masks | أقنعة تغيير الوجه |
+| Dewleaf City / Fortress | مدينة ورقة الندى / قلعة ورقة الندى |
+| Knowledge Holder / Holder of Books | حامل المعرفة / حامل الكتب |
+| Leona | ليونا |
+| Rowan | روان |
+| saintess | قديسة |
+| Demon Lord | سيد الشياطين |
+| Demon Noble | نبيل شياطين |
+| expert obstetrician | طبيب توليد خبير |
+| backup body | الجسد الاحتياطي |
+| East Mist | شرق الضباب |
+| Glina | غلينا |
+| Church of Sword and Thunder | كنيسة السيف والرعد |
+| Phoenix Sword Saint | قديس سيف العنقاء |
+| Shirvan | شيرفان |
+| dimensional barrier | الحاجز البعدي |
+| Dawn (Holy Light sword) | الفجر |
+| Luna Halent | لونا هالنت |
+| Swift Dragon Delivery | خدمة التنين السريع للتوصيل |
+| Burning Demons | الشياطين المحترقة |
+| Corruptors | المفسدون |
+| Hant the Second | الإمبراطور هانت الثاني |
+| familiars | المألوفون |
+| flame ogres | أوغر اللهب |
+| Kasolan Kingdom (Dukedom) | مملكة كاسولان (دوقية) |
+| Kestan | كيستان |
+| Muljin | مولجين |
+| Prince Winston | الأمير وينستون |
+| Saffey Mountains | جبال سافي |
+| Dawn Army | جيش الفجر |
+| Holy War | الحرب المقدسة |
+| Maria Solain | ماريا سولين |
+| Brunsel | برونسل |
+| hell hounds | كلاب الجحيم |
+| Ruhua | روهوا |
+| Thoro Fortress | قلعة ثورو |
+| AOE spell | تعويذة واسعة التأثير |
+| Fire Demon Lords | سادة شياطين النار |
+| Xilan | شيلان |
+| Dream Voodoo curse | لعنة فودو الأحلام |
+| messaging ring | خاتم المراسلة |
+| mind magic | سحر العقل |
+| Evil Gods' Descendants | أحفاد آلهة الشر |
+| Heaven's Pillars | أعمدة السماء |
+| two Children of the Chaos Abyss | طفلا هاوية الفوضى |
+| Source of Chaos | مصدر الفوضى |
+| Avenger Knights order | تنظيم فرسان المنتقمين |
+| Cardinal Rost | الكاردينال روست |
+| fairies | الجنيات |
+| Barrot Cais | باروت كايس |
+| Cais Family | عائلة كايس |
+| Fein, God of Wheat | فاين، إله القمح |
+| Golden Plains | السهول الذهبية |
+| Unsalvageable | ميؤوس من إنقاذها |
+| Wendy, Goddess of Forgiveness | ويندي، إلهة المغفرة |
+| Sun God's ruin | أطلال إله الشمس |
+| Tardin | تاردين |
+| Taro River | نهر تارو |
+| Seraphim | السيرافيم |
+| Sinot | سينوت |
+| Skyfire Angel | ملاك نار السماء |
+| Winton Angla, the Glorious Hammer | وينتون أنغلا، المطرقة المجيدة |
+| resentful souls | أرواح مملوءة بالضغينة |
+| Ruler of Souls | حاكم الأرواح |
+| three celestial and seven earthly souls | ثلاث أرواح سماوية وسبع أرواح أرضية |
+| Curse of the Dead Gods | لعنة الآلهة الميتة |
+| Death Planes | أبعاد الموت |
+| plane | بُعد |
+| Ghost Dragon | تنين الأشباح |
+| God of Fortune | إله الحظ |
+| Grinka | غرينكا |
+| Estrada battle hammer | مطرقة إسترادا القتالية |
+| Gaar | غار |
+| lightsaber | سيف ضوئي |
+| Divine Arts practitioner | ممارس الفنون الإلهية |
+| Estrada gag order | أمر حظر ذكر اسم إسترادا |
+| God of Ocean Waves | إله أمواج المحيط |
+| Holy Knights battle hammer | مطرقة الفرسان المقدسين القتالية |
+| Traitors Alliance | تحالف الخونة |
+| Grandmaster Raikage | المعلم الأكبر رايكاغه |
+| Listener | المستمع |
+| Manticore knight (female) | فارسة المانتيكور |
+| Natasha | ناتاشا |
+| Afu the Faker | آفو المزيف |
+| elemental quality | جودة العناصر |
+| Shakeblare, Inferno Soulchainer Shark | شيكبلير، قرش الجحيم مقيّد الأرواح |
+| Legend rank | رتبة الأسطورة |
+| River Styx corrosion shark | قرش تآكل نهر ستيكس |
+| Seven Sins death magic sword | سيف سحر موت الخطايا السبع |
+| winged demon | شيطان مجنح |
+| chuunibyou | التشونيبيو |
+| Holy Light Concept | مفهوم النور المقدس |
+| dimensional invaders | الغزاة البعديون |
+| Immemorial Demons | الشياطين السحيقة |
+| law of the jungle | قانون الغابة |
+| demon heart | قلب الشيطان |
+| karma power | قوة الكارما |
+| slime clone | نسخة سلايم |
+| upper planes | الأبعاد العليا |
+| draconic might | هيبة التنانين |
+| Dragon Slaughterer | ذابح التنانين |
+| strongest Holy Knight | أقوى فارس مقدس |
+| Yongye generation | جيل يونغيه |
+| Captain Noat | القبطان نوات |
+| Knight of Mist | فارس الضباب |
+| Progress (airship) | التقدم |
+| Suerno | سويرنو |
+| Wealth class | فئة الثروة |
+| Twin Festival | مهرجان التوأمين |
+| Bardi Dragon City | مدينة تنانين باردي |
+| Dragon Knight Emperor | إمبراطور فرسان التنانين |
+| magic armor dragons | تنانين الدرع السحري |
+| Scorpion No. 2 | العقرب 2 |
+| Stere Zhou | ستير تشو |
+| Anina, the Long-sleeping Witch / Witch of Eternal Sleep | أنينا، ساحرة النوم الأبدي |
+| Akama, 'Truthful Environment' | أكاما «البيئة الصادقة» |
+| appearance-altering age bracelet | سوار تغيير السن والمظهر |
+| God of Fate | إله القدر |
+| River of Fate | نهر القدر |
+| Truth Emblem | وسام الحقيقة |
+| Ward of Protection | تعويذة الحماية الواقية |
+| Pillar of Death | عمود الموت |
+| Samu, King of Hell Dragons | سامو، ملك تنانين الجحيم |
+| Arlodant | أرلودانت |
+| dwarven ent wine | نبيذ الإنت القزمي |
+| Mystical Blade mage organization | منظمة سحرة النصل الغامض |
+| Trant Sodar | ترانت سودار |
+| Angelic Amelia Support Club | نادي دعم أميليا الملائكية |
+| Gria | غريا |
+| Gricasio | غريكاسيو |
+| Calamity Prophet of the Night | نبي كارثة الليل |
+| Catastrophe Jinxer | جالب الكوارث |
+| Chaos Destroyer of Worlds | مدمر عوالم الفوضى |
+| mana ocean | محيط المانا |
+| AOE Banana Skin spell | تعويذة قشر الموز واسعة التأثير |
+| Bardi's Wings | أجنحة باردي |
+| Dragon King's Shield | درع ملك التنانين |
+| Johnny 'All-purpose Box' | جوني «الصندوق متعدد الاستعمالات» |
+| Milan's Whip | سوط ميلان |
+| mithril | الميثريل |
+| royal dragon knights | فرسان التنانين الملكيون |
+| turtle tanks | دبابات السلاحف |
+| White Wolves | الذئاب البيضاء |
+| undead tunnel spider | عنكبوت أنفاق الموتى الأحياء |
+| Arbiter's angel bloodline | سلالة الملاك المحكّم |
+| Desecrator | المدنّس |
+| Holy Light turrets | أبراج النور المقدس |
+| Piranha Plant warriors | محاربو نباتات البيرانا |
+| divine power server | خادم القوة الإلهية |
+| Hell Pillar God of Holy Light | إله عمود النور المقدس في الجحيم |
+| Holy Light Arrow | سهم النور المقدس |
+| Holy Light Shield | درع النور المقدس |
+| Weak Holy Light Healing | شفاء النور المقدس الضعيف |
+| Asolivis | أسوليفيس |
+| ghost carriage | عربة الأشباح |
+| Leishe | ليشيه |
+| Soteshe | سوتيشيه |
+| Heimor, Lord of Despair | هايمور، سيد اليأس |
+| Ilmisya, Lord of Temptation | إلميسيا، سيدة الإغراء |
+| Kamiltias, Lord of Lies | كاميلتياس، سيد الأكاذيب |
+| Lasnina, Lord of Curses | لاسنينا، سيدة اللعنات |
+| Sarwenstan, Lord of Tyranny | ساروينستان، سيد الطغيان |
+| Holy Light faction | فصيل النور المقدس |
+| 'lighthouse' mode | نمط «المنارة» |
+| spirit of enduring | روح التحمل |
+| White Album 2 | وايت ألبوم 2 |
+| Order War Angel bloodline | سلالة ملاك حرب النظام |
+| Black Forest Report | تقرير الغابة السوداء اليومي |
+| Satan | الشيطان |
+| dimensional merchants | تجار الأبعاد |
+| grinding points | طحن النقاط |
+| Onibabas | الأونيبابا |
+| aggro train | قطار من الأعداء |
+| Devil thanes | ثينات المردة |
+| map-wide AOE taunts | استفزاز واسع التأثير يشمل الخريطة كلها |
+| permanent stat-raising fruits | ثمار الرفع الدائم للخصائص |
+| raid boss | زعيم الغارة |
+| tank warrior | محارب دبابة |
+| gray elves | الإلف الرماديون |
+| half-demons | أنصاف الشياطين |
+| karmic weapon | سلاح كارمي |
+| Rosa of Seven Virtues | روزا من الفضائل السبع |
+| Wood Spirit God Faction | فصيل آلهة أرواح الخشب |
+| Chaos domain | مجال الفوضى |
+| cursed mandragoras | لفاحات ملعونة |
+| indestructibility | عدم القابلية للتدمير |
+| Piranha flowers | زهور البيرانا |
+| Soul Worlds | عوالم الروح |
+| 'Temperance' Samantha | سامانثا «الاعتدال» |
+| bug-like abilities | قدرات شبيهة بالثغرات |
+| cannon church | كنيسة المدافع |
+| Orloss Milan | أورلوس ميلان |
+| Sophia | صوفيا |
+| Wall of Creation | جدار الخلق |
+| cyclops tank formations | تشكيلات دروع العمالقة العُور |
+| Devil Nobles | نبلاء المردة |
+| dragon bone (battleship keel) | عظم التنين (عارضة البارجة) |
+| elemental domain | مجال عنصري |
+| energy explosives | متفجرات الطاقة |
+| floating engines | محركات الطفو |
+| Floyt Mountains | جبال فلويت |
+| mage acolytes | تلاميذ السحرة |
+| Silvershark Bay | خليج القرش الفضي |
+| Undead Emperor Shupnus | إمبراطور الموتى الأحياء شوبنوس |
+| Roland's dawn | فجر رولاند |
+| Southern Cross knights | فرسان الصليب الجنوبي |
+| God of Sword and Thunder | إله السيف والرعد |
+| Memory Rewind | استرجاع الذاكرة |
+| Truth-level archmages | كبار سحرة رتبة الحقيقة |
+| war puppets | دمى الحرب |
+| Old Three-Heads | العجوز ذو الرؤوس الثلاثة |
+| Demon Archduke | أرشيدوق الشياطين |
+| Devil Lord of Thunder | سيد مردة الرعد |
+| Original Sin of Pride | خطيئة الكبرياء الأصلية |
+| Adam | آدم |
+| Lord of Thunder | سيد الرعد |
+| Margaret | مارغريت |
+| adamantite puppets | دمى الأدامانتين |
+| cold steel | الفولاذ البارد |
+| information strings | سلاسل المعلومات |
+| Iron Bloodline | السلالة الحديدية |
+| meat grinders | مفارم لحم |
+| phoenix hunting grounds | أرض صيد العنقاء |
+| Equality | المساواة |
+| light-absorbing armor | درع امتصاص النور |
+| sun energy storage armor form X | هيئة درع تخزين طاقة الشمس X |
+| Yang Guo | يانغ غو |
+| chain sword | السيف المنشاري |
+| dream devils | مردة الأحلام |
+| Charmander | تشارماندر |
+| grandfather spirit | روح الجد المرشد |
+| Death God | إله الموت |
+| lights of salvation | أنوار الخلاص |
+| Aloso | ألوسو |
+| Amala | أمالا |
+| Anro | أنرو |
+| Moot | مووت |
+| Oslowen | أوسلوين |
+| Arlo | أرلو |
+| Line 'Miracle Prayer' | لاين «صلاة المعجزة» |
+| Noah 'All-capable Hand' | نوح «اليد متعددة القدرات» |
+| Concept of Law | مفهوم القانون |
+| Evolution (Divine Concept) | التطور |
+| Order's God of Evolution | إله التطور من النظام |
+| dead magic zone | منطقة موت سحري |
+| Seventeen Leaf World Tree Defense Formation | تشكيل أوراق شجرة العالم السبع عشرة الدفاعي |
+| Abolar | أبولار |
+| God Faction | فصيل الآلهة |
+| Halin Elemental Fairy Knight Squadron Summoning | استدعاء سرب فرسان جنيات هالين العنصرية |
+| Ultimate Shield of Protection | درع الحماية الأقصى |
+| Coldest Ice | الجليد الأبرد |
+| Emordilorcan's Wall of Sighs | جدار تنهدات إيمورديلوركان |
+| Barbarot the 'Main God Devourer' | بارباروت «ملتهم الآلهة الرئيسيين» |
+| chaotic domain | المجال الفوضوي |
+| God Envoy Arthur | مبعوث الإله آرثر |
+| Hake Mountains | جبال هاكي |
+| mythic nine-headed Hell Dragon Evelynn | إيفلين، تنينة الجحيم ذات الرؤوس التسعة من رتبة الخرافة |
+| Nature Main God | إلهة الطبيعة الرئيسية |
+| Wood Spirit Goddess Amelia | أميليا، إلهة أرواح الخشب |
+| Archduke Solan | الأرشيدوق سولان |
+| Auland | أولاند |
+| God without self-will | إله بلا إرادة ذاتية |
+| Sidi battle | معركة سيدي |
+| Undead General | جنرال الموتى الأحياء |
+| Undead Senators | شيوخ الموتى الأحياء |
+| Fire Elemental God | إله عنصر النار |
+| Fire Elemental Plane observatory | مرصد بُعد عنصر النار |
+| Moti | موتي |
+
+### 801–841
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Fire Elemental Goddess | إلهة عنصر النار |
+| truth-level ice archmage | كبير سحرة الجليد من رتبة الحقيقة |
+| black pearl grapes | عنب اللؤلؤة السوداء |
+| iron maiden (like Margaret) | عذراء حديدية |
+| warlock chess | شطرنج السحرة |
+| Hemet Lais | هيمنت لايس |
+| nine-circle mage | ساحر الدائرة التاسعة |
+| Sea Gods | آلهة البحر |
+| space magic | سحر الفضاء |
+| Ikorose, Shinsou / Senbonzakura / Souten ni zase, Hyourinmaru | إيكوروسه، شينسو / سينبونزاكورا / سوتين ني زاسي، هيورينمارو |
+| flame dwarf | قزم اللهب |
+| snow ogre | أوغر الثلج |
+| Gold Elf form | هيئة الإلف الذهبي |
+| Easter egg | مفاجأة مخفية |
+| wish magic | سحر الأمنيات |
+| Divine Concept of Wishes | المفهوم الإلهي للأمنيات |
+| Sosi red wine | نبيذ سوسي الأحمر |
+| soul-searching magic | سحر البحث في الروح |
+| Capital of Rage | عاصمة الغضب |
+| living sacrifice | قربان حي |
+| Lord of Temptation | سيدة الإغراء |
+| umbrella sword | سيف على هيئة مظلة |
+| death magic sword | سيف سحر الموت |
+| Original Sin Sword | سيف الخطيئة الأصلية |
+| Seven Original Souls | الأرواح الأصلية السبع |
+| Strongest Main God | أقوى إله رئيسي |
+| Haatesla | هاتيسلا |
+| divine self-destruction | التدمير الذاتي الإلهي |
+| Demon Noble | نبيل شياطين |
+| backup physical body | جسد مادي احتياطي |
+| bug | خلل |
+| game master | مدير اللعبة |
+| Ship of Theseus | سفينة ثيسيوس |
+| goblin grenades | قنابل غوبلن اليدوية |
+| bone magic | سحر العظام |
+| goblin engineering | هندسة الغوبلن |
+| dimensional laws | قوانين الأبعاد |
+| Law Sword Vengeance | سيف القانون «الانتقام» |
+| Silver Dwarves | الأقزام الفضيون |
+| Antmen / Ant Queen | رجال النمل / ملكة النمل |
+| River Styx Hall | قاعة نهر ستيكس |
+| prophecy magic | سحر النبوءة |
+| the Undying (nickname) | «الذي لا يموت» |
+| mother hosts | الأمهات المضيفات |
+| Northlanders | أبناء أراضي الشمال |
+| Roland's Eighth Original Sin | خطيئة رولاند الأصلية الثامنة |
+| Death Sword Seven Sins | سيف الموت: الخطايا السبع |
+| soul books | كتب الروح |
+| Soul World Northlands | عالم روح أراضي الشمال |
+| Demon God blood / soulfire | دم الإله الشيطاني / نار الروح |
+| Gold / Legend / Saint rank | رتبة الذهب / الأسطورة / القديس |
+| grandpa spirit | روح الجد المرشد |
+| Chaos Knight | فارسة فوضى |
+| Borealis flagship / airship squadron | سفينة القيادة «بورياليس» / سرب المناطيد |
+| kabedon | كابيدون |
+| Glina Mist / Reyne Mist | غلينا ميست / رين ميست |
+| war puppets | دمى الحرب |
+| teleportation portal | بوابة انتقال |
+| Chaos summon | استدعاء الفوضى |
+| Gold Elf Emperor / Abolar the Seventh | إمبراطور الإلف الذهبي / أبولار السابع |
+| Void Distorter | مشوّه الفراغ |
+| Crystal Gravity Fish | سمكة الجاذبية البلورية |
+| Caso Mountains | جبال كاسو |
+| Armageddon's Ark | سفينة أرمجدون |
+| space ants | نمل فضائي |
+| Star Devourer Demon God | الإله الشيطاني ملتهم النجوم |
+| Eternal Stars | النجوم الأبدية |
+| Overwatch Contract | عقد الحراسة العليا |
+| magical girls | فتيات سحريات |
+| Gundam | غاندام |
+| Silver Star Destroyer | مدمر النجوم الفضي |
+| level B member civilization | حضارة عضو من المستوى B |
+| Seven Infernos of Hell | دوائر الجحيم السبع |
+| Overwatch Association | جمعية الحراسة العليا |
+| 12 Original Gods | الآلهة الأصليون الاثنا عشر |
+| Black Crow Report | تقرير الغراب الأسود |
+| Matart | ماتارت |
+| Divine Church of Beifeng | كنيسة بيفنغ الإلهية |
+| Jiang Shiyun | جيانغ شيون |
+| Karwency | كارفينسي |
+| luck stat of E | خاصية الحظ من رتبة E |
+| F website | موقع «F» |
+| Sister Peach | الأخت خوخة |
+| Isabelle Ferd | إيزابيل فيرد |
+| Kaen | كاين |
+| Su Nana | سو نانا |
+| Interstellar Overwatch Academy | أكاديمية الحراسة العليا بين النجوم |
+| Sor | سور |
+| Rori H. Harloys | روري هـ. هارلويس |
+| Milos cake | كعكة ميلوس |
+| FFF Inquisition | محكمة تفتيش FFF |
+| secret realm raids | غارات العوالم السرية |
+| 12 Pillar Gods | آلهة الأعمدة الاثنا عشر |
+| Star Guardian | حارس النجوم |
+| NEET otaku | أوتاكو نيت |
+
+### ملفات التحديث
+
+| الإنجليزي | المعتمد |
+|---|---|
+| Absolute Zero Ice Armor | درع الصفر المطلق الجليدي |
+| appearance-altering age bracelet | سوار تغيير السن والمظهر |
+| Beyar Brothers' Safety Brand | علامة «الأمان» لإخوة بيار |
+| Big Dipper airships | مناطيد الدب الأكبر |
+| Blade of Justice Holy Knights | فرسان نصل العدالة المقدسون |
+| Body Redevelopment Holy Water Potion | جرعة الماء المقدس لتجديد الجسد |
+| chain sword | السيف المنشاري |
+| Cleaning Agent #2 | المنظِّف رقم 2 |
+| Codex of Law | سِفر القانون |
+| Coldest Flames | اللهب الأبرد |
+| Coldest Ice armor | درع «الجليد الأبرد» |
+| Creation Seal of the Four Elements | ختم خلق العناصر الأربعة |
+| dual-tower core support system | نظام الدعم الأساسي ذو البرجين |
+| dwarven ent wine | نبيذ الإنت القزمي |
+| Emperor Inner Qi Manual | دليل «طاقة الإمبراطور الداخلية» |
+| Enchanted Titan's Thunder Metal | معدن رعد التيتان المسحور |
+| Eron Bloodaxe / Blood Axe Tribe | إيرون بلودأكس / قبيلة بلود أكس |
+| Great Stone Sculptor | النحات الحجري العظيم |
+| Great Stone Sculptor Ainslo | النحات الحجري العظيم أينسلو |
+| Guardian Battle Hammer of Dawn Envoys | مطرقة الحرب: حارسة رسل الفجر |
+| Holy Codex | السِّفر المقدس |
+| meat shield | درع بشري |
+| meat shield and tanker | درع بشري ومتلقّي الضربات |
+| Original Codex of Law | سِفر القانون الأصلي |
+| permanent stat-raising fruits | ثمار الرفع الدائم للخصائص |
+| Secret Silver Spirit Sword | سيف الروح الفضي السري |
+| Shining Windwheel | عجلة الريح المتألقة |
+| Spell Codex | سِفر التعاويذ |
+| stone peelers | مقشِّرات الحجر |
+| tank (role) | متلقّي الضربات (تانك) |
+| Titan's Thunder Metal | معدن رعد التيتان |
+| Undead Royal Crown Amusement Park | مدينة ملاهي تاج الموتى الأحياء الملكي |
+| Undead | الموتى الأحياء |
+| Country of Undead / of Death | بلد الموتى الأحياء / بلد الموت |
+| Death to the Undead | الموت للموتى الأحياء |
+| undead Gundam | غاندام الموتى الأحياء |
+| Undead Lords | سادة الموتى الأحياء |
+| Undead Thanes | ثينات الموتى الأحياء |
+| Undead Calamity | كارثة الموتى الأحياء |
+| half-undead | نصف ميت حي |
+| undead tunnel spider | عنكبوت أنفاق الموتى الأحياء |
+| Undead Emperor Shupnus | إمبراطور الموتى الأحياء شوبنوس |
+| Coldest Ice | الجليد الأبرد |
+| Undead General | جنرال الموتى الأحياء |
+| Undead Senators | شيوخ الموتى الأحياء |
+| natural undead | الموتى الأحياء الطبيعيون |
+| Great Demon Empire / Haletdam / Undead Tark Republic | إمبراطورية الشياطين العظمى / هاليتدام / جمهورية تارك للموتى الأحياء |
+| Asolivis, the Undead Capital | أسوليفيس، عاصمة الموتى الأحياء |
+| Blood Tribe Undead Lord | سيد موتى أحياء من قبيلة الدم |
+| Shupnus, Deathmist Plane Undead Emperor | شوبنوس، إمبراطور الموتى الأحياء من بعد ضباب الموت |
+| The Undead King / Forbidden Spell Mage / ... / The Heretic King | ملك الموتى الأحياء / ساحر التعاويذ المحرمة / طفل النور الإلهي / رسول إله القانون / الرجل الذي خان النور المقدس / الملك الهرطقي |
+| undead acceptance plan | خطة قبول الموتى الأحياء |
+| Control Undead | التحكم في الموتى الأحياء |
+| undead disguise pack | عدة تنكر الموتى الأحياء |
+| Undead Thane | ثين الموتى الأحياء |
+| Crown of Undead | تاج الموتى الأحياء |
+| Undead Emperor Zero | إمبراطور الموتى الأحياء زيرو |
+| Original Sin undead creation | مخلوق من الموتى الأحياء من الخطيئة الأصلية |
+| Undead Planes | أبعاد الموتى الأحياء |
+| Undead Emperor Aso | إمبراطور الموتى الأحياء آسو |
+| Undead Emperor | إمبراطور الموتى الأحياء |
+| half-undead living creature | مخلوق نصف حي ونصف ميت |
+| undead industry revolution | ثورة صناعة الموتى الأحياء |
+| Undead Dimensional Doors | أبواب أبعاد الموتى الأحياء |
+| Undead Lord | سيد موتى أحياء |
+| undead surgery | جراحة الموتى الأحياء |
+| Armageddon | أرمجدون |
+| Beastmaster / Beastman Sovereign | مروّض الوحوش / سيد الوحوش البشرية |
+| Beifeng Herault | بيفنغ هيرولت |
+| Cindler / Schindler | نقابة تجار شيندلر |
+| Ein Mezus | إين ميزوس |
+| Envy Marsolit | إنفي مارسليت |
+| Fayde / Defays / Ferdinand | فايد / ديفايس / الأب فرديناند |
+| Finna Moonshadow | فينا مون شادو |
+| Granddaddy Yongye | الجد يونغيه |
+| Hades Mist | هاديس ميست |
+| Hell's Fountain of Grace | ينبوع النعمة الجحيمي |
+| Ironspitter Underpants / Pigeon #2 | سروال قاذف الحديد / الحمامة رقم 2 |
+| Miracle Hand Timlad | تيملاد اليد المعجزة |
+| Nest Nesthead | نيست نيستهيد |
+| Olivy | أوليفي |
+| Ostan Silverspear | أوستان سيلفرسبير |
+| Revived | العائدون إلى الحياة |
+| Roland Jinxer | رولاند جينكسر |
+| Savor Silverspear | سافور سيلفرسبير |
+| Shadow | ظل |
+| Silverspear Family | عائلة سيلفرسبير |
+| Dragonteeth family | عائلة دراغونتيث |
+| Boomwolves family | عائلة بوموولفز |
+| Mist Family | عائلة ميست |
+| Red Armageddon | أرمجدون الأحمر |
+| (Grey) Sceptile Riders | راكبو السحالي الرمادية |
+| aerial knights | فرسان الجو / فارس الجو |
+| All Creatures will Die Death Council | مجلس الموت «ستموت كل الكائنات» |
+| Anli Gnome Insurance Company | شركة أنلي الغنومية للتأمين |
+| Aurora Knights | فرسان أورورا |
+| Avalanche Squad / Silver Cross Knights | فرقة الانهيار / فرسان الصليب الفضي |
+| Beifengness of this team | روح بيفنغ في هذا الفريق |
+| Big Dipper squadron | سرب الدب الأكبر |
+| Blue Tower Iron Horse Squad | فرقة الحصان الحديدي للبرج الأزرق |
+| Cliff heavy infantry squadron | مشاة الجرف الثقيلة |
+| Clone Army | جيش المستنسخين |
+| Council of Elders | مجلس الحكماء |
+| Die, fisherman! (cult) | طائفة «الموت لصيادي السمك!» |
+| dove factions | فصائل الحمام |
+| Druid Animal Protection Council | مجلس الدرويد لحماية الحيوانات |
+| Establisher of the Southern Sect | مؤسس الطائفة الجنوبية |
+| Explosive Bear mercenary group | مرتزقة الدب المتفجر |
+| Holy War vanguard army | طليعة جيش الحرب المقدسة |
+| Interstellar Overwatch Academy | أكاديمية الحراسة العليا بين النجوم |
+| Northern Divine Battlefront Alliance | تحالف الجبهة الإلهية الشمالية |
+| Overwatch Association | جمعية الحراسة العليا |
+| Passion Knights | الفرسان المتحمسون |
+| Slock mercenary group | مرتزقة سلوك |
+| Squadron of Despair | سرب اليأس |
+| tin can knights | فرسان علب الصفيح |
+| Underhanded Alliance | تحالف الغدر |
+| West Town Mechanical Engineering School | مدرسة البلدة الغربية للهندسة الميكانيكية |
+| Overwatch Contract | عقد الحراسة العليا |
+| anti-detection magic | سحر مضاد للكشف |
+| biological reproduction techniques | تقنيات التكاثر الحيوي |
+| Curse of Extreme Low Intelligence | لعنة الغباء المفرط |
+| divine power forbidden spell | تعويذة محرمة بالقوة الإلهية |
+| Dream Voodoo curse | لعنة فودو الأحلام |
+| Ein Mezus's Protection | حماية إين ميزوس |
+| half-living curse | لعنة أنصاف الأحياء |
+| Hibernation Chill | برد السبات |
+| Ironskin Magic | سحر الجلد الحديدي |
+| Magic Archers | الرماة السحرة |
+| Magic Breaker, Divine Breaker | كاسر السحر وكاسر القوة الإلهية |
+| Magically Appearing Divine Palm / Nine Yin Divine Stomps | كف الإله المباغتة / وطآت الين التسعة الإلهية |
+| mana burn spell | تعويذة حرق المانا |
+| nine-circle spell | تعويذة الدائرة التاسعة |
+| Replicate: Meteor Shower | استنساخ: وابل الشهب |
+| Seventeen Leaf World Tree Defense Formation | تشكيل أوراق شجرة العالم السبع عشرة الدفاعي |
+| Sleeping Beauty curse | لعنة الأميرة النائمة |
+| Ten Circle Incantation | تعويذة الدائرة العاشرة |
+| The Dark God’s Breath of Death | نَفَس الموت لإله الظلام |
+| Ultimate Annoy You To Death Technique | تقنية الإغاظة القاتلة المطلقة |
+| War Angel form | هيئة ملاك الحرب |
+| Angel's Twelve Blessings | البركات الملائكية الاثنتا عشرة |
+| bug-like abilities | قدرات شبيهة بالثغرات |
+| Calamity Chill | برد الكارثة |
+| Curse of Dulling | لعنة البلادة |
+| cyclops tank formations | تشكيلات دروع العمالقة العُور |
+| Earth Drifting Spell | تعويذة طيّ الأرض (الانتقال الآني) |
+| Gold Elf form | هيئة الإلف الذهبي |
+| Lord of Temptation(s) | سيدة الإغراء |
+| Casola / Kasolan Kingdom | مملكة كاسولان |
+| Nature God | إلهة الطبيعة |
+| Nature Main God | إلهة الطبيعة الرئيسية |
