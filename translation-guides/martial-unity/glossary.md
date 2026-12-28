@@ -474,3 +474,11 @@
 - Overlords (4812 عنوانًا) = الأسياد الساقطون (تمييزًا عن Lord = أحد السادة في 4810) · Hawking Radiation = إشعاع هوكينغ · Event Horizon = أفق الحدث
 - HUMINT / human intelligence / life intelligence = الاستخبارات البشرية / استخبارات الحياة · polities = كيانات سياسية · spar = نزال تدريبي · telemetry = القياس عن بعد
 - galactic center = مركز المجرة (نقطة الثقب، مقابل galactic core = قلب المجرة المعتمد للمنطقة) · Giraftar super star cluster = عنقود جيرافتار النجمي الفائق · Terrabringer مفردًا = حامل الأرض (والأنثى حاملة الأرض؛ الجمع حاملو الأرض مؤقت سابق)
+
+## فحص مساء 2026-12-28 (4814–4816، مؤقت حتى حسم عبدو)
+- المصدر CodexNovel نص كامل (NovelPhoenix عند 4813 وقت الفحص، و4817 غير موجود على CodexNovel).
+- Null Planar Morphosis = التحول المستوي العدمي (بدائل: التشكل المستوي العدمي، التحول العدمي المستوي) · null planar energy = الطاقة المستوية العدمية · anti-space energy = الطاقة المضادة للفضاء
+- Manifolder = المُتشعِّب (بديل صوتي: المانيفولدر) · Singularity Sovereign = سيّد التفرد (بديل: سيّد التفردات) · earth-bending = تحريك الأرض (بديل: تطويع الأرض)
+- platoon leader = قائد الفصيلة · quantum resonance = الرنين الكمومي · corporeal consciousness = الوعي الجسدي · electrostatic force = القوة الكهروستاتيكية
+- Theory of Everything = نظرية كل شيء · Planck scale = مقياس بلانك · Laws of Arithmetic = قوانين الحساب · Law of Causality = قانون السببية · primordial energy = الطاقة البدائية · macro scale = المقياس العياني (بديل: المقياس الكبير)
+- ملاحظة: «المصفوفة» (Matrix) مذكر الضمائر كما في المصدر رغم تأنيث اللفظ؛ لحسم عبدو إن أراد التأنيث.
