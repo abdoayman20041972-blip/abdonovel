@@ -305,3 +305,8 @@
 ## إضافات 28 ديسمبر 2026 منتصف الليل (448، مؤقت حتى حسم عبدو)
 - stepfather = زوج أمي · Daddy = أبي · Ignorance is bliss = الجهل نعمة · Whistle~ = صفير~
 - dormitory = السكن · pink ribbon = الشريط الوردي · simple top = بلوزة بسيطة · full-sleeved shirt = قميص بأكمام كاملة · crystal-blue eyes = عينان زرقاوان كالكريستال
+
+## إضافات 29 ديسمبر 2026 منتصف الليل (449–450، مؤقت حتى حسم عبدو)
+- priestess attire = زي الكاهنة · priestess = كاهنة · priestesses' quarters = مقار إقامة الكاهنات · Sister Nia = الأخت نيا · Lady Lyria = سيدتي ليريا
+- position of Saintess = منصب القديسة · my Saintess = يا قديستي · veil = طرحة بيضاء · half-moon symbol = علامة نصف قمر · congregation = جماعة المصلين · altar = المذبح
+- World Tree = شجرة العالم · purification ritual = طقس التطهير · devotee = تابع مخلص/تابعة مخلصة · cheesy = مبتذل · Smack! = طق!

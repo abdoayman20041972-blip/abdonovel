@@ -392,3 +392,8 @@
 - Homo Sapiens = هومو سابينس (على نمط هومو فوراكس/هومو ڤيتاليس) · Flow = التدفق · Mana Arms Spell = تعويذة أذرع المانا · Class Advancement Quest = مهمة تقدم الفئة
 - Xithali / Xi Thali = زيتالي (المصدر يكتب الاسمين للشخص نفسه) · Integration = الدمج · Universe 112 = الكون 112
 - Platinum/Silver Reward Box = صندوق المكافأة البلاتيني/الفضي (البرونزي منشور «صندوق برونزي») · Street/Town Level Monsters = وحوش مستوى الشارع/البلدة · Inventory Slot = خانة مخزون · second body = الجسد الثاني
+
+## إضافات 29 ديسمبر 2026 منتصف الليل (465–467، مؤقت حتى حسم عبدو)
+- Monarch of War = عاهل الحرب · Supreme Spear = الرمح الأسمى · Monarch of Vicissitudes = عاهل صروف الدهر · Monarch of Providence = عاهل العناية (لا «عاهل القدر»؛ Fate = القدر) · Monarch of Light = عاهل النور · Judge of Virtue and Sin = قاضي الفضيلة والخطيئة · the Great One = العظيم
+- the Great Defier = المتحدي العظيم · Profaner of Creation = مدنّس الخلق · Despoiler of Nature = مفسد الطبيعة · Blasphemer of Life = المجدّف على الحياة
+- protégé = محميّ · Domain = النطاق · Origin Coins = عملات الأصل · Constellations = الكوكبات · Awakeners = المستيقظون · performance bonus = مكافأة أداء · announcer = المعلِن · Tutorial (منفردة) = المرحلة التعليمية · Sophia = صوفيا
