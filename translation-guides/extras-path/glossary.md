@@ -310,3 +310,8 @@
 - priestess attire = زي الكاهنة · priestess = كاهنة · priestesses' quarters = مقار إقامة الكاهنات · Sister Nia = الأخت نيا · Lady Lyria = سيدتي ليريا
 - position of Saintess = منصب القديسة · my Saintess = يا قديستي · veil = طرحة بيضاء · half-moon symbol = علامة نصف قمر · congregation = جماعة المصلين · altar = المذبح
 - World Tree = شجرة العالم · purification ritual = طقس التطهير · devotee = تابع مخلص/تابعة مخلصة · cheesy = مبتذل · Smack! = طق!
+
+## إضافات 30 ديسمبر 2026 منتصف الليل (451–452، مؤقت حتى حسم عبدو)
+- inner sanctuary = الحرم الداخلي · temple's backyard = فناء المعبد الخلفي · worshippers = المصلون
+- camera shutter = غالق الكاميرا · pure-hearted girl = فتاة نقية القلب · arranged marriage = زواج مرتّب
+- prodigy of this generation = عبقرية هذا الجيل · rumour = شائعة
