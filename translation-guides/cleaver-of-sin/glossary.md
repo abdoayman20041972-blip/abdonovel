@@ -625,3 +625,19 @@
 - Santa Claus = بابا نويل · Coachman = الحوذي · kitchen quarters = جناح المطبخ · expedition = حملة
 - triangular wooden talisman = تعويذة خشبية مثلثة · land deeds = صكوك الأرض (وفي المخزون: 100 صك أرض)
 - Light Photons = فوتونات الضوء (أحدث إضافة، مستخدمة في 1383-1386)؛ يوجد في القاموس أيضاً «فوتونات النور» لموضع أقدم (1351) — تعارض قاموسي باقٍ لحسم عبدو وتوحيده.
+
+## إضافات 29 ديسمبر 2026 صباحاً (فصول 1387-1396، مؤقت حتى حسم عبدو)
+- Monster Tide Invasion = غزو مدّ الوحوش · wind-constructed bird = الطائر المصنوع من الرياح · Enduron Horse = حصان إندورون (خيول إندورون)
+- breastplate = درع الصدر · vambraces = واقيات الساعدين · storage space = فضاء التخزين · Military Salute = التحية العسكرية
+- Wargrave Wall = جدار وارغريف · Adventurers = المغامرون · Maid Uniform = زي الخادمة · stampede = تدافع جماعي
+- Beasts = الضواري (تمييزاً عن Monsters = الوحوش) · rookie Knights = الفرسان الجدد · Commander/Vice Commander = القائد/نائبة القائد
+- Knight Order Round = دائرة فرسان النظام · Aura = الهالة · Group A/B/C = المجموعة أ/ب/ج
+- Vornis = ڤورنيس (سنڤايرا الكسل) · Nahlira = ناهليرا (سنڤايرا اليأس) · Cindaros = سينداروس (سنڤايرا الهوس) · Halemir = هاليمير (سنڤايرا السيطرة)
+- Lord Of Nothing = سيد اللاشيء (تمييزاً عن Void = العدم) · Voidless = ڤويدليس · Nazarik Wargrave = نازاريك وارغريف
+- Origin Of Sin = أصل الخطيئة · Manifestation and Embodiment of Sin = تجلّي الخطيئة وتجسيدها · World Alliance = تحالف العالم
+- Erased Era = العصر الممحو · Power Gap = فجوة القوة · First True War = الحرب الحقيقية الأولى · Mr. Obsession = سيد الهوس
+- Sealing Talismans = تعويذات الختم (موحّدة في الدفعة) · Sealing Technique = تقنية الختم · passive ability = قدرة سلبية
+- Blessed Land (مفرد في المصدر) = الأرض المباركة (القاموس فيه Blessed Lands = الأراضي المباركة — توحيدها لحسم عبدو)
+- Altar Of Sacrifice = مذبح التضحية · Coffin Of Resurrection = تابوت الإحياء · Negative Emotions = المشاعر السلبية
+- Bloodlines = السلالات · Duchess = الدوقة · Master = السيد
+- Sinvairas (جمع) = السنڤايراس · Sinvaira (مفرد) = سنڤايرا؛ صف Sinvairae في القاموس «السينڤايرا» تعارض باقٍ لحسم عبدو.

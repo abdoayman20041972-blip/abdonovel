@@ -1332,7 +1332,7 @@
         "url": "https://novelphoenix.com/novel/cleaver-of-sin"
       },
       "status": "مستمرة",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "chapters": [
         {
           "number": 0,
@@ -2005,6 +2005,76 @@
           "date": "2026-12-26",
           "file": "cleaver-of-sin/ch-1386.json",
           "publishedAt": 1798303877
+        },
+        {
+          "number": 1387,
+          "title": "الأعلى",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1387.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1388,
+          "title": "بعد ثلاث سنوات",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1388.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1389,
+          "title": "الزفاف (1)",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1389.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1390,
+          "title": "الزفاف (2)",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1390.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1391,
+          "title": "الهدايا (1)",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1391.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1392,
+          "title": "الهدايا (2)",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1392.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1393,
+          "title": "الهدايا (3)",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1393.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1394,
+          "title": "الليل",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1394.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1395,
+          "title": "الصباح التالي",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1395.json",
+          "publishedAt": 1798517746
+        },
+        {
+          "number": 1396,
+          "title": "خمسة مليارات",
+          "date": "2026-12-29",
+          "file": "cleaver-of-sin/ch-1396.json",
+          "publishedAt": 1798517746
         }
       ],
       "synopsis": "كان إيثان يملك كل ما يمكن أن يتمناه المرء: مالًا وسعادة وسيارات فارهة وحبيبة مخلصة. لم يقاتل يومًا في حياته، ثم استيقظ فجأة في عالم آخر؛ عالم صار فيه الخراب وسفك الدماء هو القاعدة، ولا مكان فيه للضعيف. صار إيثان في جسد فتى رسب في استيقاظه مرتين، ولم تبقَ له إلا محاولة أخيرة. فهل ينجو إيثان، الذي لم يقاتل يومًا، في عالم تقع فيه المعارك والموت كل ثانية ودقيقة وساعة ويوم؟ وهل ينهض من رماد هذا العالم، أم يحترق معه؟",
@@ -2015,7 +2085,7 @@
         "مغامرة",
         "خيال علمي"
       ],
-      "sourceChapters": 1386
+      "sourceChapters": 1396
     },
     {
       "slug": "extras-path",
