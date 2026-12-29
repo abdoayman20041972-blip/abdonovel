@@ -482,3 +482,14 @@
 - platoon leader = قائد الفصيلة · quantum resonance = الرنين الكمومي · corporeal consciousness = الوعي الجسدي · electrostatic force = القوة الكهروستاتيكية
 - Theory of Everything = نظرية كل شيء · Planck scale = مقياس بلانك · Laws of Arithmetic = قوانين الحساب · Law of Causality = قانون السببية · primordial energy = الطاقة البدائية · macro scale = المقياس العياني (بديل: المقياس الكبير)
 - ملاحظة: «المصفوفة» (Matrix) مذكر الضمائر كما في المصدر رغم تأنيث اللفظ؛ لحسم عبدو إن أراد التأنيث.
+
+## فحص مساء 2026-12-29 (4817–4819، مؤقت حتى حسم عبدو)
+- المصدر NovelPhoenix نص كامل للفصول الثلاثة (4820 غير موجود؛ ساطور 1397 والإكسترا 474 وSSS 468 ودرب 451 غير موجودة على NovelPhoenix ولا في بحث مصادر مجانية أخرى).
+- Celestial Nedark Union = اتحاد نيدارك السماوي (بديل: اتحاد نيدارك السماوي/السماوي نيدارك) · Streksis Star System = منظومة ستريكسيس النجمية (تختلف عن ستريغسيس السابقة)
+- Council of Clans = مجلس العشائر · Your Excellency (4817) = يا فخامة روي كواريير · asylee = لاجئ · astronomical cognition = الإدراك الفلكي
+- Vargard Palace = قصر فارغارد · Royal Office = المكتب الملكي · power blocs = تكتلات القوى · Warring Clans of Giraftar = عشائر جيرافتار المحاربة
+- Golgonites = الغولغونيون · Triptions = التريبتيون · Storr Sapiens = ستور سابينز · Apostachian Star Alliance = تحالف أبستاكيا النجمي (يختلف عن الاتحاد النجمي الأبستاكي لـFederation)
+- Comprehensive Trade and Security Agreement = اتفاقية شاملة للتجارة والأمن · galactic outskirts = أطراف المجرة · superluminal speeds = سرعات فوق ضوئية
+- General Crrshish = الجنرال كرشيش · Orion Task Force = قوة مهام الجبار · Astralite Imperial Army = جيش إمبراطورية الأسترالايت · Central = المركز · Her Majesty = جلالتها
+- gravitational well = بئر الجاذبية · interdiction array = مصفوفة اعتراض · Cyberverses = الفيرسات السيبرانية · Acquisition Operation = عملية الاستحواذ
+- ملاحظات مصدر: 4817 «in a manner that Rui could decipher» عولجت نفيًا لتعارضها مع الجملة التالية؛ 4819 أول جملة مقطوعة في المصدر بلا إغلاق، والرقم 26.568.3 كما هو.

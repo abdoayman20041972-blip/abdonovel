@@ -18,7 +18,7 @@
         "url": "https://novelphoenix.com/novel/the-martial-unity"
       },
       "status": "مستمرة",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "chapters": [
         {
           "number": 4728,
@@ -390,6 +390,27 @@
           "date": "2026-12-28",
           "file": "martial-unity/ch-4816.json",
           "publishedAt": 1798474789
+        },
+        {
+          "number": 4817,
+          "title": "إخفاق خطير",
+          "date": "2026-12-29",
+          "file": "martial-unity/ch-4817.json",
+          "publishedAt": 1798560520
+        },
+        {
+          "number": 4818,
+          "title": "حلفاء يتأملون",
+          "date": "2026-12-29",
+          "file": "martial-unity/ch-4818.json",
+          "publishedAt": 1798560520
+        },
+        {
+          "number": 4819,
+          "title": "بدء الاستحواذ",
+          "date": "2026-12-29",
+          "file": "martial-unity/ch-4819.json",
+          "publishedAt": 1798560520
         }
       ],
       "synopsis": "باحث شغوف بالفنون القتالية والرياضات القتالية يجد نفسه يُبعث من جديد في عالم خيالي قائم على الفنون القتالية. وقد تحرّر من المرض الذي كان يشدّ جسده على الأرض، قرّر أن يكرّس جسده وقلبه وعقله وروحه ليصبح مقاتلًا. تابع روي في رحلته على طريقه القتالي وسط عالم من الخيال والمحن.",
@@ -400,7 +421,7 @@
         "مغامرة",
         "تناسخ"
       ],
-      "sourceChapters": 4816,
+      "sourceChapters": 4819,
       "chapters_count": 50
     },
     {
