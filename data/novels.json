@@ -29128,7 +29128,7 @@
       "excerpt": "شاو شوان يرافق صديقًا في رحلته إلى كهف أثري مكتشف حديثًا. وبعد أن يلتقط حجرًا عادي المظهر، يُنقل إلى عالم مختلف ويستيقظ في جسد طفل صغير يتيم. العالم الذي هو فيه الآن لا يزال في عصر الحجر بأدوات بدائية من الحجر، وطرق الناس متوحشة. والتوحش ليس الشيء الوحيد المميز في هؤلاء الناس، فلهم قوة فوق بشرية، يقفزون أعلى من الأشجار ويلكمون الحجارة. باختصار، هم قادرون على زراعة أجسادهم. ورغم كل ذلك، فالبقاء صراع حقيقي بسبب ندرة الطعام. ومع قيصر، ذئبه الأليف، يحاول النجاة في هذا العالم القاسي.",
       "description": "شاو شوان يرافق صديقًا في رحلته إلى كهف أثري مكتشف حديثًا. وبعد أن يلتقط حجرًا عادي المظهر، يُنقل إلى عالم مختلف ويستيقظ في جسد طفل صغير يتيم. العالم الذي هو فيه الآن لا يزال في عصر الحجر بأدوات بدائية من الحجر، وطرق الناس متوحشة. والتوحش ليس الشيء الوحيد المميز في هؤلاء الناس، فلهم قوة فوق بشرية، يقفزون أعلى من الأشجار ويلكمون الحجارة. باختصار، هم قادرون على زراعة أجسادهم. ورغم كل ذلك، فالبقاء صراع حقيقي بسبب ندرة الطعام. ومع قيصر، ذئبه الأليف، يحاول النجاة في هذا العالم القاسي.",
       "status": "مكتملة",
-      "updated": "2026-12-24",
+      "updated": "2026-12-29",
       "chapters": [
         {
           "number": 0,
@@ -29809,6 +29809,606 @@
           "title": "التوأمان",
           "date": "2026-12-24",
           "file": "primordial-wars/ch-104.json"
+        },
+        {
+          "number": 105,
+          "title": "هذا ليس صعبًا",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-105.json"
+        },
+        {
+          "number": 106,
+          "title": "اتضح أنه خيار!",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-106.json"
+        },
+        {
+          "number": 107,
+          "title": "منافسة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-107.json"
+        },
+        {
+          "number": 108,
+          "title": "عام واحد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-108.json"
+        },
+        {
+          "number": 109,
+          "title": "أهلية حضور الشعائر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-109.json"
+        },
+        {
+          "number": 110,
+          "title": "رقصة الشعائر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-110.json"
+        },
+        {
+          "number": 111,
+          "title": "مؤهلات الانضمام",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-111.json"
+        },
+        {
+          "number": 112,
+          "title": "خشب الفأر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-112.json"
+        },
+        {
+          "number": 113,
+          "title": "اختيار قيصر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-113.json"
+        },
+        {
+          "number": 114,
+          "title": "الخفافيش مصاصة الدماء",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-114.json"
+        },
+        {
+          "number": 115,
+          "title": "الحفرة العملاقة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-115.json"
+        },
+        {
+          "number": 116,
+          "title": "بلّورة النار",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-116.json"
+        },
+        {
+          "number": 117,
+          "title": "اتحاد فرق الصيد الخمسة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-117.json"
+        },
+        {
+          "number": 118,
+          "title": "الدخان",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-118.json"
+        },
+        {
+          "number": 119,
+          "title": "الضباب",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-119.json"
+        },
+        {
+          "number": 120,
+          "title": "لا يمكن أن يكون هناك إلا قائد واحد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-120.json"
+        },
+        {
+          "number": 121,
+          "title": "جبل الخفاش",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-121.json"
+        },
+        {
+          "number": 122,
+          "title": "امتصصتها",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-122.json"
+        },
+        {
+          "number": 123,
+          "title": "تقنية النقش السرية",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-123.json"
+        },
+        {
+          "number": 124,
+          "title": "الصغار في القبيلة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-124.json"
+        },
+        {
+          "number": 125,
+          "title": "قطيع الذئاب الجديد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-125.json"
+        },
+        {
+          "number": 126,
+          "title": "الحقد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-126.json"
+        },
+        {
+          "number": 127,
+          "title": "الجرح",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-127.json"
+        },
+        {
+          "number": 128,
+          "title": "النقش والوسم",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-128.json"
+        },
+        {
+          "number": 129,
+          "title": "الطفرة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-129.json"
+        },
+        {
+          "number": 130,
+          "title": "الذئب القائد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-130.json"
+        },
+        {
+          "number": 131,
+          "title": "المسار الجديد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-131.json"
+        },
+        {
+          "number": 132,
+          "title": "الحماس يشتعل من جديد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-132.json"
+        },
+        {
+          "number": 133,
+          "title": "الوحوش التسعة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-133.json"
+        },
+        {
+          "number": 134,
+          "title": "التعاون",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-134.json"
+        },
+        {
+          "number": 135,
+          "title": "الاستثناء الوحيد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-135.json"
+        },
+        {
+          "number": 136,
+          "title": "الأرض القاطعة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-136.json"
+        },
+        {
+          "number": 137,
+          "title": "الجبل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-137.json"
+        },
+        {
+          "number": 138,
+          "title": "أرض الثعابين",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-138.json"
+        },
+        {
+          "number": 139,
+          "title": "النسر العملاق",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-139.json"
+        },
+        {
+          "number": 140,
+          "title": "طبقة الجليد على قمة الجبل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-140.json"
+        },
+        {
+          "number": 141,
+          "title": "جبل النسور",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-141.json"
+        },
+        {
+          "number": 142,
+          "title": "الحشرات البيضاء",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-142.json"
+        },
+        {
+          "number": 143,
+          "title": "فراشة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-143.json"
+        },
+        {
+          "number": 144,
+          "title": "شيء غريب",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-144.json"
+        },
+        {
+          "number": 145,
+          "title": "عاد الفتى",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-145.json"
+        },
+        {
+          "number": 146,
+          "title": "ذراعان مكسورتان",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-146.json"
+        },
+        {
+          "number": 147,
+          "title": "انفعال",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-147.json"
+        },
+        {
+          "number": 148,
+          "title": "المقتنيات",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-148.json"
+        },
+        {
+          "number": 149,
+          "title": "هوس",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-149.json"
+        },
+        {
+          "number": 150,
+          "title": "الإبحار",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-150.json"
+        },
+        {
+          "number": 151,
+          "title": "أزمة في النهر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-151.json"
+        },
+        {
+          "number": 152,
+          "title": "الوصول",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-152.json"
+        },
+        {
+          "number": 153,
+          "title": "القبيلة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-153.json"
+        },
+        {
+          "number": 154,
+          "title": "الحماسة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-154.json"
+        },
+        {
+          "number": 155,
+          "title": "أحجار قمر الماء",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-155.json"
+        },
+        {
+          "number": 156,
+          "title": "قتل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-156.json"
+        },
+        {
+          "number": 157,
+          "title": "قناة قمر الماء",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-157.json"
+        },
+        {
+          "number": 158,
+          "title": "معركة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-158.json"
+        },
+        {
+          "number": 159,
+          "title": "لا تلمس النافذة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-159.json"
+        },
+        {
+          "number": 160,
+          "title": "المتربص",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-160.json"
+        },
+        {
+          "number": 161,
+          "title": "القتل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-161.json"
+        },
+        {
+          "number": 162,
+          "title": "عودتهم",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-162.json"
+        },
+        {
+          "number": 163,
+          "title": "الختام",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-163.json"
+        },
+        {
+          "number": 164,
+          "title": "قبيلة بو",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-164.json"
+        },
+        {
+          "number": 165,
+          "title": "غوانغ هو",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-165.json"
+        },
+        {
+          "number": 166,
+          "title": "سلاح الصحة والمال",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-166.json"
+        },
+        {
+          "number": 167,
+          "title": "السم",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-167.json"
+        },
+        {
+          "number": 168,
+          "title": "فريق السفر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-168.json"
+        },
+        {
+          "number": 169,
+          "title": "العبيد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-169.json"
+        },
+        {
+          "number": 170,
+          "title": "المتجول يان شوو",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-170.json"
+        },
+        {
+          "number": 171,
+          "title": "لي",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-171.json"
+        },
+        {
+          "number": 172,
+          "title": "وشم الطوطم ليس هكذا",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-172.json"
+        },
+        {
+          "number": 173,
+          "title": "قوة كهذه",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-173.json"
+        },
+        {
+          "number": 174,
+          "title": "سيد العبيد",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-174.json"
+        },
+        {
+          "number": 175,
+          "title": "الرجل ذو القناع",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-175.json"
+        },
+        {
+          "number": 176,
+          "title": "الأقنعة الألف",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-176.json"
+        },
+        {
+          "number": 177,
+          "title": "قبائل المراعي",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-177.json"
+        },
+        {
+          "number": 178,
+          "title": "الغناء معًا",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-178.json"
+        },
+        {
+          "number": 179,
+          "title": "بماذا تستطيع أن تبادل؟",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-179.json"
+        },
+        {
+          "number": 180,
+          "title": "أرض الأسلاف",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-180.json"
+        },
+        {
+          "number": 181,
+          "title": "القبائل المركزية",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-181.json"
+        },
+        {
+          "number": 182,
+          "title": "انتزاع الكهف",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-182.json"
+        },
+        {
+          "number": 183,
+          "title": "شجاعة ليست صغيرة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-183.json"
+        },
+        {
+          "number": 184,
+          "title": "أحمق",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-184.json"
+        },
+        {
+          "number": 185,
+          "title": "ماتوا جميعًا",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-185.json"
+        },
+        {
+          "number": 186,
+          "title": "التطويق والإبادة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-186.json"
+        },
+        {
+          "number": 187,
+          "title": "القرن المشتعل، شاو شوان",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-187.json"
+        },
+        {
+          "number": 188,
+          "title": "تربية الطيور",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-188.json"
+        },
+        {
+          "number": 189,
+          "title": "قبيلة وان شي",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-189.json"
+        },
+        {
+          "number": 190,
+          "title": "الموطن القديم",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-190.json"
+        },
+        {
+          "number": 191,
+          "title": "موقع اللهب",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-191.json"
+        },
+        {
+          "number": 192,
+          "title": "الفخاخ في الغابة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-192.json"
+        },
+        {
+          "number": 193,
+          "title": "الإيقاف",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-193.json"
+        },
+        {
+          "number": 194,
+          "title": "المطاردة والقتل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-194.json"
+        },
+        {
+          "number": 195,
+          "title": "لا فكرة",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-195.json"
+        },
+        {
+          "number": 196,
+          "title": "قبيلة المطر، يانغ سوي",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-196.json"
+        },
+        {
+          "number": 197,
+          "title": "مراقبة السماء وطلب المطر",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-197.json"
+        },
+        {
+          "number": 198,
+          "title": "اللهب المنساب على نهر القوارب",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-198.json"
+        },
+        {
+          "number": 199,
+          "title": "قبيلة القارب الطويل",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-199.json"
+        },
+        {
+          "number": 200,
+          "title": "سوء فهم",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-200.json"
+        },
+        {
+          "number": 201,
+          "title": "لماذا لم تأتَ مبكرًا؟",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-201.json"
+        },
+        {
+          "number": 202,
+          "title": "أناس أشرار",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-202.json"
+        },
+        {
+          "number": 203,
+          "title": "فات الأوان",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-203.json"
+        },
+        {
+          "number": 204,
+          "title": "ليس سهل التعامل معه",
+          "date": "2026-12-29",
+          "file": "primordial-wars/ch-204.json"
         }
       ],
       "tags": [
