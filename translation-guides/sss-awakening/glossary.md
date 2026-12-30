@@ -397,3 +397,16 @@
 - Monarch of War = عاهل الحرب · Supreme Spear = الرمح الأسمى · Monarch of Vicissitudes = عاهل صروف الدهر · Monarch of Providence = عاهل العناية (لا «عاهل القدر»؛ Fate = القدر) · Monarch of Light = عاهل النور · Judge of Virtue and Sin = قاضي الفضيلة والخطيئة · the Great One = العظيم
 - the Great Defier = المتحدي العظيم · Profaner of Creation = مدنّس الخلق · Despoiler of Nature = مفسد الطبيعة · Blasphemer of Life = المجدّف على الحياة
 - protégé = محميّ · Domain = النطاق · Origin Coins = عملات الأصل · Constellations = الكوكبات · Awakeners = المستيقظون · performance bonus = مكافأة أداء · announcer = المعلِن · Tutorial (منفردة) = المرحلة التعليمية · Sophia = صوفيا
+
+## 468–472 — 31 ديسمبر 2026 (مؤقتة بانتظار حسم عبدو)
+
+- Hall of Dawn = قاعة الفجر (468)
+- Kriptin = كريبتين (469، العاهل الخامس/المتحدي العظيم، ملك مملكة تروثا)
+- Trotha Kingdom = مملكة تروثا (469)
+- projection = صورة مجسّدة · clone = نسخة (469)
+- Inferno Cannon Spell = تعويذة مدفع الجحيم (470)
+- First Main Quest = المهمة الرئيسية الأولى، والإشعار [صدرت المهمة الرئيسية الأولى: انجُ.] (470–471)
+- Wild Orc = أورك بري · Priest-type = من نوع الكاهن (471)
+- Eldorado = إلدورادو · the Sage = الحكيم · City of Gold and Magic = مدينة الذهب والسحر · imperial decree = المرسوم الإمبراطوري (472)
+- Old One (مخاطبة عاهل صروف الدهر) = أيها القديم (469)
+- إعلانات الكاهن: «حشرات. موتوا» · Cleave = «اشطر» (بديلها «انشطر» بانتظار حسم عبدو) · «تعال. معي» · «مت» (471–472)

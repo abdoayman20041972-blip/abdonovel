@@ -315,3 +315,8 @@
 - inner sanctuary = الحرم الداخلي · temple's backyard = فناء المعبد الخلفي · worshippers = المصلون
 - camera shutter = غالق الكاميرا · pure-hearted girl = فتاة نقية القلب · arranged marriage = زواج مرتّب
 - prodigy of this generation = عبقرية هذا الجيل · rumour = شائعة
+
+## 453–454 — 31 ديسمبر 2026 (مؤقتة بانتظار حسم عبدو)
+
+- temple district = حي المعبد · cobblestones = الحجارة المرصوفة · streetlamps = مصابيح الشوارع
+- girls' dormitory = سكن الفتيات · boys' dormitory = سكن الفتيان (على قاعدة dormitory = السكن)
