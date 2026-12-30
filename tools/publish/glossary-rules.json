@@ -1522,6 +1522,13 @@
           "approved": "أماري",
           "context": "Amare",
           "form": "أماريه"
+        },
+        {
+          "approved": "بُعد المعلومات",
+          "context": "information dimension",
+          "form": "البعد المعلوماتي",
+          "since": "2026-12-31",
+          "source": "قرار عبدو 31 ديسمبر 2026: توحيد معتمد"
         }
       ]
     },
