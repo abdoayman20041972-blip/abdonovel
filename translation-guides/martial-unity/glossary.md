@@ -493,3 +493,11 @@
 - General Crrshish = الجنرال كرشيش · Orion Task Force = قوة مهام الجبار · Astralite Imperial Army = جيش إمبراطورية الأسترالايت · Central = المركز · Her Majesty = جلالتها
 - gravitational well = بئر الجاذبية · interdiction array = مصفوفة اعتراض · Cyberverses = الفيرسات السيبرانية · Acquisition Operation = عملية الاستحواذ
 - ملاحظات مصدر: 4817 «in a manner that Rui could decipher» عولجت نفيًا لتعارضها مع الجملة التالية؛ 4819 أول جملة مقطوعة في المصدر بلا إغلاق، والرقم 26.568.3 كما هو.
+
+## فحص مساء 2026-12-30 (4820–4822، مؤقت حتى حسم عبدو)
+- المصدر NovelPhoenix نص كامل للفصول الثلاثة (4823 غير موجود؛ ساطور 1397 والإكسترا 475 وSSS 468 ودرب 453 غير موجودة على NovelPhoenix ولا دليل عليها في بحث مواقع مجانية أخرى).
+- deep trance = استغراق عميق · phenomenology = ظاهراتيتها (تثبيت سابقة ظاهراتيتهم) · Light = النور · Path to Transcendence = طريق التسامي
+- Jakarthar Federation = اتحاد جاكارثار · Arima III = أريما الثالث · Planet Amadeus = كوكب أماديوس · outposts = مواقع أمامية
+- Transcendent Realm = طور التسامي · Martial Apprentice = مبتدئة قتالية · layer of laws = طبقة القوانين · progressive overload = التحميل التدريجي المتزايد
+- mind-consciousness / body-consciousness = وعي العقل / وعي الجسد · potency = فاعلية · parameter = معامل · Legislated vessels = أوعية مُشرَّعة
+- ملاحظات مصدر: 4821 الجملة الأخيرة مقطوعة بلا إغلاق اقتباس فعولجت فكرة بين []؛ 4822 جملة She doubted it would experience ناقصة بلا مفعول فأُبقيت ناقصة وفية للمصدر (تكميلها بـ«النمو» قرار عبدو)، وأخطاء trainign/Martiaverses/at leaste عولجت بالسياق.
