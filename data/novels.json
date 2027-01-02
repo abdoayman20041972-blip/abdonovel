@@ -18,7 +18,7 @@
         "url": "https://novelphoenix.com/novel/the-martial-unity"
       },
       "status": "مستمرة",
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "chapters": [
         {
           "number": 4728,
@@ -474,6 +474,27 @@
           "date": "2027-01-01",
           "file": "martial-unity/ch-4828.json",
           "publishedAt": 1798820258
+        },
+        {
+          "number": 4829,
+          "title": "تخفيف الضغط",
+          "date": "2027-01-02",
+          "file": "martial-unity/ch-4829.json",
+          "publishedAt": 1798906826
+        },
+        {
+          "number": 4830,
+          "title": "الخالدون",
+          "date": "2027-01-02",
+          "file": "martial-unity/ch-4830.json",
+          "publishedAt": 1798906826
+        },
+        {
+          "number": 4831,
+          "title": "متفرج متنكر",
+          "date": "2027-01-02",
+          "file": "martial-unity/ch-4831.json",
+          "publishedAt": 1798906826
         }
       ],
       "synopsis": "باحث شغوف بالفنون القتالية والرياضات القتالية يجد نفسه يُبعث من جديد في عالم خيالي قائم على الفنون القتالية. وقد تحرّر من المرض الذي كان يشدّ جسده على الأرض، قرّر أن يكرّس جسده وقلبه وعقله وروحه ليصبح مقاتلًا. تابع روي في رحلته على طريقه القتالي وسط عالم من الخيال والمحن.",
@@ -484,8 +505,8 @@
         "مغامرة",
         "تناسخ"
       ],
-      "sourceChapters": 4828,
-      "chapters_count": 65
+      "sourceChapters": 4831,
+      "chapters_count": 68
     },
     {
       "slug": "sss-awakening",
