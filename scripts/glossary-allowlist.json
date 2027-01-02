@@ -56,12 +56,6 @@
    "reason": "Wargrief / Wargrave — العربي ثابت 173."
   },
   {
-   "novel": "crazy-lich",
-   "kind": "AR→EN",
-   "key": "اله الموت اير",
-   "reason": "Death God Ayer / God of Death Ayer — العربي ثابت 7."
-  },
-  {
    "novel": "deep-sea-embers",
    "kind": "AR→EN",
    "key": "الاباده العظمي",
@@ -138,6 +132,60 @@
    "kind": "AR→EN",
    "key": "غضب الطيب",
    "reason": "The Wrath of an Honest Person / The Wrath of an Honest Man صيغتين إنجليزيتين لنفس المصطلح، والعربي المعتمد واحد: غضب الطيب. مش تعارض — الإنجليزي بيتكتب بصيغتين في المصدر والترجمة واحدة."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "هجوم واسع التاثير",
+   "reason": "AOE وAOE attack في القاموس الشامل المعتمد بنفس العربي «هجوم واسع التأثير»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "قلب العنقاء",
+   "reason": "Heart of the Phoenix وphoenix heart في القاموس الشامل المعتمد بنفس العربي «قلب العنقاء»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "بصمه روح الالتهام",
+   "reason": "Soul Imprint: Devourer وSoul Imprint of Devouring في القاموس الشامل المعتمد بنفس العربي «بصمة روح الالتهام»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "نبع الفتاه الغريقه",
+   "reason": "Spring of the Drowned Girl وSpring of a Drowned Girl في القاموس الشامل المعتمد بنفس العربي «نبع الفتاة الغريقة»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "متلقي الضربات",
+   "reason": "tank warrior وtank (role) في القاموس الشامل المعتمد بنفس العربي «متلقّي الضربات (تانك)»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "العالم الجوفي",
+   "reason": "Underground World وUnderground (faction) في القاموس الشامل المعتمد بنفس العربي «العالم الجوفي» بقرار عبدو 2 يناير 2027."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "العالم السفلي",
+   "reason": "Underworld وnetherworld في القاموس الشامل المعتمد بنفس العربي «العالم السفلي» بقرار عبدو 2 يناير 2027."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "العملاق الاعور",
+   "reason": "Cyclops Giant وCyclops في القاموس الشامل المعتمد بنفس العربي «العملاق الأعور»."
+  },
+  {
+   "novel": "crazy-lich",
+   "kind": "AR→EN",
+   "key": "نصف اله",
+   "reason": "SemiGod وLevel 4 SemiGod في القاموس الشامل المعتمد بنفس العربي «نصف إله»."
   }
  ]
 }
